@@ -1,0 +1,80 @@
+import Foundation
+
+/// Starting a mosh session: run `mosh-server new` over the host's ordinary
+/// SSH login and read back the UDP port and session key it prints.
+nonisolated enum MoshBootstrap {
+    struct Session: Equatable, Sendable {
+        var port: UInt16
+        var key: Data
+    }
+
+    enum Failure: LocalizedError, Equatable {
+        case serverNotInstalled
+        case noUTF8Locale
+        case unexpected(String)
+
+        var errorDescription: String? {
+            switch self {
+            case .serverNotInstalled:
+                String(localized: "mosh-server isn't installed on this host. Install the mosh package there, or turn off Mosh for this host.")
+            case .noUTF8Locale:
+                String(localized: "mosh-server needs a UTF-8 locale on this host, and none was found.")
+            case .unexpected(let output):
+                String(localized: "mosh-server didn't start: \(output)")
+            }
+        }
+    }
+
+    static let notFoundMarker = "POCKTERM-NO-MOSH-SERVER"
+
+    /// The shell command. Non-interactive SSH often has a short PATH that
+    /// misses Homebrew and ~/.local, so a few usual places are tried too.
+    static func command(locale: String, portRange: String? = nil) -> String {
+        let search = #"M=$(command -v mosh-server 2>/dev/null); "#
+            + #"for d in /opt/homebrew/bin /usr/local/bin /snap/bin "$HOME/.local/bin" "$HOME/bin"; do "#
+            + #"[ -n "$M" ] && break; [ -x "$d/mosh-server" ] && M="$d/mosh-server"; done; "#
+            + #"[ -n "$M" ] || { echo \#(notFoundMarker); exit 127; }; "#
+        var args = "\"$M\" new -s -c 256 -l LANG=\(locale)"
+        if let portRange, !portRange.isEmpty, portRange.allSatisfy({ $0.isNumber || $0 == ":" }) {
+            args += " -p \(portRange)"
+        }
+        return search + args
+    }
+
+    /// Locales to try, in order: the common one, then the one every modern
+    /// Linux has even when no others are generated.
+    static let locales = ["en_US.UTF-8", "C.UTF-8"]
+
+    static func parse(_ output: String) throws -> Session {
+        for line in output.split(whereSeparator: \.isNewline) {
+            let words = line.split(separator: " ")
+            guard words.count >= 4, words[0] == "MOSH", words[1] == "CONNECT",
+                  let port = UInt16(words[2]), port > 0,
+                  let key = MoshKey.decode(String(words[3]))
+            else { continue }
+            return Session(port: port, key: key)
+        }
+        if output.contains(notFoundMarker) { throw Failure.serverNotInstalled }
+        if output.contains("UTF-8") && output.lowercased().contains("locale") {
+            throw Failure.noUTF8Locale
+        }
+        let gist = output.split(whereSeparator: \.isNewline)
+            .filter { !$0.hasPrefix("[exit status") && !$0.contains("Copyright")
+                && !$0.contains("License GPL") && !$0.contains("free software") }
+            .prefix(3).joined(separator: " ")
+        throw Failure.unexpected(gist.isEmpty ? String(localized: "no output") : gist)
+    }
+
+    /// Runs the server over an already-connected SSH engine.
+    static func start(over engine: SSHEngine, portRange: String? = nil) async throws -> Session {
+        var lastError: Error = Failure.noUTF8Locale
+        for locale in locales {
+            let output = try await engine.exec(command(locale: locale, portRange: portRange))
+            do { return try parse(output) } catch Failure.noUTF8Locale {
+                lastError = Failure.noUTF8Locale
+                continue
+            }
+        }
+        throw lastError
+    }
+}

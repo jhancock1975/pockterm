@@ -1,6 +1,7 @@
 # Mosh in pockterm — design
 
-**Status:** draft for review, 2026-11-27. The first layer (wire format) is in.
+**Status:** draft for review. Protocol layers done and proven against a real
+mosh-server 1.4.0 (2026-11-28); session plumbing and UI next.
 
 ## Why
 
@@ -55,9 +56,9 @@ roaming, because it runs over UDP and the server holds the screen state.
 |---|---|---|
 | AES-128-OCB (RFC 7253) on CommonCrypto | `AESOCB.swift` | **done**, RFC vectors pass |
 | Packets, fragments, zlib, protobuf messages | `MoshWire.swift` | **done**, round-trip tests |
-| SSP transport: state numbers, acks, timers, RTT | `MoshTransport.swift` | next |
-| UDP + roaming over Network.framework | `MoshConnection.swift` | next |
-| `mosh-server new` bootstrap over SSH | `MoshBootstrap.swift` | next |
+| SSP transport: state numbers, acks, timers, RTT | `MoshTransport.swift` | **done**, unit tests + interop |
+| UDP + roaming over Network.framework | `MoshClient.swift` | **done**, interop incl. socket swap |
+| `mosh-server new` bootstrap over SSH | `MoshBootstrap.swift` | **done**; run for real with a bare PATH and a bad locale |
 | Session plumbing: a mosh session behind the same interface `TerminalSession` uses for SSH | changes in `Features/Terminal` | after |
 | UI: per-host "Use Mosh" toggle, port range, "last contact" banner | host editor, session bar | after |
 
@@ -80,9 +81,18 @@ roaming, because it runs over UDP and the server holds the screen state.
   server holds. Then the simulator verify harness for the UI, and a roaming
   test by killing and recreating the UDP socket mid-session.
 
-## Open questions for John
+## Interop check
 
-1. Per-host toggle ("Use Mosh") vs. a global default — I'd do per-host,
-   off by default.
-2. Is `brew install mosh` on this Mac OK for the interop tests? Without it we
-   can only test against our own encoder.
+`scripts/mosh-interop/run.sh` builds the client (the files in `pockterm/Mosh`,
+symlinked) against SwiftTerm's headless terminal, starts a real `mosh-server`
+on this Mac running tmux, and after each of ten rounds of random full-screen
+output compares our screen with `tmux capture-pane`, row by row. A socket swap
+halfway through stands in for roaming. Measured 2026-11-28: 10/10 rounds
+identical at 0%, 30% and 50% simulated loss each way.
+
+## Decided
+
+- Per-host "Use Mosh" switch, off by default.
+- `brew install mosh` on the Mac for interop (John, 2026-11-28).
+- The new user-facing strings get their 14 translations with the UI layer,
+  when they first appear on screen.
