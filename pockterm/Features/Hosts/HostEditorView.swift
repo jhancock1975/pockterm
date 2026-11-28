@@ -62,6 +62,13 @@ struct HostEditorView: View {
                     Text("Reopen in tmux starts every session inside the tmux session \"pockterm\", so a reconnect lands you back where you were.")
                 }
                 Section {
+                    Toggle("Use Mosh", isOn: $host.useMosh)
+                } header: {
+                    Text("Mosh")
+                } footer: {
+                    Text("Keeps the terminal alive when your phone changes networks or sleeps. Pockterm signs in over SSH, then switches to mosh. The host needs mosh installed and UDP ports 60000–61000 open.")
+                }
+                Section {
                     Picker("Credentials", selection: $host.identity) {
                         Text("None").tag(Identity?.none)
                         ForEach(identities) { id in

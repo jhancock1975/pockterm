@@ -95,6 +95,17 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
     private var lastTmuxSession: String?
     private var tmuxTrackTask: Task<Void, Never>?
 
+    /// The mosh session carrying this terminal, for hosts with Use Mosh on.
+    /// The SSH engine then only signs in, starts mosh-server, and serves
+    /// exec (tmux, the assistant); keystrokes and the screen go over mosh.
+    private var mosh: MoshClient?
+    private var moshWatchTimer: Timer?
+    private var moshStartedAt = Date()
+    /// Seconds since mosh last heard from the server, once that passes 5 s;
+    /// nil while it's in touch. Shown over the terminal, as mosh does.
+    private(set) var moshSilentSeconds: Int?
+    var isMosh: Bool { mosh != nil }
+
     /// This session's AI assistant, created on first use so the transcript
     /// survives closing and reopening the assistant sheet.
     var assistant: AssistantModel {
@@ -132,7 +143,11 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
         proxy.onSize = { [weak self] cols, rows in
             guard let self else { return }
             self.lastCols = cols; self.lastRows = rows
-            Task { await self.engine.resize(cols: cols, rows: rows) }
+            if let mosh = self.mosh {
+                mosh.resize(columns: cols, rows: rows)
+            } else {
+                Task { await self.engine.resize(cols: cols, rows: rows) }
+            }
         }
         applyAppearance()
 
@@ -198,14 +213,22 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
 
     func handleInput(_ bytes: [UInt8]) {
         lastActivityAt = .now
-        Task { await engine.send(bytes) }
+        sendToShell(bytes)
         if let finished = lineTracker.consume(bytes) {
             recordHistory(finished)
         }
     }
 
     func sendKeys(_ bytes: [UInt8]) {
-        Task { await engine.send(bytes) }
+        sendToShell(bytes)
+    }
+
+    private func sendToShell(_ bytes: [UInt8]) {
+        if let mosh {
+            mosh.send(Data(bytes))
+        } else {
+            Task { await engine.send(bytes) }
+        }
     }
 
     private func recordHistory(_ command: String) {
@@ -259,6 +282,9 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
         // every line on a display that is nearer 46 columns, which is the
         // exact garbling this app exists to avoid. The keep-alive tick did
         // eventually send the true size, but minutes later.
+        if host.useMosh {
+            try await startMosh(address: creds.host, generation: generation)
+        } else {
         try await engine.openShell(
             cols: lastCols, rows: lastRows,
             environment: [Reconnect.tagName: id.uuidString],
@@ -277,13 +303,15 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
                     self.shellEnded(end)
                 }
             })
+        }
         if isReconnect { markReconnected() }
         setStatus(.connected)
         lastActivityAt = .now
         let settings = ConnectionSettings.single(in: modelContext)
         holdSeconds = EffectiveHostSettings.resolveKeepAlive(
             host: host, globalDefault: settings.defaultKeepAliveSeconds)
-        startKeepAliveTimer()
+        // mosh keeps itself alive, and has no idle limit of its own.
+        if mosh == nil { startKeepAliveTimer() }
         let resumed = await enterTmux(
             wanted: EffectiveHostSettings.resolveReconnect(host: host, settings: settings).tmuxAttach,
             isReconnect: isReconnect, generation: generation)
@@ -361,6 +389,22 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
     /// can be dead with neither end having noticed, so a session that still
     /// says `connected` is asked whether it answers.
     func checkConnection() async {
+        if let mosh {
+            guard status == .connected else { return }
+            // The network changed or the app woke: mosh carries on from a new
+            // socket. The SSH side is only needed for exec, so bring it back
+            // quietly if it died.
+            mosh.roam()
+            if !(await engine.isResponsive()), self.mosh === mosh {
+                await engine.disconnect()
+                if case .success(let creds) = HostConnection.credentials(for: host, secretStore: secretStore) {
+                    try? await connectCheckingHostKey { [engine] validate in
+                        try await engine.connect(creds, onHostKey: validate)
+                    }
+                }
+            }
+            return
+        }
         switch status {
         case .connected:
             guard !(await engine.isResponsive()) else { return }
@@ -451,11 +495,83 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
 
     func disconnect() async {
         userDisconnected = true
+        stopMosh(tellServer: true)
         reconnectTask?.cancel(); reconnectTask = nil
         tmuxTrackTask?.cancel(); tmuxTrackTask = nil
         keepAliveTimer?.invalidate(); keepAliveTimer = nil
         await engine.disconnect()
         await _files?.disconnect()
+    }
+
+    // MARK: Mosh
+
+    /// Starts mosh-server over the signed-in SSH engine and moves the
+    /// terminal onto it.
+    private func startMosh(address: String, generation: Int) async throws {
+        stopMosh(tellServer: true)
+        let session = try await MoshBootstrap.start(over: engine)
+        let client = try MoshClient(host: address, port: session.port, key: session.key)
+        // mosh's first screen update is drawn on a blank screen in its
+        // default state, so ours has to be one.
+        terminalView.feed(text: "\u{1B}[!p\u{1B}[?1049l\u{1B}[H\u{1B}[2J")
+        // In order, so on the main queue rather than a Task per update.
+        client.onHostBytes = { [weak self] bytes in
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    guard let self, generation == self.shellGeneration else { return }
+                    self.lastActivityAt = .now
+                    self.terminalView.feed(byteArray: ArraySlice(self.marginFilter.filter(Array(bytes))))
+                }
+            }
+        }
+        client.onClosed = { [weak self] in
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    guard let self, generation == self.shellGeneration else { return }
+                    self.moshEnded()
+                }
+            }
+        }
+        client.start(columns: lastCols, rows: lastRows)
+        mosh = client
+        moshStartedAt = .now
+        moshSilentSeconds = nil
+        moshWatchTimer?.invalidate()
+        moshWatchTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.watchMosh(port: session.port) }
+        }
+    }
+
+    /// Once a second: how long since the server was heard, and whether it
+    /// was ever heard at all. No first reply means UDP isn't getting through,
+    /// which a blank screen would never explain.
+    private func watchMosh(port: UInt16) {
+        guard let mosh, status == .connected else { return }
+        guard let ms = mosh.millisecondsSinceContact() else {
+            if Date().timeIntervalSince(moshStartedAt) > 10 {
+                stopMosh(tellServer: true)
+                setStatus(.failed(String(localized: "No reply from mosh-server on UDP port \(String(port)). Check that the host's firewall lets UDP ports 60000–61000 in.")))
+                Task { await engine.disconnect() }
+            }
+            return
+        }
+        let silent = ms >= 5000 ? Int(ms / 1000) : nil
+        if silent != moshSilentSeconds { moshSilentSeconds = silent }
+    }
+
+    private func moshEnded() {
+        stopMosh(tellServer: false)
+        tmuxTrackTask?.cancel(); tmuxTrackTask = nil
+        setStatus(.closed)
+        Task { await engine.disconnect() }
+    }
+
+    private func stopMosh(tellServer: Bool) {
+        moshWatchTimer?.invalidate(); moshWatchTimer = nil
+        moshSilentSeconds = nil
+        guard let mosh else { return }
+        self.mosh = nil
+        if tellServer { mosh.shutdown() } else { mosh.stop() }
     }
 
     private func startKeepAliveTimer() {

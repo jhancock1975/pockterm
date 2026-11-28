@@ -1,7 +1,8 @@
 # Mosh in pockterm — design
 
-**Status:** draft for review. Protocol layers done and proven against a real
-mosh-server 1.4.0 (2026-11-28); session plumbing and UI next.
+**Status:** working end to end in the app (2026-11-28), behind a per-host
+switch that is off by default. Still to come: typing prediction, and a decision
+on how long an abandoned mosh-server should live.
 
 ## Why
 
@@ -59,8 +60,8 @@ roaming, because it runs over UDP and the server holds the screen state.
 | SSP transport: state numbers, acks, timers, RTT | `MoshTransport.swift` | **done**, unit tests + interop |
 | UDP + roaming over Network.framework | `MoshClient.swift` | **done**, interop incl. socket swap |
 | `mosh-server new` bootstrap over SSH | `MoshBootstrap.swift` | **done**; run for real with a bare PATH and a bad locale |
-| Session plumbing: a mosh session behind the same interface `TerminalSession` uses for SSH | changes in `Features/Terminal` | after |
-| UI: per-host "Use Mosh" toggle, port range, "last contact" banner | host editor, session bar | after |
+| Session plumbing: keystrokes, resize and screen go over mosh; SSH stays up for exec | `TerminalSession` | **done**, simulator e2e |
+| UI: per-host "Use Mosh" switch, "last contact" banner, no-UDP-reply error after 10 s | host editor, `SessionStatusView` | **done**, 14 languages |
 
 ## What's deliberately left out of v1
 
@@ -96,3 +97,20 @@ identical at 0%, 30% and 50% simulated loss each way.
 - `brew install mosh` on the Mac for interop (John, 2026-11-28).
 - The new user-facing strings get their 14 translations with the UI layer,
   when they first appear on screen.
+
+## Shutdown
+
+Either side ends a session by sending state number 2^64 - 1, and the other
+acknowledges it. The shell exiting arrives that way and shows Session Closed.
+Close Session sends ours and waits up to 3 s for the ack, because without it
+mosh-server keeps running on the host. Both are checked by the interop script
+and the simulator test.
+
+## Open
+
+- **Abandoned servers.** If the app is killed (iOS does this to suspended
+  apps) the server never hears a shutdown, and stock mosh-server waits for
+  its client forever. `MOSH_SERVER_NETWORK_TMOUT` makes it give up after N
+  seconds of silence. A long value (days) keeps the point of mosh while
+  cleaning up eventually. Not set yet.
+- **Port range.** No UI for `-p` yet; the bootstrap supports it.

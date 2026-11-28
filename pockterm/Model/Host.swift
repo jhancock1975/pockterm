@@ -50,6 +50,10 @@ enum HostProtocol: String, CaseIterable, Identifiable {
     var autoReconnect: Bool?
     /// Open every shell inside the tmux session `pockterm`. nil = inherit.
     var tmuxAttach: Bool?
+    /// Run the terminal over mosh (UDP) after signing in over SSH, so it
+    /// survives network changes and sleep.
+    // Inline default required: SwiftData lightweight migration crashes existing stores without it.
+    var useMosh: Bool = false
 
     var hostProtocol: HostProtocol {
         get { HostProtocol(rawValue: protocolRaw) ?? .ssh }
@@ -61,7 +65,7 @@ enum HostProtocol: String, CaseIterable, Identifiable {
          group: HostGroup? = nil, isFavorite: Bool = false, lastConnectedAt: Date? = nil,
          themeID: String? = nil, fontID: String? = nil, fontSize: Int = 0,
          keepAliveSeconds: Int = 0, hostProtocol: HostProtocol = .ssh,
-         autoReconnect: Bool? = nil, tmuxAttach: Bool? = nil) {
+         autoReconnect: Bool? = nil, tmuxAttach: Bool? = nil, useMosh: Bool = false) {
         self.id = id
         self.label = label
         self.address = address
@@ -78,5 +82,6 @@ enum HostProtocol: String, CaseIterable, Identifiable {
         self.protocolRaw = hostProtocol.rawValue
         self.autoReconnect = autoReconnect
         self.tmuxAttach = tmuxAttach
+        self.useMosh = useMosh
     }
 }

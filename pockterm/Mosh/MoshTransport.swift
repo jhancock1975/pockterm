@@ -48,16 +48,36 @@ nonisolated struct MoshTransport {
     /// When we last got an authentic datagram from the server.
     private(set) var lastHeard: UInt64?
 
+    // Shutdown. Either end announces it with the state number 2^64 - 1 and
+    // the other acknowledges that number; then both stop.
+    static let shutdownNum = UInt64.max
+    /// The server ended the session (the shell exited).
+    private(set) var peerClosed = false
+    /// We asked the server to end the session.
+    private(set) var closing = false
+    /// The server acknowledged our shutdown: nothing more to send.
+    private(set) var closeAcknowledged = false
+
     init(key: Data) throws { cipher = try MoshCipher(key: key) }
 
     var rto: UInt64 { UInt64(min(max(srtt + 4 * rttvar, 50), 1000)) }
     var sendInterval: UInt64 { UInt64(min(max((srtt / 2).rounded(.up), 20), 250)) }
     var hasUnackedInput: Bool { currentNum > ackedNum }
 
+    /// Asks the server to end the session. Keep sending until
+    /// `closeAcknowledged`, or give up after a few seconds: an unanswered
+    /// shutdown leaves mosh-server running on the host.
+    mutating func beginShutdown(now: UInt64) {
+        guard !closing else { return }
+        closing = true
+        firstPendingAt = now
+        lastSentNew = 0
+    }
+
     // MARK: Input
 
     mutating func queue(_ events: [MoshUserEvent], now: UInt64) {
-        guard !events.isEmpty else { return }
+        guard !events.isEmpty, !closing else { return }
         currentNum += 1
         log.append((currentNum, events))
         if firstPendingAt == nil { firstPendingAt = now }
@@ -95,9 +115,17 @@ nonisolated struct MoshTransport {
             throw ReceiveError.unsupportedVersion(inst.protocolVersion)
         }
 
-        if inst.ackNum > ackedNum && inst.ackNum <= currentNum {
+        if closing && inst.ackNum == Self.shutdownNum {
+            closeAcknowledged = true
+        } else if inst.ackNum > ackedNum && inst.ackNum <= currentNum {
             ackedNum = inst.ackNum
             log.removeAll { $0.num <= ackedNum }
+        }
+        if inst.newNum == Self.shutdownNum {
+            peerClosed = true
+            needAck = true
+            hostReceivedAt = now
+            return []
         }
 
         // Anything from the server deserves an ack soon, so it stops
@@ -123,18 +151,21 @@ nonisolated struct MoshTransport {
 
     /// Datagrams due now. Call on input, on receive, and at `nextWakeup`.
     mutating func datagramsDue(now: UInt64) throws -> [Data] {
-        let sinceSend = lastSend.map { now - $0 }
+        guard !closeAcknowledged else { return [] }
+        let sinceSend = lastSend.map { now.elapsed(since: $0) }
         var send = false
-        if hasUnackedInput {
+        if closing {
+            send = sinceSend.map { $0 >= min(rto, 250) } ?? true || lastSentNew != Self.shutdownNum
+        } else if hasUnackedInput {
             if currentNum != lastSentNew {
                 // New input: coalesce briefly, and don't outpace the link.
-                send = now - (firstPendingAt ?? now) >= Self.coalesce
+                send = now.elapsed(since: firstPendingAt ?? now) >= Self.coalesce
                     && (sinceSend.map { $0 >= sendInterval } ?? true)
             } else {
                 send = sinceSend.map { $0 >= rto } ?? true      // retransmit
             }
         } else if needAck {
-            send = now - hostReceivedAt >= Self.ackDelay || sinceSend == nil
+            send = now.elapsed(since: hostReceivedAt) >= Self.ackDelay || sinceSend == nil
         } else {
             send = sinceSend.map { $0 >= Self.heartbeat } ?? true
         }
@@ -146,7 +177,9 @@ nonisolated struct MoshTransport {
     func nextWakeup(now: UInt64) -> UInt64 {
         guard let lastSend else { return now }
         var t = lastSend + Self.heartbeat
-        if hasUnackedInput {
+        if closing {
+            t = lastSentNew != Self.shutdownNum ? now : lastSend + min(rto, 250)
+        } else if hasUnackedInput {
             t = currentNum != lastSentNew
                 ? max((firstPendingAt ?? now) + Self.coalesce, lastSend + sendInterval)
                 : lastSend + rto
@@ -158,8 +191,10 @@ nonisolated struct MoshTransport {
 
     private mutating func build(now: UInt64) throws -> [Data] {
         let events = log.flatMap(\.events)
+        let newNum = closing ? Self.shutdownNum : currentNum
         let inst = MoshInstruction(
-            oldNum: ackedNum, newNum: currentNum, ackNum: hostNum, throwawayNum: ackedNum,
+            oldNum: ackedNum, newNum: newNum, ackNum: peerClosed ? Self.shutdownNum : hostNum,
+            throwawayNum: ackedNum,
             diff: events.isEmpty ? Data() : MoshUserEvent.encode(events),
             chaff: Data((0..<Int.random(in: 0...16)).map { _ in UInt8.random(in: 0...255) }))
         let fragments = MoshFragment.split(try Zlib.compress(inst.encoded), id: fragmentID,
@@ -167,8 +202,8 @@ nonisolated struct MoshTransport {
         fragmentID += 1
 
         var reply = MoshPacket.noTimestamp
-        if let p = peerTimestamp, now - p.at < 1000 {
-            reply = p.value &+ UInt16(truncatingIfNeeded: now - p.at)
+        if let p = peerTimestamp, now.elapsed(since: p.at) < 1000 {
+            reply = p.value &+ UInt16(truncatingIfNeeded: now.elapsed(since: p.at))
             if reply == MoshPacket.noTimestamp { reply = 0 }
         }
         peerTimestamp = nil
@@ -183,9 +218,17 @@ nonisolated struct MoshTransport {
             sequence += 1
         }
         lastSend = now
-        lastSentNew = currentNum
+        lastSentNew = newNum
         firstPendingAt = nil
         needAck = false
         return out
+    }
+}
+
+extension UInt64 {
+    /// Milliseconds from `earlier` to this, or 0 if the clocks disagree.
+    /// Never traps: a wrong order is a bug in the caller, not a crash.
+    nonisolated func elapsed(since earlier: UInt64) -> UInt64 {
+        self >= earlier ? self - earlier : 0
     }
 }

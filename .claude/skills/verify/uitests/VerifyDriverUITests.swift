@@ -1809,6 +1809,54 @@ final class VerifyDriverUITests: XCTestCase {
     }
 
     /// Types into the phone's terminal, tapping it first if the keyboard is down.
+    /// A host with Use Mosh on (set `ZUSEMOSH=1` on the `mac` host first):
+    /// signs in over SSH, starts mosh-server on the Mac, and runs the shell
+    /// over UDP. The shell's parent process is the proof: under mosh it is
+    /// mosh-server, under plain SSH it would be sshd. Then `exit` must end
+    /// the session in the app and leave no mosh-server behind.
+    func testMoshSession() throws {
+        for f in ["parent", "typed"] { try? FileManager.default.removeItem(atPath: "/tmp/pockterm-mosh-\(f)") }
+        let app = XCUIApplication()
+        app.launch()
+        try connectToMac(app)
+        attach(app, name: "mosh-1-connected")
+        typeIntoTerminal(app, "ps -o comm= -p $PPID > /tmp/pockterm-mosh-parent; echo typed-$((6*7)) > /tmp/pockterm-mosh-typed\n")
+        let deadline = Date().addingTimeInterval(20)
+        var parent = ""
+        while Date() < deadline {
+            parent = (try? String(contentsOfFile: "/tmp/pockterm-mosh-parent", encoding: .utf8)) ?? ""
+            if !parent.isEmpty { break }
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        let typed = (try? String(contentsOfFile: "/tmp/pockterm-mosh-typed", encoding: .utf8)) ?? ""
+        print("MOSH>>> parent=\(parent.trimmingCharacters(in: .whitespacesAndNewlines)) typed=\(typed.trimmingCharacters(in: .whitespacesAndNewlines))")
+        XCTAssertTrue(parent.contains("mosh-server"), "shell isn't under mosh-server: \(parent)")
+        XCTAssertEqual(typed.trimmingCharacters(in: .whitespacesAndNewlines), "typed-42")
+        // Proof the screen comes back over mosh: the screenshot shows
+        // SCREEN-56 (SwiftTerm's text isn't in the accessibility tree).
+        typeIntoTerminal(app, "clear; echo SCREEN-$((7*8))\n")
+        Thread.sleep(forTimeInterval: 2)
+        attach(app, name: "mosh-2-echo")
+
+        // Ending 1: the shell exits, the server says so.
+        typeIntoTerminal(app, "exit\n")
+        XCTAssertTrue(app.staticTexts["Session Closed"].waitForExistence(timeout: 15), app.debugDescription)
+        attach(app, name: "mosh-3-closed")
+        app.buttons["Close Session"].firstMatch.tap()
+
+        // Ending 2: the user closes a live session; the app must tell the
+        // server, or mosh-server stays running on the host. The host checks
+        // `pgrep mosh-server` after this test.
+        try connectToMac(app)
+        typeIntoTerminal(app, "echo second > /tmp/pockterm-mosh-typed\n")
+        Thread.sleep(forTimeInterval: 3)
+        let second = (try? String(contentsOfFile: "/tmp/pockterm-mosh-typed", encoding: .utf8)) ?? ""
+        XCTAssertEqual(second.trimmingCharacters(in: .whitespacesAndNewlines), "second")
+        app.buttons["Close Session"].firstMatch.tap()
+        Thread.sleep(forTimeInterval: 5)
+        print("MOSH>>> closed by the user")
+    }
+
     private func typeIntoTerminal(_ app: XCUIApplication, _ text: String) {
         if !app.keyboards.firstMatch.exists {
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)).tap()
