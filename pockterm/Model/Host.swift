@@ -54,6 +54,10 @@ enum HostProtocol: String, CaseIterable, Identifiable {
     /// survives network changes and sleep.
     // Inline default required: SwiftData lightweight migration crashes existing stores without it.
     var useMosh: Bool = false
+    /// Hours without contact before mosh-server quits on the host, so a
+    /// session iOS killed in the background doesn't run there forever. 0 = never.
+    // Literal inline default, for the same migration reason as useMosh.
+    var moshIdleHours: Int = 96
 
     var hostProtocol: HostProtocol {
         get { HostProtocol(rawValue: protocolRaw) ?? .ssh }

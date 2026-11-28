@@ -4,6 +4,27 @@ Things worth doing, not yet scheduled. Newest first.
 
 ---
 
+## Mosh typing prediction (local echo)
+
+**Recorded:** 2026-11-28.
+
+Mosh's own client guesses what a keystroke will do and draws it at once,
+underlined until the server confirms, so typing feels instant on a slow or
+lossy link. Pockterm's mosh client (#53–#55) doesn't do this yet: every key
+waits a round trip for the server's screen update, the same as SSH.
+
+What it needs: the server's EchoAck (HostMessage extension 7, already parsed
+and ignored in `MoshClient.handle`), a model of the cursor and the cells we
+predicted, and a way to draw tentative cells over SwiftTerm's buffer and take
+them back when the server disagrees. Mosh turns prediction on only once the
+round trip passes about 30 ms, so a LAN session never shows it.
+
+No user has asked for it so far; the only mosh feedback (#39) was about
+staying connected, which #55 covers. Spec and wire notes:
+`docs/superpowers/specs/2026-11-27-mosh-design.md`.
+
+---
+
 ## SwiftTerm is held below 1.99.0 until we migrate to the 2.0 API
 
 **Recorded:** 2026-10-15

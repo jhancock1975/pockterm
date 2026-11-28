@@ -1815,7 +1815,7 @@ final class VerifyDriverUITests: XCTestCase {
     /// mosh-server, under plain SSH it would be sshd. Then `exit` must end
     /// the session in the app and leave no mosh-server behind.
     func testMoshSession() throws {
-        for f in ["parent", "typed"] { try? FileManager.default.removeItem(atPath: "/tmp/pockterm-mosh-\(f)") }
+        for f in ["parent", "typed", "tmout"] { try? FileManager.default.removeItem(atPath: "/tmp/pockterm-mosh-\(f)") }
         let app = XCUIApplication()
         app.launch()
         try connectToMac(app)
@@ -1832,6 +1832,11 @@ final class VerifyDriverUITests: XCTestCase {
         print("MOSH>>> parent=\(parent.trimmingCharacters(in: .whitespacesAndNewlines)) typed=\(typed.trimmingCharacters(in: .whitespacesAndNewlines))")
         XCTAssertTrue(parent.contains("mosh-server"), "shell isn't under mosh-server: \(parent)")
         XCTAssertEqual(typed.trimmingCharacters(in: .whitespacesAndNewlines), "typed-42")
+        // The server was started with the host's idle timeout (96 h default).
+        typeIntoTerminal(app, "echo $MOSH_SERVER_NETWORK_TMOUT > /tmp/pockterm-mosh-tmout\n")
+        Thread.sleep(forTimeInterval: 3)
+        let tmout = (try? String(contentsOfFile: "/tmp/pockterm-mosh-tmout", encoding: .utf8)) ?? ""
+        print("MOSH>>> tmout=\(tmout.trimmingCharacters(in: .whitespacesAndNewlines))")
         // Proof the screen comes back over mosh: the screenshot shows
         // SCREEN-56 (SwiftTerm's text isn't in the accessibility tree).
         typeIntoTerminal(app, "clear; echo SCREEN-$((7*8))\n")
@@ -1855,6 +1860,41 @@ final class VerifyDriverUITests: XCTestCase {
         app.buttons["Close Session"].firstMatch.tap()
         Thread.sleep(forTimeInterval: 5)
         print("MOSH>>> closed by the user")
+    }
+
+    /// The Mosh settings in the host editor, and the Mosh help page, in
+    /// whatever language the app is launched in (-AppleLanguages via L_LANG).
+    func testMoshSettingsAndHelp() throws {
+        let app = XCUIApplication()
+        if let lang = ProcessInfo.processInfo.environment["L_LANG"] {
+            app.launchArguments += ["-AppleLanguages", "(\(lang))"]
+        }
+        app.launch()
+        app.tabBars.buttons.element(boundBy: 0).tap()
+        let hostRow = app.buttons.matching(
+            NSPredicate(format: "label CONTAINS 'localhost' OR label CONTAINS 'mac'")).firstMatch
+        XCTAssertTrue(hostRow.waitForExistence(timeout: 5), app.debugDescription)
+        let env = ProcessInfo.processInfo.environment
+        // Trailing swipe actions sit on the left in right-to-left languages.
+        ["ar", "he"].contains(env["L_LANG"] ?? "") ? hostRow.swipeRight() : hostRow.swipeLeft()
+        app.buttons[env["L_EDIT"] ?? "Edit"].firstMatch.tap()
+        let form = app.collectionViews.firstMatch
+        XCTAssertTrue(form.waitForExistence(timeout: 5))
+        for _ in 0..<4 { form.swipeUp() }
+        attach(app, name: "mosh-settings")
+        print("MOSHUI>>> \(app.switches.allElementsBoundByIndex.map(\.label)) \(app.buttons.allElementsBoundByIndex.map(\.label).filter { !$0.isEmpty })")
+        app.navigationBars.buttons.firstMatch.tap()
+
+        app.navigationBars.buttons[env["L_HELP"] ?? "Help"].firstMatch.tap()
+        let moshTopic = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Mosh'")).firstMatch
+        XCTAssertTrue(moshTopic.waitForExistence(timeout: 5), app.debugDescription)
+        moshTopic.tap()
+        Thread.sleep(forTimeInterval: 1)
+        attach(app, name: "mosh-help-1")
+        app.swipeUp()
+        Thread.sleep(forTimeInterval: 1)
+        attach(app, name: "mosh-help-2")
+        print("MOSHUI>>> links=\(app.links.allElementsBoundByIndex.map(\.label))")
     }
 
     private func typeIntoTerminal(_ app: XCUIApplication, _ text: String) {

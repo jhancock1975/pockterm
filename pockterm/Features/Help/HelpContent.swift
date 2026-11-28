@@ -11,7 +11,7 @@ struct HelpSection: Identifiable {
 enum HelpContent {
     static let sections: [HelpSection] = [
         HelpSection(title: "Getting Started", topics: [welcome, addHost, keys]),
-        HelpSection(title: "Using Pockterm", topics: [terminal, glasses, snippets, organize, importConfig]),
+        HelpSection(title: "Using Pockterm", topics: [terminal, mosh, glasses, snippets, organize, importConfig]),
         HelpSection(title: "Files & Networking", topics: [sftp, forwarding]),
         HelpSection(title: "Security & Privacy", topics: [hostKeys, privacy]),
     ]
@@ -91,6 +91,27 @@ enum HelpContent {
                 "Scroll the key bar to the end and tap **Customize** to reorder keys, remove them, or add more.",
                 "You can also open it from **Settings → Key Bar**.",
             ]),
+        ])
+
+    static let mosh = HelpTopic(
+        title: "Mosh",
+        icon: "antenna.radiowaves.left.and.right",
+        summary: "Keep a session alive across networks and sleep",
+        blocks: [
+            .paragraph("Mosh keeps a terminal session going when your phone switches between Wi-Fi and cellular, loses signal, or sleeps. Pockterm signs in over SSH as usual, starts **mosh-server** on the host, and then runs the terminal over mosh."),
+            .heading("What the host needs"),
+            .bullets([
+                "**mosh-server** installed on the host. Pockterm can't install it for you. It comes in the **mosh** package: for example `sudo apt install mosh` on Debian or Ubuntu, or `brew install mosh` on a Mac.",
+                "UDP ports **60000–61000** open to your phone, in the host's firewall and in any cloud security group. An open SSH port isn't enough, because mosh uses UDP.",
+                "A UTF-8 locale on the host, such as `en_US.UTF-8` or `C.UTF-8`.",
+            ]),
+            .heading("Turn it on"),
+            .bullets([
+                "Edit the host, turn on **Use Mosh**, and tap **Save**.",
+                "**Quit When Idle For** is how long mosh-server waits to hear from your phone before it ends the session. The default is 96 hours. iOS can close Pockterm in the background without telling the server, and this stops those sessions from running on the host forever.",
+                "If the server goes quiet, the terminal shows **Last contact** and how long ago. It catches up by itself when the network comes back.",
+            ]),
+            .paragraph("For installing mosh on other systems, firewall settings, and everything else about mosh servers, see the official documentation at [mosh.org](https://mosh.org/#getting) and the [mosh FAQ](https://mosh.org/#faq)."),
         ])
 
     static let glasses = HelpTopic(

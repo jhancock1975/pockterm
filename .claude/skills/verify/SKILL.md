@@ -408,12 +408,17 @@ Needs `brew install mosh` on the Mac. Two checks:
   a client shutdown.
 - **In the app**: set `UPDATE ZHOST SET ZUSEMOSH=1 WHERE ZLABEL='mac'` (launch
   the new build once first so the column exists), then run
-  `testMoshSession`. It proves the shell's parent is `mosh-server`, screenshots
+  `testMoshSession`. It proves the shell's parent is `mosh-server`, that the
+  server got the idle timeout (`MOSH>>> tmout=345600` for the 96 h default), screenshots
   the echo (SwiftTerm's text isn't in the accessibility tree, so the
   screenshot is the evidence), ends one session with `exit` and another with
   Close Session. Afterwards `pgrep -fl mosh-server` on the Mac must print
   nothing. A run that fails midway leaves a server behind; kill it with
   `pkill -f "^/opt/homebrew/bin/mosh-server new -s"`.
+- `testMoshSettingsAndHelp` screenshots the host editor's Mosh section and the
+  Mosh help page in any language: set `TEST_RUNNER_L_LANG`, plus
+  `TEST_RUNNER_L_EDIT` and `TEST_RUNNER_L_HELP` to that language's "Edit" and
+  "Help" from the catalogue. It prints the picker label and the help links.
 
 ## Before submitting: log in to the App Review demo host
 

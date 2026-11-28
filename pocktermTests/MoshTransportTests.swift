@@ -218,3 +218,9 @@ private struct FakeServer {
     #expect(t.closeAcknowledged)
     #expect(try t.datagramsDue(now: 10_000).isEmpty)
 }
+
+@Test func bootstrapCommandSetsTheIdleTimeoutOnlyWhenAsked() {
+    let timed = MoshBootstrap.command(locale: "C.UTF-8", idleTimeout: 96 * 3600)
+    #expect(timed.contains("MOSH_SERVER_NETWORK_TMOUT=345600 \"$M\" new"))
+    #expect(!MoshBootstrap.command(locale: "C.UTF-8").contains("TMOUT"))
+}
