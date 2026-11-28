@@ -1,8 +1,8 @@
 # Mosh in pockterm — design
 
 **Status:** working end to end in the app (2026-11-28), behind a per-host
-switch that is off by default. Still to come: typing prediction, and a decision
-on how long an abandoned mosh-server should live.
+switch that is off by default. Still to come: typing prediction (in
+`docs/backlog.md`).
 
 ## Why
 
@@ -108,9 +108,11 @@ and the simulator test.
 
 ## Open
 
-- **Abandoned servers.** If the app is killed (iOS does this to suspended
-  apps) the server never hears a shutdown, and stock mosh-server waits for
-  its client forever. `MOSH_SERVER_NETWORK_TMOUT` makes it give up after N
-  seconds of silence. A long value (days) keeps the point of mosh while
-  cleaning up eventually. Not set yet.
+- ~~**Abandoned servers.**~~ Done 2026-11-28. If the app is killed (iOS
+  does this to suspended apps) the server never hears a shutdown, and stock
+  mosh-server waits for its client forever. The bootstrap now starts it with
+  `MOSH_SERVER_NETWORK_TMOUT` set from the host's **Quit When Idle For**
+  picker: 24 h, 48 h, 96 h (the default), 1 week, or Never. mosh-server 1.4
+  measured honoring it on this Mac: started with 4 s and no client, gone 13 s
+  later.
 - **Port range.** No UI for `-p` yet; the bootstrap supports it.

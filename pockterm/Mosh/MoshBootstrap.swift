@@ -29,12 +29,17 @@ nonisolated enum MoshBootstrap {
 
     /// The shell command. Non-interactive SSH often has a short PATH that
     /// misses Homebrew and ~/.local, so a few usual places are tried too.
-    static func command(locale: String, portRange: String? = nil) -> String {
+    /// `idleTimeout` (seconds, 0 = never) makes the server quit after that
+    /// long without hearing from us. Without it, a session iOS killed in the
+    /// background leaves mosh-server waiting on the host forever.
+    static func command(locale: String, portRange: String? = nil,
+                        idleTimeout: Int = 0) -> String {
         let search = #"M=$(command -v mosh-server 2>/dev/null); "#
             + #"for d in /opt/homebrew/bin /usr/local/bin /snap/bin "$HOME/.local/bin" "$HOME/bin"; do "#
             + #"[ -n "$M" ] && break; [ -x "$d/mosh-server" ] && M="$d/mosh-server"; done; "#
             + #"[ -n "$M" ] || { echo \#(notFoundMarker); exit 127; }; "#
-        var args = "\"$M\" new -s -c 256 -l LANG=\(locale)"
+        var args = idleTimeout > 0 ? "MOSH_SERVER_NETWORK_TMOUT=\(idleTimeout) " : ""
+        args += "\"$M\" new -s -c 256 -l LANG=\(locale)"
         if let portRange, !portRange.isEmpty, portRange.allSatisfy({ $0.isNumber || $0 == ":" }) {
             args += " -p \(portRange)"
         }
@@ -66,10 +71,12 @@ nonisolated enum MoshBootstrap {
     }
 
     /// Runs the server over an already-connected SSH engine.
-    static func start(over engine: SSHEngine, portRange: String? = nil) async throws -> Session {
+    static func start(over engine: SSHEngine, portRange: String? = nil,
+                      idleTimeout: Int = 0) async throws -> Session {
         var lastError: Error = Failure.noUTF8Locale
         for locale in locales {
-            let output = try await engine.exec(command(locale: locale, portRange: portRange))
+            let output = try await engine.exec(command(locale: locale, portRange: portRange,
+                                                         idleTimeout: idleTimeout))
             do { return try parse(output) } catch Failure.noUTF8Locale {
                 lastError = Failure.noUTF8Locale
                 continue

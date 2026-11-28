@@ -63,10 +63,23 @@ struct HostEditorView: View {
                 }
                 Section {
                     Toggle("Use Mosh", isOn: $host.useMosh)
+                    if host.useMosh {
+                        Picker("Quit When Idle For", selection: $host.moshIdleHours) {
+                            Text("24 hours").tag(24)
+                            Text("48 hours").tag(48)
+                            Text("96 hours").tag(96)
+                            Text("1 week").tag(168)
+                            Text("Never").tag(0)
+                        }
+                    }
                 } header: {
                     Text("Mosh")
                 } footer: {
-                    Text("Keeps the terminal alive when your phone changes networks or sleeps. Pockterm signs in over SSH, then switches to mosh. The host needs mosh installed and UDP ports 60000–61000 open.")
+                    if host.useMosh {
+                        Text("Keeps the terminal alive when your phone changes networks or sleeps. Pockterm signs in over SSH, then switches to mosh. The host needs mosh installed and UDP ports 60000–61000 open.") + Text(verbatim: " ") + Text("If the server hears nothing from this phone for that long, it ends the session, so one left behind when iOS closes Pockterm doesn't run forever.")
+                    } else {
+                        Text("Keeps the terminal alive when your phone changes networks or sleeps. Pockterm signs in over SSH, then switches to mosh. The host needs mosh installed and UDP ports 60000–61000 open.")
+                    }
                 }
                 Section {
                     Picker("Credentials", selection: $host.identity) {
