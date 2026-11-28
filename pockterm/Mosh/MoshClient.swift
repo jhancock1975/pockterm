@@ -16,6 +16,8 @@ nonisolated final class MoshClient: @unchecked Sendable {
     var onHostBytes: ((Data) -> Void)?
     /// The server's window size changed.
     var onResize: ((Int, Int) -> Void)?
+    /// The server ended the session: the shell exited. Called once.
+    var onClosed: (() -> Void)?
     /// Socket trouble, for the UI. The session itself survives it.
     var onNetworkError: ((Error) -> Void)?
     /// Fraction of datagrams, each way, to throw away. For loss tests only.
@@ -26,6 +28,8 @@ nonisolated final class MoshClient: @unchecked Sendable {
     private var connection: NWConnection?
     private var timer: DispatchSourceTimer?
     private var stopped = false
+    private var reportedClose = false
+    private var shutdownDone: (() -> Void)?
     private let clock = ContinuousClock()
     private let origin: ContinuousClock.Instant
 
@@ -74,18 +78,37 @@ nonisolated final class MoshClient: @unchecked Sendable {
         }
     }
 
-    func stop() {
+    /// Ends the session on the server too, so no mosh-server is left
+    /// running there, then stops. `done` runs on the client's queue once the
+    /// server has acknowledged, or after 3 s without an answer.
+    func shutdown(_ done: (@Sendable () -> Void)? = nil) {
         queue.async { [self] in
-            stopped = true
-            timer?.cancel(); timer = nil
-            connection?.cancel(); connection = nil
+            guard !stopped else { done?(); return }
+            if transport.peerClosed { halt(); done?(); return }
+            shutdownDone = { done?() }
+            transport.beginShutdown(now: now)
+            pump()
+            queue.asyncAfter(deadline: .now() + 3) { [self] in halt() }
         }
+    }
+
+    /// Stops at once, without telling the server.
+    func stop() {
+        queue.async { [self] in halt() }
+    }
+
+    private func halt() {
+        guard !stopped else { return }
+        stopped = true
+        timer?.cancel(); timer = nil
+        connection?.cancel(); connection = nil
+        shutdownDone?(); shutdownDone = nil
     }
 
     /// Milliseconds since the server was last heard from, nil before the
     /// first reply. Call from any thread.
     func millisecondsSinceContact() -> UInt64? {
-        queue.sync { transport.lastHeard.map { now - $0 } }
+        queue.sync { transport.lastHeard.map { now.elapsed(since: $0) } }
     }
 
     // MARK: Socket
@@ -129,19 +152,28 @@ nonisolated final class MoshClient: @unchecked Sendable {
             }
         }
         pump()
+        if transport.closeAcknowledged { halt(); return }
+        if transport.peerClosed && !reportedClose {
+            reportedClose = true
+            onClosed?()
+            // Keep answering a little, in case our ack of its shutdown is lost.
+            queue.asyncAfter(deadline: .now() + 2) { [self] in halt() }
+        }
     }
 
     // MARK: Timing
 
     private func pump(force: Bool = false) {
         guard !stopped, let connection else { return }
+        // One reading of the clock for the whole pass: a second, later one
+        // can be past the wakeup and underflow the subtraction.
         let t = now
         if let grams = try? transport.datagramsDue(now: t), !grams.isEmpty {
             for g in grams where Double.random(in: 0..<1) >= simulatedLoss {
                 connection.send(content: g, completion: .idempotent)
             }
         }
-        schedule(after: transport.nextWakeup(now: now) - now)
+        schedule(after: transport.nextWakeup(now: t) &- t)
     }
 
     private func schedule(after ms: UInt64) {

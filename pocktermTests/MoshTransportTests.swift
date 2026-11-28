@@ -184,3 +184,37 @@ private struct FakeServer {
     #expect(MoshBootstrap.command(locale: "C.UTF-8", portRange: "1; rm -rf ~")
         .hasSuffix("-l LANG=C.UTF-8"))
 }
+
+@Test func theServerEndingTheSessionIsAcknowledged() throws {
+    var t = try MoshTransport(key: key)
+    var server = FakeServer()
+    for g in server.datagram(old: 0, new: 1, ack: 0, events: [.hostBytes(Data("bye".utf8))]) {
+        _ = try t.receive(g, now: 0)
+    }
+    for g in server.datagram(old: 1, new: MoshTransport.shutdownNum, ack: 0, events: []) {
+        #expect(try t.receive(g, now: 10).isEmpty)
+    }
+    #expect(t.peerClosed)
+    let (inst, _, _) = server.read(try t.datagramsDue(now: 10))   // first send goes at once
+    #expect(inst.ackNum == MoshTransport.shutdownNum)
+}
+
+@Test func ourShutdownIsResentUntilTheServerAcknowledges() throws {
+    var t = try MoshTransport(key: key)
+    var server = FakeServer()
+    t.queue([.resize(columns: 80, rows: 24)], now: 0)
+    _ = try t.datagramsDue(now: 8)
+    t.beginShutdown(now: 20)
+    t.queue([.keystroke(Data("late".utf8))], now: 21)               // ignored once closing
+    let (first, _, _) = server.read(try t.datagramsDue(now: 20))
+    #expect(first.newNum == MoshTransport.shutdownNum)
+    #expect(try t.datagramsDue(now: 100).isEmpty)
+    let (again, _, _) = server.read(try t.datagramsDue(now: 270))   // resent
+    #expect(again.newNum == MoshTransport.shutdownNum)
+
+    for g in server.datagram(old: 0, new: 0, ack: MoshTransport.shutdownNum, events: []) {
+        _ = try t.receive(g, now: 300)
+    }
+    #expect(t.closeAcknowledged)
+    #expect(try t.datagramsDue(now: 10_000).isEmpty)
+}

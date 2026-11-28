@@ -398,6 +398,23 @@ Traps measured while filming the October 2026 set:
 - `top` can take seconds to start after `ls` on a small instance; the cutter
   leaves out the still screen in between.
 
+## Mosh
+
+Needs `brew install mosh` on the Mac. Two checks:
+
+- **Protocol, against the real server**: `scripts/mosh-interop/run.sh`. No
+  simulator; it compares our screen with `tmux capture-pane` under simulated
+  loss and a socket swap, and checks no `mosh-server` is left after `exit` or
+  a client shutdown.
+- **In the app**: set `UPDATE ZHOST SET ZUSEMOSH=1 WHERE ZLABEL='mac'` (launch
+  the new build once first so the column exists), then run
+  `testMoshSession`. It proves the shell's parent is `mosh-server`, screenshots
+  the echo (SwiftTerm's text isn't in the accessibility tree, so the
+  screenshot is the evidence), ends one session with `exit` and another with
+  Close Session. Afterwards `pgrep -fl mosh-server` on the Mac must print
+  nothing. A run that fails midway leaves a server behind; kill it with
+  `pkill -f "^/opt/homebrew/bin/mosh-server new -s"`.
+
 ## Before submitting: log in to the App Review demo host
 
 `DemoHostUITests.testReviewerLogin` does what a reviewer does after

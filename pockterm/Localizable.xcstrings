@@ -17084,6 +17084,94 @@
         }
       }
     },
+    "Keeps the terminal alive when your phone changes networks or sleeps. Pockterm signs in over SSH, then switches to mosh. The host needs mosh installed and UDP ports 60000–61000 open.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُبقي الطرفية تعمل عندما يغيّر هاتفك الشبكة أو يدخل في وضع السكون. يسجّل Pockterm الدخول عبر SSH ثم ينتقل إلى mosh. يجب أن يكون mosh مثبتًا على المضيف وأن تكون منافذ UDP من 60000 إلى 61000 مفتوحة."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κρατά το τερματικό ενεργό όταν το τηλέφωνο αλλάζει δίκτυο ή μπαίνει σε αναστολή. Το Pockterm συνδέεται μέσω SSH και μετά περνά στο mosh. Ο κεντρικός υπολογιστής χρειάζεται εγκατεστημένο το mosh και ανοιχτές τις θύρες UDP 60000–61000."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantiene viva la terminal cuando el teléfono cambia de red o entra en reposo. Pockterm inicia sesión por SSH y luego pasa a mosh. El host necesita tener mosh instalado y los puertos UDP 60000–61000 abiertos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garde le terminal actif quand le téléphone change de réseau ou se met en veille. Pockterm se connecte en SSH, puis passe à mosh. L’hôte doit avoir mosh installé et les ports UDP 60000–61000 ouverts."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שומר על המסוף פעיל כשהטלפון מחליף רשת או נכנס למצב שינה. Pockterm מתחבר דרך SSH ואז עובר ל-mosh. במארח צריך להיות mosh מותקן ופתחי UDP‏ 60000–61000 פתוחים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोन का नेटवर्क बदलने या उसके स्लीप में जाने पर भी टर्मिनल चालू रखता है। Pockterm पहले SSH से साइन इन करता है, फिर mosh पर चला जाता है। होस्ट पर mosh इंस्टॉल होना चाहिए और UDP पोर्ट 60000–61000 खुले होने चाहिए।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantiene attivo il terminale quando il telefono cambia rete o va in standby. Pockterm accede tramite SSH, poi passa a mosh. Sull’host deve essere installato mosh e le porte UDP 60000–61000 devono essere aperte."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "電話のネットワークが切り替わったりスリープしたりしてもターミナルを維持します。Pockterm は SSH でサインインしてから mosh に切り替えます。ホストに mosh がインストールされ、UDP ポート 60000–61000 が開いている必要があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "휴대폰의 네트워크가 바뀌거나 잠자기 상태가 되어도 터미널을 유지합니다. Pockterm은 SSH로 로그인한 뒤 mosh로 전환합니다. 호스트에 mosh가 설치되어 있고 UDP 포트 60000–61000이 열려 있어야 합니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохраняет терминал, когда телефон меняет сеть или засыпает. Pockterm входит по SSH, затем переключается на mosh. На хосте должен быть установлен mosh и открыты UDP-порты 60000–61000."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ ఫోన్ నెట్‌వర్క్ మారినా లేదా స్లీప్‌లోకి వెళ్ళినా టెర్మినల్‌ను సజీవంగా ఉంచుతుంది. Pockterm ముందుగా SSH ద్వారా సైన్ ఇన్ చేసి, తర్వాత mosh‌కు మారుతుంది. హోస్ట్‌లో mosh ఇన్‌స్టాల్ అయి ఉండాలి, UDP పోర్ట్‌లు 60000–61000 తెరిచి ఉండాలి."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберігає термінал, коли телефон змінює мережу або засинає. Pockterm входить через SSH, а потім переходить на mosh. На хості має бути встановлено mosh і відкрито UDP-порти 60000–61000."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手机切换网络或进入睡眠时保持终端连接。Pockterm 先通过 SSH 登录，再切换到 mosh。主机需要安装 mosh，并开放 UDP 端口 60000–61000。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手機切換網路或進入睡眠時保持終端機連線。Pockterm 先透過 SSH 登入，再切換到 mosh。主機需要安裝 mosh，並開放 UDP 連接埠 60000–61000。"
+          }
+        }
+      }
+    },
     "Key": {
       "localizations": {
         "ar": {
@@ -17696,6 +17784,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "放大眼鏡上的文字"
+          }
+        }
+      }
+    },
+    "Last contact %lld s ago": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر اتصال قبل %lld ث"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τελευταία επαφή πριν από %lld δ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último contacto hace %lld s"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernier contact il y a %lld s"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קשר אחרון לפני %lld ש׳"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अंतिम संपर्क %lld सेकंड पहले"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimo contatto %lld s fa"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終接続 %lld 秒前"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마지막 연결 %lld초 전"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Последняя связь %lld с назад"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "చివరి సంప్రదింపు %lld సె. క్రితం"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Останній зв’язок %lld с тому"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次联系：%lld 秒前"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次聯繫：%lld 秒前"
           }
         }
       }
@@ -18664,6 +18840,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "模型列表已更新 — 點一下以顯示"
+          }
+        }
+      }
+    },
+    "Mosh": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh"
           }
         }
       }
@@ -19984,6 +20248,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "沒有程式碼片段"
+          }
+        }
+      }
+    },
+    "No reply from mosh-server on UDP port %@. Check that the host's firewall lets UDP ports 60000–61000 in.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا رد من mosh-server على منفذ UDP ‏%@. تأكد من أن جدار الحماية في المضيف يسمح بمنافذ UDP من 60000 إلى 61000."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Καμία απάντηση από το mosh-server στη θύρα UDP %@. Ελέγξτε ότι το τείχος προστασίας του κεντρικού υπολογιστή επιτρέπει τις θύρες UDP 60000–61000."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server no responde en el puerto UDP %@. Comprueba que el cortafuegos del host permita la entrada por los puertos UDP 60000–61000."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune réponse de mosh-server sur le port UDP %@. Vérifiez que le pare-feu de l’hôte autorise les ports UDP 60000–61000 en entrée."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין תשובה מ-mosh-server בפתחת UDP‏ %@. ודאו שחומת האש של המארח מאפשרת כניסה בפתחות UDP‏ 60000–61000."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDP पोर्ट %@ पर mosh-server से कोई जवाब नहीं मिला। जाँचें कि होस्ट का फ़ायरवॉल UDP पोर्ट 60000–61000 को आने देता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna risposta da mosh-server sulla porta UDP %@. Verifica che il firewall dell’host consenta in ingresso le porte UDP 60000–61000."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDP ポート %@ の mosh-server から応答がありません。ホストのファイアウォールが UDP ポート 60000–61000 の受信を許可しているか確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDP 포트 %@의 mosh-server에서 응답이 없습니다. 호스트 방화벽이 UDP 포트 60000–61000 수신을 허용하는지 확인하세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет ответа от mosh-server на UDP-порту %@. Проверьте, что брандмауэр хоста пропускает входящие UDP-порты 60000–61000."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDP పోర్ట్ %@ పై mosh-server నుండి స్పందన లేదు. హోస్ట్ ఫైర్‌వాల్ UDP పోర్ట్‌లు 60000–61000ను అనుమతిస్తోందో లేదో తనిఖీ చేయండి."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Немає відповіді від mosh-server на UDP-порту %@. Перевірте, чи брандмауер хоста пропускає вхідні UDP-порти 60000–61000."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDP 端口 %@ 上的 mosh-server 没有响应。请检查主机防火墙是否允许 UDP 端口 60000–61000 入站。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDP 連接埠 %@ 上的 mosh-server 沒有回應。請檢查主機防火牆是否允許 UDP 連接埠 60000–61000 傳入。"
           }
         }
       }
@@ -36682,6 +37034,94 @@
         }
       }
     },
+    "Use Mosh": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدام Mosh"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Χρήση Mosh"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar Mosh"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser Mosh"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שימוש ב-Mosh"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh का उपयोग करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa Mosh"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moshを使用"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh 사용"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Использовать Mosh"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosh ఉపయోగించండి"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовувати Mosh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Mosh"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Mosh"
+          }
+        }
+      }
+    },
     "Use the tabs along the bottom to move between **Connections**, **Snippets**, **Keychain**, and **Port Forwarding**.": {
       "localizations": {
         "ar": {
@@ -38350,6 +38790,358 @@
           "stringUnit": {
             "state": "translated",
             "value": "金鑰遺失"
+          }
+        }
+      }
+    },
+    "mosh-server didn't start: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يبدأ mosh-server: %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το mosh-server δεν ξεκίνησε: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server no se inició: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server n’a pas démarré : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server לא הופעל: %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server शुरू नहीं हुआ: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server non è partito: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server を起動できませんでした: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server를 시작하지 못했습니다: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server не запустился: %@"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server ప్రారంభం కాలేదు: %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server не запустився: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server 未能启动：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server 未能啟動：%@"
+          }
+        }
+      }
+    },
+    "mosh-server isn't installed on this host. Install the mosh package there, or turn off Mosh for this host.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server غير مثبت على هذا المضيف. ثبّت حزمة mosh عليه، أو أوقف Mosh لهذا المضيف."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το mosh-server δεν είναι εγκατεστημένο σε αυτόν τον κεντρικό υπολογιστή. Εγκαταστήστε εκεί το πακέτο mosh ή απενεργοποιήστε το Mosh για αυτόν."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server no está instalado en este host. Instala allí el paquete mosh o desactiva Mosh para este host."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server n’est pas installé sur cet hôte. Installez-y le paquet mosh, ou désactivez Mosh pour cet hôte."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server לא מותקן במארח הזה. התקינו בו את החבילה mosh, או כבו את Mosh עבור המארח הזה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस होस्ट पर mosh-server इंस्टॉल नहीं है। वहाँ mosh पैकेज इंस्टॉल करें, या इस होस्ट के लिए Mosh बंद करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server non è installato su questo host. Installa lì il pacchetto mosh oppure disattiva Mosh per questo host."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このホストには mosh-server がインストールされていません。ホストに mosh パッケージをインストールするか、このホストの Mosh をオフにしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 호스트에 mosh-server가 설치되어 있지 않습니다. 호스트에 mosh 패키지를 설치하거나 이 호스트의 Mosh를 끄세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На этом хосте не установлен mosh-server. Установите на нём пакет mosh или выключите Mosh для этого хоста."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ హోస్ట్‌లో mosh-server ఇన్‌స్టాల్ కాలేదు. అక్కడ mosh ప్యాకేజీని ఇన్‌స్టాల్ చేయండి, లేదా ఈ హోస్ట్‌కు Mosh‌ను ఆఫ్ చేయండి."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На цьому хості не встановлено mosh-server. Установіть на ньому пакет mosh або вимкніть Mosh для цього хоста."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此主机未安装 mosh-server。请在主机上安装 mosh 软件包，或为此主机关闭 Mosh。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此主機未安裝 mosh-server。請在主機上安裝 mosh 套件，或為此主機關閉 Mosh。"
+          }
+        }
+      }
+    },
+    "mosh-server needs a UTF-8 locale on this host, and none was found.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتاج mosh-server إلى لغة محلية UTF-8 على هذا المضيف، ولم يُعثر على أي منها."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το mosh-server χρειάζεται τοπικές ρυθμίσεις UTF-8 σε αυτόν τον κεντρικό υπολογιστή και δεν βρέθηκαν."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server necesita una configuración regional UTF-8 en este host y no se encontró ninguna."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server a besoin d’une locale UTF-8 sur cet hôte, et aucune n’a été trouvée."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server צריך הגדרת אזור UTF-8 במארח הזה, ולא נמצאה אף אחת."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server को इस होस्ट पर UTF-8 लोकेल चाहिए, और कोई नहीं मिला।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server richiede una localizzazione UTF-8 su questo host, ma non ne è stata trovata nessuna."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server にはこのホストで UTF-8 ロケールが必要ですが、見つかりませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server는 이 호스트에 UTF-8 로캘이 필요한데, 찾지 못했습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server нужна локаль UTF-8 на этом хосте, но ни одной не найдено."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server‌కు ఈ హోస్ట్‌లో UTF-8 లొకేల్ అవసరం, కానీ ఏదీ కనబడలేదు."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server потрібна локаль UTF-8 на цьому хості, але жодної не знайдено."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server 需要此主机上有 UTF-8 区域设置，但未找到。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mosh-server 需要此主機上有 UTF-8 語系設定，但未找到。"
+          }
+        }
+      }
+    },
+    "no output": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد خرج"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "καμία έξοδος"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sin salida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aucune sortie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין פלט"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई आउटपुट नहीं"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nessun output"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出力なし"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "출력 없음"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "нет вывода"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అవుట్‌పుట్ లేదు"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "немає виводу"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无输出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無輸出"
           }
         }
       }

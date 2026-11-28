@@ -61,6 +61,22 @@ for i in 1...10 {
 }
 print("loss \(loss): \(ok)/10 matched, diffs applied \(diffs)")
 failed = ok != 10
-client.send(Data("exit\r".utf8))
-Thread.sleep(forTimeInterval: 1.5)
+
+// Ending the session: by the shell exiting (the server tells us), or by us
+// (the server must acknowledge and go away).
+let mode = args.count > 5 ? args[5] : "exit"
+let ended = DispatchSemaphore(value: 0)
+if mode == "exit" {
+    client.onClosed = { ended.signal() }
+    client.send(Data("exit\r".utf8))
+    let got = ended.wait(timeout: .now() + 10) == .success
+    print("shell exit reported:", got)
+    if !got { failed = true }
+} else {
+    let t = Date()
+    client.shutdown { ended.signal() }
+    _ = ended.wait(timeout: .now() + 10)
+    print(String(format: "shutdown finished in %.0f ms", Date().timeIntervalSince(t) * 1000))
+}
+Thread.sleep(forTimeInterval: 1)
 exit(failed ? 1 : 0)

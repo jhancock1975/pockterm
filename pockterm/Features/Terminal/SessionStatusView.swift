@@ -45,7 +45,21 @@ struct SessionStatusView: View {
             }
             .foregroundStyle(.white)
         case .connected:
-            EmptyView()
+            if let silent = session.moshSilentSeconds {
+                // mosh's own wording, near enough: the session is fine, the
+                // network isn't, and typing will catch up once it's back.
+                VStack {
+                    Label("Last contact \(silent) s ago", systemImage: "wifi.exclamationmark")
+                        .font(.footnote.weight(.semibold))
+                        .padding(.horizontal, 12).padding(.vertical, 6)
+                        .background(.orange.opacity(0.9), in: Capsule())
+                        .foregroundStyle(.black)
+                        .accessibilityIdentifier("mosh-last-contact")
+                    Spacer()
+                }
+                .padding(.top, 8)
+                .allowsHitTesting(false)
+            }
         }
     }
 }
