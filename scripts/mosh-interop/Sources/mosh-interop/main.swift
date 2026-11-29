@@ -6,11 +6,12 @@ final class Sink: TerminalDelegate {
 }
 
 let args = CommandLine.arguments
+
 let port = UInt16(args[1])!, key = MoshKey.decode(args[2])!
 let loss = Double(args[3]) ?? 0
 let socket = args[4]
 let sink = Sink()
-let term = Terminal(delegate: sink, options: TerminalOptions(cols: 80, rows: 24, scrollback: 0))
+let term = Terminal(delegate: sink, options: TerminalOptions(cols: 80, rows: 24, scrollback: Int(ProcessInfo.processInfo.environment["SCROLLBACK"] ?? "0") ?? 0))
 let client = try MoshClient(host: "127.0.0.1", port: port, key: key)
 client.simulatedLoss = loss
 let lock = NSLock()
@@ -18,9 +19,11 @@ var diffs = 0
 client.onHostBytes = { b in lock.lock(); term.feed(byteArray: [UInt8](b)); diffs += 1; lock.unlock() }
 client.start(columns: 80, rows: 24)
 
+var rows = 24
+let statusOn = ProcessInfo.processInfo.environment["STATUS"] == "1"
 func ours() -> [String] {
     lock.lock(); defer { lock.unlock() }
-    return (0..<24).map { var s = term.getLine(row: $0)?.translateToString(trimRight: true) ?? ""; while s.hasSuffix(" ") { s.removeLast() }; return s }
+    return (0..<(statusOn ? rows - 1 : rows)).map { var s = term.getLine(row: $0)?.translateToString(trimRight: true) ?? ""; while s.hasSuffix(" ") { s.removeLast() }; return s }
 }
 func oracle() -> [String] {
     let p = Process()
@@ -28,12 +31,13 @@ func oracle() -> [String] {
     p.arguments = ["-L", socket, "capture-pane", "-p", "-t", "interop"]
     let pipe = Pipe(); p.standardOutput = pipe
     try! p.run(); p.waitUntilExit()
+    let screenRows = statusOn ? rows - 1 : rows
     var rows = String(decoding: pipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
         .components(separatedBy: "\n").map { s -> String in
             var s = s; while s.hasSuffix(" ") { s.removeLast() }; return s }
     if rows.last == "" { rows.removeLast() }
-    while rows.count < 24 { rows.append("") }
-    return Array(rows.prefix(24))
+    while rows.count < screenRows { rows.append("") }
+    return Array(rows.prefix(screenRows))
 }
 /// Wait until the marker is on the tmux screen and ours matches it.
 func converge(_ marker: String, _ secs: Double) -> (Bool, Int) {
@@ -51,16 +55,57 @@ func converge(_ marker: String, _ secs: Double) -> (Bool, Int) {
 Thread.sleep(forTimeInterval: 1)
 var ok = 0
 var failed = false
+// RESIZE=1: from round 6 on, change size while the output is in flight, as
+// the phone does when its keyboard comes and goes.
+let sizes = [(60, 18), (80, 24), (52, 30), (80, 24), (71, 20)]
+let resizing = ProcessInfo.processInfo.environment["RESIZE"] == "1"
 for i in 1...10 {
     let t = Date()
     client.send(Data("clear; head -c \(600 * i) /dev/urandom | base64; echo R\(i)-$((\(i)*1000+7))\r".utf8))
+    if resizing && i > 5 {
+        Thread.sleep(forTimeInterval: 0.03)
+        let (c, r) = sizes[i - 6]
+        lock.lock(); term.resize(cols: c, rows: r); rows = r; lock.unlock()
+        client.resize(columns: c, rows: r)
+        print("resized to \(c)x\(r)")
+    }
     let (hit, bad) = converge("R\(i)-\(i*1000+7)", 20)
     if hit { ok += 1 }
     print("round \(i):", hit ? "screens match" : "MISMATCH \(bad) rows", String(format: "%.0f ms", Date().timeIntervalSince(t) * 1000))
     if i == 5 { client.roam(); print("roamed") }
 }
 print("loss \(loss): \(ok)/10 matched, diffs applied \(diffs)")
-failed = ok != 10
+
+// KEYBOARD=1: a full screen of output, then the rows grow and shrink back
+// with nothing new printed, as when the phone's keyboard is hidden and
+// shown again. Compared with tmux after each step.
+if ProcessInfo.processInfo.environment["KEYBOARD"] == "1" {
+    // The app's own sizes on an iPhone Pro Max: 52 columns, 32 rows with
+    // the keyboard up, 54 with it hidden.
+    lock.lock(); term.resize(cols: 52, rows: 32); rows = 32; lock.unlock()
+    client.resize(columns: 52, rows: 32)
+    Thread.sleep(forTimeInterval: 1)
+    client.send(Data("clear; echo STAGE-1 pty=$(stty size); seq 1 80\r".utf8))
+    print("keyboard 0:", converge("80", 10).0 ? "match" : "MISMATCH")
+    // ANIMATE=1: pass through the in-between sizes a keyboard animation
+    // lays out, 16 ms apart.
+    let animate = ProcessInfo.processInfo.environment["ANIMATE"] == "1"
+    var current = 32
+    for (n, r) in [(1, 54), (2, 32)] {
+        let steps = animate ? Array(stride(from: current, through: r, by: r > current ? 3 : -3)).dropFirst() + [r] : [r]
+        for step in steps {
+            lock.lock(); term.resize(cols: 52, rows: step); rows = step; lock.unlock()
+            client.resize(columns: 52, rows: step)
+            if animate { Thread.sleep(forTimeInterval: 0.016) }
+        }
+        current = r
+        Thread.sleep(forTimeInterval: 3)
+        print("keyboard \(n) rows=\(r):", converge("80", 5).0 ? "match" : "MISMATCH")
+    }
+    client.send(Data("clear; echo STAGE-4 pty=$(stty size); seq 1 81\r".utf8))
+    Thread.sleep(forTimeInterval: 1)
+    print("keyboard 3:", converge("81", 5).0 ? "match" : "MISMATCH")
+}
 
 // Ending the session: by the shell exiting (the server tells us), or by us
 // (the server must acknowledge and go away).

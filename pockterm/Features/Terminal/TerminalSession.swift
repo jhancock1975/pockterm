@@ -105,6 +105,8 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
     /// nil while it's in touch. Shown over the terminal, as mosh does.
     private(set) var moshSilentSeconds: Int?
     var isMosh: Bool { mosh != nil }
+    /// The terminal's scrollback before mosh turned it off, to restore.
+    private var scrollbackBeforeMosh: Int?
 
     /// This session's AI assistant, created on first use so the transcript
     /// survives closing and reopening the assistant sheet.
@@ -515,6 +517,15 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
         // mosh's first screen update is drawn on a blank screen in its
         // default state, so ours has to be one.
         terminalView.feed(text: "\u{1B}[!p\u{1B}[?1049l\u{1B}[H\u{1B}[2J")
+        // No scrollback: mosh syncs only the visible screen and redraws it
+        // in place, so whatever lands in scrollback is junk. And it showed:
+        // SwiftTerm draws the scrollback line above the top row into the
+        // sliver of the view left over above it, which read as a wrong
+        // first line after the keyboard was hidden and shown in tmux.
+        if scrollbackBeforeMosh == nil {
+            scrollbackBeforeMosh = terminalView.getTerminal().options.scrollback
+        }
+        terminalView.changeScrollback(nil)
         // In order, so on the main queue rather than a Task per update.
         client.onHostBytes = { [weak self] bytes in
             DispatchQueue.main.async {
@@ -572,6 +583,10 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
         moshSilentSeconds = nil
         guard let mosh else { return }
         self.mosh = nil
+        if let lines = scrollbackBeforeMosh {
+            terminalView.changeScrollback(lines)
+            scrollbackBeforeMosh = nil
+        }
         if tellServer { mosh.shutdown() } else { mosh.stop() }
     }
 
