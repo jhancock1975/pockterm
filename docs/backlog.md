@@ -264,6 +264,16 @@ overlap. Next step is to get onto 26.6 — either the matching simulator runtime
 default (his output wraps at ~46 columns where a default-font Pro Max fits
 ~62), which is worth setting before measuring.
 
+### Measured 2026-11-28 on iOS 27.0 — still no occlusion
+
+John's phone is now on **iOS 27.2.1**; this Mac has the iOS 27.0 runtime.
+`testTmuxStatusLineWithKeyboard` on iPhone 18 Pro Max / iOS 27.0, over SSH
+and over mosh: tmux's status line is the last row directly above the key bar
+with the keyboard up, hidden and back. John reported it hidden over mosh the
+same day; the one defect found there was a junk first line from scrollback
+(fixed), not overlap. If it comes back, get the iOS version and whether the
+session was mosh.
+
 ### Related
 
 This is *occlusion*, distinct from the mode line **corruption** item below —

@@ -7,6 +7,12 @@
 # client's shutdown(); either way mosh-server must be gone afterwards.
 # Exit status is non-zero if any round didn't converge.
 #
+# Options, as environment variables: RESIZE=1 resizes while output is in
+# flight; KEYBOARD=1 replays the phone's keyboard hide/show (52 columns,
+# 32 <-> 54 rows), ANIMATE=1 through the in-between sizes; STATUS=1 keeps
+# tmux's status line; SCROLLBACK=n gives the terminal scrollback;
+# LOSSES="0 0.3" picks the loss rates.
+#
 # The tmux server has its own socket name, so it never touches yours.
 set -uo pipefail
 cd "$(dirname "$0")"
@@ -19,8 +25,8 @@ for loss in ${LOSSES:-0 0.3 0.5}; do
     set -- $(LANG=en_US.UTF-8 mosh-server new -i 127.0.0.1 -c 256 -- \
         "$(command -v tmux)" -L $SOCK -f /dev/null new -s interop 'zsh -f' 2>/dev/null | grep "MOSH CONNECT")
     [ -n "${3:-}" ] || { echo "mosh-server didn't start"; exit 1; }
-    (sleep 1.5; env -u TMUX tmux -L $SOCK set -g status off) &
-    .build/release/mosh-interop "$3" "$4" "$loss" "$SOCK" $mode | grep -E "round|loss|row|roamed|exit|shutdown" || status=1
+    [ "${STATUS:-0}" = 1 ] || (sleep 1.5; env -u TMUX tmux -L $SOCK set -g status off) &
+    .build/release/mosh-interop "$3" "$4" "$loss" "$SOCK" $mode | grep -E "round|loss|row|roamed|exit|shutdown|resized|keyboard" || status=1
     sleep 1
     if pgrep -f "^mosh-server new -i 127.0.0.1 -c 256 -- .*-L $SOCK" >/dev/null; then
         echo "mosh-server still running after $mode"; status=1

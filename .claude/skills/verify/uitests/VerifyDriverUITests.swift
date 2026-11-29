@@ -1131,7 +1131,16 @@ final class VerifyDriverUITests: XCTestCase {
 
         // Create the credentials (username + generated key). The host editor
         // called these "Identity" until the rename to "Credentials".
-        app.buttons["New Credentials"].tap()
+        // The form is longer than the screen: scroll to it.
+        let newCreds = app.buttons["New Credentials"]
+        if app.buttons["Dismiss Keyboard"].exists { app.buttons["Dismiss Keyboard"].tap() }
+        for _ in 0..<6 where !(newCreds.exists && newCreds.isHittable) {
+            // Drag the form itself (collectionViews.firstMatch is the host
+            // list behind the sheet, and a swipe on a text field selects).
+            let from = app.switches["Use Mosh"].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
+            from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: -400)))
+        }
+        newCreds.tap()
         let idLabel = app.textFields["Label"]
         XCTAssertTrue(idLabel.waitForExistence(timeout: 5), app.debugDescription)
         idLabel.tap()
@@ -1895,6 +1904,35 @@ final class VerifyDriverUITests: XCTestCase {
         Thread.sleep(forTimeInterval: 1)
         attach(app, name: "mosh-help-2")
         print("MOSHUI>>> links=\(app.links.allElementsBoundByIndex.map(\.label))")
+    }
+
+    /// tmux over the session (mosh or SSH, whichever the host uses), with
+    /// the keyboard up, hidden, and up again. Each stage clears the screen
+    /// and prints the pty size and tmux's window size, so a screenshot shows
+    /// at once whether the status line is on screen and the sizes agree. The
+    /// tmux server is `-L mt`, never the default socket.
+    func testTmuxStatusLineWithKeyboard() throws {
+        let app = XCUIApplication()
+        app.launch()
+        try connectToMac(app)
+        typeIntoTerminal(app, "env -u TMUX tmux -L mt -f /dev/null new -A -s mt\n")
+        Thread.sleep(forTimeInterval: 3)
+        func stage(_ name: String) {
+            typeIntoTerminal(app, "clear; echo STAGE-\(name) pty=$(stty size) win=$(tmux -L mt display -p '#{window_width}x#{window_height}'); seq 1 80\n")
+            Thread.sleep(forTimeInterval: 3)
+            attach(app, name: "tmuxkb-\(name)")
+        }
+        stage("1-keyboard-up")
+        let hide = app.buttons["Hide Keyboard"]
+        XCTAssertTrue(hide.waitForExistence(timeout: 5))
+        hide.tap()
+        Thread.sleep(forTimeInterval: 3)
+        attach(app, name: "tmuxkb-2-keyboard-hidden")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)).tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        Thread.sleep(forTimeInterval: 3)
+        attach(app, name: "tmuxkb-3-keyboard-back")
+        stage("4-after")
     }
 
     private func typeIntoTerminal(_ app: XCUIApplication, _ text: String) {

@@ -415,6 +415,14 @@ Needs `brew install mosh` on the Mac. Two checks:
   Close Session. Afterwards `pgrep -fl mosh-server` on the Mac must print
   nothing. A run that fails midway leaves a server behind; kill it with
   `pkill -f "^/opt/homebrew/bin/mosh-server new -s"`.
+- `testTmuxStatusLineWithKeyboard` runs tmux (`-L mt`) over the host's
+  session, mosh or SSH, and screenshots it with the keyboard up, hidden and
+  back. Compare the top rows with `tmux -L mt capture-pane -p -t mt`. On
+  2026-11-28 it caught a stray first line under mosh: SwiftTerm draws the
+  scrollback line above the top row into the sliver of view left over, and
+  under mosh that line is junk, so the app turns scrollback off for mosh.
+  Each run relaunches the app, which leaves that run's mosh-server behind
+  (it quits after the host's idle timeout).
 - `testMoshSettingsAndHelp` screenshots the host editor's Mosh section and the
   Mosh help page in any language: set `TEST_RUNNER_L_LANG`, plus
   `TEST_RUNNER_L_EDIT` and `TEST_RUNNER_L_HELP` to that language's "Edit" and
