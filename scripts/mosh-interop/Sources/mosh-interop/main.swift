@@ -107,6 +107,19 @@ if ProcessInfo.processInfo.environment["KEYBOARD"] == "1" {
     print("keyboard 3:", converge("81", 5).0 ? "match" : "MISMATCH")
 }
 
+// LONGLINES=1: at the phone's size, lines up to several screens wide, as
+// `pgrep -fl` prints for browser processes.
+if ProcessInfo.processInfo.environment["LONGLINES"] == "1" {
+    lock.lock(); term.resize(cols: 61, rows: 31); rows = 31; lock.unlock()
+    client.resize(columns: 61, rows: 31)
+    Thread.sleep(forTimeInterval: 1)
+    for i in 1...8 {
+        client.send(Data("python3 -c \"import random; random.seed(\(i)); [print(str(n)+' '+''.join(random.choice('abcdefgh-=,/') for _ in range(random.randint(5, 700)))) for n in range(40)]\"; echo LL-$((\(i)*11))\r".utf8))
+        let (hit, _) = converge("LL-\(i*11)", 10)
+        print("longlines \(i):", hit ? "match" : "MISMATCH")
+    }
+}
+
 // Ending the session: by the shell exiting (the server tells us), or by us
 // (the server must acknowledge and go away).
 let mode = args.count > 5 ? args[5] : "exit"
