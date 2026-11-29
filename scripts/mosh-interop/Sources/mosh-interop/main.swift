@@ -12,6 +12,9 @@ let loss = Double(args[3]) ?? 0
 let socket = args[4]
 let sink = Sink()
 let term = Terminal(delegate: sink, options: TerminalOptions(cols: 80, rows: 24, scrollback: Int(ProcessInfo.processInfo.environment["SCROLLBACK"] ?? "0") ?? 0))
+// Without SCROLLBACK, scrollback is switched off the way the app does it
+// for a mosh session (changeScrollback(nil), not a zero-line scrollback).
+if ProcessInfo.processInfo.environment["SCROLLBACK"] == nil { term.changeScrollback(nil) }
 let client = try MoshClient(host: "127.0.0.1", port: port, key: key)
 client.simulatedLoss = loss
 let lock = NSLock()
@@ -117,6 +120,26 @@ if ProcessInfo.processInfo.environment["LONGLINES"] == "1" {
         client.send(Data("python3 -c \"import random; random.seed(\(i)); [print(str(n)+' '+''.join(random.choice('abcdefgh-=,/') for _ in range(random.randint(5, 700)))) for n in range(40)]\"; echo LL-$((\(i)*11))\r".utf8))
         let (hit, _) = converge("LL-\(i*11)", 10)
         print("longlines \(i):", hit ? "match" : "MISMATCH")
+    }
+}
+
+// FLIP=1: the keyboard going down and up again in quick succession while
+// long lines are still printing, at the phone's size.
+if ProcessInfo.processInfo.environment["FLIP"] == "1" {
+    func size(_ r: Int) { lock.lock(); term.resize(cols: 60, rows: r); rows = r; lock.unlock(); client.resize(columns: 60, rows: r) }
+    size(31)
+    Thread.sleep(forTimeInterval: 1)
+    var gen = SystemRandomNumberGenerator()
+    for i in 1...8 {
+        client.send(Data("python3 -c \"import random,time; random.seed(\(i)); [print(str(n)+' '+''.join(random.choice('abcdefgh-=,/') for _ in range(random.randint(5, 300))), flush=True) or time.sleep(0.01) for n in range(60)]\"; echo FL-$((\(i)*13))\r".utf8))
+        for _ in 0..<4 {
+            Thread.sleep(forTimeInterval: Double.random(in: 0.02...0.3, using: &gen))
+            size([54, 53].randomElement(using: &gen)!)
+            Thread.sleep(forTimeInterval: Double.random(in: 0.02...0.3, using: &gen))
+            size(31)
+        }
+        let (hit, _) = converge("FL-\(i*13)", 10)
+        print("flip \(i):", hit ? "match" : "MISMATCH")
     }
 }
 
