@@ -425,9 +425,16 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
     /// htop, which leaves the alternate screen, mouse reporting and the like
     /// switched on, so this is a soft reset (DECSTR) and a return to the main
     /// screen. Scrollback is kept.
+    /// Back to the main screen, then a soft reset (DECSTR), in that order.
+    /// Leaving the alternate screen restores the saved cursor, and SwiftTerm
+    /// 1.20.0 restores line wrapping with it: off, if nothing was saved. The
+    /// other way round, every later line ran on in the last column instead
+    /// of wrapping, which over mosh garbled any screen with a long line.
+    static let resetScreenModes = "\u{1B}[?1049l\u{1B}[!p"
+
     private func markReconnected() {
         let note = String(localized: "Reconnected")
-        terminalView.feed(text: "\u{1B}[!p\u{1B}[?1049l\r\n\u{1B}[2m[\(note)]\u{1B}[0m\r\n")
+        terminalView.feed(text: Self.resetScreenModes + "\r\n\u{1B}[2m[\(note)]\u{1B}[0m\r\n")
     }
 
     /// Puts the new shell into tmux where that is wanted. After a reconnect
@@ -516,7 +523,7 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
         let client = try MoshClient(host: address, port: session.port, key: session.key)
         // mosh's first screen update is drawn on a blank screen in its
         // default state, so ours has to be one.
-        terminalView.feed(text: "\u{1B}[!p\u{1B}[?1049l\u{1B}[H\u{1B}[2J")
+        terminalView.feed(text: Self.resetScreenModes + "\u{1B}[H\u{1B}[2J")
         // No scrollback: mosh syncs only the visible screen and redraws it
         // in place, so whatever lands in scrollback is junk. And it showed:
         // SwiftTerm draws the scrollback line above the top row into the
