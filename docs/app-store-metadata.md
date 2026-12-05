@@ -71,49 +71,31 @@ is user-supplied content, not app content.
 ---
 
 ## App Review Notes (CRITICAL — put in the "Notes" field)
-Pockterm is an SSH/SFTP client. To review the core functionality you need a server to
-connect to. A public demo SSH host is standing by:
+<!-- Copied from the 1.13 submission. Apple caps this field at 4000 characters, so drop the oldest New in paragraph when adding one. -->
+Pockterm is an SSH/SFTP client. To review the core functionality you need a server to connect to. A demo SSH host is standing by:
 
     Host: <DEMO_HOST_IP>
     Port: 22
     Username: demo
     Password: <DEMO_HOST_PASSWORD>
 
-Steps: open the Connections tab → tap + → New Host → enter the above → Connect. You'll get a live shell.
-New in 1.13: a host can run its session over mosh. Edit the demo host, turn on Use Mosh and
-connect: the app logs in over SSH, starts mosh-server (installed on the demo host, UDP ports
-60000-61000 open) and carries on over UDP, so the session survives a network change or the phone
-sleeping. UDP Ports limits mosh to the ports a firewall opens. The AI Assistant gains a
-Self-Hosted provider for a model the user runs themselves (Ollama or llama.cpp at an address
-they enter); it needs no API key and sends nothing to Pockterm or any third party.
-New in 1.12: a dropped connection reconnects on its own and, if the shell was in tmux, goes back
-into that tmux session. SSH keys can be made in the Secure Enclave and are unlocked with Face ID.
-The Hosts tab is now called Connections, with a Credentials switch at the top for editing and
-deleting saved usernames, passwords and keys.
-New in 1.11: the optional AI Assistant can use Meta (Muse) as a fifth bring-your-own-key
-provider, alongside Anthropic, OpenAI, OpenRouter and Hugging Face. AI Assistant settings now
-have a Get an API key link that opens the selected provider's key page.
-The key bar above the keyboard now ends with a Customize key that opens Key Bar settings
-(reorder, remove or add keys); Done returns to the terminal.
-New in 1.10: in the Keychain tab, tap a key to open it. The key screen shows the whole public
-key with Copy Public Key and Share Public Key buttons, for adding it to a server's
-authorized_keys. Code in Arabic and Hebrew help text now reads in the right order.
-New in 1.9.3: one fix. The Hide Keyboard button at the end of the key bar above the keyboard
-did nothing; it now puts the keyboard away. Tap the terminal to bring it back.
-New in 1.9.2: no new features. Messages that still appeared in English in every language
-(the host-key prompt, login and assistant errors, theme and font names) are now translated,
-and the bundled libraries are updated.
-New in 1.9.1: one fix. On iOS 27, glasses mode only mirrored the phone onto an external
-display; it now gets its own screen, as on iOS 26.
-New in 1.9: with an external display connected (video glasses, or a USB-C monitor),
-the terminal moves to that screen and the phone shows the session's files with the
-keyboard typing into the terminal; without one, the app works exactly as before. The
-file browser (folder button in the terminal's top bar) now has an Upload button for
-Files and Photos, and tapping a file opens its actions. The AI Assistant (Settings → AI
-Assistant) is optional and requires the reviewer's own provider API key; it can be
-skipped for review.
+Steps: open the Connections tab (called Hosts before 1.12), tap +, choose New Host, enter the address, then tap New Credentials, enter the username, choose Password, enter the password and Save. Back on the host, set Credentials to the ones you just made and Save. Tap the host and accept its host key. You will get a live shell. There is no time limit on the host-key prompt; take as long as you like to read it.
 
-(Demo host is a throwaway AWS t4g.nano; torn down after approval via
+New in 1.13: a host can run its session over mosh, so it survives a network change or the phone sleeping. To try it: in Connections, swipe left on the demo host (or long-press it) and tap Edit, turn on Use Mosh, Save, and tap the host. The app logs in over SSH, starts mosh-server (installed on the demo host, with UDP ports 60000-61000 open) and carries on over UDP. UDP Ports, under Use Mosh, limits mosh to the ports a firewall opens; leave it empty for the demo host. The AI Assistant gains a Self-Hosted provider for a model the user runs on their own computer with Ollama or llama.cpp, at an address they enter. It needs no API key and sends nothing to Pockterm or any third party.
+New in 1.12: when a connection drops (for example, switch to Airplane Mode for a few seconds, then back), the session reconnects on its own; if the shell was inside tmux, it goes back into the same tmux session. Settings, Connection has Reconnect Automatically (on by default) and Reopen in tmux. In the Keychain tab, + now offers a Secure Enclave key: the private key is made inside the iPhone's Secure Enclave and every use asks for Face ID (this needs a device with Face ID or Touch ID; the demo host accepts the password, so no key is needed for review). The Hosts tab is renamed Connections, and a Hosts | Credentials switch at its top lists saved credentials, which can now be edited and deleted.
+New in 1.11: the optional AI Assistant can use Meta (Muse) as a fifth bring-your-own-key provider, alongside Anthropic, OpenAI, OpenRouter and Hugging Face, and AI Assistant settings have a Get an API key link that opens the selected provider's key page. The key bar above the keyboard now ends with a Customize key that opens Key Bar settings (reorder, remove or add keys); Done returns to the terminal.
+New in 1.10: in the Keychain tab, tap a key to open it. The key screen shows the whole public key with Copy Public Key and Share Public Key buttons, for adding it to a server's authorized_keys. Code in Arabic and Hebrew help text now reads in the right order.
+New in 1.9.3: one fix. The Hide Keyboard button at the end of the key bar above the keyboard did nothing; it now puts the keyboard away. Tap the terminal to bring it back.
+
+The AI Assistant (Settings, AI Assistant) is optional, requires the reviewer's own provider API key or a self-hosted model, and can be skipped for review.
+
+Notes on guidelines:
+- The app executes commands only on the user's own remote servers over SSH. It does not download or execute code that changes the app itself (2.5.2).
+- No account system, so no in-app account deletion is required (5.1.1(v)); users can delete all stored hosts, keys and credentials in-app and by removing the app.
+- The AI Assistant transmits terminal output to a user-configured, user-authenticated third-party provider; this is disclosed in-app before sending and in the privacy policy (5.1.2).
+- The source code is public under the Apache 2.0 licence: https://github.com/jhancock1975/pockterm
+
+(Demo host is a throwaway AWS t4g.nano running Ubuntu with mosh; torn down after approval via
 scripts/teardown-demo-host.sh. Re-provision and refresh the IP/password for each new
 submission.)
 
@@ -122,15 +104,6 @@ submission.)
 > them straight into the App Store Connect review-notes field, substituting for the
 > placeholders above. A password that reaches a public repo is burned even after the
 > host is torn down, because the commit stays in history.
-
-Notes on guidelines:
-- The app executes commands only on the user's own remote servers over SSH. It does not
-  download or execute code that changes the app itself (2.5.2).
-- No account system, so no in-app account deletion is required (5.1.1(v)); users can delete
-  all stored hosts/keys/credentials in-app and by removing the app.
-- The AI Assistant transmits terminal output to a user-configured, user-authenticated
-  third-party provider; this is disclosed in-app before sending and in the privacy policy
-  (5.1.2).
 
 ## ACTION ITEMS you must complete before submitting
 1. Stand up a throwaway demo SSH host for each submission (t4g.nano, us-east-1), record the
