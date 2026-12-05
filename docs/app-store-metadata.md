@@ -9,7 +9,7 @@ Pockterm — SSH & SFTP Client
 Terminal, keys & AI assistant
 
 ## Promotional text (max 170, editable anytime without review)
-New: plug in video glasses or a monitor and your terminal fills the big screen, while your phone keeps the keyboard and your files. Free and open source.
+New: mosh support. Sessions now survive switching networks and your phone sleeping, and the AI assistant can use a model you host yourself. Free and open source.
 
 ## Description (max 4000)
 Pockterm is a native SSH and SFTP client built for iPhone. Free and open source.
@@ -18,6 +18,7 @@ CONNECT
 - SSH into your servers with passwords or Ed25519/RSA keys
 - Trusted host-key verification warns you if a server's key ever changes
 - Multiple live sessions; minimize one and pick it back up from the tab bar
+- Mosh support: sessions survive network changes and sleep
 
 BIG SCREEN
 - Plug in video glasses like VITURE, or a monitor or TV, and the terminal fills that screen
@@ -37,6 +38,7 @@ TRANSFER
 AI ASSISTANT (optional)
 - Ask an AI assistant about terminal output and get suggested commands
 - Bring your own API key: Anthropic, OpenAI, OpenRouter, Hugging Face, or Meta (Muse)
+- Or run your own model with Ollama or llama.cpp, no key needed
 - Off by default; you're told which provider receives data before anything is sent
 
 PRIVACY
@@ -78,6 +80,12 @@ connect to. A public demo SSH host is standing by:
     Password: <DEMO_HOST_PASSWORD>
 
 Steps: open the Connections tab → tap + → New Host → enter the above → Connect. You'll get a live shell.
+New in 1.13: a host can run its session over mosh. Edit the demo host, turn on Use Mosh and
+connect: the app logs in over SSH, starts mosh-server (installed on the demo host, UDP ports
+60000-61000 open) and carries on over UDP, so the session survives a network change or the phone
+sleeping. UDP Ports limits mosh to the ports a firewall opens. The AI Assistant gains a
+Self-Hosted provider for a model the user runs themselves (Ollama or llama.cpp at an address
+they enter); it needs no API key and sends nothing to Pockterm or any third party.
 New in 1.12: a dropped connection reconnects on its own and, if the shell was in tmux, goes back
 into that tmux session. SSH keys can be made in the Secure Enclave and are unlocked with Face ID.
 The Hosts tab is now called Connections, with a Credentials switch at the top for editing and

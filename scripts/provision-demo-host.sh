@@ -29,9 +29,11 @@ set +o pipefail
 PASSWORD="Review-$(LC_ALL=C tr -dc 'A-HJ-NP-Za-km-z2-9' </dev/urandom | head -c 16)"
 set -o pipefail
 
-echo "==> resolving latest Amazon Linux 2023 arm64 AMI"
+# Ubuntu, not Amazon Linux 2023: AL2023 has no mosh package, and App Review
+# may well turn on Use Mosh for the demo host.
+echo "==> resolving latest Ubuntu 24.04 arm64 AMI"
 AMI=$(aws ssm get-parameters --region "$REGION" \
-    --names /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64 \
+    --names /aws/service/canonical/ubuntu/server/24.04/stable/current/arm64/hvm/ebs-gp3/ami-id \
     --query 'Parameters[0].Value' --output text)
 echo "    $AMI"
 
@@ -44,6 +46,9 @@ SG=$(aws ec2 create-security-group --region "$REGION" --group-name "$NAME-$(date
 # App Review connects from wherever Apple happens to be; 22 must be open.
 aws ec2 authorize-security-group-ingress --region "$REGION" --group-id "$SG" \
     --protocol tcp --port 22 --cidr 0.0.0.0/0 >/dev/null
+# mosh-server's default port range, for hosts with Use Mosh on.
+aws ec2 authorize-security-group-ingress --region "$REGION" --group-id "$SG" \
+    --protocol udp --port 60000-61000 --cidr 0.0.0.0/0 >/dev/null
 echo "    $SG"
 
 echo "==> launching t4g.nano"
@@ -51,14 +56,23 @@ USER_DATA=$(cat <<EOF
 #!/bin/bash
 useradd -m -s /bin/bash demo
 echo 'demo:${PASSWORD}' | chpasswd
-# Cloud-init writes PasswordAuthentication no in 50-cloud-init.conf; this file
-# sorts after it and wins.
-cat > /etc/ssh/sshd_config.d/99-pockterm-demo.conf <<'SSHD'
+# sshd keeps the FIRST value it reads, and the cloud image's own drop-ins
+# (50-cloud-init.conf, 60-cloudimg-settings.conf) say PasswordAuthentication
+# no, so this file has to sort before them.
+cat > /etc/ssh/sshd_config.d/00-pockterm-demo.conf <<'SSHD'
 PasswordAuthentication yes
+KbdInteractiveAuthentication yes
 PermitRootLogin no
 SSHD
-systemctl restart sshd
+# The app starts mosh-server with LANG=en_US.UTF-8, and it refuses to run
+# without a UTF-8 locale it can load.
+locale-gen en_US.UTF-8
+DEBIAN_FRONTEND=noninteractive apt-get update -q
+DEBIAN_FRONTEND=noninteractive apt-get install -y -q mosh
+chmod -x /etc/update-motd.d/* 2>/dev/null || true
 echo 'Welcome to the Pockterm review demo host.' > /etc/motd
+# Restarted last, so password logins come on only once mosh is installed.
+systemctl restart ssh
 EOF
 )
 INSTANCE=$(aws ec2 run-instances --region "$REGION" --image-id "$AMI" \
@@ -80,11 +94,16 @@ IP=$(aws ec2 describe-addresses --region "$REGION" --allocation-ids "$ALLOC" \
     --query 'Addresses[0].PublicIp' --output text)
 echo "    $IP"
 
-echo "==> waiting for sshd (user-data has to finish first)"
-for i in $(seq 1 40); do
-    if nc -z -G5 "$IP" 22 2>/dev/null; then break; fi
+echo "==> waiting for sshd to take password logins (user-data has to finish first)"
+# Ubuntu's sshd answers on 22 straight away, with passwords still off, so an
+# open port proves nothing. Wait for user-data to finish instead.
+for i in $(seq 1 60); do
+    STATE=$(aws ec2 describe-instance-status --region "$REGION" --instance-ids "$INSTANCE" \
+        --query 'InstanceStatuses[0].InstanceStatus.Status' --output text 2>/dev/null || true)
+    [[ "$STATE" == ok ]] && break
     sleep 10
 done
+sleep 60
 
 echo "==> writing credentials to $CRED_FILE"
 mkdir -p "$(dirname "$CRED_FILE")"
