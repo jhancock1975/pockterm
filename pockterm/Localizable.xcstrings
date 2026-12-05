@@ -34074,90 +34074,90 @@
         }
       }
     },
-    "The **AI Assistant** is the one exception: when you use it, the relevant terminal output (and any files you attach) is sent to the model provider you configure — Anthropic, OpenAI, OpenRouter, or Hugging Face — using **your own API key**. Nothing is sent until you use the assistant, and your key is stored in the iOS Keychain. Review your provider's privacy policy for how they handle that data.": {
+    "The **AI Assistant** is the one exception: when you use it, the relevant terminal output (and any files you attach) is sent to the model provider you configure — Anthropic, OpenAI, OpenRouter, Hugging Face, Meta (Muse), or Google (Gemini) — using **your own API key**. Nothing is sent until you use the assistant, and your key is stored in the iOS Keychain. Review your provider's privacy policy for how they handle that data.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "‏**مساعد الذكاء الاصطناعي** هو الاستثناء الوحيد: عند استخدامه، يُرسَل مخرج الطرفية ذو الصلة (وأي ملفات ترفقها) إلى مزوّد النماذج الذي تضبطه — Anthropic أو OpenAI أو OpenRouter أو Hugging Face — باستخدام **مفتاح API الخاص بك**. ولا يُرسَل أي شيء حتى تستخدم المساعد، ويُحفظ مفتاحك في سلسلة مفاتيح iOS. راجع سياسة خصوصية المزوّد لمعرفة كيفية تعامله مع تلك البيانات."
+            "value": "‏**مساعد الذكاء الاصطناعي** هو الاستثناء الوحيد: عند استخدامه، يُرسَل مخرج الطرفية ذو الصلة (وأي ملفات ترفقها) إلى مزوّد النماذج الذي تضبطه — Anthropic أو OpenAI أو OpenRouter أو Hugging Face أو Meta (Muse) أو Google (Gemini) — باستخدام **مفتاح API الخاص بك**. ولا يُرسَل أي شيء حتى تستخدم المساعد، ويُحفظ مفتاحك في سلسلة مفاتيح iOS. راجع سياسة خصوصية المزوّد لمعرفة كيفية تعامله مع تلك البيانات."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ο **Βοηθός AI** είναι η μοναδική εξαίρεση: όταν τον χρησιμοποιείτε, η σχετική έξοδος του τερματικού (και όποια αρχεία επισυνάπτετε) στέλνεται στον πάροχο μοντέλων που ρυθμίζετε — Anthropic, OpenAI, OpenRouter ή Hugging Face — με **το δικό σας κλειδί API**. Δεν στέλνεται τίποτα μέχρι να χρησιμοποιήσετε τον βοηθό, και το κλειδί σας φυλάσσεται στο Μπρελόκ του iOS. Δείτε την πολιτική απορρήτου του παρόχου σας για το πώς χειρίζεται αυτά τα δεδομένα."
+            "value": "Ο **Βοηθός AI** είναι η μοναδική εξαίρεση: όταν τον χρησιμοποιείτε, η σχετική έξοδος του τερματικού (και όποια αρχεία επισυνάπτετε) στέλνεται στον πάροχο μοντέλων που ρυθμίζετε — Anthropic, OpenAI, OpenRouter, Hugging Face, Meta (Muse) ή Google (Gemini) — με **το δικό σας κλειδί API**. Δεν στέλνεται τίποτα μέχρι να χρησιμοποιήσετε τον βοηθό, και το κλειδί σας φυλάσσεται στο Μπρελόκ του iOS. Δείτε την πολιτική απορρήτου του παρόχου σας για το πώς χειρίζεται αυτά τα δεδομένα."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El **Asistente de IA** es la única excepción: cuando lo usas, la salida relevante del terminal (y cualquier archivo que adjuntes) se envía al proveedor de modelos que configures —Anthropic, OpenAI, OpenRouter o Hugging Face— usando **tu propia clave API**. No se envía nada hasta que usas el asistente, y tu clave se guarda en el Llavero de iOS. Consulta la política de privacidad de tu proveedor para saber cómo tratan esos datos."
+            "value": "El **Asistente de IA** es la única excepción: cuando lo usas, la salida relevante del terminal (y cualquier archivo que adjuntes) se envía al proveedor de modelos que configures —Anthropic, OpenAI, OpenRouter, Hugging Face, Meta (Muse) o Google (Gemini)— usando **tu propia clave API**. No se envía nada hasta que usas el asistente, y tu clave se guarda en el Llavero de iOS. Consulta la política de privacidad de tu proveedor para saber cómo tratan esos datos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'**Assistant IA** est la seule exception : lorsque vous l'utilisez, la sortie pertinente du terminal (et les fichiers que vous joignez) est envoyée au fournisseur de modèles que vous configurez — Anthropic, OpenAI, OpenRouter ou Hugging Face — à l'aide de **votre propre clé API**. Rien n'est envoyé tant que vous n'utilisez pas l'assistant, et votre clé est conservée dans le trousseau iOS. Consultez la politique de confidentialité de votre fournisseur pour savoir comment il traite ces données."
+            "value": "L'**Assistant IA** est la seule exception : lorsque vous l'utilisez, la sortie pertinente du terminal (et les fichiers que vous joignez) est envoyée au fournisseur de modèles que vous configurez — Anthropic, OpenAI, OpenRouter, Hugging Face, Meta (Muse) ou Google (Gemini) — à l'aide de **votre propre clé API**. Rien n'est envoyé tant que vous n'utilisez pas l'assistant, et votre clé est conservée dans le trousseau iOS. Consultez la politique de confidentialité de votre fournisseur pour savoir comment il traite ces données."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "**עוזר ה-AI** הוא היוצא מן הכלל היחיד: כשאתה משתמש בו, פלט המסוף הרלוונטי (וכל קובץ שתצרף) נשלח לספק הדגמים שהגדרת — Anthropic, ‏OpenAI, ‏OpenRouter או Hugging Face — באמצעות **מפתח ה-API שלך**. שום דבר לא נשלח עד שתשתמש בעוזר, והמפתח שלך נשמר במחזיק המפתחות של iOS. עיין במדיניות הפרטיות של הספק כדי לדעת כיצד הוא מטפל בנתונים האלה."
+            "value": "**עוזר ה-AI** הוא היוצא מן הכלל היחיד: כשאתה משתמש בו, פלט המסוף הרלוונטי (וכל קובץ שתצרף) נשלח לספק הדגמים שהגדרת — Anthropic, ‏OpenAI, ‏OpenRouter, ‏Hugging Face, ‏Meta (Muse) או Google (Gemini) — באמצעות **מפתח ה-API שלך**. שום דבר לא נשלח עד שתשתמש בעוזר, והמפתח שלך נשמר במחזיק המפתחות של iOS. עיין במדיניות הפרטיות של הספק כדי לדעת כיצד הוא מטפל בנתונים האלה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "**AI सहायक** ही एकमात्र अपवाद है: जब आप इसका उपयोग करते हैं, तो संबंधित टर्मिनल आउटपुट (और आपके द्वारा संलग्न फ़ाइलें) उस मॉडल प्रदाता को भेजा जाता है जिसे आप कॉन्फ़िगर करते हैं — Anthropic, OpenAI, OpenRouter, या Hugging Face — और वह **आपकी अपनी API कुंजी** से भेजा जाता है। जब तक आप सहायक का उपयोग नहीं करते, कुछ भी नहीं भेजा जाता, और आपकी कुंजी iOS कीचेन में रखी जाती है। वह डेटा कैसे संभाला जाता है, इसके लिए अपने प्रदाता की निजता नीति देखें।"
+            "value": "**AI सहायक** ही एकमात्र अपवाद है: जब आप इसका उपयोग करते हैं, तो संबंधित टर्मिनल आउटपुट (और आपके द्वारा संलग्न फ़ाइलें) उस मॉडल प्रदाता को भेजा जाता है जिसे आप कॉन्फ़िगर करते हैं — Anthropic, OpenAI, OpenRouter, Hugging Face, Meta (Muse), या Google (Gemini) — और वह **आपकी अपनी API कुंजी** से भेजा जाता है। जब तक आप सहायक का उपयोग नहीं करते, कुछ भी नहीं भेजा जाता, और आपकी कुंजी iOS कीचेन में रखी जाती है। वह डेटा कैसे संभाला जाता है, इसके लिए अपने प्रदाता की निजता नीति देखें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'**Assistente AI** è l'unica eccezione: quando lo usi, l'output pertinente del terminale (e gli eventuali file che alleghi) viene inviato al provider di modelli che configuri — Anthropic, OpenAI, OpenRouter o Hugging Face — usando **la tua chiave API**. Non viene inviato nulla finché non usi l'assistente, e la tua chiave è conservata nel Portachiavi iOS. Consulta l'informativa sulla privacy del tuo provider per sapere come tratta quei dati."
+            "value": "L'**Assistente AI** è l'unica eccezione: quando lo usi, l'output pertinente del terminale (e gli eventuali file che alleghi) viene inviato al provider di modelli che configuri — Anthropic, OpenAI, OpenRouter, Hugging Face, Meta (Muse) o Google (Gemini) — usando **la tua chiave API**. Non viene inviato nulla finché non usi l'assistente, e la tua chiave è conservata nel Portachiavi iOS. Consulta l'informativa sulla privacy del tuo provider per sapere come tratta quei dati."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "**AIアシスタント**だけは例外です。使用すると、関係するターミナルの出力（および添付したファイル）が、設定したモデルプロバイダ（Anthropic、OpenAI、OpenRouter、Hugging Face）へ、**あなた自身の API キー**を使って送信されます。アシスタントを使うまで何も送信されず、キーは iOS のキーチェーンに保存されます。そのデータの取り扱いについては、プロバイダのプライバシーポリシーをご確認ください。"
+            "value": "**AIアシスタント**だけは例外です。使用すると、関係するターミナルの出力（および添付したファイル）が、設定したモデルプロバイダ（Anthropic、OpenAI、OpenRouter、Hugging Face、Meta (Muse)、Google (Gemini)）へ、**あなた自身の API キー**を使って送信されます。アシスタントを使うまで何も送信されず、キーは iOS のキーチェーンに保存されます。そのデータの取り扱いについては、プロバイダのプライバシーポリシーをご確認ください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "**AI 어시스턴트**만 예외입니다. 사용하면 관련 터미널 출력(및 첨부한 파일)이 사용자가 설정한 모델 제공업체(Anthropic, OpenAI, OpenRouter 또는 Hugging Face)로 **사용자 본인의 API 키**를 사용해 전송됩니다. 어시스턴트를 사용하기 전에는 아무것도 전송되지 않으며, 키는 iOS 키체인에 저장됩니다. 해당 데이터의 처리 방식은 제공업체의 개인정보 처리방침을 확인하십시오."
+            "value": "**AI 어시스턴트**만 예외입니다. 사용하면 관련 터미널 출력(및 첨부한 파일)이 사용자가 설정한 모델 제공업체(Anthropic, OpenAI, OpenRouter, Hugging Face, Meta (Muse) 또는 Google (Gemini))로 **사용자 본인의 API 키**를 사용해 전송됩니다. 어시스턴트를 사용하기 전에는 아무것도 전송되지 않으며, 키는 iOS 키체인에 저장됩니다. 해당 데이터의 처리 방식은 제공업체의 개인정보 처리방침을 확인하십시오."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "**ИИ-ассистент** — единственное исключение: когда вы им пользуетесь, соответствующий вывод терминала (и любые прикреплённые файлы) отправляется выбранному вами провайдеру моделей — Anthropic, OpenAI, OpenRouter или Hugging Face — с использованием **вашего собственного ключа API**. Ничего не отправляется, пока вы не воспользуетесь ассистентом, а ваш ключ хранится в связке ключей iOS. Ознакомьтесь с политикой конфиденциальности провайдера, чтобы узнать, как он обрабатывает эти данные."
+            "value": "**ИИ-ассистент** — единственное исключение: когда вы им пользуетесь, соответствующий вывод терминала (и любые прикреплённые файлы) отправляется выбранному вами провайдеру моделей — Anthropic, OpenAI, OpenRouter, Hugging Face, Meta (Muse) или Google (Gemini) — с использованием **вашего собственного ключа API**. Ничего не отправляется, пока вы не воспользуетесь ассистентом, а ваш ключ хранится в связке ключей iOS. Ознакомьтесь с политикой конфиденциальности провайдера, чтобы узнать, как он обрабатывает эти данные."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "**AI సహాయకుడు** మాత్రమే మినహాయింపు: మీరు దాన్ని ఉపయోగించినప్పుడు, సంబంధిత టెర్మినల్ అవుట్‌పుట్ (మరియు మీరు జతచేసిన ఫైల్‌లు) మీరు కాన్ఫిగర్ చేసిన మోడల్ ప్రొవైడర్‌కు — Anthropic, OpenAI, OpenRouter, లేదా Hugging Face — **మీ సొంత API కీ** ఉపయోగించి పంపబడుతుంది. మీరు సహాయకుడిని ఉపయోగించే వరకు ఏదీ పంపబడదు, మరియు మీ కీ iOS కీచెయిన్‌లో నిల్వ చేయబడుతుంది. ఆ డేటాను వారు ఎలా నిర్వహిస్తారో తెలుసుకోవడానికి మీ ప్రొవైడర్ గోప్యతా విధానాన్ని చూడండి."
+            "value": "**AI సహాయకుడు** మాత్రమే మినహాయింపు: మీరు దాన్ని ఉపయోగించినప్పుడు, సంబంధిత టెర్మినల్ అవుట్‌పుట్ (మరియు మీరు జతచేసిన ఫైల్‌లు) మీరు కాన్ఫిగర్ చేసిన మోడల్ ప్రొవైడర్‌కు — Anthropic, OpenAI, OpenRouter, Hugging Face, Meta (Muse), లేదా Google (Gemini) — **మీ సొంత API కీ** ఉపయోగించి పంపబడుతుంది. మీరు సహాయకుడిని ఉపయోగించే వరకు ఏదీ పంపబడదు, మరియు మీ కీ iOS కీచెయిన్‌లో నిల్వ చేయబడుతుంది. ఆ డేటాను వారు ఎలా నిర్వహిస్తారో తెలుసుకోవడానికి మీ ప్రొవైడర్ గోప్యతా విధానాన్ని చూడండి."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "**ШІ-асистент** — єдиний виняток: коли ви ним користуєтесь, відповідний вивід термінала (і будь-які прикріплені файли) надсилається до провайдера моделей, якого ви налаштували — Anthropic, OpenAI, OpenRouter чи Hugging Face — з використанням **вашого власного ключа API**. Нічого не надсилається, доки ви не скористаєтесь асистентом, а ваш ключ зберігається у зв'язці ключів iOS. Ознайомтеся з політикою приватності свого провайдера, щоб дізнатися, як він обробляє ці дані."
+            "value": "**ШІ-асистент** — єдиний виняток: коли ви ним користуєтесь, відповідний вивід термінала (і будь-які прикріплені файли) надсилається до провайдера моделей, якого ви налаштували — Anthropic, OpenAI, OpenRouter, Hugging Face, Meta (Muse) чи Google (Gemini) — з використанням **вашого власного ключа API**. Нічого не надсилається, доки ви не скористаєтесь асистентом, а ваш ключ зберігається у зв'язці ключів iOS. Ознайомтеся з політикою приватності свого провайдера, щоб дізнатися, як він обробляє ці дані."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "**AI 助手**是唯一的例外：使用它时，相关的终端输出（以及你附加的任何文件）会使用**你自己的 API 密钥**发送给你所配置的模型服务商 — Anthropic、OpenAI、OpenRouter 或 Hugging Face。在你使用助手之前不会发送任何内容，而且你的密钥存储在 iOS 钥匙串中。请查阅服务商的隐私政策，了解他们如何处理这些数据。"
+            "value": "**AI 助手**是唯一的例外：使用它时，相关的终端输出（以及你附加的任何文件）会使用**你自己的 API 密钥**发送给你所配置的模型服务商 — Anthropic、OpenAI、OpenRouter、Hugging Face、Meta (Muse) 或 Google (Gemini)。在你使用助手之前不会发送任何内容，而且你的密钥存储在 iOS 钥匙串中。请查阅服务商的隐私政策，了解他们如何处理这些数据。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "**AI 助理**是唯一的例外：使用它時，相關的終端機輸出（以及你附加的任何檔案）會使用**你自己的 API 金鑰**傳送給你所設定的模型供應商 — Anthropic、OpenAI、OpenRouter 或 Hugging Face。在你使用助理之前不會傳送任何內容，而且你的金鑰儲存在 iOS 鑰匙圈中。請查閱供應商的隱私權政策，瞭解他們如何處理這些資料。"
+            "value": "**AI 助理**是唯一的例外：使用它時，相關的終端機輸出（以及你附加的任何檔案）會使用**你自己的 API 金鑰**傳送給你所設定的模型供應商 — Anthropic、OpenAI、OpenRouter、Hugging Face、Meta (Muse) 或 Google (Gemini)。在你使用助理之前不會傳送任何內容，而且你的金鑰儲存在 iOS 鑰匙圈中。請查閱供應商的隱私權政策，瞭解他們如何處理這些資料。"
           }
         }
       }

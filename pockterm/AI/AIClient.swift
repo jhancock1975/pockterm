@@ -5,7 +5,14 @@ struct AIClientError: LocalizedError {
     let status: Int
     let detail: String
 
+    /// Gemini turns a bad key away with 400, not 401, and says so in the body.
+    private var keyRejected: Bool {
+        status == 400 && (detail.contains("API_KEY_INVALID")
+                          || detail.localizedCaseInsensitiveContains("valid API key"))
+    }
+
     var errorDescription: String? {
+        if keyRejected { return String(localized: "The API key was rejected. Check it in AI Settings.") }
         switch status {
         case 401, 403: return String(localized: "The API key was rejected. Check it in AI Settings.")
         case 404: return String(localized: "Unknown model. Check the model name in AI Settings.")

@@ -1628,6 +1628,52 @@ final class VerifyDriverUITests: XCTestCase {
         XCTAssertTrue(content.contains("LOCAL-LLM-OK"), "the command never ran")
     }
 
+    /// The Google (Gemini) provider against Google's real endpoint, with a
+    /// made-up key: Test Connection must reach Google and come back with the
+    /// app's "key rejected" message, not raw JSON. Removes the key afterwards.
+    func testGoogleProvider() throws {
+        let app = XCUIApplication()
+        app.launch()
+        app.tabBars.buttons["Settings"].tap()
+        app.collectionViews.buttons.matching(NSPredicate(format: "label CONTAINS 'AI Assistant'")).firstMatch.tap()
+        let provider = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Provider'")).firstMatch
+        XCTAssertTrue(provider.waitForExistence(timeout: 10), app.debugDescription)
+        provider.tap()
+        let google = app.buttons["Google (Gemini)"]
+        XCTAssertTrue(google.waitForExistence(timeout: 5), app.debugDescription)
+        attach(app, name: "google-0-picker")
+        google.tap()
+        XCTAssertTrue(app.staticTexts["Google (Gemini) API Key"].waitForExistence(timeout: 10), app.debugDescription)
+        let model = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Model'")).firstMatch
+        print("GOOGLE_MODEL>>>\(model.exists ? model.label : "none")<<<")
+        print("GOOGLE_KEYLINK>>>\(app.buttons["Get an API key"].exists || app.links["Get an API key"].exists)<<<")
+
+        let field = app.secureTextFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 8), app.debugDescription)
+        field.tap()
+        field.typeText("AIzaSyInvalidKeyForPockterm000000000000")
+        let dismiss = app.buttons["Dismiss Keyboard"].firstMatch
+        if dismiss.exists { dismiss.tap() } else { app.keyboards.buttons["return"].tap() }
+        Thread.sleep(forTimeInterval: 1)
+        app.buttons["Save Key"].firstMatch.tap()
+        XCTAssertTrue(app.secureTextFields["Replace API key"].waitForExistence(timeout: 8), app.debugDescription)
+
+        app.buttons["Test Connection"].firstMatch.tap()
+        let rejected = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'API key was rejected'")).firstMatch
+        let ok = rejected.waitForExistence(timeout: 30)
+        attach(app, name: "google-1-tested")
+        let texts = app.staticTexts.allElementsBoundByIndex.map(\.label).filter { $0.contains("HTTP") || $0.contains("key") }
+        print("GOOGLE_RESULT>>>\(ok) \(texts)<<<")
+
+        let remove = app.buttons["Remove"].firstMatch
+        if remove.waitForExistence(timeout: 5) {
+            remove.tap()
+            let confirm = app.buttons.matching(NSPredicate(format: "label == 'Remove'")).element(boundBy: 1)
+            if confirm.waitForExistence(timeout: 3) { confirm.tap() }
+        }
+        XCTAssertTrue(ok, "Test Connection did not report a rejected key")
+    }
+
     func testCredentialsPane() throws {
         let app = XCUIApplication()
         app.launch()

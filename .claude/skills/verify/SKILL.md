@@ -199,6 +199,12 @@ The prompt starts with `/no_think` so qwen3 answers in about 15 s. The
 assistant's input takes several lines, so a typed newline doesn't send:
 tap **Send**.
 
+`testGoogleProvider` needs no key: it picks Google (Gemini), saves a made-up
+key, runs Test Connection against Google's real endpoint and expects the app's
+"key was rejected" message (Gemini answers a bad key with HTTP 400, not 401),
+then removes the key. A real Gemini key would be needed to check a full
+assistant turn.
+
 ## SFTP upload and tap-to-act
 
 `testSFTPUpload` and `testSFTPUploadReplacePhotoFailure` check the file
