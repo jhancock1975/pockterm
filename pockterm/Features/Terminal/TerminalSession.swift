@@ -286,7 +286,7 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
         // eventually send the true size, but minutes later.
         if host.useMosh {
             try await startMosh(address: creds.host, idleHours: host.moshIdleHours,
-                                generation: generation)
+                                ports: host.moshPorts, generation: generation)
         } else {
         try await engine.openShell(
             cols: lastCols, rows: lastRows,
@@ -517,9 +517,11 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
 
     /// Starts mosh-server over the signed-in SSH engine and moves the
     /// terminal onto it.
-    private func startMosh(address: String, idleHours: Int, generation: Int) async throws {
+    private func startMosh(address: String, idleHours: Int, ports: String,
+                           generation: Int) async throws {
         stopMosh(tellServer: true)
-        let session = try await MoshBootstrap.start(over: engine, idleTimeout: max(idleHours, 0) * 3600)
+        let session = try await MoshBootstrap.start(over: engine, portRange: ports,
+                                                  idleTimeout: max(idleHours, 0) * 3600)
         let client = try MoshClient(host: address, port: session.port, key: session.key)
         // mosh's first screen update is drawn on a blank screen in its
         // default state, so ours has to be one.

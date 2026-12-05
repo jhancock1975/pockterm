@@ -1824,7 +1824,7 @@ final class VerifyDriverUITests: XCTestCase {
     /// mosh-server, under plain SSH it would be sshd. Then `exit` must end
     /// the session in the app and leave no mosh-server behind.
     func testMoshSession() throws {
-        for f in ["parent", "typed", "tmout"] { try? FileManager.default.removeItem(atPath: "/tmp/pockterm-mosh-\(f)") }
+        for f in ["parent", "typed", "tmout", "args"] { try? FileManager.default.removeItem(atPath: "/tmp/pockterm-mosh-\(f)") }
         let app = XCUIApplication()
         app.launch()
         try connectToMac(app)
@@ -1842,7 +1842,7 @@ final class VerifyDriverUITests: XCTestCase {
         XCTAssertTrue(parent.contains("mosh-server"), "shell isn't under mosh-server: \(parent)")
         XCTAssertEqual(typed.trimmingCharacters(in: .whitespacesAndNewlines), "typed-42")
         // The server was started with the host's idle timeout (96 h default).
-        typeIntoTerminal(app, "echo $MOSH_SERVER_NETWORK_TMOUT > /tmp/pockterm-mosh-tmout\n")
+        typeIntoTerminal(app, "echo $MOSH_SERVER_NETWORK_TMOUT > /tmp/pockterm-mosh-tmout; ps -o args= -p $PPID > /tmp/pockterm-mosh-args\n")
         Thread.sleep(forTimeInterval: 3)
         let tmout = (try? String(contentsOfFile: "/tmp/pockterm-mosh-tmout", encoding: .utf8)) ?? ""
         print("MOSH>>> tmout=\(tmout.trimmingCharacters(in: .whitespacesAndNewlines))")

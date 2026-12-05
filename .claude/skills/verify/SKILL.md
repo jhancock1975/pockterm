@@ -409,7 +409,7 @@ Needs `brew install mosh` on the Mac. Two checks:
 - **In the app**: set `UPDATE ZHOST SET ZUSEMOSH=1 WHERE ZLABEL='mac'` (launch
   the new build once first so the column exists), then run
   `testMoshSession`. It proves the shell's parent is `mosh-server`, that the
-  server got the idle timeout (`MOSH>>> tmout=345600` for the 96 h default), screenshots
+  server got the idle timeout (`MOSH>>> tmout=345600` for the 96 h default) and writes the server's arguments to `/tmp/pockterm-mosh-args` (set `ZMOSHPORTS='60100:60105'` too and it must end in `-p 60100:60105`), screenshots
   the echo (SwiftTerm's text isn't in the accessibility tree, so the
   screenshot is the evidence), ends one session with `exit` and another with
   Close Session. Afterwards `pgrep -fl mosh-server` on the Mac must print
