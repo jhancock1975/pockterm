@@ -28,7 +28,7 @@ nonisolated final class StreamDecoder {
 
         switch provider {
         case .anthropic: return anthropicEvents(json)
-        case .openai, .openRouter, .huggingFace, .meta, .custom: return openAIEvents(json)
+        case .openai, .openRouter, .huggingFace, .meta, .google, .custom: return openAIEvents(json)
         }
     }
 
@@ -79,7 +79,7 @@ nonisolated final class StreamDecoder {
         if let delta = choice["delta"] as? [String: Any] {
             if let calls = delta["tool_calls"] as? [[String: Any]] {
                 for call in calls {
-                    let index = call["index"] as? Int ?? 0
+                    let index = call["index"] as? Int ?? unindexedSlot(for: call)
                     var partial = partials[index] ?? Partial()
                     if let id = call["id"] as? String { partial.id = id }
                     if let function = call["function"] as? [String: Any] {
@@ -93,5 +93,18 @@ nonisolated final class StreamDecoder {
         }
         if choice["finish_reason"] as? String == "tool_calls" { return finish() }
         return []
+    }
+
+    /// Gemini's OpenAI-compatible stream can leave out `index` and send each
+    /// call whole. A call that brings its own id is then a new call, not more
+    /// of the previous one: two parallel calls must not merge their arguments.
+    private func unindexedSlot(for call: [String: Any]) -> Int {
+        let last = partials.keys.max()
+        guard let last else { return 0 }
+        if let id = call["id"] as? String, !id.isEmpty,
+           let existing = partials[last]?.id, !existing.isEmpty, existing != id {
+            return last + 1
+        }
+        return last
     }
 }

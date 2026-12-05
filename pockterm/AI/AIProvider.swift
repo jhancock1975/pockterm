@@ -8,6 +8,7 @@ nonisolated enum AIProvider: String, CaseIterable, Codable, Identifiable {
     case openRouter
     case huggingFace
     case meta
+    case google
     case custom
 
     var id: String { rawValue }
@@ -19,6 +20,7 @@ nonisolated enum AIProvider: String, CaseIterable, Codable, Identifiable {
         case .openRouter: return "OpenRouter"
         case .huggingFace: return "Hugging Face"
         case .meta: return "Meta (Muse)"
+        case .google: return "Google (Gemini)"
         case .custom: return String(localized: "Self-Hosted")
         }
     }
@@ -31,6 +33,7 @@ nonisolated enum AIProvider: String, CaseIterable, Codable, Identifiable {
         case .openRouter: return "openai/gpt-4o"
         case .huggingFace: return "openai/gpt-oss-120b"
         case .meta: return "muse-spark-1.3"
+        case .google: return "gemini-3.8-flash"
         // No sensible guess: the server's own list supplies it.
         case .custom: return ""
         }
@@ -44,6 +47,8 @@ nonisolated enum AIProvider: String, CaseIterable, Codable, Identifiable {
         case .openRouter: return URL(string: "https://openrouter.ai/api/v1/chat/completions")!
         case .huggingFace: return URL(string: "https://router.huggingface.co/v1/chat/completions")!
         case .meta: return URL(string: "https://api.meta.ai/v1/chat/completions")!
+        // Gemini's OpenAI-compatible endpoint, so it shares the Chat Completions path.
+        case .google: return URL(string: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions")!
         case .custom: return CustomServer.endpoints?.chat
         }
     }
@@ -56,6 +61,7 @@ nonisolated enum AIProvider: String, CaseIterable, Codable, Identifiable {
         case .openRouter: return URL(string: "https://openrouter.ai/api/v1/models")!
         case .huggingFace: return URL(string: "https://router.huggingface.co/v1/models")!
         case .meta: return URL(string: "https://api.meta.ai/v1/models")!
+        case .google: return URL(string: "https://generativelanguage.googleapis.com/v1beta/openai/models")!
         case .custom: return CustomServer.endpoints?.models
         }
     }
@@ -69,6 +75,7 @@ nonisolated enum AIProvider: String, CaseIterable, Codable, Identifiable {
         case .openRouter: return URL(string: "https://openrouter.ai/settings/keys")!
         case .huggingFace: return URL(string: "https://huggingface.co/settings/tokens")!
         case .meta: return URL(string: "https://dev.meta.ai")!
+        case .google: return URL(string: "https://aistudio.google.com/apikey")!
         case .custom: return nil
         }
     }

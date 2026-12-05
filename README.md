@@ -24,6 +24,11 @@ render properly instead of turning into garbled text.
 - Host-key verification that warns you if a server's key ever changes
 - Multiple live sessions; minimise one and pick it back up from the tab bar
 - Configurable keep-alive so idle sessions stay open
+- Mosh: turn on Use Mosh for a host and the session survives switching
+  between Wi-Fi and cellular, or the phone sleeping. Pockterm starts
+  mosh-server over SSH for you; the host only needs mosh installed
+- Dropped SSH connections reconnect on their own, back into the same tmux
+  session if you were in one
 
 **Big screen**
 - Plug in video glasses like VITURE, or a monitor or TV, and the terminal
@@ -43,11 +48,14 @@ render properly instead of turning into garbled text.
 - Import hosts from an `~/.ssh/config`
 - Reusable command snippets
 - Generate SSH keys, or import your own, and keep them in the iOS Keychain
+- Secure Enclave keys: the private key never leaves the phone, and each use
+  asks for Face ID
 - Local, remote and dynamic (SOCKS) port forwarding
 
 **AI assistant** *(optional, off by default)*
 - Ask about terminal output and get suggested commands
-- Bring your own API key: Anthropic, OpenAI, OpenRouter, Hugging Face, or Meta (Muse)
+- Bring your own API key: Anthropic, OpenAI, OpenRouter, Hugging Face, Meta (Muse), or Google (Gemini)
+- Or run your own model with Ollama or llama.cpp, no key needed
 - You're told which provider receives data before anything is sent
 
 ## Privacy
@@ -56,7 +64,8 @@ No account. No Pockterm servers. No analytics, no tracking, no ads.
 
 Credentials and keys live in the iOS Keychain, and your connection data stays on
 your device. The only network traffic is to the servers you configure — plus, if
-you deliberately enable the AI assistant, the provider whose key you supplied.
+you deliberately enable the AI assistant, the provider whose key you supplied
+(or your own model server).
 The code is all here, so you don't have to take my word for any of that.
 
 Full policy: [docs/privacy-policy.md](docs/privacy-policy.md)

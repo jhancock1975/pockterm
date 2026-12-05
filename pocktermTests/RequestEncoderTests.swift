@@ -124,3 +124,21 @@ private let toolSample: ChatRequest = {
     let messages = body["messages"] as? [[String: Any]]
     #expect(messages?.first?["role"] as? String == "system")
 }
+
+@Test @MainActor func googleSendsBearerKeyAndChatCompletionsBody() {
+    #expect(RequestEncoder.headers(for: .google, apiKey: "K")["Authorization"] == "Bearer K")
+    let body = RequestEncoder.body(for: sample, provider: .google)
+    #expect(body["max_tokens"] as? Int == 100)
+    #expect(body["stream"] as? Bool == true)
+    let messages = body["messages"] as? [[String: Any]]
+    #expect(messages?.first?["role"] as? String == "system")
+}
+
+/// Gemini answers a bad key with 400 and says so in the body; other 400s keep
+/// their own detail.
+@Test @MainActor func geminisBadKeyReadsAsARejectedKey() {
+    let gemini = AIClientError(status: 400, detail: #"[{"error":{"code":400,"message":"API key not valid. Please pass a valid API key.","status":"INVALID_ARGUMENT","details":[{"reason":"API_KEY_INVALID"}]}}]"#)
+    #expect(gemini.errorDescription == AIClientError(status: 401, detail: "").errorDescription)
+    let other = AIClientError(status: 400, detail: "max_tokens is too large")
+    #expect(other.errorDescription?.contains("max_tokens is too large") == true)
+}

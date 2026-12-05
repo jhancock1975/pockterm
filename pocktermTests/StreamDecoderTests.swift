@@ -65,3 +65,27 @@ import Testing
     let line = #"data: {"choices":[{"delta":{"content":"hi"}}]}"#
     #expect(decoder.events(from: line) == [.text("hi")])
 }
+
+/// Gemini's OpenAI-compatible stream sends each tool call whole and may leave
+/// out `index`. Two calls in one turn must stay two calls.
+@Test @MainActor func unindexedToolCallsStaySeparate() {
+    let d = StreamDecoder(provider: .google)
+    _ = d.events(from: #"data: {"choices":[{"delta":{"role":"assistant","tool_calls":[{"id":"a","type":"function","function":{"name":"run_command","arguments":"{\"command\":\"ls\"}"}}]}}]}"#)
+    _ = d.events(from: #"data: {"choices":[{"delta":{"tool_calls":[{"id":"b","type":"function","function":{"name":"run_command","arguments":"{\"command\":\"pwd\"}"}}]}}]}"#)
+    // Gemini ends a tool turn with "stop", so the calls come out at stream end.
+    #expect(d.events(from: #"data: {"choices":[{"delta":{},"finish_reason":"stop"}]}"#) == [])
+    #expect(d.finish() == [
+        .toolCall(ToolCall(id: "a", name: "run_command", argumentsJSON: #"{"command":"ls"}"#)),
+        .toolCall(ToolCall(id: "b", name: "run_command", argumentsJSON: #"{"command":"pwd"}"#)),
+    ])
+}
+
+/// Indexed fragments without an id on the continuation still join up.
+@Test @MainActor func unindexedContinuationJoinsTheLastCall() {
+    let d = StreamDecoder(provider: .google)
+    _ = d.events(from: #"data: {"choices":[{"delta":{"tool_calls":[{"id":"a","function":{"name":"run_command","arguments":"{\"command\":"}}]}}]}"#)
+    _ = d.events(from: #"data: {"choices":[{"delta":{"tool_calls":[{"function":{"arguments":"\"ls\"}"}}]}}]}"#)
+    #expect(d.finish() == [
+        .toolCall(ToolCall(id: "a", name: "run_command", argumentsJSON: #"{"command":"ls"}"#)),
+    ])
+}

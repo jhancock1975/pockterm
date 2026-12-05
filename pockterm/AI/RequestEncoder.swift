@@ -20,7 +20,7 @@ nonisolated enum RequestEncoder {
                 }
             }
             return body
-        case .openai, .openRouter, .huggingFace, .meta, .custom:
+        case .openai, .openRouter, .huggingFace, .meta, .google, .custom:
             // Chat Completions carries the system prompt as a leading message.
             var messages: [[String: Any]] = []
             if let system = request.system {
@@ -108,7 +108,7 @@ nonisolated enum RequestEncoder {
             headers["X-Title"] = "Pockterm"
         case .huggingFace:
             headers["Authorization"] = "Bearer \(apiKey)"
-        case .meta:
+        case .meta, .google:
             headers["Authorization"] = "Bearer \(apiKey)"
         case .custom:
             // An empty Bearer header makes some servers (LM Studio with auth

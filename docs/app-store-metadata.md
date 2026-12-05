@@ -37,7 +37,7 @@ TRANSFER
 
 AI ASSISTANT (optional)
 - Ask an AI assistant about terminal output and get suggested commands
-- Bring your own API key: Anthropic, OpenAI, OpenRouter, Hugging Face, or Meta (Muse)
+- Bring your own API key: Anthropic, OpenAI, OpenRouter, Hugging Face, Meta (Muse), or Google (Gemini)
 - Or run your own model with Ollama or llama.cpp, no key needed
 - Off by default; you're told which provider receives data before anything is sent
 
@@ -50,7 +50,22 @@ OPEN SOURCE
 - The full source is on GitHub under the Apache 2.0 licence: github.com/jhancock1975/pockterm
 
 ## Keywords (max 100, comma-separated, no spaces)
-ssh,sftp,terminal,shell,console,server,port forward,tunnel,ssh client,devops,sysadmin,ai
+ssh,sftp,terminal,shell,console,mosh,server,port forward,tunnel,ssh client,devops,sysadmin,ai,llm
+
+Changed for 1.14: `mosh` and `llm` added. Keywords live on the version record, so this goes
+in with the next version, and every locale gets its own (each translated set needs `mosh`
+and `llm` too, still under 100 characters). Brand names (OpenAI, ChatGPT, Gemini, Claude)
+stay out of the keywords: guideline 2.3.7 treats other companies' trademarks there as
+keyword stuffing. They belong in the description, where they say what the app works with.
+
+## Next release (1.14) — store changes already decided
+- Keywords: the set above, in every locale.
+- Description, AI ASSISTANT section, every locale: add Google (Gemini) to the
+  bring-your-own-key provider list.
+- What's New: the Google (Gemini) provider; Help's privacy paragraph is translated again
+  (since 1.11 it showed in English in every language).
+- pockterm.com: add Google to the home page's provider list, and deploy the privacy pages
+  that already name Google.
 
 ## Support URL
 https://pockterm.com

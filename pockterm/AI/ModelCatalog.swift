@@ -82,7 +82,7 @@ final class ModelCatalog {
             case .anthropic:
                 request.setValue(apiKey, forHTTPHeaderField: "x-api-key")
                 request.setValue("2023-06-01", forHTTPHeaderField: "anthropic-version")
-            case .openai, .openRouter, .huggingFace, .meta, .custom:
+            case .openai, .openRouter, .huggingFace, .meta, .google, .custom:
                 request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
             }
         }
@@ -96,7 +96,7 @@ final class ModelCatalog {
 
     /// Every provider returns `{"data": [{"id": "..."}]}`. Text-first policy:
     /// OpenRouter is filtered by declared output modality, OpenAI by id family
-    /// (its list mixes audio/image/embedding models); Anthropic, the HF
+    /// (its list mixes audio/image/embedding models); Gemini by id family too; Anthropic, the HF
     /// router and Meta already list only chat models.
     static func parseModels(_ data: Data, provider: AIProvider) -> [String] {
         guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
@@ -119,6 +119,14 @@ final class ModelCatalog {
                 .filter { id in !nonChat.contains { id.contains($0) } }
         case .anthropic, .huggingFace, .meta:
             ids = entries.compactMap { $0["id"] as? String }
+        case .google:
+            // Gemini lists ids as "models/gemini-…" and mixes in embedding,
+            // image, video, speech and live-audio models, none of which chat.
+            let nonChat = ["embedding", "imagen", "veo", "tts", "aqa", "image",
+                           "audio", "live", "lyria", "robotics", "computer-use"]
+            ids = entries.compactMap { $0["id"] as? String }
+                .map { $0.hasPrefix("models/") ? String($0.dropFirst("models/".count)) : $0 }
+                .filter { id in !nonChat.contains { id.contains($0) } }
         case .custom:
             // Ollama lists its embedding models too, and they can't chat.
             ids = entries.compactMap { $0["id"] as? String }

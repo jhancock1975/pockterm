@@ -23,3 +23,14 @@ import Foundation
     #expect(AIProvider.meta.defaultModel == "muse-spark-1.3")
     #expect(AIProvider.meta.displayName == "Meta (Muse)")
 }
+
+@Test @MainActor func googleUsesGeminisOpenAICompatibleEndpoint() {
+    #expect(AIProvider.google.displayName == "Google (Gemini)")
+    #expect(AIProvider.google.defaultModel == "gemini-3.8-flash")
+    #expect(AIProvider.google.baseURL?.absoluteString
+            == "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions")
+    #expect(AIProvider.google.modelsURL?.absoluteString
+            == "https://generativelanguage.googleapis.com/v1beta/openai/models")
+    #expect(AIProvider.google.apiKeyHelpURL?.absoluteString == "https://aistudio.google.com/apikey")
+    #expect(AIProvider.google.requiresAPIKey)
+}

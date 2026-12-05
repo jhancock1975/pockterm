@@ -67,3 +67,15 @@ import Foundation
     try store.setKey("sk-test-abc\n", for: .openai)
     #expect(try store.key(for: .openai) == "sk-test-abc")
 }
+
+@Test @MainActor func googleDropsThePrefixAndNonChatModels() {
+    let json = """
+    {"object":"list","data":[{"id":"models/gemini-3.8-flash"},{"id":"models/gemini-embedding-001"},
+     {"id":"models/imagen-4.0-generate-001"},{"id":"models/veo-3.0-generate-001"},
+     {"id":"models/gemini-2.5-flash-preview-tts"},{"id":"models/gemini-3.1-pro-preview"},
+     {"id":"models/gemini-2.5-flash-image"},{"id":"models/gemini-live-2.5-flash"},
+     {"id":"models/aqa"},{"id":"gemini-4-hydrogen"}]}
+    """.data(using: .utf8)!
+    #expect(ModelCatalog.parseModels(json, provider: .google)
+            == ["gemini-3.1-pro-preview", "gemini-3.8-flash", "gemini-4-hydrogen"])
+}
