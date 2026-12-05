@@ -224,3 +224,25 @@ private struct FakeServer {
     #expect(timed.contains("MOSH_SERVER_NETWORK_TMOUT=345600 \"$M\" new"))
     #expect(!MoshBootstrap.command(locale: "C.UTF-8").contains("TMOUT"))
 }
+
+@Test func portRangeAcceptsOnePortOrARange() {
+    #expect(MoshBootstrap.portRange("60001") == "60001")
+    #expect(MoshBootstrap.portRange("60001:60010") == "60001:60010")
+    #expect(MoshBootstrap.portRange(" 60001 - 60010 ") == "60001:60010")
+    #expect(MoshBootstrap.portRange("60001–60010") == "60001:60010")
+    #expect(MoshBootstrap.portRange("60005:60005") == "60005")
+}
+
+@Test func portRangeRejectsAnythingMoshServerWouldNot() {
+    for bad in ["", " ", "0", "65536", "60010:60001", "60001:", ":60001", "1:2:3",
+                "abc", "60001;rm -rf ~", "６０００１", "60001 60002", "-1"] {
+        #expect(MoshBootstrap.portRange(bad) == nil, "\(bad)")
+    }
+}
+
+@Test func bootstrapCommandPassesOnlyAValidPortRange() {
+    #expect(MoshBootstrap.command(locale: "C.UTF-8", portRange: "60001-60010")
+        .hasSuffix("new -s -c 256 -l LANG=C.UTF-8 -p 60001:60010"))
+    #expect(!MoshBootstrap.command(locale: "C.UTF-8", portRange: "60001;reboot").contains(" -p "))
+    #expect(!MoshBootstrap.command(locale: "C.UTF-8", portRange: "").contains(" -p "))
+}

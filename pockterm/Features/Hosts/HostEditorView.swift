@@ -15,6 +15,12 @@ struct HostEditorView: View {
     @Query(sort: \HostGroup.name) private var groups: [HostGroup]
     @FocusState private var focusedField: Field?
 
+    /// Empty is fine (mosh's own range); anything else has to parse.
+    private var moshPortsValid: Bool {
+        !host.useMosh || host.moshPorts.trimmingCharacters(in: .whitespaces).isEmpty
+            || MoshBootstrap.portRange(host.moshPorts) != nil
+    }
+
     var body: some View {
         NavigationStack {
             Form {
@@ -71,12 +77,20 @@ struct HostEditorView: View {
                             Text("1 week").tag(168)
                             Text("Never").tag(0)
                         }
+                        TextField("UDP Ports", text: $host.moshPorts,
+                                  prompt: Text(verbatim: "60000:61000"))
+                            .keyboardType(.numbersAndPunctuation)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
                     }
                 } header: {
                     Text("Mosh")
                 } footer: {
-                    if host.useMosh {
-                        Text("Keeps the terminal alive when your phone changes networks or sleeps. Pockterm signs in over SSH, then switches to mosh. The host needs mosh installed and UDP ports 60000–61000 open.") + Text(verbatim: " ") + Text("If the server hears nothing from this phone for that long, it ends the session, so one left behind when iOS closes Pockterm doesn't run forever.")
+                    if host.useMosh && !moshPortsValid {
+                        Text("UDP Ports takes one port, such as 60001, or a range, such as 60001:60010.")
+                            .foregroundStyle(.red)
+                    } else if host.useMosh {
+                        Text("Keeps the terminal alive when your phone changes networks or sleeps. Pockterm signs in over SSH, then switches to mosh. The host needs mosh installed and UDP ports 60000–61000 open.") + Text(verbatim: " ") + Text("If the server hears nothing from this phone for that long, it ends the session, so one left behind when iOS closes Pockterm doesn't run forever.") + Text(verbatim: " ") + Text("If the host's firewall opens only some UDP ports, put them in UDP Ports.")
                     } else {
                         Text("Keeps the terminal alive when your phone changes networks or sleeps. Pockterm signs in over SSH, then switches to mosh. The host needs mosh installed and UDP ports 60000–61000 open.")
                     }
@@ -138,7 +152,7 @@ struct HostEditorView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") { save() }
                         .disabled(host.address.isEmpty || host.label.isEmpty
-                                  || effectiveIdentity == nil)
+                                  || effectiveIdentity == nil || !moshPortsValid)
                 }
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }

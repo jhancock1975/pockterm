@@ -108,6 +108,7 @@ enum HelpContent {
             .heading("Turn it on"),
             .bullets([
                 "Edit the host, turn on **Use Mosh**, and tap **Save**.",
+                "**UDP Ports** is for a firewall that opens only some UDP ports: give one port, such as `60001`, or a range, such as `60001:60010`. Leave it empty and mosh-server picks a port from 60000–61000.",
                 "**Quit When Idle For** is how long mosh-server waits to hear from your phone before it ends the session. The default is 96 hours. iOS can close Pockterm in the background without telling the server, and this stops those sessions from running on the host forever.",
                 "If the server goes quiet, the terminal shows **Last contact** and how long ago. It catches up by itself when the network comes back.",
             ]),

@@ -2385,6 +2385,94 @@
         }
       }
     },
+    "**UDP Ports** is for a firewall that opens only some UDP ports: give one port, such as `60001`, or a range, such as `60001:60010`. Leave it empty and mosh-server picks a port from 60000–61000.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**منافذ UDP** مخصص لجدار حماية يفتح بعض منافذ UDP فقط: أدخل منفذًا واحدًا، مثل `60001`، أو نطاقًا، مثل `60001:60010`. اتركه فارغًا وسيختار mosh-server منفذًا بين 60000 و61000."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι **Θύρες UDP** είναι για τείχος προστασίας που ανοίγει μόνο μερικές θύρες UDP: δώστε μία θύρα, π.χ. `60001`, ή ένα εύρος, π.χ. `60001:60010`. Αν το αφήσετε κενό, το mosh-server διαλέγει μια θύρα από 60000–61000."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Puertos UDP** sirve para un cortafuegos que solo abre algunos puertos UDP: indica un puerto, como `60001`, o un rango, como `60001:60010`. Si lo dejas vacío, mosh-server elige un puerto entre 60000 y 61000."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Ports UDP** sert quand le pare-feu n’ouvre que certains ports UDP : indiquez un port, par exemple `60001`, ou une plage, par exemple `60001:60010`. Laissez vide et mosh-server choisit un port entre 60000 et 61000."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**יציאות UDP** מיועד לחומת אש שפותחת רק חלק מיציאות ה-UDP: הזינו יציאה אחת, כמו `60001`, או טווח, כמו `60001:60010`. אם תשאירו אותו ריק, mosh-server יבחר יציאה בטווח 60000–61000."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**UDP पोर्ट** उस फ़ायरवॉल के लिए है जो केवल कुछ UDP पोर्ट खोलता है: एक पोर्ट दें, जैसे `60001`, या एक रेंज, जैसे `60001:60010`। इसे खाली छोड़ें तो mosh-server 60000–61000 में से कोई पोर्ट चुनता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Porte UDP** serve per un firewall che apre solo alcune porte UDP: indica una porta, come `60001`, o un intervallo, come `60001:60010`. Se lo lasci vuoto, mosh-server sceglie una porta tra 60000 e 61000."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**UDPポート**は、一部のUDPポートしか開けていないファイアウォール向けです。`60001` のような1つのポート、または `60001:60010` のような範囲を指定します。空欄のままにすると、mosh-server が 60000〜61000 からポートを選びます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**UDP 포트**는 일부 UDP 포트만 열어 둔 방화벽을 위한 설정입니다. `60001` 같은 포트 하나 또는 `60001:60010` 같은 범위를 입력하세요. 비워 두면 mosh-server가 60000–61000 중에서 포트를 고릅니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Порты UDP** — для брандмауэра, который открывает только некоторые порты UDP: укажите один порт, например `60001`, или диапазон, например `60001:60010`. Если оставить поле пустым, mosh-server выберет порт из диапазона 60000–61000."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**UDP పోర్ట్‌లు** కొన్ని UDP పోర్ట్‌లను మాత్రమే తెరిచే ఫైర్‌వాల్ కోసం: ఒక పోర్ట్, ఉదా. `60001`, లేదా ఒక పరిధి, ఉదా. `60001:60010`, ఇవ్వండి. ఖాళీగా వదిలితే mosh-server 60000–61000 నుండి ఒక పోర్ట్‌ను ఎంచుకుంటుంది."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Порти UDP** — для брандмауера, що відкриває лише деякі порти UDP: вкажіть один порт, наприклад `60001`, або діапазон, наприклад `60001:60010`. Якщо залишити поле порожнім, mosh-server вибере порт із діапазону 60000–61000."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**UDP 端口**适用于只开放部分 UDP 端口的防火墙：填写一个端口（如 `60001`）或一个范围（如 `60001:60010`）。留空时，mosh-server 会在 60000–61000 中选择端口。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**UDP 連接埠**適用於只開放部分 UDP 連接埠的防火牆：填寫一個連接埠（如 `60001`）或一個範圍（如 `60001:60010`）。留空時，mosh-server 會在 60000–61000 中選擇連接埠。"
+          }
+        }
+      }
+    },
     "**mosh-server** installed on the host. Pockterm can't install it for you. It comes in the **mosh** package: for example `sudo apt install mosh` on Debian or Ubuntu, or `brew install mosh` on a Mac.": {
       "localizations": {
         "ar": {
@@ -16288,6 +16376,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "若伺服器之後出示了**不同的**金鑰，Pockterm 會在繼續之前警告你 — 這可能表示伺服器被重建過，也可能表示出了問題。"
+          }
+        }
+      }
+    },
+    "If the host's firewall opens only some UDP ports, put them in UDP Ports.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إذا كان جدار الحماية في المضيف يفتح بعض منافذ UDP فقط، فأدخلها في منافذ UDP."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αν το τείχος προστασίας του κεντρικού υπολογιστή ανοίγει μόνο μερικές θύρες UDP, γράψτε τις στις Θύρες UDP."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si el cortafuegos del host solo abre algunos puertos UDP, indícalos en Puertos UDP."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si le pare-feu de l’hôte n’ouvre que certains ports UDP, indiquez-les dans Ports UDP."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אם חומת האש של המארח פותחת רק חלק מיציאות ה-UDP, הזינו אותן ביציאות UDP."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अगर होस्ट का फ़ायरवॉल केवल कुछ UDP पोर्ट खोलता है, तो उन्हें UDP पोर्ट में डालें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se il firewall dell’host apre solo alcune porte UDP, inseriscile in Porte UDP."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホストのファイアウォールが一部のUDPポートしか開けていない場合は、それをUDPポートに入力してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "호스트의 방화벽이 일부 UDP 포트만 열어 둔다면 그 포트를 UDP 포트에 입력하세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если брандмауэр хоста открывает только некоторые порты UDP, укажите их в поле «Порты UDP»."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "హోస్ట్ ఫైర్‌వాల్ కొన్ని UDP పోర్ట్‌లను మాత్రమే తెరిస్తే, వాటిని UDP పోర్ట్‌లలో ఇవ్వండి."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Якщо брандмауер хоста відкриває лише деякі порти UDP, вкажіть їх у полі «Порти UDP»."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果主机的防火墙只开放了部分 UDP 端口，请把它们填入 UDP 端口。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果主機的防火牆只開放部分 UDP 連接埠，請將它們填入 UDP 連接埠。"
           }
         }
       }
@@ -37326,6 +37502,182 @@
           "stringUnit": {
             "state": "translated",
             "value": "類型"
+          }
+        }
+      }
+    },
+    "UDP Ports": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منافذ UDP"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Θύρες UDP"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puertos UDP"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ports UDP"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יציאות UDP"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDP पोर्ट"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porte UDP"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDPポート"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDP 포트"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Порты UDP"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDP పోర్ట్‌లు"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Порти UDP"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDP 端口"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDP 連接埠"
+          }
+        }
+      }
+    },
+    "UDP Ports takes one port, such as 60001, or a range, such as 60001:60010.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يقبل حقل منافذ UDP منفذًا واحدًا، مثل 60001، أو نطاقًا، مثل 60001:60010."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι Θύρες UDP δέχονται μία θύρα, π.χ. 60001, ή ένα εύρος, π.χ. 60001:60010."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puertos UDP admite un puerto, como 60001, o un rango, como 60001:60010."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ports UDP accepte un port, par exemple 60001, ou une plage, par exemple 60001:60010."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בשדה יציאות UDP אפשר להזין יציאה אחת, כמו 60001, או טווח, כמו 60001:60010."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDP पोर्ट में एक पोर्ट, जैसे 60001, या एक रेंज, जैसे 60001:60010, डालें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porte UDP accetta una porta, come 60001, o un intervallo, come 60001:60010."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDPポートには、60001 のような1つのポート、または 60001:60010 のような範囲を入力します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDP 포트에는 60001 같은 포트 하나 또는 60001:60010 같은 범위를 입력합니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В поле «Порты UDP» укажите один порт, например 60001, или диапазон, например 60001:60010."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDP పోర్ట్‌లలో ఒక పోర్ట్, ఉదా. 60001, లేదా ఒక పరిధి, ఉదా. 60001:60010, ఇవ్వండి."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У полі «Порти UDP» вкажіть один порт, наприклад 60001, або діапазон, наприклад 60001:60010."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDP 端口可填一个端口（如 60001）或一个范围（如 60001:60010）。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UDP 連接埠可填一個連接埠（如 60001）或一個範圍（如 60001:60010）。"
           }
         }
       }

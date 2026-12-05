@@ -58,6 +58,10 @@ enum HostProtocol: String, CaseIterable, Identifiable {
     /// session iOS killed in the background doesn't run there forever. 0 = never.
     // Literal inline default, for the same migration reason as useMosh.
     var moshIdleHours: Int = 96
+    /// UDP ports mosh-server may listen on, for a firewall that opens only
+    /// some: "60001" or "60001:60010". Empty = mosh's own 60000–61000.
+    // Literal inline default, for the same migration reason as useMosh.
+    var moshPorts: String = ""
 
     var hostProtocol: HostProtocol {
         get { HostProtocol(rawValue: protocolRaw) ?? .ssh }

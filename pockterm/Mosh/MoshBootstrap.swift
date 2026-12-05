@@ -40,10 +40,26 @@ nonisolated enum MoshBootstrap {
             + #"[ -n "$M" ] || { echo \#(notFoundMarker); exit 127; }; "#
         var args = idleTimeout > 0 ? "MOSH_SERVER_NETWORK_TMOUT=\(idleTimeout) " : ""
         args += "\"$M\" new -s -c 256 -l LANG=\(locale)"
-        if let portRange, !portRange.isEmpty, portRange.allSatisfy({ $0.isNumber || $0 == ":" }) {
-            args += " -p \(portRange)"
+        if let portRange, let ports = Self.portRange(portRange) {
+            args += " -p \(ports)"
         }
         return search + args
+    }
+
+    /// A host's UDP Ports setting as mosh-server's `-p` takes it: one port
+    /// ("60001") or a range ("60001:60010"; a dash works too). nil for an
+    /// empty or invalid setting, which leaves mosh-server's own 60000–61000.
+    static func portRange(_ text: String) -> String? {
+        let parts = text.trimmingCharacters(in: .whitespaces)
+            .split(separator: /\s*[:\-–]\s*/, omittingEmptySubsequences: false)
+        guard (1...2).contains(parts.count) else { return nil }
+        let ports = parts.compactMap { part -> Int? in
+            guard !part.isEmpty, part.allSatisfy(\.isASCII), let n = Int(part),
+                  (1...65535).contains(n) else { return nil }
+            return n
+        }
+        guard ports.count == parts.count, ports.first! <= ports.last! else { return nil }
+        return ports.count == 1 || ports[0] == ports[1] ? "\(ports[0])" : "\(ports[0]):\(ports[1])"
     }
 
     /// Locales to try, in order: the common one, then the one every modern
