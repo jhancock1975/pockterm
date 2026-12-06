@@ -1990,6 +1990,49 @@ final class VerifyDriverUITests: XCTestCase {
     }
 
     /// Prints a marker for the host and gives it time to screenshot the glasses.
+    /// Issue #66: in glasses mode, typing on the phone stopped reaching the
+    /// terminal once tmux was started. Run on a glasses simulator. The host
+    /// checks /tmp/pockterm-g66-before and -after; kill the server afterwards
+    /// with `tmux -L g66 kill-server`.
+    func testGlassesTypingInsideTmux() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-glassesFontSize", "18"]
+        app.launch()
+        try connectToMac(app)
+        XCTAssertTrue(app.buttons["Text Size on Glasses"].waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5), "no keyboard in glasses mode")
+        app.typeText("echo BEFORE > /tmp/pockterm-g66-before\n")
+        glassesCheckpoint("before-tmux")
+        app.typeText("tmux -L g66 new -A -s g66\n")
+        glassesCheckpoint("tmux-started")
+        attach(app, name: "t1-after-tmux")
+        print("G66_KEYBOARD_EXISTS>>>\(app.keyboards.firstMatch.exists)<<<")
+        print("G66_SHOW_KEYBOARD>>>\(app.buttons["Show Keyboard"].exists)<<<")
+        app.typeText("echo AFTER > /tmp/pockterm-g66-after\n")
+        glassesCheckpoint("typed-in-tmux")
+        attach(app, name: "t2-typed-in-tmux")
+    }
+
+    /// Issue #66: the mosh server goes silent (the host stops it with
+    /// `kill -STOP` once /tmp/pockterm-mosh-ppid appears, and resumes it 12 s
+    /// later). The client has to open a fresh socket and carry on: typing
+    /// after the silence reaches the shell and the screen shows its output.
+    func testMoshSurvivesASilentServer() throws {
+        for f in ["ppid", "after"] { try? FileManager.default.removeItem(atPath: "/tmp/pockterm-mosh-\(f)") }
+        let app = XCUIApplication()
+        app.launch()
+        try connectToMac(app)
+        typeIntoTerminal(app, "echo $PPID > /tmp/pockterm-mosh-ppid\n")
+        Thread.sleep(forTimeInterval: 25)
+        typeIntoTerminal(app, "clear; echo AFTER-SILENCE-$((6*9)); echo after > /tmp/pockterm-mosh-after\n")
+        Thread.sleep(forTimeInterval: 4)
+        attach(app, name: "silence-1-after")
+        let after = (try? String(contentsOfFile: "/tmp/pockterm-mosh-after", encoding: .utf8)) ?? ""
+        XCTAssertEqual(after.trimmingCharacters(in: .whitespacesAndNewlines), "after")
+        app.buttons["Close Session"].firstMatch.tap()
+        Thread.sleep(forTimeInterval: 5)
+    }
+
     private func glassesCheckpoint(_ name: String) {
         print("GLASSES_CHECKPOINT \(name)")
         Thread.sleep(forTimeInterval: 4)
