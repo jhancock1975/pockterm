@@ -186,3 +186,72 @@ private final class Covered: UIViewController {
     proxy.requestFocus()
     #expect(proxy.isFirstResponder)
 }
+
+// MARK: - Glasses pointer (#67)
+
+@MainActor
+private func pointerAtTopLeft(_ view: TerminalView) -> GlassesPointer {
+    let pointer = GlassesPointer()
+    pointer.target = view
+    pointer.speed = 1
+    pointer.move(dx: -100_000, dy: -100_000)
+    return pointer
+}
+
+@MainActor
+private func cellWidth(_ view: TerminalView) -> CGFloat {
+    ("W" as NSString).size(withAttributes: [.font: view.font]).width
+}
+
+@Test @MainActor func clicksGoToAProgramThatAsksForTheMouse() {
+    let (view, capture) = terminal()
+    view.feed(text: "\u{1B}[?1000h\u{1B}[?1006h")      // button events, SGR encoding
+    let pointer = pointerAtTopLeft(view)
+    pointer.move(dx: cellWidth(view) * 3 + 1, dy: 0)
+    pointer.press(.left)
+    pointer.release(.left)
+    #expect(String(decoding: capture.bytes, as: UTF8.self) == "\u{1B}[<0;4;1M\u{1B}[<0;4;1m")
+}
+
+@Test @MainActor func theWheelGoesToTheProgramAsButtonsFourAndFive() {
+    let (view, capture) = terminal()
+    view.feed(text: "\u{1B}[?1000h\u{1B}[?1006h")
+    let pointer = pointerAtTopLeft(view)
+    pointer.scroll(lines: 1)
+    pointer.scroll(lines: -2)
+    #expect(String(decoding: capture.bytes, as: UTF8.self)
+            == "\u{1B}[<64;1;1M\u{1B}[<65;1;1M\u{1B}[<65;1;1M")
+}
+
+@Test @MainActor func anyEventModeReportsPlainMotionOncePerCell() {
+    let (view, capture) = terminal()
+    view.feed(text: "\u{1B}[?1003h\u{1B}[?1006h")
+    let pointer = pointerAtTopLeft(view)
+    capture.bytes = []
+    pointer.move(dx: cellWidth(view) + 1, dy: 0)
+    pointer.move(dx: 1, dy: 0)                          // same cell: nothing new
+    #expect(String(decoding: capture.bytes, as: UTF8.self) == "\u{1B}[<35;2;1M")
+}
+
+@Test @MainActor func withoutMouseReportingADragSelectsText() {
+    let (view, capture) = terminal()
+    view.feed(text: "hello world\r\n")
+    let pointer = pointerAtTopLeft(view)
+    pointer.press(.left)
+    pointer.move(dx: cellWidth(view) * 4 + 1, dy: 0)
+    pointer.release(.left)
+    #expect(view.getSelection()?.hasPrefix("hell") == true)
+    #expect(capture.bytes.isEmpty)
+}
+
+@Test @MainActor func aClickBeforeAnyMovementLandsInTheMiddle() {
+    let (view, capture) = terminal()
+    view.feed(text: "\u{1B}[?1000h\u{1B}[?1006h")
+    let pointer = GlassesPointer()
+    pointer.target = view
+    pointer.press(.left)
+    let cell = pointer.screenCell()
+    #expect(cell != nil)
+    #expect(String(decoding: capture.bytes, as: UTF8.self)
+            == "\u{1B}[<0;\((cell?.col ?? 0) + 1);\((cell?.row ?? 0) + 1)M")
+}
