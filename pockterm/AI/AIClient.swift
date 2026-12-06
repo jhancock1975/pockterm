@@ -15,6 +15,9 @@ struct AIClientError: LocalizedError {
         if keyRejected { return String(localized: "The API key was rejected. Check it in AI Settings.") }
         switch status {
         case 401, 403: return String(localized: "The API key was rejected. Check it in AI Settings.")
+        // OpenRouter with an empty balance, and Gemini on a prepaid project
+        // that has run out. The body is JSON noise to anyone reading it.
+        case 402: return String(localized: "Your account with this provider is out of credit. Add credit in its billing settings.")
         case 404: return String(localized: "Unknown model. Check the model name in AI Settings.")
         case 429: return String(localized: "Rate limited by the provider. Try again shortly.")
         case 529: return String(localized: "The provider is overloaded. Try again shortly.")
