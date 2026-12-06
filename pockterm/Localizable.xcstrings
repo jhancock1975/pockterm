@@ -40466,6 +40466,94 @@
         }
       }
     },
+    "Your account with this provider is out of credit. Add credit in its billing settings.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نفد رصيد حسابك لدى هذا المزوّد. أضف رصيدًا من إعدادات الفوترة لديه."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο λογαριασμός σας σε αυτόν τον πάροχο δεν έχει πλέον υπόλοιπο. Προσθέστε υπόλοιπο από τις ρυθμίσεις χρέωσής του."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu cuenta con este proveedor se ha quedado sin crédito. Añade crédito en su configuración de facturación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre compte chez ce fournisseur n’a plus de crédit. Ajoutez du crédit dans ses paramètres de facturation."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נגמרה היתרה בחשבון שלך אצל הספק הזה. הוסף יתרה בהגדרות החיוב שלו."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस प्रदाता के साथ आपके खाते में क्रेडिट खत्म हो गया है। उसकी बिलिंग सेटिंग में क्रेडिट जोड़ें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo account presso questo fornitore ha esaurito il credito. Aggiungi credito nelle sue impostazioni di fatturazione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このプロバイダのアカウントのクレジットが残っていません。プロバイダの請求設定でクレジットを追加してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 제공업체 계정의 크레딧이 모두 소진되었습니다. 제공업체의 결제 설정에서 크레딧을 추가하세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На вашем счёте у этого провайдера закончились средства. Пополните баланс в его настройках оплаты."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ ప్రొవైడర్ వద్ద మీ ఖాతాలో క్రెడిట్ అయిపోయింది. దాని బిల్లింగ్ సెట్టింగ్‌లలో క్రెడిట్ జోడించండి."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На вашому рахунку в цього постачальника закінчилися кошти. Поповніть баланс у його налаштуваннях оплати."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你在此提供商处的账户余额已用完。请在其账单设置中充值。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你在此供應商的帳戶餘額已用完。請在其帳單設定中儲值。"
+          }
+        }
+      }
+    },
     "e.g. 644": {
       "localizations": {
         "ar": {

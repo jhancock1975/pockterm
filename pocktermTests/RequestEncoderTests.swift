@@ -142,3 +142,9 @@ private let toolSample: ChatRequest = {
     let other = AIClientError(status: 400, detail: "max_tokens is too large")
     #expect(other.errorDescription?.contains("max_tokens is too large") == true)
 }
+
+@Test @MainActor func outOfCreditReadsAsPlainWords() {
+    let gemini = AIClientError(status: 402, detail: #"[{"error":{"code":402,"message":"Your prepayment credits are depleted.","status":"RESOURCE_EXHAUSTED"}}]"#)
+    #expect(gemini.errorDescription?.contains("out of credit") == true)
+    #expect(gemini.errorDescription?.contains("{") == false)
+}
