@@ -458,6 +458,24 @@ after sending the password, right or wrong, and looks exactly like a broken
 host. Use `SSH_ASKPASS` with `SSH_ASKPASS_REQUIRE=force` and a script that
 prints the password. It answers in about 4 s.
 
+## Mosh going silent, and typing inside tmux on the glasses
+
+`testMoshSurvivesASilentServer` needs a host with Use Mosh on. Once the app
+writes `/tmp/pockterm-mosh-ppid` (the session's mosh-server pid), the host
+freezes that one process for 12 s and lets it go:
+
+```bash
+P=$(cat /tmp/pockterm-mosh-ppid); kill -STOP $P; sleep 12; kill -CONT $P
+```
+
+Never touch any other mosh-server: John's own sessions run on this Mac. The
+client opens a fresh socket after about 7 s of silence, and typing after the
+pause has to reach the shell (`/tmp/pockterm-mosh-after`) and show on screen.
+
+`testGlassesTypingInsideTmux` starts `tmux -L g66` from the phone keyboard in
+glasses mode and types a line inside it; the host checks
+`/tmp/pockterm-g66-before` and `-after`, then runs `tmux -L g66 kill-server`.
+
 ## Gotchas
 
 - **Each UI action can stall ~60s**: XCUITest waits for app quiescence and the

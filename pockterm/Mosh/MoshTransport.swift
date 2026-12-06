@@ -64,6 +64,21 @@ nonisolated struct MoshTransport {
     var sendInterval: UInt64 { UInt64(min(max((srtt / 2).rounded(.up), 20), 250)) }
     var hasUnackedInput: Bool { currentNum > ackedNum }
 
+    /// How long the server may stay silent before the socket is presumed
+    /// dead. It sends at least every `heartbeat`, so this is two of those
+    /// missed, and a little over.
+    static let silenceBeforeFreshSocket: UInt64 = 2 * heartbeat + 1000
+
+    /// Whether to replace the socket: nothing has come from the server for
+    /// `silenceBeforeFreshSocket`, counting from the later of its last word
+    /// and the socket opening. A socket can go quiet for good without ever
+    /// failing, and then the screen froze while typing still went out.
+    func wantsFreshSocket(now: UInt64, socketOpenedAt: UInt64) -> Bool {
+        guard !closeAcknowledged, !peerClosed else { return false }
+        let since = max(lastHeard ?? 0, socketOpenedAt)
+        return now.elapsed(since: since) >= Self.silenceBeforeFreshSocket
+    }
+
     /// Asks the server to end the session. Keep sending until
     /// `closeAcknowledged`, or give up after a few seconds: an unanswered
     /// shutdown leaves mosh-server running on the host.

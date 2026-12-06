@@ -246,3 +246,32 @@ private struct FakeServer {
     #expect(!MoshBootstrap.command(locale: "C.UTF-8", portRange: "60001;reboot").contains(" -p "))
     #expect(!MoshBootstrap.command(locale: "C.UTF-8", portRange: "").contains(" -p "))
 }
+
+/// Issue #66: a socket that goes quiet for good, without failing, froze the
+/// screen. Past two missed heartbeats the client wants a fresh one, and the
+/// clock restarts from the new socket, not the last word from the server.
+@Test func aSilentServerAsksForAFreshSocket() throws {
+    var server = FakeServer()
+    var t = try MoshTransport(key: key)
+    let limit = MoshTransport.silenceBeforeFreshSocket
+    #expect(!t.wantsFreshSocket(now: limit - 1, socketOpenedAt: 0))
+    #expect(t.wantsFreshSocket(now: limit, socketOpenedAt: 0))
+
+    _ = try t.receive(server.datagram(old: 0, new: 1, ack: 0, events: [.hostBytes(Data("hi".utf8))])[0],
+                      now: 10_000)
+    #expect(!t.wantsFreshSocket(now: 10_000 + limit - 1, socketOpenedAt: 0))
+    #expect(t.wantsFreshSocket(now: 10_000 + limit, socketOpenedAt: 0))
+    // Just replaced: give the new socket its own full allowance.
+    #expect(!t.wantsFreshSocket(now: 10_000 + limit, socketOpenedAt: 10_000 + limit))
+}
+
+/// Once the session is over there is nothing to wait for, so no new sockets.
+@Test func aClosedSessionWantsNoFreshSocket() throws {
+    var server = FakeServer()
+    var t = try MoshTransport(key: key)
+    for g in server.datagram(old: 0, new: MoshTransport.shutdownNum, ack: 0, events: []) {
+        _ = try t.receive(g, now: 100)
+    }
+    #expect(t.peerClosed)
+    #expect(!t.wantsFreshSocket(now: 1_000_000, socketOpenedAt: 0))
+}

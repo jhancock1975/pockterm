@@ -30,6 +30,7 @@ nonisolated final class MoshClient: @unchecked Sendable {
     private var stopped = false
     private var reportedClose = false
     private var shutdownDone: (() -> Void)?
+    private var socketOpenedAt: UInt64 = 0
     private let clock = ContinuousClock()
     private let origin: ContinuousClock.Instant
 
@@ -127,6 +128,7 @@ nonisolated final class MoshClient: @unchecked Sendable {
             }
         }
         connection = c
+        socketOpenedAt = now
         c.start(queue: queue)
         receive(on: c)
     }
@@ -137,7 +139,19 @@ nonisolated final class MoshClient: @unchecked Sendable {
             if let data, !data.isEmpty, Double.random(in: 0..<1) >= self.simulatedLoss {
                 self.handle(data)
             }
-            if error == nil { self.receive(on: c) }
+            if error == nil {
+                self.receive(on: c)
+                return
+            }
+            // A UDP socket can report one error (an ICMP unreachable while
+            // the network changes, say) and deliver nothing after it, while
+            // its state stays ready. Stopping here froze the screen for good.
+            // A fresh socket is what roaming does anyway; the server follows.
+            self.queue.asyncAfter(deadline: .now() + .milliseconds(200)) { [weak self, weak c] in
+                guard let self, let c, c === self.connection, !self.stopped else { return }
+                self.openSocket()
+                self.pump()
+            }
         }
     }
 
@@ -164,10 +178,14 @@ nonisolated final class MoshClient: @unchecked Sendable {
     // MARK: Timing
 
     private func pump(force: Bool = false) {
-        guard !stopped, let connection else { return }
+        guard !stopped, self.connection != nil else { return }
         // One reading of the clock for the whole pass: a second, later one
         // can be past the wakeup and underflow the subtraction.
         let t = now
+        if transport.wantsFreshSocket(now: t, socketOpenedAt: socketOpenedAt) {
+            openSocket()
+        }
+        guard let connection = self.connection else { return }
         if let grams = try? transport.datagramsDue(now: t), !grams.isEmpty {
             for g in grams where Double.random(in: 0..<1) >= simulatedLoss {
                 connection.send(content: g, completion: .idempotent)
