@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftTerm
 
 /// Everything the glasses show: the active session's terminal, full screen
 /// and nothing else, or an idle screen when there's no terminal to show.
@@ -26,6 +27,20 @@ struct GlassesRootView: View {
             }
         }
         .ignoresSafeArea()
+        // A connected mouse drives a pointer on the glasses (#67).
+        .onAppear { GlassesMouseInput.shared.start() }
+        .onChange(of: pointerTarget.map(ObjectIdentifier.init), initial: true) {
+            GlassesPointer.shared.target = pointerTarget
+        }
+        .onDisappear {
+            if GlassesPointer.shared.target === pointerTarget { GlassesPointer.shared.target = nil }
+        }
+    }
+
+    /// The terminal the glasses show, if any: the one the mouse acts on.
+    private var pointerTarget: TerminalView? {
+        guard case .terminal(let id) = content else { return nil }
+        return manager.sessions.first(where: { $0.id == id })?.terminalView
     }
 
     private var content: GlassesContent {

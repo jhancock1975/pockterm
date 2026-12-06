@@ -1,0 +1,259 @@
+import UIKit
+import GameController
+import SwiftTerm
+
+/// A mouse pointer on the glasses.
+///
+/// iOS keeps the system pointer on the phone: an iPhone's external display
+/// takes no input. So a connected mouse is read raw through GameController,
+/// and this draws a pointer of its own over the terminal on the glasses and
+/// acts on the clicks there.
+///
+/// When the program in the terminal asks for the mouse (tmux with `mouse on`,
+/// vim, htop), clicks, drags and the wheel go to it as terminal mouse events.
+/// Otherwise a drag selects text, a right-click copies the selection, and the
+/// wheel scrolls back through the history.
+@MainActor
+final class GlassesPointer {
+    static let shared = GlassesPointer()
+
+    enum Button: Int { case left = 0, middle = 1, right = 2 }
+
+    /// The terminal on the glasses. Nil when the glasses show no terminal;
+    /// the mouse then does nothing.
+    var target: TerminalView? {
+        didSet {
+            guard target !== oldValue else { return }
+            pressed = nil
+            anchor = nil
+            location = nil
+            hide()
+        }
+    }
+
+    /// Points the pointer moves per unit of mouse movement.
+    var speed: CGFloat = 1.5
+
+    /// Where the pointer is, in the terminal's visible area (0,0 at its top
+    /// left, unaffected by scrolling). Starts in the middle.
+    private(set) var location: CGPoint?
+    private(set) var isShown = false
+
+    private var pressed: Button?
+    /// Buffer position a selection drag started at.
+    private var anchor: Position?
+    /// Last cell a motion event was reported for, so a slow drag inside one
+    /// cell doesn't flood the program.
+    private var lastCell: Position?
+    private var hideWork: DispatchWorkItem?
+    private lazy var arrow: UIImageView = {
+        let config = UIImage.SymbolConfiguration(pointSize: 26, weight: .regular)
+        let view = UIImageView(image: UIImage(systemName: "cursorarrow", withConfiguration: config))
+        view.tintColor = .white
+        view.layer.shadowColor = UIColor.black.cgColor
+        view.layer.shadowOpacity = 0.9
+        view.layer.shadowRadius = 2
+        view.layer.shadowOffset = .zero
+        view.sizeToFit()
+        view.isUserInteractionEnabled = false
+        view.accessibilityIdentifier = "glasses-pointer"
+        return view
+    }()
+
+    // MARK: Input
+
+    func move(dx: CGFloat, dy: CGFloat) {
+        guard let target, let start = placed() else { return }
+        let size = target.bounds.size
+        location = CGPoint(x: min(max(start.x + dx * speed, 0), size.width - 1),
+                           y: min(max(start.y + dy * speed, 0), size.height - 1))
+        show()
+        drag()
+    }
+
+    func press(_ button: Button) {
+        _ = placed()
+        guard let target, let cell = screenCell() else { return }
+        show()
+        pressed = button
+        lastCell = cell
+        let terminal = target.getTerminal()
+        if terminal.mouseMode != .off {
+            let flags = terminal.encodeButton(button: button.rawValue, release: false,
+                                              shift: false, meta: false, control: false)
+            terminal.sendEvent(buttonFlags: flags, x: cell.col, y: cell.row)
+            return
+        }
+        switch button {
+        case .left:
+            target.clearSelection()
+            anchor = bufferCell()
+        case .right:
+            if let text = target.getSelection(), !text.isEmpty {
+                UIPasteboard.general.string = text
+                target.clearSelection()
+            }
+        case .middle:
+            break
+        }
+    }
+
+    func release(_ button: Button) {
+        guard let target, pressed == button else { return }
+        pressed = nil
+        anchor = nil
+        let terminal = target.getTerminal()
+        // X10 mode reports presses only.
+        guard terminal.mouseMode != .off, terminal.mouseMode != .x10,
+              let cell = screenCell() else { return }
+        let flags = terminal.encodeButton(button: button.rawValue, release: true,
+                                          shift: false, meta: false, control: false)
+        terminal.sendEvent(buttonFlags: flags, x: cell.col, y: cell.row)
+    }
+
+    /// `lines` up is positive, as a wheel turned away from you.
+    func scroll(lines: Int) {
+        _ = placed()
+        guard let target, lines != 0 else { return }
+        show()
+        let terminal = target.getTerminal()
+        if terminal.mouseMode != .off, let cell = screenCell() {
+            let flags = terminal.encodeButton(button: lines > 0 ? 4 : 5, release: false,
+                                              shift: false, meta: false, control: false)
+            for _ in 0..<abs(lines) {
+                terminal.sendEvent(buttonFlags: flags, x: cell.col, y: cell.row)
+            }
+        } else if lines > 0 {
+            target.scrollUp(lines: lines)
+        } else {
+            target.scrollDown(lines: -lines)
+        }
+    }
+
+    /// The pointer's location, putting it in the middle of the terminal if
+    /// the mouse hasn't moved yet: a click straight away lands somewhere.
+    private func placed() -> CGPoint? {
+        if let location { return location }
+        guard let size = target?.bounds.size, size.width > 0, size.height > 0 else { return nil }
+        location = CGPoint(x: size.width / 2, y: size.height / 2)
+        return location
+    }
+
+    private func drag() {
+        guard let target, let cell = screenCell() else { return }
+        let terminal = target.getTerminal()
+        switch terminal.mouseMode {
+        case .off:
+            if pressed == .left, let anchor, let end = bufferCell() {
+                target.setSelectionRange(start: anchor, end: end)
+            }
+        case .buttonEventTracking, .anyEvent:
+            guard cell != lastCell else { return }
+            if pressed == nil && terminal.mouseMode != .anyEvent { return }
+            lastCell = cell
+            // 3 is "no button": plain motion, which only any-event mode reports.
+            let button = pressed?.rawValue ?? 3
+            terminal.sendMotion(buttonFlags: button, x: cell.col, y: cell.row,
+                                pixelX: Int(location?.x ?? 0), pixelY: Int(location?.y ?? 0))
+        default:
+            break
+        }
+    }
+
+    // MARK: Cells
+
+    /// The cell size SwiftTerm lays the terminal out with: the width of "W"
+    /// and the font's line height.
+    private func cellSize(_ view: TerminalView) -> CGSize {
+        let font = view.font
+        let width = ("W" as NSString).size(withAttributes: [.font: font]).width
+        let height = ceil(font.ascender - font.descender + font.leading)
+        return CGSize(width: max(width, 1), height: max(height, 1))
+    }
+
+    /// The screen cell under the pointer: what mouse reporting uses.
+    func screenCell() -> Position? {
+        guard let target, let location else { return nil }
+        let cell = cellSize(target)
+        let terminal = target.getTerminal()
+        return Position(col: min(Int(location.x / cell.width), terminal.cols - 1),
+                        row: min(Int(location.y / cell.height), terminal.rows - 1))
+    }
+
+    /// The buffer cell under the pointer, counting scrollback: what selection
+    /// uses.
+    private func bufferCell() -> Position? {
+        guard let target, let location else { return nil }
+        let cell = cellSize(target)
+        let terminal = target.getTerminal()
+        let row = Int((target.contentOffset.y + location.y) / cell.height)
+        return Position(col: min(Int(location.x / cell.width), terminal.cols - 1), row: max(row, 0))
+    }
+
+    // MARK: Drawing
+
+    private func show() {
+        guard let target, let host = target.superview, let location else { return }
+        if arrow.superview !== host { host.addSubview(arrow) }
+        host.bringSubviewToFront(arrow)
+        let tip = target.convert(CGPoint(x: location.x, y: location.y + target.contentOffset.y), to: host)
+        // The arrow's tip is its top-left corner, give or take the shadow.
+        arrow.frame.origin = CGPoint(x: tip.x - 3, y: tip.y - 2)
+        arrow.isHidden = false
+        isShown = true
+        hideWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in self?.hide() }
+        hideWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4, execute: work)
+    }
+
+    private func hide() {
+        hideWork?.cancel()
+        hideWork = nil
+        arrow.isHidden = true
+        isShown = false
+    }
+}
+
+/// Feeds every connected mouse into `GlassesPointer`. GameController hands
+/// over raw movement and buttons whatever the system pointer is doing.
+@MainActor
+final class GlassesMouseInput {
+    static let shared = GlassesMouseInput()
+    private var observers: [NSObjectProtocol] = []
+
+    func start() {
+        guard observers.isEmpty else { return }
+        let center = NotificationCenter.default
+        // Re-wiring every mouse is harmless (the handlers are just replaced),
+        // and it keeps the notification's object out of the main actor.
+        observers.append(center.addObserver(forName: .GCMouseDidConnect, object: nil, queue: .main) { _ in
+            MainActor.assumeIsolated { GCMouse.mice().forEach(Self.attach) }
+        })
+        GCMouse.mice().forEach(Self.attach)
+    }
+
+    private static func attach(_ mouse: GCMouse) {
+        guard let input = mouse.mouseInput else { return }
+        mouse.handlerQueue = .main
+        let pointer = GlassesPointer.shared
+        // GameController's y axis points up; the screen's points down.
+        input.mouseMovedHandler = { _, dx, dy in
+            MainActor.assumeIsolated { pointer.move(dx: CGFloat(dx), dy: CGFloat(-dy)) }
+        }
+        func wire(_ button: GCControllerButtonInput?, _ which: GlassesPointer.Button) {
+            button?.pressedChangedHandler = { _, _, isPressed in
+                MainActor.assumeIsolated {
+                    if isPressed { pointer.press(which) } else { pointer.release(which) }
+                }
+            }
+        }
+        wire(input.leftButton, .left)
+        wire(input.rightButton, .right)
+        wire(input.middleButton, .middle)
+        input.scroll.yAxis.valueChangedHandler = { _, value in
+            let lines = Int(value.rounded())
+            MainActor.assumeIsolated { pointer.scroll(lines: lines) }
+        }
+    }
+}
