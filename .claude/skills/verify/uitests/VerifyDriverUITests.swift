@@ -2013,6 +2013,64 @@ final class VerifyDriverUITests: XCTestCase {
         attach(app, name: "t2-typed-in-tmux")
     }
 
+    /// Issue #65: the phone as a trackpad in glasses mode. A raw-mode `cat`
+    /// records the mouse bytes the clicks produce; then tmux with mouse on and
+    /// two panes checks that a click moves focus to the pane under the pointer.
+    func testGlassesTrackpad() throws {
+        for f in ["events", "pane"] { try? FileManager.default.removeItem(atPath: "/tmp/pockterm-trackpad-\(f)") }
+        let app = XCUIApplication()
+        app.launchArguments += ["-glassesFontSize", "18"]
+        app.launch()
+        try connectToMac(app)
+        XCTAssertTrue(app.buttons["Text Size on Glasses"].waitForExistence(timeout: 10), app.debugDescription)
+        app.typeText("clear; printf '\\e[?1000h\\e[?1006h'; stty -icanon -echo min 1; cat > /tmp/pockterm-trackpad-events\n")
+        app.buttons["Hide Keyboard"].firstMatch.tap()
+        let pad = app.otherElements["glasses-trackpad"]
+        XCTAssertTrue(pad.waitForExistence(timeout: 10), "no trackpad: \(app.debugDescription)")
+        attach(app, name: "tp1-trackpad")
+        pad.tap()                                                   // click in the middle
+        Thread.sleep(forTimeInterval: 1)
+        pad.twoFingerTap()                                          // right-click
+        Thread.sleep(forTimeInterval: 1)
+        let mid = pad.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        mid.press(forDuration: 0.05, thenDragTo: pad.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5)))
+        Thread.sleep(forTimeInterval: 1)
+        app.buttons["glasses-trackpad-click"].tap()                 // click further left
+        Thread.sleep(forTimeInterval: 1)
+        mid.press(forDuration: 0.8, thenDragTo: pad.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.5)))
+        glassesCheckpoint("trackpad-clicked")
+        let events = (try? String(contentsOfFile: "/tmp/pockterm-trackpad-events", encoding: .utf8)) ?? ""
+        print("TRACKPAD_EVENTS>>>\(events.replacingOccurrences(of: "\u{1B}", with: "ESC"))<<<")
+        let presses = events.components(separatedBy: "\u{1B}[<").filter { $0.hasSuffix("M") }
+        let releases = events.components(separatedBy: "\u{1B}[<").filter { $0.hasSuffix("m") }
+        XCTAssertEqual(presses.count, 4, "tap, two-finger tap, Click button, hold-and-drag: \(events)")
+        XCTAssertEqual(releases.count, 4, events)
+        XCTAssertEqual(presses.map { $0.split(separator: ";")[0] }, ["0", "2", "0", "0"], events)
+        // The drag moved the pointer left before the button click.
+        let col = { (s: String) in Int(s.split(separator: ";")[1]) ?? 0 }
+        XCTAssertLessThan(col(presses[2]), col(presses[0]), events)
+        app.buttons["Close Session"].firstMatch.tap()
+        Thread.sleep(forTimeInterval: 3)
+
+        // tmux with mouse on: a click on the right pane selects it.
+        try connectToMac(app)
+        app.typeText("tmux -L tp -f /dev/null new -s tp \\; set -g mouse on \\; split-window -h \\; select-pane -L\n")
+        glassesCheckpoint("tmux-split")
+        app.buttons["Hide Keyboard"].firstMatch.tap()
+        XCTAssertTrue(pad.waitForExistence(timeout: 10), app.debugDescription)
+        pad.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            .press(forDuration: 0.05, thenDragTo: pad.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)),
+                   withVelocity: .fast, thenHoldForDuration: 0.1)
+        pad.tap()
+        glassesCheckpoint("tmux-right-pane-clicked")
+        app.buttons["Show Keyboard"].firstMatch.tap()
+        app.typeText("tmux -L tp display -p '#{pane_index}' > /tmp/pockterm-trackpad-pane\n")
+        Thread.sleep(forTimeInterval: 2)
+        let pane = (try? String(contentsOfFile: "/tmp/pockterm-trackpad-pane", encoding: .utf8)) ?? ""
+        XCTAssertEqual(pane.trimmingCharacters(in: .whitespacesAndNewlines), "1", "the click didn't select the right pane")
+        attach(app, name: "tp2-tmux")
+    }
+
     /// Issue #66: the mosh server goes silent (the host stops it with
     /// `kill -STOP` once /tmp/pockterm-mosh-ppid appears, and resumes it 12 s
     /// later). The client has to open a fresh socket and carry on: typing

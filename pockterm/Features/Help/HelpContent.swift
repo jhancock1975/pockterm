@@ -120,12 +120,14 @@ enum HelpContent {
         icon: "eyeglasses",
         summary: "Put the terminal on a bigger screen",
         blocks: [
-            .paragraph("Connect video glasses such as VITURE, or a monitor or TV, and the terminal moves to that screen, full size. The phone keeps the keyboard and key bar, and shows the session's files where the terminal was."),
+            .paragraph("Connect video glasses such as VITURE, or a monitor or TV, and the terminal moves to that screen, full size. The phone keeps the keyboard and key bar, and where the terminal was it shows a trackpad for a pointer on the glasses, or the session's files."),
             .bullets([
                 "There's nothing to turn on: connect the display and open a session.",
                 "With no session open, or the session minimized, the glasses ask you to open one on your phone.",
                 "Tap **AA** at the top to make the text on the glasses smaller or larger. Pockterm remembers the size, apart from the phone's pinch zoom.",
                 "Tap the **clipboard** button at the top to paste into the terminal. On a keyboard, **⌘V** works too.",
+                "On the trackpad, drag to move the pointer and tap to click. Tap with two fingers to right-click, drag with two fingers to scroll, and touch and hold before dragging to select. A connected mouse moves the same pointer.",
+                "When the program in the terminal uses the mouse (tmux with mouse on, vim, htop), clicks and scrolling go to it. Otherwise dragging selects text and a right-click copies it.",
                 "**PgUp** and **PgDn** on the key bar page back through what scrolled off the glasses.",
                 "If you hide the keyboard, tap the **keyboard** button at the top to bring it back.",
                 "Disconnect the display and the terminal comes back to the phone.",

@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// The phone's content area in glasses mode: the active session's files where
-/// the terminal would be, and the keyboard typing into the terminal on the
-/// glasses. While the session isn't connected, it shows the session's status
-/// instead, with its buttons live.
+/// The phone's content area in glasses mode: a trackpad for the pointer on the
+/// glasses, or the active session's files, where the terminal would be; and the
+/// keyboard typing into the terminal on the glasses. While the session isn't
+/// connected, it shows the session's status instead, with its buttons live.
 ///
 /// Keyboard avoidance is manual, the same way AssistantView does it: iOS 26's
 /// automatic avoidance uses a keyboard frame that leaves out the predictive
@@ -19,6 +19,7 @@ struct GlassesPhoneContent: View {
     @State private var textEntryRefocus = 0
     @State private var containerBottom: CGFloat = 0
     @State private var keyboardTop: CGFloat = .infinity
+    @AppStorage("glassesPhonePane") private var pane = GlassesPhonePane.trackpad
 
     private var keyboardOverlap: CGFloat { max(0, containerBottom - keyboardTop) }
 
@@ -31,12 +32,27 @@ struct GlassesPhoneContent: View {
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
             if session.status == .connected {
-                FilesBrowserView(model: session.files, embedded: true,
-                                 onTextEntryEnded: { textEntryRefocus &+= 1 })
-                    .id(session.id)
-                    .environment(\.colorScheme, .dark)
-                    .padding(.bottom, keyboardOverlap)
-                    .animation(.easeOut(duration: 0.2), value: keyboardOverlap)
+                VStack(spacing: 0) {
+                    Picker("Phone Screen", selection: $pane) {
+                        Text("Trackpad").tag(GlassesPhonePane.trackpad)
+                        Text("Files").tag(GlassesPhonePane.files)
+                    }
+                    .pickerStyle(.segmented)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .accessibilityIdentifier("glasses-phone-pane")
+                    switch pane {
+                    case .trackpad:
+                        GlassesTrackpadView()
+                    case .files:
+                        FilesBrowserView(model: session.files, embedded: true,
+                                         onTextEntryEnded: { textEntryRefocus &+= 1 })
+                            .id(session.id)
+                    }
+                }
+                .environment(\.colorScheme, .dark)
+                .padding(.bottom, keyboardOverlap)
+                .animation(.easeOut(duration: 0.2), value: keyboardOverlap)
             } else {
                 SessionStatusView(session: session, manager: manager)
             }
@@ -63,4 +79,9 @@ struct GlassesPhoneContent: View {
                 }
         }
     }
+}
+
+/// What the phone shows in glasses mode while the session is connected.
+enum GlassesPhonePane: String {
+    case trackpad, files
 }
