@@ -255,3 +255,46 @@ private func cellWidth(_ view: TerminalView) -> CGFloat {
     #expect(String(decoding: capture.bytes, as: UTF8.self)
             == "\u{1B}[<0;\((cell?.col ?? 0) + 1);\((cell?.row ?? 0) + 1)M")
 }
+
+// MARK: - Trackpad (#65)
+
+@Test func slowStrokesAimAndFastOnesCrossTheGlasses() {
+    #expect(TrackpadMath.gain(fingerSpeed: 0) == 1.2)
+    #expect(TrackpadMath.gain(fingerSpeed: 100_000) == 4)
+    #expect(TrackpadMath.gain(fingerSpeed: 750) > 1.2)
+    #expect(TrackpadMath.gain(fingerSpeed: 750) < 4)
+}
+
+@Test func twoFingerScrollKeepsTheRemainderAndScrollsNaturally() {
+    var scroll = TrackpadMath.Scroll(pointsPerLine: 10)
+    #expect(scroll.lines(forFingerMove: 6) == 0)
+    #expect(scroll.lines(forFingerMove: 6) == 1)      // 12: one line, 2 carried
+    #expect(scroll.lines(forFingerMove: 28) == 3)     // 30: three lines
+    #expect(scroll.lines(forFingerMove: -25) == -2)   // fingers up: down the history
+    scroll.reset()
+    #expect(scroll.lines(forFingerMove: 9) == 0)
+}
+
+@Test @MainActor func aTrackpadTapClicksTheProgramUnderThePointer() {
+    let (view, capture) = terminal()
+    view.feed(text: "\u{1B}[?1000h\u{1B}[?1006h")
+    let pointer = pointerAtTopLeft(view)
+    let pad = TrackpadSurface()
+    pad.pointer = pointer
+    pointer.move(dx: cellWidth(view) * 2 + 1, dy: 0, scaled: false)
+    pad.click(.left)
+    pad.click(.right)
+    // SwiftTerm's SGR encoder reports every release as button 0 (xterm keeps
+    // the button); its own touch handling does the same, and programs act on
+    // the press.
+    #expect(String(decoding: capture.bytes, as: UTF8.self)
+            == "\u{1B}[<0;3;1M\u{1B}[<0;3;1m\u{1B}[<2;3;1M\u{1B}[<0;3;1m")
+}
+
+@Test @MainActor func trackpadMovementIsNotScaledAgainByTheMouseSpeed() {
+    let (view, _) = terminal()
+    let pointer = pointerAtTopLeft(view)
+    pointer.speed = 3
+    pointer.move(dx: 10, dy: 5, scaled: false)
+    #expect(pointer.location == CGPoint(x: 10, y: 5))
+}

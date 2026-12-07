@@ -62,11 +62,14 @@ final class GlassesPointer {
 
     // MARK: Input
 
-    func move(dx: CGFloat, dy: CGFloat) {
+    /// `scaled` applies `speed`, which suits raw mouse counts; the trackpad
+    /// does its own scaling and passes false.
+    func move(dx: CGFloat, dy: CGFloat, scaled: Bool = true) {
         guard let target, let start = placed() else { return }
         let size = target.bounds.size
-        location = CGPoint(x: min(max(start.x + dx * speed, 0), size.width - 1),
-                           y: min(max(start.y + dy * speed, 0), size.height - 1))
+        let factor = scaled ? speed : 1
+        location = CGPoint(x: min(max(start.x + dx * factor, 0), size.width - 1),
+                           y: min(max(start.y + dy * factor, 0), size.height - 1))
         show()
         drag()
     }

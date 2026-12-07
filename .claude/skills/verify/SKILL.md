@@ -476,6 +476,16 @@ pause has to reach the shell (`/tmp/pockterm-mosh-after`) and show on screen.
 glasses mode and types a line inside it; the host checks
 `/tmp/pockterm-g66-before` and `-after`, then runs `tmux -L g66 kill-server`.
 
+## Trackpad in glasses mode (#65)
+
+`testGlassesTrackpad` (glasses simulator, ~10 min) runs a raw-mode `cat` with
+SGR mouse reporting on and checks the bytes a tap, a two-finger tap, the Click
+button and touch-hold-drag produce (`/tmp/pockterm-trackpad-events`), then
+starts `tmux -L tp` with mouse on and two panes and checks a click on the right
+half selects pane 1. Afterwards: `tmux -L tp kill-server`. XCUITest has no
+two-finger pan, so scrolling is covered by unit tests only. Don't `pkill -f`
+anything matching the background command's own text: it kills the wrapper.
+
 ## Gotchas
 
 - **Each UI action can stall ~60s**: XCUITest waits for app quiescence and the
