@@ -672,7 +672,13 @@ final class TerminalDelegateProxy: NSObject, TerminalViewDelegate {
     func hostCurrentDirectoryUpdate(source: TerminalView, directory: String?) {}
     func requestOpenLink(source: TerminalView, link: String, params: [String: String]) {}
     func bell(source: TerminalView) {}
-    func clipboardCopy(source: TerminalView, content: Data) {}
+    /// OSC 52: a program copying to the clipboard. tmux does this when you
+    /// select with the mouse, and so do editors and Herdr over SSH; without it
+    /// their copies never reach the phone.
+    func clipboardCopy(source: TerminalView, content: Data) {
+        guard let text = String(data: content, encoding: .utf8), !text.isEmpty else { return }
+        UIPasteboard.general.string = text
+    }
     func iTermContent(source: TerminalView, content: ArraySlice<UInt8>) {}
     func rangeChanged(source: TerminalView, startY: Int, endY: Int) {}
 

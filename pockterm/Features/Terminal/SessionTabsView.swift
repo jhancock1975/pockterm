@@ -11,43 +11,85 @@ import SwiftTerm
 /// the phone and the glasses. So every update makes sure this container holds
 /// exactly the terminal it was given. That covers plugging in, unplugging and
 /// switching sessions, without either side knowing about the other.
+///
+/// Updates alone aren't enough when the glasses come straight back, as they
+/// do when the app returns from the background: the phone's container can
+/// take the terminal back in its last update and then be removed, leaving the
+/// terminal in no window and the glasses black. So a container leaving its
+/// window hands its terminal to another one still on screen, and one arriving
+/// in a window takes its terminal if it has nowhere else to be.
 struct TerminalHostView: UIViewRepresentable {
     let terminalView: TerminalView
     /// Off on the glasses, where there's no keyboard to make room for.
     var avoidsKeyboard = true
 
-    func makeUIView(context: Context) -> UIView {
-        let container = UIView()
-        adopt(into: container)
+    func makeUIView(context: Context) -> TerminalHostContainer {
+        let container = TerminalHostContainer()
+        container.avoidsKeyboard = avoidsKeyboard
+        container.adopt(terminalView)
         return container
     }
 
-    func updateUIView(_ uiView: UIView, context: Context) {
-        if terminalView.superview !== uiView { adopt(into: uiView) }
+    func updateUIView(_ container: TerminalHostContainer, context: Context) {
+        container.avoidsKeyboard = avoidsKeyboard
+        if terminalView.superview !== container { container.adopt(terminalView) }
         // Subviews SwiftTerm adds after makeUIView (its own scroller and
         // accessory views) would otherwise inherit the mirrored default.
-        uiView.pinLeftToRightForTerminalContent()
+        container.pinLeftToRightForTerminalContent()
+    }
+}
+
+final class TerminalHostContainer: UIView {
+    var avoidsKeyboard = true
+    /// The terminal this container is meant to show.
+    private(set) weak var terminal: TerminalView?
+
+    /// Every live container, so a terminal losing its window can find another.
+    private static let all = NSHashTable<TerminalHostContainer>.weakObjects()
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        Self.all.add(self)
     }
 
-    private func adopt(into container: UIView) {
-        for case let stale as TerminalView in container.subviews where stale !== terminalView {
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    func adopt(_ terminalView: TerminalView) {
+        terminal = terminalView
+        for case let stale as TerminalView in subviews where stale !== terminalView {
             stale.removeFromSuperview()
         }
         terminalView.removeFromSuperview()
         terminalView.translatesAutoresizingMaskIntoConstraints = false
-        container.addSubview(terminalView)
-        let bottom = avoidsKeyboard ? container.keyboardLayoutGuide.topAnchor : container.bottomAnchor
+        addSubview(terminalView)
+        let bottom = avoidsKeyboard ? keyboardLayoutGuide.topAnchor : bottomAnchor
         NSLayoutConstraint.activate([
-            terminalView.topAnchor.constraint(equalTo: container.topAnchor),
-            terminalView.leadingAnchor.constraint(equalTo: container.leadingAnchor),
-            terminalView.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+            terminalView.topAnchor.constraint(equalTo: topAnchor),
+            terminalView.leadingAnchor.constraint(equalTo: leadingAnchor),
+            terminalView.trailingAnchor.constraint(equalTo: trailingAnchor),
             terminalView.bottomAnchor.constraint(equalTo: bottom),
         ])
         // In Hebrew and Arabic the rest of the app mirrors, but the terminal
         // must not: the server addresses columns from the left. See
         // Localization/LeftToRight.swift. This also keeps the leading/trailing
         // constraints above resolving to left/right.
-        container.pinLeftToRightForTerminalContent()
+        pinLeftToRightForTerminalContent()
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        guard let terminal else { return }
+        if window != nil {
+            if terminal.window == nil { adopt(terminal) }
+        } else if terminal.superview === self {
+            Self.home(for: terminal, leaving: self)?.adopt(terminal)
+        }
+    }
+
+    /// Another container on screen that wants this terminal, if any.
+    static func home(for terminal: TerminalView, leaving: TerminalHostContainer) -> TerminalHostContainer? {
+        all.allObjects.last { $0 !== leaving && $0.terminal === terminal && $0.window != nil }
     }
 }
 

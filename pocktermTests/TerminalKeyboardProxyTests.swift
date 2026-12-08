@@ -282,13 +282,46 @@ private func cellWidth(_ view: TerminalView) -> CGFloat {
     let pad = TrackpadSurface()
     pad.pointer = pointer
     pointer.move(dx: cellWidth(view) * 2 + 1, dy: 0, scaled: false)
-    pad.click(.left)
-    pad.click(.right)
-    // SwiftTerm's SGR encoder reports every release as button 0 (xterm keeps
-    // the button); its own touch handling does the same, and programs act on
-    // the press.
-    #expect(String(decoding: capture.bytes, as: UTF8.self)
-            == "\u{1B}[<0;3;1M\u{1B}[<0;3;1m\u{1B}[<2;3;1M\u{1B}[<0;3;1m")
+    pad.click()
+    #expect(String(decoding: capture.bytes, as: UTF8.self) == "\u{1B}[<0;3;1M\u{1B}[<0;3;1m")
+}
+
+@MainActor
+private func clickTimes(_ pointer: GlassesPointer, _ times: Int, startsDrag: Bool = false) {
+    var clock: TimeInterval = 100
+    pointer.now = { clock }
+    for _ in 0..<times {
+        pointer.press(.left, startsDrag: startsDrag)
+        pointer.release(.left)
+        clock += 0.2
+    }
+}
+
+@Test @MainActor func aDoubleClickSelectsAWordAndATripleClickTheLine() {
+    let (view, capture) = terminal()
+    view.feed(text: "alpha bravo charlie\r\n")
+    let pointer = pointerAtTopLeft(view)
+    pointer.move(dx: cellWidth(view) * 7 + 1, dy: 1, scaled: false)    // in "bravo"
+    clickTimes(pointer, 2)
+    #expect(view.getSelection() == "bravo")
+    clickTimes(pointer, 3)
+    #expect(view.getSelection()?.hasPrefix("alpha bravo charlie") == true)
+    #expect(capture.bytes.isEmpty)
+}
+
+@Test @MainActor func slowClicksAndDragStartsDontAddUp() {
+    let (view, _) = terminal()
+    view.feed(text: "alpha bravo charlie\r\n")
+    let pointer = pointerAtTopLeft(view)
+    pointer.move(dx: cellWidth(view) * 7 + 1, dy: 1, scaled: false)
+    clickTimes(pointer, 2, startsDrag: true)                            // tap, then drag twice
+    #expect(view.getSelection() == nil || view.getSelection() == "")
+    var clock: TimeInterval = 0
+    pointer.now = { clock }
+    pointer.press(.left); pointer.release(.left)
+    clock += 1                                                          // too slow for a double
+    pointer.press(.left); pointer.release(.left)
+    #expect(view.getSelection() == nil || view.getSelection() == "")
 }
 
 @Test @MainActor func trackpadMovementIsNotScaledAgainByTheMouseSpeed() {
@@ -297,4 +330,58 @@ private func cellWidth(_ view: TerminalView) -> CGFloat {
     pointer.speed = 3
     pointer.move(dx: 10, dy: 5, scaled: false)
     #expect(pointer.location == CGPoint(x: 10, y: 5))
+}
+
+// MARK: - Terminal host handoff (blank glasses after returning to the app)
+
+@Test @MainActor func aContainerLeavingItsWindowHandsTheTerminalBack() {
+    let (view, _) = terminal()
+    let glassesWindow = UIWindow(frame: CGRect(x: 0, y: 0, width: 800, height: 450))
+    let phoneWindow = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+    let glasses = TerminalHostContainer()
+    glasses.avoidsKeyboard = false
+    let phone = TerminalHostContainer()
+    glassesWindow.addSubview(glasses)
+    phoneWindow.addSubview(phone)
+    glasses.adopt(view)
+    // The phone's last update takes the terminal back, then the phone's
+    // container goes away.
+    phone.adopt(view)
+    #expect(view.superview === phone)
+    phone.removeFromSuperview()
+    #expect(view.superview === glasses)
+    #expect(view.window === glassesWindow)
+}
+
+@Test @MainActor func aContainerArrivingTakesAnOrphanedTerminal() {
+    let (view, _) = terminal()
+    let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 800, height: 450))
+    let old = TerminalHostContainer()
+    old.adopt(view)                                     // never on screen
+    let glasses = TerminalHostContainer()
+    glasses.adopt(view)
+    old.adopt(view)                                     // a stale update steals it
+    window.addSubview(glasses)
+    #expect(view.superview === glasses)
+}
+
+@Test @MainActor func aProgramsCopyReachesTheClipboard() {
+    let session = TerminalDelegateProxy()
+    let marker = "osc52-\(UUID().uuidString)"
+    session.clipboardCopy(source: TerminalView(frame: .zero), content: Data(marker.utf8))
+    #expect(UIPasteboard.general.string == marker)
+}
+
+@Test @MainActor func thePointerLeavesATerminalThatIsBackOnThePhone() {
+    let (view, capture) = terminal()
+    view.feed(text: "\u{1B}[?1000h\u{1B}[?1006h")
+    let phone = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+    phone.addSubview(view)
+    let pointer = GlassesPointer()
+    pointer.target = view
+    pointer.move(dx: 10, dy: 10)
+    pointer.press(.left)
+    pointer.release(.left)
+    #expect(pointer.location == nil)
+    #expect(capture.bytes.isEmpty)
 }

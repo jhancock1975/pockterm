@@ -486,6 +486,19 @@ half selects pane 1. Afterwards: `tmux -L tp kill-server`. XCUITest has no
 two-finger pan, so scrolling is covered by unit tests only. Don't `pkill -f`
 anything matching the background command's own text: it kills the wrapper.
 
+`testGlassesTrackpadMenu` (~4 min) checks the two-finger menu (no Copy with
+nothing selected; Select All, Copy), tap-then-drag selecting (launched with
+`-trackpadTapDragWindow 4`, since XCUITest can't tap and drag half a second
+apart) and Paste reaching a waiting `read` (`/tmp/pockterm-trackpad-paste`).
+Keep the pasted lines short: macOS caps a tty input line at 1024 bytes.
+
+`testGlassesQuickReplug` replugs the glasses display (`screenConfig ... power
+off`, a short gap, `on`) at each checkpoint, which is what coming back from
+the background does on a device. Before the container handoff in
+`TerminalHostContainer` the glasses went black every time. The host runs the
+replug; `testGlassesBackgroundAndReturn` presses Home instead, which the
+simulator survives even without the fix.
+
 ## Gotchas
 
 - **Each UI action can stall ~60s**: XCUITest waits for app quiescence and the

@@ -11892,90 +11892,90 @@
         }
       }
     },
-    "Drag to move the pointer on the glasses. Tap to click, tap with two fingers to right-click, drag with two fingers to scroll. Touch and hold, then drag, to select.": {
+    "Drag to move the pointer on the glasses. Tap to click, double-tap to select a word, triple-tap for a line. Tap, then drag, to select. Two fingers: tap for Copy and Paste, drag to scroll.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اسحب لتحريك المؤشر على النظارة. المس للنقر، والمس بإصبعين للنقر يمين، واسحب بإصبعين للتمرير. المس مطولًا ثم اسحب للتحديد."
+            "value": "اسحب لتحريك المؤشر على النظارة. المس للنقر، والمس مرتين لتحديد كلمة، والمس ثلاث مرات لتحديد سطر. المس ثم اسحب للتحديد. بإصبعين: المس لعرض «نسخ» و«لصق»، واسحب للتمرير."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Σύρετε για να μετακινήσετε τον δείκτη στα γυαλιά. Πατήστε για κλικ, πατήστε με δύο δάχτυλα για δεξιό κλικ, σύρετε με δύο δάχτυλα για κύλιση. Αγγίξτε παρατεταμένα και σύρετε για επιλογή."
+            "value": "Σύρετε για να μετακινήσετε τον δείκτη στα γυαλιά. Πατήστε για κλικ, πατήστε δύο φορές για επιλογή λέξης, πατήστε τρεις φορές για γραμμή. Πατήστε και σύρετε για επιλογή. Με δύο δάχτυλα: πατήστε για Αντιγραφή και Επικόλληση, σύρετε για κύλιση."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arrastra para mover el puntero en las gafas. Toca para hacer clic, toca con dos dedos para hacer clic derecho y arrastra con dos dedos para desplazarte. Mantén pulsado y arrastra para seleccionar."
+            "value": "Arrastra para mover el puntero en las gafas. Toca para hacer clic, toca dos veces para seleccionar una palabra, toca tres veces para una línea. Toca y arrastra para seleccionar. Con dos dedos: toca para Copiar y Pegar, arrastra para desplazarte."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Faites glisser pour déplacer le pointeur sur les lunettes. Touchez pour cliquer, touchez avec deux doigts pour faire un clic droit, faites glisser avec deux doigts pour défiler. Maintenez le doigt, puis faites glisser, pour sélectionner."
+            "value": "Faites glisser pour déplacer le pointeur sur les lunettes. Touchez pour cliquer, touchez deux fois pour sélectionner un mot, trois fois pour une ligne. Touchez, puis faites glisser, pour sélectionner. Avec deux doigts : touchez pour Copier et Coller, faites glisser pour défiler."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "גררו כדי להזיז את המצביע במשקפיים. הקישו ללחיצה, הקישו עם שתי אצבעות ללחיצה ימנית, גררו עם שתי אצבעות לגלילה. לחצו והחזיקו, ואז גררו, כדי לבחור."
+            "value": "גררו כדי להזיז את המצביע במשקפיים. הקישו ללחיצה, הקישו פעמיים כדי לבחור מילה, הקישו שלוש פעמים לשורה. הקישו ואז גררו כדי לבחור. עם שתי אצבעות: הקישו ל״העתק״ ול״הדבק״, גררו לגלילה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "चश्मे पर पॉइंटर हिलाने के लिए ड्रैग करें। क्लिक के लिए टैप करें, राइट-क्लिक के लिए दो उँगलियों से टैप करें, स्क्रॉल के लिए दो उँगलियों से ड्रैग करें। चुनने के लिए दबाए रखें, फिर ड्रैग करें।"
+            "value": "चश्मे पर पॉइंटर हिलाने के लिए ड्रैग करें। क्लिक के लिए टैप करें, शब्द चुनने के लिए दो बार टैप करें, पंक्ति के लिए तीन बार टैप करें। चुनने के लिए टैप करें, फिर ड्रैग करें। दो उँगलियों से: कॉपी करें और पेस्ट करें के लिए टैप करें, स्क्रॉल के लिए ड्रैग करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trascina per muovere il puntatore sugli occhiali. Tocca per fare clic, tocca con due dita per il clic destro, trascina con due dita per scorrere. Tieni premuto e poi trascina per selezionare."
+            "value": "Trascina per muovere il puntatore sugli occhiali. Tocca per fare clic, tocca due volte per selezionare una parola, tre volte per una riga. Tocca e poi trascina per selezionare. Con due dita: tocca per Copia e Incolla, trascina per scorrere."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ドラッグするとグラス上のポインタが動きます。タップでクリック、2本指でタップすると右クリック、2本指でドラッグするとスクロールします。長押ししてからドラッグすると選択できます。"
+            "value": "ドラッグするとグラス上のポインタが動きます。タップでクリック、ダブルタップで単語、トリプルタップで行を選択します。タップしてからドラッグすると選択できます。2本指では、タップでコピーとペースト、ドラッグでスクロールします。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "드래그하여 안경의 포인터를 움직입니다. 탭하면 클릭, 두 손가락으로 탭하면 오른쪽 클릭, 두 손가락으로 드래그하면 스크롤됩니다. 선택하려면 길게 누른 채 드래그하세요."
+            "value": "드래그하여 안경의 포인터를 움직입니다. 탭하면 클릭, 두 번 탭하면 단어 선택, 세 번 탭하면 줄 선택입니다. 탭한 다음 드래그하면 선택됩니다. 두 손가락으로 탭하면 복사와 붙여넣기, 드래그하면 스크롤됩니다."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Проведите пальцем, чтобы двигать указатель на очках. Коснитесь, чтобы кликнуть; коснитесь двумя пальцами для правого клика; проведите двумя пальцами для прокрутки. Для выделения коснитесь и удерживайте, затем проведите."
+            "value": "Проведите пальцем, чтобы двигать указатель на очках. Коснитесь, чтобы кликнуть; коснитесь дважды, чтобы выделить слово, трижды — строку. Коснитесь, затем проведите, чтобы выделить. Двумя пальцами: коснитесь для «Скопировать» и «Вставить», проведите для прокрутки."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "కళ్లద్దాలపై పాయింటర్‌ను కదిలించడానికి డ్రాగ్ చేయండి. క్లిక్ చేయడానికి ట్యాప్ చేయండి, రైట్-క్లిక్ కోసం రెండు వేళ్లతో ట్యాప్ చేయండి, స్క్రోల్ చేయడానికి రెండు వేళ్లతో డ్రాగ్ చేయండి. ఎంచుకోవడానికి నొక్కి పట్టుకుని, ఆపై డ్రాగ్ చేయండి."
+            "value": "కళ్లద్దాలపై పాయింటర్‌ను కదిలించడానికి డ్రాగ్ చేయండి. క్లిక్ చేయడానికి ట్యాప్ చేయండి, పదాన్ని ఎంచుకోవడానికి డబుల్-ట్యాప్ చేయండి, లైన్ కోసం ట్రిపుల్-ట్యాప్ చేయండి. ఎంచుకోవడానికి ట్యాప్ చేసి, ఆపై డ్రాగ్ చేయండి. రెండు వేళ్లతో: కాపీ, పేస్ట్ కోసం ట్యాప్ చేయండి, స్క్రోల్ చేయడానికి డ్రాగ్ చేయండి."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Проведіть пальцем, щоб рухати вказівник на окулярах. Торкніться, щоб клікнути; торкніться двома пальцями для правого кліка; проведіть двома пальцями для прокручування. Для виділення торкніться й утримуйте, потім проведіть."
+            "value": "Проведіть пальцем, щоб рухати вказівник на окулярах. Торкніться, щоб клікнути; торкніться двічі, щоб виділити слово, тричі — рядок. Торкніться, потім проведіть, щоб виділити. Двома пальцями: торкніться для «Скопіювати» і «Вставити», проведіть для прокручування."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "拖移可移动眼镜上的指针。轻点即点按，用两指轻点即右键点按，用两指拖移即滚动。按住后拖移可选择。"
+            "value": "拖移可移动眼镜上的指针。轻点即点按，轻点两下选择一个词，轻点三下选择一行。轻点后拖移可选择。用两指：轻点可拷贝和粘贴，拖移可滚动。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "拖移可移動眼鏡上的指標。輕點即點按，用兩指輕點即右鍵點按，用兩指拖移即捲動。按住後拖移可選取。"
+            "value": "拖移可移動眼鏡上的指標。輕點即點按，輕點兩下選取一個詞，輕點三下選取一行。輕點後拖移可選取。用兩指：輕點可拷貝和貼上，拖移可捲動。"
           }
         }
       }
@@ -22807,90 +22807,90 @@
         }
       }
     },
-    "On the trackpad, drag to move the pointer and tap to click. Tap with two fingers to right-click, drag with two fingers to scroll, and touch and hold before dragging to select. A connected mouse moves the same pointer.": {
+    "On the trackpad, drag to move the pointer and tap to click. Tap, then drag, to select; double-tap selects a word and triple-tap a line. Tap with two fingers, or tap **Right-Click**, for Copy, Paste and Select All. Drag with two fingers to scroll. A connected mouse moves the same pointer.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "على لوحة التتبع، اسحب لتحريك المؤشر والمس للنقر. المس بإصبعين للنقر يمين، واسحب بإصبعين للتمرير، والمس مطولًا قبل السحب للتحديد. الفأرة المتصلة تحرّك المؤشر نفسه."
+            "value": "على لوحة التتبع، اسحب لتحريك المؤشر والمس للنقر. المس ثم اسحب للتحديد؛ المس مرتين لتحديد كلمة وثلاث مرات لتحديد سطر. المس بإصبعين، أو المس **نقر يمين**، لعرض «نسخ» و«لصق» و«تحديد الكل». اسحب بإصبعين للتمرير. الفأرة المتصلة تحرّك المؤشر نفسه."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Στο trackpad, σύρετε για να μετακινήσετε τον δείκτη και πατήστε για κλικ. Πατήστε με δύο δάχτυλα για δεξιό κλικ, σύρετε με δύο δάχτυλα για κύλιση και αγγίξτε παρατεταμένα πριν σύρετε για επιλογή. Ένα συνδεδεμένο ποντίκι κινεί τον ίδιο δείκτη."
+            "value": "Στο trackpad, σύρετε για να μετακινήσετε τον δείκτη και πατήστε για κλικ. Πατήστε και σύρετε για επιλογή· με διπλό πάτημα επιλέγετε λέξη και με τριπλό γραμμή. Πατήστε με δύο δάχτυλα ή πατήστε **Δεξιό κλικ** για Αντιγραφή, Επικόλληση και Επιλογή όλων. Σύρετε με δύο δάχτυλα για κύλιση. Ένα συνδεδεμένο ποντίκι κινεί τον ίδιο δείκτη."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En el trackpad, arrastra para mover el puntero y toca para hacer clic. Toca con dos dedos para hacer clic derecho, arrastra con dos dedos para desplazarte y mantén pulsado antes de arrastrar para seleccionar. Un ratón conectado mueve el mismo puntero."
+            "value": "En el trackpad, arrastra para mover el puntero y toca para hacer clic. Toca y arrastra para seleccionar; tocar dos veces selecciona una palabra y tres veces una línea. Toca con dos dedos, o toca **Clic derecho**, para Copiar, Pegar y Seleccionar todo. Arrastra con dos dedos para desplazarte. Un ratón conectado mueve el mismo puntero."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sur le trackpad, faites glisser pour déplacer le pointeur et touchez pour cliquer. Touchez avec deux doigts pour faire un clic droit, faites glisser avec deux doigts pour défiler, et maintenez le doigt avant de faire glisser pour sélectionner. Une souris connectée déplace le même pointeur."
+            "value": "Sur le trackpad, faites glisser pour déplacer le pointeur et touchez pour cliquer. Touchez, puis faites glisser, pour sélectionner ; toucher deux fois sélectionne un mot et trois fois une ligne. Touchez avec deux doigts, ou touchez **Clic droit**, pour Copier, Coller et Tout sélectionner. Faites glisser avec deux doigts pour défiler. Une souris connectée déplace le même pointeur."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "במשטח המגע, גררו כדי להזיז את המצביע והקישו ללחיצה. הקישו עם שתי אצבעות ללחיצה ימנית, גררו עם שתי אצבעות לגלילה, ולחצו והחזיקו לפני הגרירה כדי לבחור. עכבר מחובר מזיז את אותו מצביע."
+            "value": "במשטח המגע, גררו כדי להזיז את המצביע והקישו ללחיצה. הקישו ואז גררו כדי לבחור; הקשה כפולה בוחרת מילה והקשה משולשת בוחרת שורה. הקישו עם שתי אצבעות, או הקישו **לחיצה ימנית**, ל״העתק״, ל״הדבק״ ול״בחר הכול״. גררו עם שתי אצבעות לגלילה. עכבר מחובר מזיז את אותו מצביע."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ट्रैकपैड पर पॉइंटर हिलाने के लिए ड्रैग करें और क्लिक के लिए टैप करें। राइट-क्लिक के लिए दो उँगलियों से टैप करें, स्क्रॉल के लिए दो उँगलियों से ड्रैग करें, और चुनने के लिए ड्रैग करने से पहले दबाए रखें। जुड़ा हुआ माउस उसी पॉइंटर को हिलाता है।"
+            "value": "ट्रैकपैड पर पॉइंटर हिलाने के लिए ड्रैग करें और क्लिक के लिए टैप करें। चुनने के लिए टैप करें, फिर ड्रैग करें; दो बार टैप करने से शब्द और तीन बार टैप करने से पंक्ति चुनी जाती है। कॉपी करें, पेस्ट करें और सभी चुनें के लिए दो उँगलियों से टैप करें, या **राइट-क्लिक** टैप करें। स्क्रॉल के लिए दो उँगलियों से ड्रैग करें। जुड़ा हुआ माउस उसी पॉइंटर को हिलाता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sul trackpad, trascina per muovere il puntatore e tocca per fare clic. Tocca con due dita per il clic destro, trascina con due dita per scorrere e tieni premuto prima di trascinare per selezionare. Un mouse collegato muove lo stesso puntatore."
+            "value": "Sul trackpad, trascina per muovere il puntatore e tocca per fare clic. Tocca e poi trascina per selezionare; due tocchi selezionano una parola e tre una riga. Tocca con due dita, o tocca **Clic destro**, per Copia, Incolla e Seleziona tutto. Trascina con due dita per scorrere. Un mouse collegato muove lo stesso puntatore."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "トラックパッドでは、ドラッグでポインタを動かし、タップでクリックします。2本指でタップすると右クリック、2本指でドラッグするとスクロール、長押ししてからドラッグすると選択できます。接続したマウスも同じポインタを動かします。"
+            "value": "トラックパッドでは、ドラッグでポインタを動かし、タップでクリックします。タップしてからドラッグすると選択でき、ダブルタップで単語、トリプルタップで行を選択します。2本指でタップするか**右クリック**をタップすると、コピー、ペースト、すべてを選択が使えます。2本指でドラッグするとスクロールします。接続したマウスも同じポインタを動かします。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "트랙패드에서 드래그하면 포인터가 움직이고 탭하면 클릭됩니다. 두 손가락으로 탭하면 오른쪽 클릭, 두 손가락으로 드래그하면 스크롤되며, 선택하려면 길게 누른 뒤 드래그하세요. 연결된 마우스도 같은 포인터를 움직입니다."
+            "value": "트랙패드에서 드래그하면 포인터가 움직이고 탭하면 클릭됩니다. 탭한 다음 드래그하면 선택되며, 두 번 탭하면 단어, 세 번 탭하면 줄이 선택됩니다. 두 손가락으로 탭하거나 **오른쪽 클릭**을 탭하면 복사, 붙여넣기, 전체 선택을 사용할 수 있습니다. 두 손가락으로 드래그하면 스크롤됩니다. 연결된 마우스도 같은 포인터를 움직입니다."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "На трекпаде проведите пальцем, чтобы двигать указатель, и коснитесь, чтобы кликнуть. Коснитесь двумя пальцами для правого клика, проведите двумя пальцами для прокрутки, а для выделения коснитесь и удерживайте перед перетаскиванием. Подключённая мышь двигает тот же указатель."
+            "value": "На трекпаде проведите пальцем, чтобы двигать указатель, и коснитесь, чтобы кликнуть. Коснитесь, затем проведите, чтобы выделить; двойное касание выделяет слово, тройное — строку. Коснитесь двумя пальцами или нажмите **Правый клик**, чтобы выбрать «Скопировать», «Вставить» и «Выбрать все». Проведите двумя пальцами для прокрутки. Подключённая мышь двигает тот же указатель."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ట్రాక్‌ప్యాడ్‌పై పాయింటర్‌ను కదిలించడానికి డ్రాగ్ చేయండి, క్లిక్ చేయడానికి ట్యాప్ చేయండి. రైట్-క్లిక్ కోసం రెండు వేళ్లతో ట్యాప్ చేయండి, స్క్రోల్ చేయడానికి రెండు వేళ్లతో డ్రాగ్ చేయండి, ఎంచుకోవడానికి డ్రాగ్ చేసే ముందు నొక్కి పట్టుకోండి. కనెక్ట్ చేసిన మౌస్ అదే పాయింటర్‌ను కదిలిస్తుంది."
+            "value": "ట్రాక్‌ప్యాడ్‌పై పాయింటర్‌ను కదిలించడానికి డ్రాగ్ చేయండి, క్లిక్ చేయడానికి ట్యాప్ చేయండి. ఎంచుకోవడానికి ట్యాప్ చేసి, ఆపై డ్రాగ్ చేయండి; డబుల్-ట్యాప్ పదాన్ని, ట్రిపుల్-ట్యాప్ లైన్‌ను ఎంచుకుంటుంది. కాపీ, పేస్ట్, అన్నీ ఎంచుకోండి కోసం రెండు వేళ్లతో ట్యాప్ చేయండి, లేదా **రైట్-క్లిక్** ట్యాప్ చేయండి. స్క్రోల్ చేయడానికి రెండు వేళ్లతో డ్రాగ్ చేయండి. కనెక్ట్ చేసిన మౌస్ అదే పాయింటర్‌ను కదిలిస్తుంది."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "На трекпаді проведіть пальцем, щоб рухати вказівник, і торкніться, щоб клікнути. Торкніться двома пальцями для правого кліка, проведіть двома пальцями для прокручування, а для виділення торкніться й утримуйте перед перетягуванням. Під'єднана миша рухає той самий вказівник."
+            "value": "На трекпаді проведіть пальцем, щоб рухати вказівник, і торкніться, щоб клікнути. Торкніться, потім проведіть, щоб виділити; подвійне торкання виділяє слово, потрійне — рядок. Торкніться двома пальцями або натисніть **Правий клік**, щоб вибрати «Скопіювати», «Вставити» і «Вибрати все». Проведіть двома пальцями для прокручування. Під'єднана миша рухає той самий вказівник."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在触控板上，拖移可移动指针，轻点即点按。用两指轻点即右键点按，用两指拖移即滚动，拖移前先按住即可选择。连接的鼠标会移动同一个指针。"
+            "value": "在触控板上，拖移可移动指针，轻点即点按。轻点后拖移可选择；轻点两下选择一个词，轻点三下选择一行。用两指轻点，或轻点**右键点按**，可使用拷贝、粘贴和全选。用两指拖移即滚动。连接的鼠标会移动同一个指针。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在觸控板上，拖移可移動指標，輕點即點按。用兩指輕點即右鍵點按，用兩指拖移即捲動，拖移前先按住即可選取。連接的滑鼠會移動同一個指標。"
+            "value": "在觸控板上，拖移可移動指標，輕點即點按。輕點後拖移可選取；輕點兩下選取一個詞，輕點三下選取一行。用兩指輕點，或輕點**右鍵點按**，可使用拷貝、貼上和全選。用兩指拖移即捲動。連接的滑鼠會移動同一個指標。"
           }
         }
       }
@@ -28435,6 +28435,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "右鍵點按"
+          }
+        }
+      }
+    },
+    "Right-Click in Program": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقر يمين في البرنامج"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεξιό κλικ στο πρόγραμμα"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clic derecho en el programa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clic droit dans le programme"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לחיצה ימנית בתוכנית"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रोग्राम में राइट-क्लिक"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clic destro nel programma"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プログラムで右クリック"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로그램에서 오른쪽 클릭"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Правый клик в программе"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ప్రోగ్రామ్‌లో రైట్-క్లిక్"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Правий клік у програмі"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在程序中右键点按"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在程式中右鍵點按"
           }
         }
       }
@@ -40466,90 +40554,90 @@
         }
       }
     },
-    "When the program in the terminal uses the mouse (tmux with mouse on, vim, htop), clicks and scrolling go to it. Otherwise dragging selects text and a right-click copies it.": {
+    "When the program in the terminal uses the mouse (tmux with mouse on, vim, htop), clicks and scrolling go to it, and the menu adds **Right-Click in Program**. What the program copies lands on the iPhone's clipboard.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "عندما يستخدم البرنامج في الطرفية الفأرة (tmux مع تفعيل الفأرة، وvim، وhtop)، تذهب النقرات والتمرير إليه. وإلا فالسحب يحدد النص والنقر يمين ينسخه."
+            "value": "عندما يستخدم البرنامج في الطرفية الفأرة (tmux مع تفعيل الفأرة، وvim، وhtop)، تذهب النقرات والتمرير إليه، وتضيف القائمة **نقر يمين في البرنامج**. ما ينسخه البرنامج يصل إلى حافظة الـiPhone."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Όταν το πρόγραμμα στο τερματικό χρησιμοποιεί το ποντίκι (tmux με ενεργό ποντίκι, vim, htop), τα κλικ και η κύλιση πηγαίνουν σε αυτό. Διαφορετικά, η σύρση επιλέγει κείμενο και το δεξιό κλικ το αντιγράφει."
+            "value": "Όταν το πρόγραμμα στο τερματικό χρησιμοποιεί το ποντίκι (tmux με ενεργό ποντίκι, vim, htop), τα κλικ και η κύλιση πηγαίνουν σε αυτό και το μενού προσθέτει **Δεξιό κλικ στο πρόγραμμα**. Ό,τι αντιγράφει το πρόγραμμα καταλήγει στο πρόχειρο του iPhone."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuando el programa del terminal usa el ratón (tmux con el ratón activado, vim, htop), los clics y el desplazamiento van a él. Si no, arrastrar selecciona texto y un clic derecho lo copia."
+            "value": "Cuando el programa del terminal usa el ratón (tmux con el ratón activado, vim, htop), los clics y el desplazamiento van a él, y el menú añade **Clic derecho en el programa**. Lo que el programa copia llega al portapapeles del iPhone."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quand le programme du terminal utilise la souris (tmux avec la souris activée, vim, htop), les clics et le défilement lui sont transmis. Sinon, faire glisser sélectionne du texte et un clic droit le copie."
+            "value": "Quand le programme du terminal utilise la souris (tmux avec la souris activée, vim, htop), les clics et le défilement lui sont transmis, et le menu ajoute **Clic droit dans le programme**. Ce que le programme copie arrive dans le presse-papiers de l’iPhone."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "כשהתוכנית במסוף משתמשת בעכבר (tmux כשהעכבר פעיל, vim, htop), הלחיצות והגלילה מועברות אליה. אחרת, גרירה בוחרת טקסט ולחיצה ימנית מעתיקה אותו."
+            "value": "כשהתוכנית במסוף משתמשת בעכבר (tmux כשהעכבר פעיל, vim, htop), הלחיצות והגלילה מועברות אליה, והתפריט מוסיף **לחיצה ימנית בתוכנית**. מה שהתוכנית מעתיקה מגיע ללוח של ה-iPhone."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "टर्मिनल में चल रहा प्रोग्राम जब माउस का उपयोग करता है (माउस चालू के साथ tmux, vim, htop), तो क्लिक और स्क्रॉल उसी को जाते हैं। नहीं तो ड्रैग करने से टेक्स्ट चुना जाता है और राइट-क्लिक उसे कॉपी करता है।"
+            "value": "टर्मिनल में चल रहा प्रोग्राम जब माउस का उपयोग करता है (माउस चालू के साथ tmux, vim, htop), तो क्लिक और स्क्रॉल उसी को जाते हैं, और मेनू में **प्रोग्राम में राइट-क्लिक** जुड़ जाता है। प्रोग्राम जो कॉपी करता है, वह iPhone के क्लिपबोर्ड पर आ जाता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quando il programma nel terminale usa il mouse (tmux con il mouse attivo, vim, htop), clic e scorrimento vanno a lui. Altrimenti trascinare seleziona il testo e il clic destro lo copia."
+            "value": "Quando il programma nel terminale usa il mouse (tmux con il mouse attivo, vim, htop), clic e scorrimento vanno a lui, e il menu aggiunge **Clic destro nel programma**. Ciò che il programma copia finisce negli appunti dell’iPhone."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ターミナルのプログラムがマウスを使う場合（マウスを有効にした tmux、vim、htop など）、クリックとスクロールはそのプログラムに送られます。それ以外では、ドラッグでテキストを選択し、右クリックでコピーします。"
+            "value": "ターミナルのプログラムがマウスを使う場合（マウスを有効にした tmux、vim、htop など）、クリックとスクロールはそのプログラムに送られ、メニューに**プログラムで右クリック**が加わります。プログラムがコピーした内容は iPhone のクリップボードに入ります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "터미널의 프로그램이 마우스를 사용하는 경우(마우스를 켠 tmux, vim, htop) 클릭과 스크롤이 그 프로그램으로 전달됩니다. 그렇지 않으면 드래그로 텍스트를 선택하고 오른쪽 클릭으로 복사합니다."
+            "value": "터미널의 프로그램이 마우스를 사용하는 경우(마우스를 켠 tmux, vim, htop) 클릭과 스크롤이 그 프로그램으로 전달되며, 메뉴에 **프로그램에서 오른쪽 클릭**이 추가됩니다. 프로그램이 복사한 내용은 iPhone 클립보드에 들어갑니다."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Когда программа в терминале использует мышь (tmux с включённой мышью, vim, htop), клики и прокрутка передаются ей. Иначе перетаскивание выделяет текст, а правый клик копирует его."
+            "value": "Когда программа в терминале использует мышь (tmux с включённой мышью, vim, htop), клики и прокрутка передаются ей, а в меню появляется **Правый клик в программе**. То, что программа копирует, попадает в буфер обмена iPhone."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "టెర్మినల్‌లోని ప్రోగ్రామ్ మౌస్‌ను ఉపయోగిస్తున్నప్పుడు (మౌస్ ఆన్‌తో tmux, vim, htop), క్లిక్‌లు, స్క్రోలింగ్ దానికే వెళ్తాయి. లేకపోతే డ్రాగ్ చేస్తే టెక్స్ట్ ఎంపికవుతుంది, రైట్-క్లిక్ చేస్తే కాపీ అవుతుంది."
+            "value": "టెర్మినల్‌లోని ప్రోగ్రామ్ మౌస్‌ను ఉపయోగిస్తున్నప్పుడు (మౌస్ ఆన్‌తో tmux, vim, htop), క్లిక్‌లు, స్క్రోలింగ్ దానికే వెళ్తాయి, మెనూలో **ప్రోగ్రామ్‌లో రైట్-క్లిక్** కూడా చేరుతుంది. ప్రోగ్రామ్ కాపీ చేసినది iPhone క్లిప్‌బోర్డ్‌లోకి వస్తుంది."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Коли програма в терміналі використовує мишу (tmux з увімкненою мишею, vim, htop), кліки та прокручування передаються їй. Інакше перетягування виділяє текст, а правий клік копіює його."
+            "value": "Коли програма в терміналі використовує мишу (tmux з увімкненою мишею, vim, htop), кліки та прокручування передаються їй, а в меню з'являється **Правий клік у програмі**. Те, що програма копіює, потрапляє в буфер обміну iPhone."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当终端中的程序使用鼠标时（开启鼠标的 tmux、vim、htop），点按和滚动会交给它处理。否则拖移会选择文本，右键点按则复制所选文本。"
+            "value": "当终端中的程序使用鼠标时（开启鼠标的 tmux、vim、htop），点按和滚动会交给它处理，菜单中还会增加**在程序中右键点按**。程序拷贝的内容会进入 iPhone 的剪贴板。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "當終端機中的程式使用滑鼠時（開啟滑鼠的 tmux、vim、htop），點按和捲動會交給它處理。否則拖移會選取文字，右鍵點按則拷貝所選文字。"
+            "value": "當終端機中的程式使用滑鼠時（開啟滑鼠的 tmux、vim、htop），點按和捲動會交給它處理，選單中還會增加**在程式中右鍵點按**。程式拷貝的內容會進入 iPhone 的剪貼簿。"
           }
         }
       }
