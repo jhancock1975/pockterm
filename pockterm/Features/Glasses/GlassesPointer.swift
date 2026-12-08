@@ -11,8 +11,9 @@ import SwiftTerm
 ///
 /// When the program in the terminal asks for the mouse (tmux with `mouse on`,
 /// vim, htop), clicks, drags and the wheel go to it as terminal mouse events.
-/// Otherwise a drag selects text, a right-click copies the selection, and the
-/// wheel scrolls back through the history.
+/// Otherwise a drag selects text, a double-click selects a word and a
+/// triple-click a line, a right-click copies the selection, and the wheel
+/// scrolls back through the history.
 @MainActor
 final class GlassesPointer {
     static let shared = GlassesPointer()
@@ -46,6 +47,12 @@ final class GlassesPointer {
     /// cell doesn't flood the program.
     private var lastCell: Position?
     private var hideWork: DispatchWorkItem?
+    /// The last left click, for telling a double or triple click apart.
+    private var lastClick: (time: TimeInterval, cell: Position, count: Int)?
+    /// The longest gap between the clicks of a double or triple click.
+    static let multiClickInterval: TimeInterval = 0.45
+    /// Clock for multi-click timing; tests replace it.
+    var now: () -> TimeInterval = { CACurrentMediaTime() }
     private lazy var arrow: UIImageView = {
         let config = UIImage.SymbolConfiguration(pointSize: 26, weight: .regular)
         let view = UIImageView(image: UIImage(systemName: "cursorarrow", withConfiguration: config))
@@ -65,7 +72,7 @@ final class GlassesPointer {
     /// `scaled` applies `speed`, which suits raw mouse counts; the trackpad
     /// does its own scaling and passes false.
     func move(dx: CGFloat, dy: CGFloat, scaled: Bool = true) {
-        guard let target, let start = placed() else { return }
+        guard onGlasses, let target, let start = placed() else { return }
         let size = target.bounds.size
         let factor = scaled ? speed : 1
         location = CGPoint(x: min(max(start.x + dx * factor, 0), size.width - 1),
@@ -74,7 +81,11 @@ final class GlassesPointer {
         drag()
     }
 
-    func press(_ button: Button) {
+    /// `startsDrag` is a press that begins a drag (the trackpad's tap, then
+    /// drag): it starts a fresh selection rather than counting as the next
+    /// click of a double or triple click.
+    func press(_ button: Button, startsDrag: Bool = false) {
+        guard onGlasses else { return }
         _ = placed()
         guard let target, let cell = screenCell() else { return }
         show()
@@ -89,8 +100,19 @@ final class GlassesPointer {
         }
         switch button {
         case .left:
-            target.clearSelection()
-            anchor = bufferCell()
+            let count = startsDrag ? 1 : clickCount(at: cell)
+            lastClick = startsDrag ? nil : (now(), cell, count)
+            anchor = nil
+            guard let at = bufferCell() else { return }
+            switch count {
+            case 1:
+                target.clearSelection()
+                anchor = at
+            case 2:
+                target.selection.selectWordOrExpression(at: at, in: terminal.buffer)
+            default:
+                target.selection.select(row: at.row)
+            }
         case .right:
             if let text = target.getSelection(), !text.isEmpty {
                 UIPasteboard.general.string = text
@@ -114,8 +136,17 @@ final class GlassesPointer {
         terminal.sendEvent(buttonFlags: flags, x: cell.col, y: cell.row)
     }
 
+    /// 1, 2 or 3: how many clicks in a row this one makes, in about the same
+    /// place.
+    private func clickCount(at cell: Position) -> Int {
+        guard let last = lastClick, now() - last.time <= Self.multiClickInterval,
+              last.cell.row == cell.row, abs(last.cell.col - cell.col) <= 1 else { return 1 }
+        return min(last.count + 1, 3)
+    }
+
     /// `lines` up is positive, as a wheel turned away from you.
     func scroll(lines: Int) {
+        guard onGlasses else { return }
         _ = placed()
         guard let target, lines != 0 else { return }
         show()
@@ -131,6 +162,18 @@ final class GlassesPointer {
         } else {
             target.scrollDown(lines: -lines)
         }
+    }
+
+    /// False while the terminal is on the phone. When the app comes back from
+    /// the background before the glasses do, iOS mirrors the phone onto them
+    /// and the terminal sits on the phone under its top bar: a pointer drawn
+    /// there was stuck below the top of the picture. A terminal in no window
+    /// at all (as in tests) still counts.
+    var onGlasses: Bool {
+        guard let window = target?.window else { return target != nil }
+        let onGlasses = window.windowScene?.session.role == .windowExternalDisplayNonInteractive
+        if !onGlasses { hide() }
+        return onGlasses
     }
 
     /// The pointer's location, putting it in the middle of the terminal if

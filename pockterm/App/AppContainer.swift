@@ -29,6 +29,9 @@ final class AppContainer {
         forwards = ForwardRunner(secretStore: store, modelContext: container.mainContext)
         modelRefresher = ModelCatalogRefresher(secretStore: store)
         display.onConnectionChange = { [sessions] connected in
+            // The glasses' terminal is gone with them: the pointer lets go of
+            // it rather than follow it back onto the phone.
+            if !connected { GlassesPointer.shared.target = nil }
             sessions.setGlassesMode(connected)
         }
         network.onChange = { [sessions] in sessions.checkConnections() }

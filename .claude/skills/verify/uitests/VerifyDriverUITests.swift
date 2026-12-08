@@ -2030,7 +2030,10 @@ final class VerifyDriverUITests: XCTestCase {
         attach(app, name: "tp1-trackpad")
         pad.tap()                                                   // click in the middle
         Thread.sleep(forTimeInterval: 1)
-        pad.twoFingerTap()                                          // right-click
+        pad.twoFingerTap()                                          // the menu
+        let inProgram = app.menuItems["Right-Click in Program"]
+        XCTAssertTrue(inProgram.waitForExistence(timeout: 5), "no Right-Click in Program: \(app.debugDescription)")
+        inProgram.tap()
         Thread.sleep(forTimeInterval: 1)
         let mid = pad.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         mid.press(forDuration: 0.05, thenDragTo: pad.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5)))
@@ -2043,7 +2046,7 @@ final class VerifyDriverUITests: XCTestCase {
         print("TRACKPAD_EVENTS>>>\(events.replacingOccurrences(of: "\u{1B}", with: "ESC"))<<<")
         let presses = events.components(separatedBy: "\u{1B}[<").filter { $0.hasSuffix("M") }
         let releases = events.components(separatedBy: "\u{1B}[<").filter { $0.hasSuffix("m") }
-        XCTAssertEqual(presses.count, 4, "tap, two-finger tap, Click button, hold-and-drag: \(events)")
+        XCTAssertEqual(presses.count, 4, "tap, Right-Click in Program, Click button, hold-and-drag: \(events)")
         XCTAssertEqual(releases.count, 4, events)
         XCTAssertEqual(presses.map { $0.split(separator: ";")[0] }, ["0", "2", "0", "0"], events)
         // The drag moved the pointer left before the button click.
@@ -2069,6 +2072,92 @@ final class VerifyDriverUITests: XCTestCase {
         let pane = (try? String(contentsOfFile: "/tmp/pockterm-trackpad-pane", encoding: .utf8)) ?? ""
         XCTAssertEqual(pane.trimmingCharacters(in: .whitespacesAndNewlines), "1", "the click didn't select the right pane")
         attach(app, name: "tp2-tmux")
+    }
+
+    /// Glasses mode: leave the app with tmux running and come back. On
+    /// device the glasses showed a portrait-shaped screen briefly, then went
+    /// blank. Host screenshots the glasses at each checkpoint.
+    func testGlassesBackgroundAndReturn() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-glassesFontSize", "18"]
+        app.launch()
+        try connectToMac(app)
+        XCTAssertTrue(app.buttons["Text Size on Glasses"].waitForExistence(timeout: 10), app.debugDescription)
+        app.typeText("tmux -L bk -f /dev/null new -A -s bk\n")
+        app.typeText("seq 1 200\n")
+        glassesCheckpoint("bk-1-before")
+        XCUIDevice.shared.press(.home)
+        Thread.sleep(forTimeInterval: 6)
+        glassesCheckpoint("bk-2-home")
+        // The host may drop this session's connection here (hook-bk-2-home).
+        Thread.sleep(forTimeInterval: 10)
+        app.activate()
+        Thread.sleep(forTimeInterval: 1)
+        glassesCheckpoint("bk-3-back")
+        Thread.sleep(forTimeInterval: 8)
+        glassesCheckpoint("bk-4-settled")
+        attach(app, name: "bk-phone")
+    }
+
+    /// Glasses mode: the display goes away and comes straight back (what
+    /// returning from the background does on a device). The host replugs it
+    /// quickly at each checkpoint; the terminal must still be on the glasses.
+    func testGlassesQuickReplug() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-glassesFontSize", "18"]
+        app.launch()
+        try connectToMac(app)
+        XCTAssertTrue(app.buttons["Text Size on Glasses"].waitForExistence(timeout: 10), app.debugDescription)
+        app.typeText("seq 1 200\n")
+        app.buttons["Hide Keyboard"].firstMatch.tap()
+        for gap in ["qr-a", "qr-b", "qr-c", "qr-d"] {
+            glassesCheckpoint(gap)
+            Thread.sleep(forTimeInterval: 15)
+        }
+        glassesCheckpoint("qr-end")
+    }
+
+    /// Trackpad menu and tap-then-drag: Select All then Copy, tap-then-drag
+    /// makes a selection (Copy appears), and Paste sends the clipboard to the
+    /// shell, which a waiting `read` writes to /tmp/pockterm-trackpad-paste.
+    func testGlassesTrackpadMenu() throws {
+        try? FileManager.default.removeItem(atPath: "/tmp/pockterm-trackpad-paste")
+        let app = XCUIApplication()
+        app.launchArguments += ["-glassesFontSize", "18", "-trackpadTapDragWindow", "4"]
+        app.launch()
+        try connectToMac(app)
+        XCTAssertTrue(app.buttons["Text Size on Glasses"].waitForExistence(timeout: 10), app.debugDescription)
+        app.typeText("clear; seq 1 600 | paste -d' ' - - - - - - - - - -; read -r L; echo \"$L\" > /tmp/pockterm-trackpad-paste\n")
+        app.buttons["Hide Keyboard"].firstMatch.tap()
+        let pad = app.otherElements["glasses-trackpad"]
+        XCTAssertTrue(pad.waitForExistence(timeout: 10), app.debugDescription)
+
+        pad.twoFingerTap()
+        XCTAssertTrue(app.menuItems["Select All"].waitForExistence(timeout: 5), "no menu: \(app.debugDescription)")
+        attach(app, name: "m1-menu-no-selection")
+        XCTAssertFalse(app.menuItems["Copy"].exists, "Copy offered with nothing selected")
+        app.menuItems["Select All"].tap()
+        glassesCheckpoint("m-select-all")
+        pad.twoFingerTap()
+        XCTAssertTrue(app.menuItems["Copy"].waitForExistence(timeout: 5), app.debugDescription)
+        app.menuItems["Copy"].tap()
+
+        pad.tap()                                              // clears the selection
+        pad.tap()
+        let mid = pad.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        mid.press(forDuration: 0.05, thenDragTo: pad.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.6)))
+        glassesCheckpoint("m-tap-drag")
+        app.buttons["glasses-trackpad-right-click"].tap()
+        XCTAssertTrue(app.menuItems["Copy"].waitForExistence(timeout: 5), "tap-then-drag selected nothing")
+        attach(app, name: "m2-menu-after-drag")
+        XCTAssertTrue(app.menuItems["Paste"].exists, app.debugDescription)
+        app.menuItems["Paste"].tap()
+        Thread.sleep(forTimeInterval: 3)
+        attach(app, name: "m3-after-paste")
+        glassesCheckpoint("m-pasted")
+        let pasted = (try? String(contentsOfFile: "/tmp/pockterm-trackpad-paste", encoding: .utf8)) ?? ""
+        print("TRACKPAD_PASTE>>>\(pasted)<<<")
+        XCTAssertTrue(pasted.contains("1 2 3 4 5"), "paste didn't reach the shell: \(pasted)")
     }
 
     /// Issue #66: the mosh server goes silent (the host stops it with

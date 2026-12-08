@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import SwiftTerm
 
 /// The arithmetic behind the trackpad, kept apart from the gestures so it can
 /// be tested.
@@ -36,20 +37,34 @@ enum TrackpadMath {
 /// The phone's screen as a trackpad for the pointer on the glasses (#65).
 ///
 /// - one finger drags the pointer
-/// - a tap is a click, a two-finger tap a right-click
-/// - touch, hold, then drag holds the button down: selects text, or drags in a
-///   program that asks for the mouse
+/// - a tap is a click; double-tap selects a word, triple-tap a line
+/// - tap, then touch again and drag, holds the button down: selects text, or
+///   drags in a program that asks for the mouse. So does touch, hold, drag.
+/// - a two-finger tap opens Copy / Paste / Select All, with Right-Click in
+///   Program when the program uses the mouse
 /// - two fingers scroll
 ///
 /// Only fingers count. A mouse's own clicks already reach the pointer through
 /// GameController, so the system pointer landing on this view must not click
 /// a second time.
-final class TrackpadSurface: UIView {
+final class TrackpadSurface: UIView, UIEditMenuInteractionDelegate {
     var pointer: GlassesPointer = .shared
+
+    /// How soon after a tap a new touch has to start for its drag to hold the
+    /// button down.
+    /// UI tests widen it (`-trackpadTapDragWindow 3`): XCUITest can't put a
+    /// tap and a drag half a second apart.
+    static let tapThenDragWindow: TimeInterval = {
+        let override = UserDefaults.standard.double(forKey: "trackpadTapDragWindow")
+        return override > 0 ? override : 0.5
+    }()
 
     private var scroll = TrackpadMath.Scroll()
     private var lastMove: CGPoint = .zero
+    private var lastTapAt: TimeInterval = -.infinity
+    private var dragging = false
     private let haptic = UIImpactFeedbackGenerator(style: .light)
+    private lazy var menu = UIEditMenuInteraction(delegate: self)
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -58,6 +73,7 @@ final class TrackpadSurface: UIView {
         accessibilityIdentifier = "glasses-trackpad"
         accessibilityLabel = String(localized: "Trackpad")
         accessibilityTraits = .allowsDirectInteraction
+        addInteraction(menu)
 
         let fingers = [NSNumber(value: UITouch.TouchType.direct.rawValue)]
 
@@ -86,7 +102,24 @@ final class TrackpadSurface: UIView {
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     @objc private func moved(_ pan: UIPanGestureRecognizer) {
-        follow(pan)
+        switch pan.state {
+        case .began:
+            // A touch that starts just after a tap is the second half of
+            // tap-then-drag: the button goes down for the length of the drag.
+            if CACurrentMediaTime() - lastTapAt <= Self.tapThenDragWindow {
+                dragging = true
+                haptic.impactOccurred()
+                pointer.press(.left, startsDrag: true)
+            }
+            follow(pan)
+        case .changed:
+            follow(pan)
+        default:
+            if dragging {
+                dragging = false
+                pointer.release(.left)
+            }
+        }
     }
 
     @objc private func held(_ hold: UILongPressGestureRecognizer) {
@@ -94,7 +127,7 @@ final class TrackpadSurface: UIView {
         case .began:
             lastMove = hold.location(in: self)
             haptic.impactOccurred()
-            pointer.press(.left)
+            pointer.press(.left, startsDrag: true)
         case .changed:
             let here = hold.location(in: self)
             let dx = here.x - lastMove.x, dy = here.y - lastMove.y
@@ -113,8 +146,10 @@ final class TrackpadSurface: UIView {
     private func follow(_ pan: UIPanGestureRecognizer) {
         let delta = pan.translation(in: self)
         pan.setTranslation(.zero, in: self)
+        // Selecting is aiming: keep a drag that holds the button at the slow
+        // gain, whatever the speed.
         let velocity = pan.velocity(in: self)
-        let gain = TrackpadMath.gain(fingerSpeed: hypot(velocity.x, velocity.y))
+        let gain = TrackpadMath.gain(fingerSpeed: dragging ? 0 : hypot(velocity.x, velocity.y))
         pointer.move(dx: delta.x * gain, dy: delta.y * gain, scaled: false)
     }
 
@@ -127,29 +162,101 @@ final class TrackpadSurface: UIView {
     }
 
     @objc private func clicked(_ tap: UITapGestureRecognizer) {
-        click(.left)
+        lastTapAt = CACurrentMediaTime()
+        click()
     }
 
     @objc private func rightClicked(_ tap: UITapGestureRecognizer) {
-        click(.right)
+        showMenu(at: tap.location(in: self))
     }
 
-    func click(_ button: GlassesPointer.Button) {
+    func click() {
         haptic.impactOccurred()
-        pointer.press(button)
-        pointer.release(button)
+        pointer.press(.left)
+        pointer.release(.left)
+    }
+
+    // MARK: Menu
+
+    /// Opens Copy / Paste / Select All, pointing at `point` on the pad.
+    func showMenu(at point: CGPoint) {
+        haptic.impactOccurred()
+        menu.presentEditMenu(with: UIEditMenuConfiguration(identifier: nil, sourcePoint: point))
+    }
+
+    /// Whether the program in the terminal takes mouse clicks.
+    var programUsesMouse: Bool {
+        guard let target = pointer.target else { return false }
+        return target.getTerminal().mouseMode != .off
+    }
+
+    func editMenuInteraction(_ interaction: UIEditMenuInteraction,
+                             menuFor configuration: UIEditMenuConfiguration,
+                             suggestedActions: [UIMenuElement]) -> UIMenu? {
+        guard programUsesMouse else { return UIMenu(children: suggestedActions) }
+        let rightClick = UIAction(title: String(localized: "Right-Click in Program"),
+                                  image: UIImage(systemName: "cursorarrow.click.2")) { [weak self] _ in
+            guard let pointer = self?.pointer else { return }
+            pointer.press(.right)
+            pointer.release(.right)
+        }
+        return UIMenu(children: suggestedActions + [rightClick])
+    }
+
+    // The menu's Copy, Paste and Select All come from the responder chain, so
+    // Paste is the system's own and asks no permission.
+    override var canBecomeFirstResponder: Bool { false }
+
+    override func canPerformAction(_ action: Selector, withSender sender: Any?) -> Bool {
+        switch action {
+        case #selector(copy(_:)):
+            return !(pointer.target?.getSelection() ?? "").isEmpty
+        case #selector(paste(_:)):
+            return pointer.target != nil && UIPasteboard.general.hasStrings
+        case #selector(selectAll(_:)):
+            return pointer.target != nil
+        default:
+            return false
+        }
+    }
+
+    override func copy(_ sender: Any?) {
+        guard let text = pointer.target?.getSelection(), !text.isEmpty else { return }
+        UIPasteboard.general.string = text
+    }
+
+    override func paste(_ sender: Any?) {
+        guard let text = UIPasteboard.general.string, !text.isEmpty else { return }
+        pointer.target?.paste(text: text)
+    }
+
+    override func selectAll(_ sender: Any?) {
+        pointer.target?.selectAll()
     }
 }
 
 private struct TrackpadSurfaceView: UIViewRepresentable {
-    func makeUIView(context: Context) -> TrackpadSurface { TrackpadSurface() }
-    func updateUIView(_ uiView: TrackpadSurface, context: Context) {}
+    let pad: TrackpadPad
+    func makeUIView(context: Context) -> TrackpadSurface {
+        let surface = TrackpadSurface()
+        pad.surface = surface
+        return surface
+    }
+    func updateUIView(_ uiView: TrackpadSurface, context: Context) { pad.surface = uiView }
+}
+
+/// Lets the buttons under the pad reach the pad itself.
+@MainActor
+private final class TrackpadPad {
+    weak var surface: TrackpadSurface?
 }
 
 /// The trackpad as the phone shows it in glasses mode: the pad, a line saying
-/// what the gestures do, and labelled click buttons for anyone who'd rather
-/// tap a button than learn a gesture.
+/// what the gestures do, and labelled buttons for anyone who'd rather tap a
+/// button than learn a gesture.
 struct GlassesTrackpadView: View {
+    @State private var pad = TrackpadPad()
+
     var body: some View {
         VStack(spacing: 10) {
             ZStack {
@@ -157,33 +264,33 @@ struct GlassesTrackpadView: View {
                     .fill(Color.white.opacity(0.08))
                 RoundedRectangle(cornerRadius: 18)
                     .strokeBorder(Color.white.opacity(0.18))
-                Text("Drag to move the pointer on the glasses. Tap to click, tap with two fingers to right-click, drag with two fingers to scroll. Touch and hold, then drag, to select.")
+                Text("Drag to move the pointer on the glasses. Tap to click, double-tap to select a word, triple-tap for a line. Tap, then drag, to select. Two fingers: tap for Copy and Paste, drag to scroll.")
                     .font(.footnote)
                     .foregroundStyle(.white.opacity(0.45))
                     .multilineTextAlignment(.center)
                     .padding(24)
                     .allowsHitTesting(false)
-                TrackpadSurfaceView()
+                TrackpadSurfaceView(pad: pad)
                     .clipShape(RoundedRectangle(cornerRadius: 18))
             }
             HStack(spacing: 10) {
-                clickButton("Click", systemImage: "cursorarrow.click", .left,
-                            id: "glasses-trackpad-click")
-                clickButton("Right-Click", systemImage: "cursorarrow.click.2", .right,
-                            id: "glasses-trackpad-right-click")
+                button("Click", systemImage: "cursorarrow.click", id: "glasses-trackpad-click") {
+                    pad.surface?.click()
+                }
+                button("Right-Click", systemImage: "cursorarrow.click.2",
+                       id: "glasses-trackpad-right-click") {
+                    guard let surface = pad.surface else { return }
+                    surface.showMenu(at: CGPoint(x: surface.bounds.midX, y: surface.bounds.maxY - 8))
+                }
             }
             .frame(height: 52)
         }
         .padding(12)
     }
 
-    private func clickButton(_ title: LocalizedStringKey, systemImage: String,
-                             _ button: GlassesPointer.Button, id: String) -> some View {
-        Button {
-            UIImpactFeedbackGenerator(style: .light).impactOccurred()
-            GlassesPointer.shared.press(button)
-            GlassesPointer.shared.release(button)
-        } label: {
+    private func button(_ title: LocalizedStringKey, systemImage: String, id: String,
+                        action: @escaping () -> Void) -> some View {
+        Button(action: action) {
             Label(title, systemImage: systemImage)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
