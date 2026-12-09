@@ -72,21 +72,27 @@ func aSessionAlreadyGoingDownIsLeftAlone(end: ShellEnd) {
     #expect(!settings.tmuxAttach)
 }
 
-@Test func trackedSessionIsTheFirstLineOrNothing() {
-    #expect(Reconnect.trackedSession(output: "0\n") == "0")
-    #expect(Reconnect.trackedSession(output: "my work\n") == "my work")
+@Test func trackedSessionIsTheSocketThenTheName() {
+    let work = Reconnect.TmuxSession(socket: "/tmp/tmux-501/work", name: "my work")
+    #expect(Reconnect.trackedSession(output: "/tmp/tmux-501/work\nmy work\n") == work)
+    // Two matches: the first one wins.
+    #expect(Reconnect.trackedSession(output: "/tmp/tmux-501/work\nmy work\n/tmp/tmux-501/default\n0\n") == work)
     #expect(Reconnect.trackedSession(output: "") == nil)
+    #expect(Reconnect.trackedSession(output: "/tmp/tmux-501/default\n") == nil)
     #expect(Reconnect.trackedSession(output: "\n[exit status 1]") == nil)
 }
 
-@Test func attachCommandMatchesTheNameExactlyAndQuotesIt() {
-    #expect(Reconnect.attachCommand(session: "0") == "tmux attach -t '=0'")
-    #expect(Reconnect.attachCommand(session: "it's mine") == #"tmux attach -t '=it'\''s mine'"#)
+@Test func attachCommandNamesTheServerAndMatchesTheNameExactly() {
+    #expect(Reconnect.attachCommand(session: .init(socket: nil, name: "0")) == "tmux attach -t '=0'")
+    #expect(Reconnect.attachCommand(session: .init(socket: "/tmp/tmux-501/bk", name: "it's mine"))
+            == #"tmux -S '/tmp/tmux-501/bk' attach -t '=it'\''s mine'"#)
 }
 
-@Test func hasSessionAsksForTheExactName() {
-    #expect(Reconnect.hasSessionCommand(tmuxPath: "/usr/bin/tmux", session: "0")
+@Test func hasSessionAsksTheRightServerForTheExactName() {
+    #expect(Reconnect.hasSessionCommand(tmuxPath: "/usr/bin/tmux", session: .init(socket: nil, name: "0"))
             == "'/usr/bin/tmux' has-session -t '=0'")
+    #expect(Reconnect.hasSessionCommand(tmuxPath: "/usr/bin/tmux", session: .init(socket: "/tmp/tmux-501/bk", name: "0"))
+            == "'/usr/bin/tmux' -S '/tmp/tmux-501/bk' has-session -t '=0'")
     #expect(Reconnect.sessionExists(hasSessionOutput: ""))
     #expect(!Reconnect.sessionExists(hasSessionOutput: "can't find session: 0\n[exit status 1]"))
 }

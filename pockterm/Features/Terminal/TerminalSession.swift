@@ -92,7 +92,7 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
     /// The tmux session this session's shell was last seen inside, whoever
     /// started it: the app (Reopen in tmux) or the user typing `tmux attach`.
     /// A reconnect goes back to it.
-    private var lastTmuxSession: String?
+    private var lastTmuxSession: Reconnect.TmuxSession?
     private var tmuxTrackTask: Task<Void, Never>?
 
     /// The mosh session carrying this terminal, for hosts with Use Mosh on.
@@ -464,7 +464,8 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
             sendKeys(Array((Reconnect.attachCommand(session: session) + "\n").utf8))
             resumed = true
         } else if wanted {
-            resumed = isReconnect ? await tmuxSessionExists("pockterm", path: path) : false
+            resumed = isReconnect
+                ? await tmuxSessionExists(.init(socket: nil, name: "pockterm"), path: path) : false
             sendKeys(Array((Reconnect.tmuxCommand + "\n").utf8))
         }
         if !resumed { lastTmuxSession = nil }
@@ -474,7 +475,7 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
 
     /// Asks tmux whether `session` is still there. No answer counts as yes,
     /// so a slow server still gets the reattach it would have had before.
-    private func tmuxSessionExists(_ session: String, path: String) async -> Bool {
+    private func tmuxSessionExists(_ session: Reconnect.TmuxSession, path: String) async -> Bool {
         guard let output = try? await engine.exec(
             Reconnect.hasSessionCommand(tmuxPath: path, session: session)) else { return true }
         return Reconnect.sessionExists(hasSessionOutput: output)

@@ -116,6 +116,11 @@ reconnect the shell must be back in `handmade`. The app finds that session by
 polling every 10 s, so the drop watcher sleeps ~18 s after `pid1` appears
 instead of 2.
 
+`testReconnectFollowsTmuxOnItsOwnServer` is the same with `tmux -L handsock`:
+the tracker asks every socket in `${TMUX_TMPDIR:-/tmp}/tmux-$UID`, and the
+reattach types `tmux -S <socket> attach`. Passed 2026-12-08 (~11 min). Clean
+up with `tmux -S /tmp/pockterm-reconnect-sshd/tmux-$(id -u)/handsock kill-server`.
+
 `testReconnectRunsSnippetWhenTmuxSessionIsGone` covers a tmux session that's
 gone by the time of the reconnect (a server reboot). Set the host's
 `ZSTARTUPSNIPPET='echo x >> /tmp/pockterm-rc-snip'`, then have the watcher run

@@ -882,6 +882,18 @@ final class VerifyDriverUITests: XCTestCase {
     /// must wait for `/tmp/pockterm-rc-pid1` plus ~15 s so the app's tracker
     /// (every 10 s) has seen the session.
     func testReconnectFollowsTmuxStartedByHand() throws {
+        try followTmuxStartedByHand(server: nil)
+    }
+
+    /// The same, with tmux on a server of its own (`tmux -L handsock`). The
+    /// tracker used to ask only the default server, so this came back to a
+    /// plain shell. After the reconnect the shell must be in `handmade` on
+    /// the `handsock` socket.
+    func testReconnectFollowsTmuxOnItsOwnServer() throws {
+        try followTmuxStartedByHand(server: "handsock")
+    }
+
+    private func followTmuxStartedByHand(server: String?) throws {
         for f in ["pid1", "pid2", "tmux2"] { try? FileManager.default.removeItem(atPath: "/tmp/pockterm-rc-\(f)") }
         let app = XCUIApplication()
         app.launch()
@@ -890,7 +902,7 @@ final class VerifyDriverUITests: XCTestCase {
         XCTAssertTrue(terminal.waitForExistence(timeout: 10), app.debugDescription)
         Thread.sleep(forTimeInterval: 3)
         terminal.tap()
-        terminal.typeText("tmux new -A -s handmade\n")
+        terminal.typeText("tmux\(server.map { " -L \($0)" } ?? "") new -A -s handmade\n")
         Thread.sleep(forTimeInterval: 3)
         terminal.typeText("echo $$ > /tmp/pockterm-rc-pid1\n")
         attach(app, name: "hand-1-before-drop")
@@ -906,14 +918,15 @@ final class VerifyDriverUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["Connection Lost"].exists, app.debugDescription)
         Thread.sleep(forTimeInterval: 4)
         terminal.tap()
-        terminal.typeText("echo $$ > /tmp/pockterm-rc-pid2; tmux display -p '#S' > /tmp/pockterm-rc-tmux2\n")
+        terminal.typeText("echo $$ > /tmp/pockterm-rc-pid2; tmux display -p '#S #{socket_path}' > /tmp/pockterm-rc-tmux2\n")
         Thread.sleep(forTimeInterval: 3)
         attach(app, name: "hand-3-after-reconnect")
         let read = { (f: String) in ((try? String(contentsOfFile: "/tmp/pockterm-rc-\(f)", encoding: .utf8)) ?? "nil").trimmingCharacters(in: .whitespacesAndNewlines) }
         print("RC>>> pid1=\(read("pid1")) pid2=\(read("pid2")) session=\(read("tmux2"))")
         XCTAssertNotEqual(read("pid2"), "nil", "no command ran after the reconnect")
         XCTAssertEqual(read("pid1"), read("pid2"), "came back to a different shell, not the tmux session")
-        XCTAssertEqual(read("tmux2"), "handmade")
+        XCTAssertTrue(read("tmux2").hasPrefix("handmade /"), read("tmux2"))
+        XCTAssertTrue(read("tmux2").hasSuffix("/" + (server ?? "default")), read("tmux2"))
     }
 
     /// The tmux session the shell was in is gone by the time the app

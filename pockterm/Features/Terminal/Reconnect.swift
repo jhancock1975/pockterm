@@ -42,39 +42,58 @@ enum Reconnect {
     /// it just loses the follow-me reattach.
     static let tagName = "LC_POCKTERM"
 
-    /// Prints the tmux session holding the client started from the shell
-    /// tagged `tag`, or nothing. Reads each client's environment from /proc
-    /// on Linux and from `ps -E` on macOS and the BSDs. Run through /bin/sh,
-    /// whatever the user's login shell is.
+    /// A tmux session, and the server it lives on. `socket` is the server's
+    /// socket path, so a session on a server of its own (`tmux -L work`, or
+    /// `-S`) is found again; nil means the default server.
+    struct TmuxSession: Equatable {
+        var socket: String?
+        var name: String
+    }
+
+    /// Prints the socket and the name of the tmux session holding the client
+    /// started from the shell tagged `tag`, one per line, or nothing. Asks
+    /// every tmux server whose socket is in the user's tmux directory, not
+    /// only the default one. Reads each client's environment from /proc on
+    /// Linux and from `ps -E` on macOS and the BSDs. Run through /bin/sh,
+    /// whatever the user's login shell is. Read-only: `list-clients` starts
+    /// no server, and a stale socket just fails.
     static func trackCommand(tmuxPath: String, tag: String) -> String {
         let want = shellQuote("\(tagName)=\(tag)")
         let script = """
-        \(shellQuote(tmuxPath)) list-clients -F '#{client_pid} #{session_name}' 2>/dev/null | \
+        for s in "${TMUX_TMPDIR:-/tmp}/tmux-$(id -u)"/*; do \
+        [ -S "$s" ] || continue; \
+        \(shellQuote(tmuxPath)) -S "$s" list-clients -F '#{client_pid} #{session_name}' 2>/dev/null | \
         while read -r pid name; do \
         if [ -r "/proc/$pid/environ" ]; then tr '\\0' '\\n' < "/proc/$pid/environ" | grep -qxF \(want); \
         else ps -Eww -p "$pid" -o command= 2>/dev/null | tr ' ' '\\n' | grep -qxF \(want); fi \
-        && { printf '%s\\n' "$name"; break; }; done
+        && printf '%s\\n%s\\n' "$s" "$name"; done; done
         """
         return "/bin/sh -c \(shellQuote(script))"
     }
 
-    /// The session name in the track command's output, or nil when the shell
-    /// is not inside tmux.
-    static func trackedSession(output: String) -> String? {
+    /// The session in the track command's output, or nil when the shell is
+    /// not inside tmux. The first one found wins.
+    static func trackedSession(output: String) -> TmuxSession? {
         guard !output.contains("[exit status") else { return nil }
-        let name = output.split(separator: "\n").first.map(String.init) ?? ""
-        return name.isEmpty ? nil : name
+        let lines = output.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
+        guard lines.count >= 2, lines[0].hasPrefix("/"), !lines[1].isEmpty else { return nil }
+        return TmuxSession(socket: lines[0], name: lines[1])
+    }
+
+    /// The `-S` option for `session`'s server, or nothing for the default.
+    private static func socketOption(_ session: TmuxSession) -> String {
+        session.socket.map { " -S \(shellQuote($0))" } ?? ""
     }
 
     /// Typed into the new shell after a reconnect to go back to `session`.
     /// `=` makes tmux match the name exactly rather than as a prefix.
-    static func attachCommand(session: String) -> String {
-        "tmux attach -t \(shellQuote("=" + session))"
+    static func attachCommand(session: TmuxSession) -> String {
+        "tmux\(socketOption(session)) attach -t \(shellQuote("=" + session.name))"
     }
 
     /// Exits 0 only if `session` exists (exact name). Read-only.
-    static func hasSessionCommand(tmuxPath: String, session: String) -> String {
-        "\(shellQuote(tmuxPath)) has-session -t \(shellQuote("=" + session))"
+    static func hasSessionCommand(tmuxPath: String, session: TmuxSession) -> String {
+        "\(shellQuote(tmuxPath))\(socketOption(session)) has-session -t \(shellQuote("=" + session.name))"
     }
 
     /// Whether the session is there, from `hasSessionCommand`'s output.
