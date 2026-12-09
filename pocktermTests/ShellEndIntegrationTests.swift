@@ -57,8 +57,11 @@ private func runShell(sending command: String) async throws -> (ShellEnd?, Strin
 
 /// The follow-me reattach: a shell opened with the app's tag, tmux started in
 /// it by hand under a name of the user's choosing, and the track command must
-/// name that session, and only for this shell's tag.
-@Test func trackCommandFindsTheTmuxSessionAttachedByHand() async throws {
+/// name that session and its server, and only for this shell's tag. Once on
+/// the default server and once on a server of its own (`tmux -L`), which the
+/// tracker used to miss.
+@Test(arguments: [nil, "pkt-int"] as [String?])
+func trackCommandFindsTheTmuxSessionAttachedByHand(server: String?) async throws {
     guard sshReachable(host: "127.0.0.1", port: 2223), let creds = testCredentials() else { return }
     let engine = SSHEngine()
     let box = ShellEndBox()
@@ -69,27 +72,32 @@ private func runShell(sending command: String) async throws -> (ShellEnd?, Strin
                                onClose: { end in Task { await box.set(end) } })
     let path = try #require(Reconnect.tmuxPath(probeOutput: try await engine.exec(Reconnect.tmuxProbeCommand)))
     let name = "it's mine \(Int.random(in: 1000...9999))"
+    let serverOption = server.map { " -L \($0)-\(Int.random(in: 1000...9999))" } ?? ""
     try await Task.sleep(for: .milliseconds(800))
-    await engine.send(Array("tmux new -A -s \(Reconnect.shellQuote(name))\n".utf8))
+    await engine.send(Array("tmux\(serverOption) new -A -s \(Reconnect.shellQuote(name))\n".utf8))
 
-    var found: String?
+    var found: Reconnect.TmuxSession?
     for _ in 0..<30 where found == nil {
         try await Task.sleep(for: .milliseconds(300))
         found = Reconnect.trackedSession(output: try await engine.exec(
             Reconnect.trackCommand(tmuxPath: path, tag: tag)))
     }
+    let shown = await box.output
+    let session = try #require(found, "output: \(shown.suffix(200).debugDescription)")
     let stranger = Reconnect.trackedSession(output: try await engine.exec(
         Reconnect.trackCommand(tmuxPath: path, tag: UUID().uuidString)))
-    let has = { (session: String) in Reconnect.sessionExists(hasSessionOutput: try await engine.exec(
-        Reconnect.hasSessionCommand(tmuxPath: path, session: session))) }
+    let has = { (n: String) in Reconnect.sessionExists(hasSessionOutput: try await engine.exec(
+        Reconnect.hasSessionCommand(tmuxPath: path, session: .init(socket: session.socket, name: n)))) }
     let existedBefore = try await has(name)
-    _ = try? await engine.exec("\(Reconnect.shellQuote(path)) kill-session -t \(Reconnect.shellQuote("=" + name))")
+    let socket = Reconnect.shellQuote(session.socket ?? "")
+    _ = try? await engine.exec("\(Reconnect.shellQuote(path)) -S \(socket) kill-session -t \(Reconnect.shellQuote("=" + name))")
     let existedAfter = try await has(name)
     // Exact match: a prefix of a live session's name is not that session.
     let prefixMatched = try await has(String(name.prefix(4)))
     await engine.disconnect()
+    #expect(session.name == name)
+    #expect(session.socket?.hasSuffix(server == nil ? "/default" : serverOption.split(separator: " ").last.map(String.init) ?? "?") == true,
+            "socket \(session.socket ?? "nil")")
     #expect(existedBefore && !existedAfter && !prefixMatched)
-    let output = await box.output
-    #expect(found == name, "output: \(output.suffix(200).debugDescription)")
     #expect(stranger == nil)
 }
