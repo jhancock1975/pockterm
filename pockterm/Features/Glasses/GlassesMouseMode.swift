@@ -26,6 +26,9 @@ final class MouseModeController: UIHostingController<MouseModeView> {
     init(terminal: TerminalView) {
         super.init(rootView: MouseModeView())
         modalPresentationStyle = .overFullScreen
+        // Lets Mouse Mode hide the status bar: over it, the phone's pointer
+        // reported nothing, which kept the glasses pointer off the top rows.
+        modalPresentationCapturesStatusBarAppearance = true
         view.backgroundColor = .black
         keyboard.frame = .zero
         keyboard.isAccessibilityElement = false
@@ -40,19 +43,29 @@ final class MouseModeController: UIHostingController<MouseModeView> {
     /// exactly on the phone's.
     @objc private func hovered(_ hover: UIHoverGestureRecognizer) {
         guard hover.state == .began || hover.state == .changed else { return }
-        let bounds = view.bounds
-        let margin: CGFloat = 12
-        guard bounds.width > margin * 2, bounds.height > margin * 2 else { return }
         let point = hover.location(in: view)
-        GlassesMouseInput.shared.hovered(
-            fractionX: (point.x - margin) / (bounds.width - margin * 2),
-            fractionY: (point.y - margin) / (bounds.height - margin * 2))
+        let fraction = Self.fraction(of: point, in: view.bounds, safeArea: view.safeAreaInsets)
+        GlassesMouseInput.shared.phonePoint = point
+        GlassesMouseInput.shared.hovered(fractionX: fraction.x, fractionY: fraction.y)
+    }
+
+    /// Where `point` sits across the part of the phone the pointer can use:
+    /// inside the safe area (the Dynamic Island and the screen's rounded
+    /// corners are out of reach), less a small margin so the glasses' edges
+    /// don't need the pointer pressed exactly against the phone's. Not clamped.
+    static func fraction(of point: CGPoint, in bounds: CGRect, safeArea: UIEdgeInsets) -> CGPoint {
+        let margin: CGFloat = 12
+        let area = bounds.inset(by: safeArea).insetBy(dx: margin, dy: margin)
+        guard area.width > 0, area.height > 0 else { return CGPoint(x: 0.5, y: 0.5) }
+        return CGPoint(x: (point.x - area.minX) / area.width, y: (point.y - area.minY) / area.height)
     }
 
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     override var prefersPointerLocked: Bool { true }
+    override var prefersStatusBarHidden: Bool { true }
+    override var prefersHomeIndicatorAutoHidden: Bool { true }
     // Typing still goes to the terminal, through the keyboard proxy behind.
     override var canBecomeFirstResponder: Bool { false }
 
@@ -101,6 +114,7 @@ struct MouseModeView: View {
             #if DEBUG
             Text(debugLine)
                 .font(.caption.monospaced())
+                .multilineTextAlignment(.center)
                 .foregroundStyle(.white.opacity(0.6))
             #endif
             Spacer()
@@ -143,7 +157,8 @@ struct MouseModeView: View {
         let pointer = GlassesPointer.shared
         let at = pointer.location.map { "\(Int($0.x)),\(Int($0.y))" } ?? "-"
         let size = pointer.target.map { "\(Int($0.bounds.width))x\(Int($0.bounds.height))" } ?? "-"
-        return "hover \(status.hovers) · moves \(status.moves) · at \(at) of \(size)"
+        let phone = GlassesMouseInput.shared.phonePoint.map { "\(Int($0.x)),\(Int($0.y))" } ?? "-"
+        return "hover \(status.hovers) · moves \(status.moves)\nphone \(phone) · glasses \(at) of \(size)"
     }
     #endif
 
