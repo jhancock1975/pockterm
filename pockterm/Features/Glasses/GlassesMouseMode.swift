@@ -98,6 +98,11 @@ struct MouseModeView: View {
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.yellow)
                 .accessibilityIdentifier("glasses-mouse-lock-state")
+            #if DEBUG
+            Text(debugLine)
+                .font(.caption.monospaced())
+                .foregroundStyle(.white.opacity(0.6))
+            #endif
             Spacer()
             Button {
                 mouseOn = false
@@ -130,6 +135,17 @@ struct MouseModeView: View {
         case nil: return String(localized: "iOS reports no pointer lock on this phone.")
         }
     }
+
+    #if DEBUG
+    /// Development builds only: what the phone is actually delivering, so a
+    /// screenshot says whether hover arrives on this phone.
+    private var debugLine: String {
+        let pointer = GlassesPointer.shared
+        let at = pointer.location.map { "\(Int($0.x)),\(Int($0.y))" } ?? "-"
+        let size = pointer.target.map { "\(Int($0.bounds.width))x\(Int($0.bounds.height))" } ?? "-"
+        return "hover \(status.hovers) · moves \(status.moves) · at \(at) of \(size)"
+    }
+    #endif
 
     private func readLock() {
         let scene = UIApplication.shared.connectedScenes

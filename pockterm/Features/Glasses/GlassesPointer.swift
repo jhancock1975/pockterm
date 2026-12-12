@@ -337,6 +337,7 @@ final class GlassesMouseInput {
         guard isEnabled() else { return }
         // While the phone's pointer is driving it, the same mouse's raw
         // movement would move it twice.
+        status.moves += 1
         if let hover = lastHover, now() - hover < Self.hoverHold { return }
         pointer.move(dx: CGFloat(dx), dy: CGFloat(-dy))
     }
@@ -349,6 +350,7 @@ final class GlassesMouseInput {
     func hovered(fractionX: CGFloat, fractionY: CGFloat) {
         guard isEnabled() else { return }
         lastHover = now()
+        status.hovers += 1
         status.followsPhone = true
         pointer.place(fractionX: fractionX, fractionY: fractionY)
     }
@@ -388,4 +390,8 @@ final class MouseStatus {
     /// Whether Mouse Mode is following the phone's pointer (hover events
     /// arrive) rather than raw mouse movement.
     var followsPhone = false
+    /// Counts for Mouse Mode's debug line: how many hover events and raw
+    /// mouse movements have arrived.
+    var hovers = 0
+    var moves = 0
 }
