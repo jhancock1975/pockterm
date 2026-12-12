@@ -115,6 +115,12 @@ final class TerminalKeyboardProxy: UIView, UITextInput {
 
     override var inputAccessoryView: UIView? { showsKeyBar ? target?.inputAccessoryView : nil }
 
+    /// Mouse Mode turns the on-screen keyboard off too: the whole phone is
+    /// the mouse's surface there, and the keyboard would cover a third of the
+    /// glasses and turn clicks into letters. A hardware keyboard still types.
+    private lazy var noKeyboard = UIView(frame: .zero)
+    override var inputView: UIView? { showsKeyBar ? nil : noKeyboard }
+
     override func becomeFirstResponder() -> Bool {
         guard super.becomeFirstResponder() else { return false }
         if let target { claim(target) }

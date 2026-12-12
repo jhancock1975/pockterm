@@ -47,6 +47,19 @@ final class MouseModeController: UIHostingController<MouseModeView> {
             guard let self, let frame = self.trackpadButton.frame, frame.contains(point) else { return }
             UserDefaults.standard.set(false, forKey: GlassesMouseInput.enabledKey)
         }
+        #if DEBUG
+        // UI tests (`-fakeMousePointer YES`): the sim has no Bluetooth mouse,
+        // so a tap off Use Trackpad plays the part of the phone's pointer
+        // clicking: it hovers there first, as the real one does.
+        if UserDefaults.standard.bool(forKey: "fakeMousePointer") {
+            shield.beforeTouch = { [weak self] point in
+                guard let self else { return }
+                let inWindow = self.view.convert(point, to: nil)
+                if self.trackpadButton.frame?.contains(inWindow) == true { return }
+                self.pointerHovered(at: point)
+            }
+        }
+        #endif
         shield.onClick = { [weak self] phase, point in
             guard let self else { return }
             let fraction = Self.fraction(of: point, in: self.view.bounds, safeArea: self.view.safeAreaInsets)
@@ -61,7 +74,10 @@ final class MouseModeController: UIHostingController<MouseModeView> {
     /// exactly on the phone's.
     @objc private func hovered(_ hover: UIHoverGestureRecognizer) {
         guard hover.state == .began || hover.state == .changed else { return }
-        let point = hover.location(in: view)
+        pointerHovered(at: hover.location(in: view))
+    }
+
+    private func pointerHovered(at point: CGPoint) {
         let fraction = Self.fraction(of: point, in: view.bounds, safeArea: view.safeAreaInsets)
         GlassesMouseInput.shared.phonePoint = point
         GlassesMouseInput.shared.hovered(fractionX: fraction.x, fractionY: fraction.y)
@@ -125,6 +141,8 @@ final class ButtonFrame { var frame: CGRect? }
 final class ClickShield: UIView {
     var onTap: (CGPoint) -> Void = { _ in }
     var onClick: (UITouch.Phase, CGPoint) -> Void = { _, _ in }
+    /// UI tests only: called with a touch's place before it is judged.
+    var beforeTouch: (CGPoint) -> Void = { _ in }
     var lastHoverPoint: () -> CGPoint? = { GlassesMouseInput.shared.phonePoint }
     var lastMousePress: () -> TimeInterval? = { GlassesMouseInput.shared.lastPress }
     var now: () -> TimeInterval = { CACurrentMediaTime() }
@@ -154,6 +172,7 @@ final class ClickShield: UIView {
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let touch = touches.first else { return }
         let point = touch.location(in: self)
+        beforeTouch(point)
         let pointerTouch = touch.type == .indirectPointer || !(event?.buttonMask ?? []).isEmpty
         fromMouse = Self.isMouseTouch(at: point, lastHover: lastHoverPoint(), pointerTouch: pointerTouch,
                                       began: now(), lastPress: lastMousePress())
