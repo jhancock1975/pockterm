@@ -1849,6 +1849,33 @@ final class VerifyDriverUITests: XCTestCase {
         print("KEYS>>> cmda"); app.typeKey("a", modifierFlags: .command); Thread.sleep(forTimeInterval: 1)
     }
 
+    /// Ctrl and Meta from a hardware keyboard in glasses mode, before and
+    /// after Ctrl-Space switches input source (the sim's list has Zhuyin
+    /// second). Bytes land in `/tmp/pockterm-keys`: expect 03 1b 78 41 each
+    /// round, 41/42 being the round markers; a 00 means Ctrl-Space reached
+    /// the shell instead of switching.
+    func testGlassesCtrlMetaUnderInputSources() throws {
+        try? FileManager.default.removeItem(atPath: "/tmp/pockterm-keys")
+        let app = XCUIApplication()
+        app.launch()
+        try connectToMac(app)
+        XCTAssertTrue(app.buttons["Text Size on Glasses"].waitForExistence(timeout: 10), app.debugDescription)
+        app.typeText("stty -icanon -isig -echo min 1; cat > /tmp/pockterm-keys\n")
+        Thread.sleep(forTimeInterval: 2)
+        func round(_ marker: String) {
+            app.typeKey("c", modifierFlags: .control); Thread.sleep(forTimeInterval: 0.5)
+            app.typeKey("x", modifierFlags: .option); Thread.sleep(forTimeInterval: 0.5)
+            app.typeKey(marker, modifierFlags: .shift); Thread.sleep(forTimeInterval: 1)
+        }
+        round("a")
+        app.typeKey(" ", modifierFlags: .control); Thread.sleep(forTimeInterval: 1.5)
+        attach(app, name: "keys-after-switch")
+        round("b")
+        Thread.sleep(forTimeInterval: 2)
+        let data = (try? Data(contentsOf: URL(fileURLWithPath: "/tmp/pockterm-keys"))) ?? Data()
+        print("KEYS>>>" + data.map { String(format: "%02x", $0) }.joined(separator: " ") + "<<<")
+    }
+
     /// Glasses mode, Cmd-V after the phone has been touched elsewhere: a tap
     /// in the file list, then with the keyboard hidden.
     func testCmdVPasteAfterFocusMoves() throws {
