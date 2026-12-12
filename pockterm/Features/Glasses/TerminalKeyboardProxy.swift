@@ -108,7 +108,12 @@ final class TerminalKeyboardProxy: UIView, UITextInput {
 
     override var canBecomeFirstResponder: Bool { target != nil }
 
-    override var inputAccessoryView: UIView? { target?.inputAccessoryView }
+    /// Mouse Mode turns this off: the key bar sits in iOS's keyboard window,
+    /// where the phone's pointer, which maps onto the glasses, would click
+    /// its keys while you meant to click the bottom of the glasses.
+    var showsKeyBar = true
+
+    override var inputAccessoryView: UIView? { showsKeyBar ? target?.inputAccessoryView : nil }
 
     override func becomeFirstResponder() -> Bool {
         guard super.becomeFirstResponder() else { return false }

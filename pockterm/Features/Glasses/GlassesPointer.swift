@@ -99,6 +99,10 @@ final class GlassesPointer {
     /// `startsDrag` is a press that begins a drag (the trackpad's tap, then
     /// drag): it starts a fresh selection rather than counting as the next
     /// click of a double or triple click.
+    /// Whether a button is held, so the same click arriving twice (as a
+    /// mouse button and as a touch from the phone's pointer) presses once.
+    var isPressed: Bool { pressed != nil }
+
     func press(_ button: Button, startsDrag: Bool = false) {
         guard onGlasses else { return }
         _ = placed()
@@ -355,6 +359,27 @@ final class GlassesMouseInput {
         pointer.place(fractionX: fractionX, fractionY: fractionY)
     }
 
+    /// A click from the phone's pointer, which iOS delivers as a touch on
+    /// the phone (and often not as a mouse button at all): pressed, dragged
+    /// and released at the touch's place on the glasses.
+    func touchClick(_ phase: UITouch.Phase, fractionX: CGFloat, fractionY: CGFloat) {
+        switch phase {
+        case .began:
+            guard isEnabled() else { return }
+            lastHover = now()
+            pointer.place(fractionX: fractionX, fractionY: fractionY)
+            guard !pointer.isPressed else { return }
+            status.clicks += 1
+            pointer.press(.left)
+        case .moved:
+            guard isEnabled() else { return }
+            lastHover = now()
+            pointer.place(fractionX: fractionX, fractionY: fractionY)
+        default:
+            pointer.release(.left)
+        }
+    }
+
     /// Mouse Mode going away: raw movement drives the pointer again.
     func stopHover() {
         lastHover = nil
@@ -363,6 +388,10 @@ final class GlassesMouseInput {
 
     /// How long after the last hover raw movement stays ignored.
     static let hoverHold: TimeInterval = 0.5
+    /// When a mouse button last went down: Mouse Mode uses it to tell the
+    /// phone's pointer clicking (which iOS also turns into a touch on the
+    /// phone) from a finger.
+    private(set) var lastPress: TimeInterval?
     /// The phone's pointer, in Mouse Mode's points, for its debug line.
     var phonePoint: CGPoint?
     private var lastHover: TimeInterval?
@@ -373,6 +402,8 @@ final class GlassesMouseInput {
         // doesn't leave a button held.
         if isPressed {
             guard isEnabled() else { return }
+            lastPress = now()
+            guard !pointer.isPressed else { return }
             pointer.press(which)
         } else {
             pointer.release(which)
@@ -396,4 +427,5 @@ final class MouseStatus {
     /// mouse movements have arrived.
     var hovers = 0
     var moves = 0
+    var clicks = 0
 }

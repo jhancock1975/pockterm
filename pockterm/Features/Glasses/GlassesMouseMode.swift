@@ -23,8 +23,16 @@ final class MouseModeController: UIHostingController<MouseModeView> {
     /// the same terminal.
     private let keyboard = TerminalKeyboardProxy()
 
+    /// Takes every touch on the phone, so a mouse click (which iOS also
+    /// turns into a touch where the phone's pointer is) reaches only the
+    /// glasses; a finger's tap on Use Trackpad is passed on.
+    private let shield = ClickShield()
+    private let trackpadButton: ButtonFrame
+
     init(terminal: TerminalView) {
-        super.init(rootView: MouseModeView())
+        let trackpadButton = ButtonFrame()
+        self.trackpadButton = trackpadButton
+        super.init(rootView: MouseModeView(trackpadButton: trackpadButton))
         modalPresentationStyle = .overFullScreen
         // Lets Mouse Mode hide the status bar: over it, the phone's pointer
         // reported nothing, which kept the glasses pointer off the top rows.
@@ -33,7 +41,17 @@ final class MouseModeController: UIHostingController<MouseModeView> {
         keyboard.frame = .zero
         keyboard.isAccessibilityElement = false
         keyboard.target = terminal
+        keyboard.showsKeyBar = false
         view.addSubview(keyboard)
+        shield.onTap = { [weak self] point in
+            guard let self, let frame = self.trackpadButton.frame, frame.contains(point) else { return }
+            UserDefaults.standard.set(false, forKey: GlassesMouseInput.enabledKey)
+        }
+        shield.onClick = { [weak self] phase, point in
+            guard let self else { return }
+            let fraction = Self.fraction(of: point, in: self.view.bounds, safeArea: self.view.safeAreaInsets)
+            GlassesMouseInput.shared.touchClick(phase, fractionX: fraction.x, fractionY: fraction.y)
+        }
         view.addGestureRecognizer(UIHoverGestureRecognizer(target: self, action: #selector(hovered(_:))))
     }
 
@@ -69,6 +87,13 @@ final class MouseModeController: UIHostingController<MouseModeView> {
     // Typing still goes to the terminal, through the keyboard proxy behind.
     override var canBecomeFirstResponder: Bool { false }
 
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        if shield.superview == nil { view.addSubview(shield) }
+        view.bringSubviewToFront(shield)
+        shield.frame = view.bounds
+    }
+
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         setNeedsUpdateOfPrefersPointerLocked()
@@ -90,7 +115,74 @@ final class MouseModeController: UIHostingController<MouseModeView> {
     }
 }
 
+/// Where Use Trackpad is on screen, for the shield to pass a finger's tap on.
+final class ButtonFrame { var frame: CGRect? }
+
+/// Mouse Mode's cover: every touch on the phone lands here. iOS turns a
+/// Bluetooth mouse's click into a touch where the phone's pointer is, so a
+/// touch from the mouse is the click, and goes to the glasses (press, drag,
+/// release). A finger's tap is passed on, for Use Trackpad.
+final class ClickShield: UIView {
+    var onTap: (CGPoint) -> Void = { _ in }
+    var onClick: (UITouch.Phase, CGPoint) -> Void = { _, _ in }
+    var lastHoverPoint: () -> CGPoint? = { GlassesMouseInput.shared.phonePoint }
+    var lastMousePress: () -> TimeInterval? = { GlassesMouseInput.shared.lastPress }
+    var now: () -> TimeInterval = { CACurrentMediaTime() }
+    private var fromMouse = false
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        backgroundColor = .clear
+        isMultipleTouchEnabled = false
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    /// Whether a touch came from the mouse: iOS says it's a pointer's, a
+    /// mouse button has just gone down, or it landed where the phone's
+    /// pointer last hovered (it hovers there before clicking; a finger
+    /// doesn't hover at all).
+    static func isMouseTouch(at point: CGPoint, lastHover: CGPoint?, pointerTouch: Bool,
+                             began: TimeInterval, lastPress: TimeInterval?) -> Bool {
+        if pointerTouch { return true }
+        if let lastPress, lastPress >= began - 0.3 { return true }
+        guard let lastHover else { return false }
+        return hypot(point.x - lastHover.x, point.y - lastHover.y) <= 6
+    }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard let touch = touches.first else { return }
+        let point = touch.location(in: self)
+        let pointerTouch = touch.type == .indirectPointer || !(event?.buttonMask ?? []).isEmpty
+        fromMouse = Self.isMouseTouch(at: point, lastHover: lastHoverPoint(), pointerTouch: pointerTouch,
+                                      began: now(), lastPress: lastMousePress())
+        if fromMouse { onClick(.began, point) }
+    }
+
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard fromMouse, let touch = touches.first else { return }
+        onClick(.moved, touch.location(in: self))
+    }
+
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard let touch = touches.first else { return }
+        if fromMouse {
+            onClick(.ended, touch.location(in: self))
+        } else {
+            onTap(touch.location(in: nil))
+        }
+        fromMouse = false
+    }
+
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if fromMouse, let touch = touches.first { onClick(.cancelled, touch.location(in: self)) }
+        fromMouse = false
+    }
+}
+
 struct MouseModeView: View {
+    let trackpadButton: ButtonFrame
     @AppStorage(GlassesMouseInput.enabledKey) private var mouseOn = false
     @State private var locked: Bool?
     private let status = GlassesMouseInput.shared.status
@@ -126,6 +218,7 @@ struct MouseModeView: View {
             }
             .buttonStyle(.borderedProminent)
             .accessibilityIdentifier("glasses-use-trackpad")
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { trackpadButton.frame = $0 }
         }
         .padding(28)
         .foregroundStyle(.white)
@@ -158,7 +251,7 @@ struct MouseModeView: View {
         let at = pointer.location.map { "\(Int($0.x)),\(Int($0.y))" } ?? "-"
         let size = pointer.target.map { "\(Int($0.bounds.width))x\(Int($0.bounds.height))" } ?? "-"
         let phone = GlassesMouseInput.shared.phonePoint.map { "\(Int($0.x)),\(Int($0.y))" } ?? "-"
-        return "hover \(status.hovers) · moves \(status.moves)\nphone \(phone) · glasses \(at) of \(size)"
+        return "hover \(status.hovers) · moves \(status.moves) · clicks \(status.clicks)\nphone \(phone) · glasses \(at) of \(size)"
     }
     #endif
 
