@@ -385,3 +385,33 @@ private func clickTimes(_ pointer: GlassesPointer, _ times: Int, startsDrag: Boo
     #expect(pointer.location == nil)
     #expect(capture.bytes.isEmpty)
 }
+
+// MARK: Ctrl and Meta under a non-Latin input source
+
+/// Under Zhuyin the C key's characters are "ㄏ": Ctrl-C has to come from the
+/// physical key.
+@Test func controlUnderZhuyinComesFromThePhysicalKey() {
+    #expect(HardwareKeys.bytes(characters: "ㄏ", keyCode: 6, control: true, meta: false, shift: false) == [0x03])
+    #expect(HardwareKeys.bytes(characters: "ㄅ", keyCode: 30, control: false, meta: false, shift: false) == nil)
+    // Ctrl-[ is Escape, Ctrl-Space is NUL (Emacs set-mark).
+    #expect(HardwareKeys.bytes(characters: "」", keyCode: 47, control: true, meta: false, shift: false) == [0x1b])
+    #expect(HardwareKeys.bytes(characters: "　", keyCode: 44, control: true, meta: false, shift: false) == [0x00])
+}
+
+@Test func metaUnderZhuyinSendsEscapeAndTheLatinKey() {
+    #expect(HardwareKeys.bytes(characters: "ㄌ", keyCode: 27, control: false, meta: true, shift: false)
+            == [0x1b, UInt8(ascii: "x")])
+    #expect(HardwareKeys.bytes(characters: "ㄌ", keyCode: 27, control: false, meta: true, shift: true)
+            == [0x1b, UInt8(ascii: "X")])
+    #expect(HardwareKeys.bytes(characters: "ㄏ", keyCode: 6, control: true, meta: true, shift: false) == [0x1b, 0x03])
+}
+
+/// Latin layouts keep their own letters: Dvorak's Ctrl-C is on the I key, and
+/// SwiftTerm already gets it right from the characters.
+@Test func latinKeysAreLeftToSwiftTerm() {
+    #expect(HardwareKeys.bytes(characters: "c", keyCode: 12, control: true, meta: false, shift: false) == nil)
+    #expect(HardwareKeys.bytes(characters: "x", keyCode: 27, control: false, meta: true, shift: false) == nil)
+    #expect(HardwareKeys.bytes(characters: "ㄏ", keyCode: 6, control: false, meta: false, shift: false) == nil)
+    // A key with no Latin equivalent (F1) is left alone too.
+    #expect(HardwareKeys.bytes(characters: "\u{F704}", keyCode: 58, control: true, meta: false, shift: false) == nil)
+}

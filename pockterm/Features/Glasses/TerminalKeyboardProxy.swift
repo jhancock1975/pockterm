@@ -137,7 +137,24 @@ final class TerminalKeyboardProxy: UIView, UITextInput {
 
     override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
         guard let target else { return super.pressesBegan(presses, with: event) }
-        target.pressesBegan(presses, with: event)
+        // Ctrl and Meta under a non-Latin input source: SwiftTerm would read
+        // the key's Zhuyin or Kana character and send nothing useful. Mid
+        // composition the input method keeps the key.
+        var rest = presses
+        if target.markedTextRange == nil {
+            for press in presses {
+                guard let key = press.key else { continue }
+                let flags = key.modifierFlags
+                guard let bytes = HardwareKeys.bytes(
+                    characters: key.charactersIgnoringModifiers, keyCode: key.keyCode.rawValue,
+                    control: flags.contains(.control),
+                    meta: flags.contains(.alternate) && target.optionAsMetaKey,
+                    shift: flags.contains(.shift)) else { continue }
+                target.send(data: bytes[...])
+                rest.remove(press)
+            }
+        }
+        if !rest.isEmpty { target.pressesBegan(rest, with: event) }
     }
 
     override func pressesChanged(_ presses: Set<UIPress>, with event: UIPressesEvent?) {

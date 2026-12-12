@@ -504,6 +504,12 @@ the background does on a device. Before the container handoff in
 replug; `testGlassesBackgroundAndReturn` presses Home instead, which the
 simulator survives even without the fix.
 
+`testGlassesCtrlMetaUnderInputSources` sends Ctrl-C and Option-x as hardware
+keys into a raw `cat > /tmp/pockterm-keys` (expect `03 1b 78`). The sim does
+not switch input source on Ctrl-Space (it reaches the shell as `00`), so the
+Zhuyin case itself is covered by unit tests only, and XCUITest hung on the
+Option key after that: stop the run by hand if it goes past ~5 minutes.
+
 ## Gotchas
 
 - **Each UI action can stall ~60s**: XCUITest waits for app quiescence and the
