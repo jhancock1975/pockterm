@@ -505,6 +505,15 @@ the argument domain overrides the app's own writes, so Use Mouse silently does
 nothing. The sim reports no pointer lock (no pointer), so the lock itself is
 only observable on a device, in Mouse Mode's status line.
 
+`testGlassesMouseModeClicks` (~13 min) is the Bluetooth mouse as an iPhone
+delivers it. With `-fakeMousePointer YES` (Debug builds), each tap off Use
+Trackpad first hovers there, the way AssistiveTouch's pointer does before its
+click arrives as a touch. A raw `cat` with SGR mouse reporting must record a
+press and release at 1;1, the middle, and the last column and row (`stty
+size`). Tap the phone's window (`windows.containing` the Use Trackpad button;
+the first window is the glasses'), and keep taps out of the bottom 34 pt:
+iOS keeps touches there for the home gesture.
+
 `testGlassesQuickReplug` replugs the glasses display (`screenConfig ... power
 off`, a short gap, `on`) at each checkpoint, which is what coming back from
 the background does on a device. Before the container handoff in

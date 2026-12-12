@@ -1911,6 +1911,74 @@ final class VerifyDriverUITests: XCTestCase {
         XCTAssertEqual(typed.trimmingCharacters(in: .whitespacesAndNewlines), "typed-in-mouse-mode")
     }
 
+    /// A Bluetooth mouse in Mouse Mode, as an iPhone delivers it: the pointer
+    /// hovers, then the click arrives as a touch (`-fakeMousePointer YES`
+    /// makes each tap do both). A program on the Mac with SGR mouse reporting
+    /// on must get a press and a release at the top-left cell (the phone's
+    /// top edge reaches the glasses' top row), the middle, and the bottom-right
+    /// cell. Raw bytes land in `/tmp/pockterm-clicks`, `stty size` in
+    /// `/tmp/pockterm-size`.
+    func testGlassesMouseModeClicks() throws {
+        for f in ["/tmp/pockterm-clicks", "/tmp/pockterm-size"] { try? FileManager.default.removeItem(atPath: f) }
+        let app = XCUIApplication()
+        app.launchArguments += ["-fakeMouseConnected", "YES", "-fakeMousePointer", "YES"]
+        app.launch()
+        try connectToMac(app)
+        XCTAssertTrue(app.buttons["Text Size on Glasses"].waitForExistence(timeout: 10), app.debugDescription)
+        let useMouse = app.buttons["glasses-use-mouse"]
+        let back = app.buttons["glasses-use-trackpad"]
+        if back.waitForExistence(timeout: 6) { back.tap() }
+        XCTAssertTrue(useMouse.waitForExistence(timeout: 10), "no banner: \(app.debugDescription)")
+        // Mouse reporting on, every byte to a file, before Mouse Mode takes
+        // the keyboard over.
+        app.typeText("stty size > /tmp/pockterm-size; printf '\\033[?1000h\\033[?1006h'; stty -icanon -isig -echo min 1; cat > /tmp/pockterm-clicks\n")
+        Thread.sleep(forTimeInterval: 2)
+        useMouse.tap()
+        XCTAssertTrue(back.waitForExistence(timeout: 10), "no Mouse Mode: \(app.debugDescription)")
+        Thread.sleep(forTimeInterval: 2)
+        // The phone's window: in glasses mode the first is the glasses'.
+        let window = app.windows.containing(.button, identifier: "glasses-use-trackpad").firstMatch
+        print("CLICKS>>> phone window \(window.frame)")
+        func click(_ x: CGFloat, _ y: CGFloat) {
+            window.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap()
+            Thread.sleep(forTimeInterval: 1)
+        }
+        click(0.02, 0.04)   // above the safe area: the top-left cell
+        click(0.5, 0.5)
+        // Below the safe area (the last row), but above the home indicator's
+        // strip (the bottom 34 pt), where iOS keeps touches for its home gesture.
+        click(0.985, 0.95)
+        Thread.sleep(forTimeInterval: 1)
+        attach(app, name: "clicks-mouse-mode")
+        back.tap()
+        XCTAssertTrue(useMouse.waitForExistence(timeout: 10), "Use Trackpad didn't go back: \(app.debugDescription)")
+
+        let size = ((try? String(contentsOfFile: "/tmp/pockterm-size", encoding: .utf8)) ?? "")
+            .split(separator: " ").compactMap { Int($0.trimmingCharacters(in: .whitespacesAndNewlines)) }
+        let raw = (try? String(contentsOfFile: "/tmp/pockterm-clicks", encoding: .utf8)) ?? ""
+        print("CLICKS>>> size=\(size) raw=\(raw.debugDescription)")
+        XCTAssertEqual(size.count, 2, "no stty size")
+        guard size.count == 2 else { return }
+        let (rows, cols) = (size[0], size[1])
+        // ESC [ < button ; col ; row M|m
+        let events = raw.components(separatedBy: "\u{1B}[<").dropFirst().compactMap { event -> (Int, Int, Character)? in
+            guard let end = event.firstIndex(where: { $0 == "M" || $0 == "m" }) else { return nil }
+            let parts = event[..<end].split(separator: ";").compactMap { Int($0) }
+            guard parts.count == 3, parts[0] == 0 else { return nil }
+            return (parts[1], parts[2], event[end])
+        }
+        let presses = events.filter { $0.2 == "M" }.map { ($0.0, $0.1) }
+        let releases = events.filter { $0.2 == "m" }
+        XCTAssertEqual(presses.count, 3, "presses \(presses)")
+        XCTAssertEqual(releases.count, 3, "releases \(releases.count)")
+        guard presses.count == 3 else { return }
+        XCTAssertEqual(presses[0].0, 1, "top-left col")
+        XCTAssertEqual(presses[0].1, 1, "top-left row: the top of the glasses")
+        XCTAssertTrue(abs(presses[1].0 - cols / 2) <= 2 && abs(presses[1].1 - rows / 2) <= 2, "middle \(presses[1]) of \(cols)x\(rows)")
+        XCTAssertEqual(presses[2].0, cols, "bottom-right col")
+        XCTAssertEqual(presses[2].1, rows, "bottom-right row")
+    }
+
     /// Glasses mode, Cmd-V after the phone has been touched elsewhere: a tap
     /// in the file list, then with the keyboard hidden.
     func testCmdVPasteAfterFocusMoves() throws {
