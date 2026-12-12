@@ -1,5 +1,6 @@
 import UIKit
 import GameController
+import Observation
 import SwiftTerm
 
 /// A mouse pointer on the glasses.
@@ -261,11 +262,20 @@ final class GlassesPointer {
     }
 }
 
-/// Feeds every connected mouse into `GlassesPointer`. GameController hands
-/// over raw movement and buttons whatever the system pointer is doing.
+/// Feeds every connected mouse into `GlassesPointer`, when the Bluetooth
+/// mouse is switched on for the glasses. It's off by default: with the glasses
+/// connected the phone is the trackpad, and a mouse would put a second pointer
+/// on the phone that stops at the phone's edges.
 @MainActor
 final class GlassesMouseInput {
     static let shared = GlassesMouseInput()
+
+    /// The setting: whether a Bluetooth mouse drives the pointer on the glasses.
+    static let enabledKey = "glassesBluetoothMouse"
+    /// Read live, so turning it off stops the mouse at once.
+    var isEnabled: () -> Bool = { UserDefaults.standard.bool(forKey: GlassesMouseInput.enabledKey) }
+    var pointer: GlassesPointer = .shared
+    let status = MouseStatus()
     private var observers: [NSObjectProtocol] = []
 
     func start() {
@@ -274,32 +284,65 @@ final class GlassesMouseInput {
         // Re-wiring every mouse is harmless (the handlers are just replaced),
         // and it keeps the notification's object out of the main actor.
         observers.append(center.addObserver(forName: .GCMouseDidConnect, object: nil, queue: .main) { _ in
-            MainActor.assumeIsolated { GCMouse.mice().forEach(Self.attach) }
+            MainActor.assumeIsolated { Self.shared.refresh() }
         })
-        GCMouse.mice().forEach(Self.attach)
+        observers.append(center.addObserver(forName: .GCMouseDidDisconnect, object: nil, queue: .main) { _ in
+            MainActor.assumeIsolated { Self.shared.refresh() }
+        })
+        refresh()
     }
 
-    private static func attach(_ mouse: GCMouse) {
+    private func refresh() {
+        GCMouse.mice().forEach(attach)
+        // UI tests have no mouse to plug in (`-fakeMouseConnected YES`).
+        status.connected = !GCMouse.mice().isEmpty
+            || UserDefaults.standard.bool(forKey: "fakeMouseConnected")
+    }
+
+    private func attach(_ mouse: GCMouse) {
         guard let input = mouse.mouseInput else { return }
         mouse.handlerQueue = .main
-        let pointer = GlassesPointer.shared
         // GameController's y axis points up; the screen's points down.
         input.mouseMovedHandler = { _, dx, dy in
-            MainActor.assumeIsolated { pointer.move(dx: CGFloat(dx), dy: CGFloat(-dy)) }
+            MainActor.assumeIsolated { Self.shared.moved(dx: dx, dy: dy) }
         }
         func wire(_ button: GCControllerButtonInput?, _ which: GlassesPointer.Button) {
             button?.pressedChangedHandler = { _, _, isPressed in
-                MainActor.assumeIsolated {
-                    if isPressed { pointer.press(which) } else { pointer.release(which) }
-                }
+                MainActor.assumeIsolated { Self.shared.button(which, isPressed: isPressed) }
             }
         }
         wire(input.leftButton, .left)
         wire(input.rightButton, .right)
         wire(input.middleButton, .middle)
         input.scroll.yAxis.valueChangedHandler = { _, value in
-            let lines = Int(value.rounded())
-            MainActor.assumeIsolated { pointer.scroll(lines: lines) }
+            MainActor.assumeIsolated { Self.shared.scrolled(value) }
         }
     }
+
+    func moved(dx: Float, dy: Float) {
+        guard isEnabled() else { return }
+        pointer.move(dx: CGFloat(dx), dy: CGFloat(-dy))
+    }
+
+    func button(_ which: GlassesPointer.Button, isPressed: Bool) {
+        // A release always goes through, so turning the mouse off mid-drag
+        // doesn't leave a button held.
+        if isPressed {
+            guard isEnabled() else { return }
+            pointer.press(which)
+        } else {
+            pointer.release(which)
+        }
+    }
+
+    func scrolled(_ value: Float) {
+        guard isEnabled() else { return }
+        pointer.scroll(lines: Int(value.rounded()))
+    }
+}
+
+/// Whether a mouse is connected, for the phone's screens to watch.
+@MainActor @Observable
+final class MouseStatus {
+    var connected = false
 }

@@ -3268,6 +3268,182 @@
         }
       }
     },
+    "A Bluetooth mouse is connected": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فأرة Bluetooth متصلة"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Υπάρχει συνδεδεμένο ποντίκι Bluetooth"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay un ratón Bluetooth conectado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une souris Bluetooth est connectée"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עכבר Bluetooth מחובר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक Bluetooth माउस जुड़ा है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È collegato un mouse Bluetooth"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth マウスが接続されています"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth 마우스가 연결되어 있습니다"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключена мышь Bluetooth"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth మౌస్ కనెక్ట్ అయింది"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Під'єднано мишу Bluetooth"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接 Bluetooth 鼠标"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已連接 Bluetooth 滑鼠"
+          }
+        }
+      }
+    },
+    "A Bluetooth mouse is off while the phone is the trackpad, so there is one pointer. Tap **Use Mouse** on the trackpad, or turn on **Bluetooth Mouse on Glasses** in Settings, and the phone shows Mouse Mode: the mouse moves the pointer on the glasses and the keyboard keeps typing. **Use Trackpad** switches back.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فأرة Bluetooth متوقفة بينما الهاتف هو لوحة التتبع، لذا يوجد مؤشر واحد. المس **استخدام الفأرة** على لوحة التتبع، أو فعّل **فأرة Bluetooth على النظارة** في الإعدادات، فيعرض الهاتف وضع الفأرة: تحرّك الفأرة المؤشر على النظارة وتواصل لوحة المفاتيح الكتابة. **استخدام لوحة التتبع** يعيدك."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ένα ποντίκι Bluetooth είναι ανενεργό όσο το τηλέφωνο είναι το trackpad, ώστε να υπάρχει ένας δείκτης. Πατήστε **Χρήση ποντικιού** στο trackpad ή ενεργοποιήστε το **Ποντίκι Bluetooth στα γυαλιά** στις Ρυθμίσεις, και το τηλέφωνο εμφανίζει τη Λειτουργία ποντικιού: το ποντίκι κινεί τον δείκτη στα γυαλιά και το πληκτρολόγιο συνεχίζει να πληκτρολογεί. Η **Χρήση Trackpad** επιστρέφει."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un ratón Bluetooth está desactivado mientras el teléfono es el trackpad, para que haya un solo puntero. Toca **Usar ratón** en el trackpad, o activa **Ratón Bluetooth en las gafas** en Ajustes, y el teléfono muestra el modo ratón: el ratón mueve el puntero en las gafas y el teclado sigue escribiendo. **Usar trackpad** vuelve al trackpad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une souris Bluetooth est désactivée tant que le téléphone fait office de trackpad, pour qu’il n’y ait qu’un pointeur. Touchez **Utiliser la souris** sur le trackpad, ou activez **Souris Bluetooth sur les lunettes** dans Réglages, et le téléphone affiche le mode souris : la souris déplace le pointeur sur les lunettes et le clavier continue de saisir. **Utiliser le trackpad** revient en arrière."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עכבר Bluetooth כבוי כשהטלפון משמש משטח מגע, כך שיש מצביע אחד. הקישו **שימוש בעכבר** במשטח המגע, או הפעילו את **עכבר Bluetooth במשקפיים** בהגדרות, והטלפון יציג מצב עכבר: העכבר מזיז את המצביע במשקפיים והמקלדת ממשיכה להקליד. **שימוש במשטח מגע** חוזר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोन के ट्रैकपैड रहते Bluetooth माउस बंद रहता है, ताकि एक ही पॉइंटर हो। ट्रैकपैड पर **माउस इस्तेमाल करें** टैप करें, या सेटिंग में **चश्मे पर Bluetooth माउस** चालू करें, और फ़ोन माउस मोड दिखाता है: माउस चश्मे पर पॉइंटर हिलाता है और कीबोर्ड टाइप करता रहता है। **ट्रैकपैड इस्तेमाल करें** वापस ले जाता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un mouse Bluetooth è disattivato mentre il telefono è il trackpad, così c'è un solo puntatore. Tocca **Usa mouse** sul trackpad, oppure attiva **Mouse Bluetooth sugli occhiali** in Impostazioni, e il telefono mostra la modalità mouse: il mouse muove il puntatore sugli occhiali e la tastiera continua a scrivere. **Usa trackpad** torna indietro."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone がトラックパッドの間、Bluetooth マウスはオフです。ポインタを 1 つにするためです。トラックパッドの**マウスを使用**をタップするか、設定で**グラス上の Bluetooth マウス**をオンにすると、iPhone にマウスモードが表示されます。マウスでグラス上のポインタを動かし、キーボードは入力を続けます。**トラックパッドを使用**で元に戻ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone이 트랙패드인 동안 Bluetooth 마우스는 꺼져 있어 포인터가 하나만 나타납니다. 트랙패드에서 **마우스 사용**을 탭하거나 설정에서 **안경에서 Bluetooth 마우스**를 켜면 iPhone에 마우스 모드가 표시됩니다. 마우스는 안경의 포인터를 움직이고 키보드는 계속 입력됩니다. **트랙패드 사용**을 누르면 돌아옵니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мышь Bluetooth отключена, пока телефон служит трекпадом, — так остаётся один указатель. Нажмите **Использовать мышь** на трекпаде или включите **Мышь Bluetooth на очках** в Настройках, и телефон покажет режим мыши: мышь двигает указатель на очках, а клавиатура продолжает печатать. **Использовать трекпад** возвращает назад."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఫోన్ ట్రాక్‌ప్యాడ్‌గా ఉన్నప్పుడు Bluetooth మౌస్ ఆఫ్‌లో ఉంటుంది, కాబట్టి ఒకే పాయింటర్ ఉంటుంది. ట్రాక్‌ప్యాడ్‌పై **మౌస్ ఉపయోగించండి** ట్యాప్ చేయండి, లేదా సెట్టింగ్‌లలో **కళ్లద్దాలపై Bluetooth మౌస్** ఆన్ చేయండి, అప్పుడు ఫోన్ మౌస్ మోడ్‌ను చూపిస్తుంది: మౌస్ కళ్లద్దాలపై పాయింటర్‌ను కదిలిస్తుంది, కీబోర్డ్ టైప్ చేస్తూనే ఉంటుంది. **ట్రాక్‌ప్యాడ్ ఉపయోగించండి** తిరిగి మారుస్తుంది."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Миша Bluetooth вимкнена, поки телефон править за трекпад, тож вказівник один. Торкніться **Використати мишу** на трекпаді або ввімкніть параметр **Миша Bluetooth на окулярах** у Налаштуваннях, і телефон покаже режим миші: миша рухає вказівник на окулярах, а клавіатура далі друкує. **Використати трекпад** повертає назад."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手机作为触控板时，Bluetooth 鼠标处于关闭状态，这样只有一个指针。在触控板上轻点**使用鼠标**，或在设置中打开**眼镜上的 Bluetooth 鼠标**，手机就会显示鼠标模式：鼠标移动眼镜上的指针，键盘继续输入。**使用触控板**可切换回来。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手機作為觸控板時，Bluetooth 滑鼠處於關閉狀態，這樣只有一個指標。在觸控板上輕點**使用滑鼠**，或在設定中開啟**眼鏡上的 Bluetooth 滑鼠**，手機就會顯示滑鼠模式：滑鼠移動眼鏡上的指標，鍵盤繼續輸入。**使用觸控板**可切換回來。"
+          }
+        }
+      }
+    },
     "A SOCKS5 proxy listens on the bind port; each connection is tunneled to its requested destination.": {
       "localizations": {
         "ar": {
@@ -6608,6 +6784,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "綁定埠（在伺服器上）"
+          }
+        }
+      }
+    },
+    "Bluetooth Mouse on Glasses": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فأرة Bluetooth على النظارة"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ποντίκι Bluetooth στα γυαλιά"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ratón Bluetooth en las gafas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Souris Bluetooth sur les lunettes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עכבר Bluetooth במשקפיים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चश्मे पर Bluetooth माउस"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mouse Bluetooth sugli occhiali"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グラス上の Bluetooth マウス"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "안경에서 Bluetooth 마우스"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мышь Bluetooth на очках"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "కళ్లద్దాలపై Bluetooth మౌస్"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Миша Bluetooth на окулярах"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "眼镜上的 Bluetooth 鼠标"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "眼鏡上的 Bluetooth 滑鼠"
           }
         }
       }
@@ -18052,6 +18316,94 @@
         }
       }
     },
+    "It's off while the phone is the trackpad, so there is one pointer on the glasses. Use Mouse switches to the mouse; Use Trackpad on the next screen switches back.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هي متوقفة بينما الهاتف هو لوحة التتبع، لذا يوجد مؤشر واحد على النظارة. استخدام الفأرة ينتقل إلى الفأرة، واستخدام لوحة التتبع في الشاشة التالية يعيدك."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Είναι ανενεργό όσο το τηλέφωνο είναι το trackpad, ώστε να υπάρχει ένας δείκτης στα γυαλιά. Η Χρήση ποντικιού περνά στο ποντίκι· η Χρήση Trackpad στην επόμενη οθόνη επιστρέφει."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Está desactivado mientras el teléfono es el trackpad, para que haya un solo puntero en las gafas. Usar ratón cambia al ratón; Usar trackpad, en la pantalla siguiente, vuelve al trackpad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle est désactivée tant que le téléphone fait office de trackpad, pour qu’il n’y ait qu’un pointeur sur les lunettes. Utiliser la souris bascule vers la souris ; Utiliser le trackpad, à l’écran suivant, revient au trackpad."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוא כבוי כשהטלפון משמש משטח מגע, כך שיש מצביע אחד במשקפיים. שימוש בעכבר עובר לעכבר; שימוש במשטח מגע במסך הבא חוזר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोन के ट्रैकपैड रहते यह बंद रहता है, ताकि चश्मे पर एक ही पॉइंटर हो। माउस इस्तेमाल करें माउस पर स्विच करता है; अगली स्क्रीन पर ट्रैकपैड इस्तेमाल करें वापस ले जाता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È disattivato mentre il telefono è il trackpad, così sugli occhiali c'è un solo puntatore. Usa mouse passa al mouse; Usa trackpad nella schermata successiva torna indietro."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone がトラックパッドの間はオフです。グラス上のポインタを 1 つにするためです。「マウスを使用」でマウスに切り替わり、次の画面の「トラックパッドを使用」で戻ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone이 트랙패드인 동안에는 꺼져 있어, 안경에는 포인터가 하나만 나타납니다. 마우스 사용을 누르면 마우스로 전환되고, 다음 화면의 트랙패드 사용을 누르면 돌아옵니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Она отключена, пока телефон служит трекпадом, — так на очках остаётся один указатель. Использовать мышь переключает на мышь; Использовать трекпад на следующем экране возвращает назад."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఫోన్ ట్రాక్‌ప్యాడ్‌గా ఉన్నప్పుడు ఇది ఆఫ్‌లో ఉంటుంది, కాబట్టి కళ్లద్దాలపై ఒకే పాయింటర్ ఉంటుంది. మౌస్ ఉపయోగించండి మౌస్‌కు మారుస్తుంది; తర్వాతి స్క్రీన్‌లో ట్రాక్‌ప్యాడ్ ఉపయోగించండి తిరిగి మారుస్తుంది."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вона вимкнена, поки телефон править за трекпад, тож на окулярах один вказівник. Використати мишу перемикає на мишу; Використати трекпад на наступному екрані повертає назад."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手机作为触控板时它处于关闭状态，这样眼镜上只有一个指针。使用鼠标会切换到鼠标；下一屏的使用触控板会切换回来。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手機作為觸控板時它處於關閉狀態，這樣眼鏡上只有一個指標。使用滑鼠會切換到滑鼠；下一個畫面的使用觸控板會切換回來。"
+          }
+        }
+      }
+    },
     "Keep Both": {
       "localizations": {
         "ar": {
@@ -20428,6 +20780,94 @@
         }
       }
     },
+    "Mouse on Glasses": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفأرة على النظارة"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ποντίκι στα γυαλιά"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ratón en las gafas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Souris sur les lunettes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עכבר במשקפיים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चश्मे पर माउस"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mouse sugli occhiali"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グラス上のマウス"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "안경에서 마우스"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мышь на очках"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "కళ్లద్దాలపై మౌస్"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Миша на окулярах"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "眼镜上的鼠标"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "眼鏡上的滑鼠"
+          }
+        }
+      }
+    },
     "Name": {
       "localizations": {
         "ar": {
@@ -21836,6 +22276,94 @@
         }
       }
     },
+    "No mouse is connected.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد فأرة متصلة."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν υπάρχει συνδεδεμένο ποντίκι."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay ningún ratón conectado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune souris n’est connectée."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין עכבר מחובר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई माउस जुड़ा नहीं है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun mouse collegato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マウスが接続されていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결된 마우스가 없습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мышь не подключена."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మౌస్ ఏదీ కనెక్ట్ కాలేదు."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мишу не під'єднано."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未连接鼠标。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未連接滑鼠。"
+          }
+        }
+      }
+    },
     "No reply from mosh-server on UDP port %@. Check that the host's firewall lets UDP ports 60000–61000 in.": {
       "localizations": {
         "ar": {
@@ -22187,6 +22715,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "關閉"
+          }
+        }
+      }
+    },
+    "Off: with glasses connected, the phone is the trackpad and a Bluetooth mouse is ignored. On: the mouse moves the pointer on the glasses, and the phone shows Mouse Mode.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوقف: عند توصيل النظارة يكون الهاتف هو لوحة التتبع وتُتجاهل فأرة Bluetooth. مفعّل: تحرّك الفأرة المؤشر على النظارة، ويعرض الهاتف وضع الفأرة."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανενεργό: με συνδεδεμένα γυαλιά, το τηλέφωνο είναι το trackpad και το ποντίκι Bluetooth αγνοείται. Ενεργό: το ποντίκι κινεί τον δείκτη στα γυαλιά και το τηλέφωνο εμφανίζει τη Λειτουργία ποντικιού."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivado: con las gafas conectadas, el teléfono es el trackpad y se ignora el ratón Bluetooth. Activado: el ratón mueve el puntero en las gafas y el teléfono muestra el modo ratón."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivé : avec des lunettes connectées, le téléphone fait office de trackpad et une souris Bluetooth est ignorée. Activé : la souris déplace le pointeur sur les lunettes et le téléphone affiche le mode souris."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבוי: כשמחוברים משקפיים, הטלפון משמש משטח מגע ועכבר Bluetooth מתעלמים ממנו. פועל: העכבר מזיז את המצביע במשקפיים, והטלפון מציג מצב עכבר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बंद: चश्मा जुड़ा होने पर फ़ोन ट्रैकपैड होता है और Bluetooth माउस अनदेखा किया जाता है। चालू: माउस चश्मे पर पॉइंटर हिलाता है, और फ़ोन माउस मोड दिखाता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disattivato: con gli occhiali collegati, il telefono è il trackpad e un mouse Bluetooth viene ignorato. Attivato: il mouse muove il puntatore sugli occhiali e il telefono mostra la modalità mouse."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフ：グラスを接続すると iPhone がトラックパッドになり、Bluetooth マウスは無視されます。オン：マウスでグラス上のポインタを動かし、iPhone にはマウスモードが表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "꺼짐: 안경이 연결되어 있으면 iPhone이 트랙패드가 되고 Bluetooth 마우스는 무시됩니다. 켜짐: 마우스가 안경의 포인터를 움직이고 iPhone에는 마우스 모드가 표시됩니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выкл.: при подключённых очках телефон служит трекпадом, а мышь Bluetooth игнорируется. Вкл.: мышь двигает указатель на очках, а телефон показывает режим мыши."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఆఫ్: కళ్లద్దాలు కనెక్ట్ అయి ఉంటే ఫోన్ ట్రాక్‌ప్యాడ్‌గా ఉంటుంది, Bluetooth మౌస్‌ను పట్టించుకోదు. ఆన్: మౌస్ కళ్లద్దాలపై పాయింటర్‌ను కదిలిస్తుంది, ఫోన్ మౌస్ మోడ్‌ను చూపిస్తుంది."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вимк.: коли окуляри під'єднано, телефон править за трекпад, а миша Bluetooth ігнорується. Увімк.: миша рухає вказівник на окулярах, а телефон показує режим миші."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭：连接眼镜后，手机作为触控板，Bluetooth 鼠标会被忽略。开启：鼠标移动眼镜上的指针，手机显示鼠标模式。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關閉：連接眼鏡後，手機作為觸控板，Bluetooth 滑鼠會被忽略。開啟：滑鼠移動眼鏡上的指標，手機顯示滑鼠模式。"
           }
         }
       }
@@ -22807,90 +23423,90 @@
         }
       }
     },
-    "On the trackpad, drag to move the pointer and tap to click. Tap, then drag, to select; double-tap selects a word and triple-tap a line. Tap with two fingers, or tap **Right-Click**, for Copy, Paste and Select All. Drag with two fingers to scroll. A connected mouse moves the same pointer.": {
+    "On the trackpad, drag to move the pointer and tap to click. Tap, then drag, to select; double-tap selects a word and triple-tap a line. Tap with two fingers, or tap **Right-Click**, for Copy, Paste and Select All. Drag with two fingers to scroll.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "على لوحة التتبع، اسحب لتحريك المؤشر والمس للنقر. المس ثم اسحب للتحديد؛ المس مرتين لتحديد كلمة وثلاث مرات لتحديد سطر. المس بإصبعين، أو المس **نقر يمين**، لعرض «نسخ» و«لصق» و«تحديد الكل». اسحب بإصبعين للتمرير. الفأرة المتصلة تحرّك المؤشر نفسه."
+            "value": "على لوحة التتبع، اسحب لتحريك المؤشر والمس للنقر. المس ثم اسحب للتحديد؛ المس مرتين لتحديد كلمة وثلاث مرات لتحديد سطر. المس بإصبعين، أو المس **نقر يمين**، لعرض «نسخ» و«لصق» و«تحديد الكل». اسحب بإصبعين للتمرير."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Στο trackpad, σύρετε για να μετακινήσετε τον δείκτη και πατήστε για κλικ. Πατήστε και σύρετε για επιλογή· με διπλό πάτημα επιλέγετε λέξη και με τριπλό γραμμή. Πατήστε με δύο δάχτυλα ή πατήστε **Δεξιό κλικ** για Αντιγραφή, Επικόλληση και Επιλογή όλων. Σύρετε με δύο δάχτυλα για κύλιση. Ένα συνδεδεμένο ποντίκι κινεί τον ίδιο δείκτη."
+            "value": "Στο trackpad, σύρετε για να μετακινήσετε τον δείκτη και πατήστε για κλικ. Πατήστε και σύρετε για επιλογή· με διπλό πάτημα επιλέγετε λέξη και με τριπλό γραμμή. Πατήστε με δύο δάχτυλα ή πατήστε **Δεξιό κλικ** για Αντιγραφή, Επικόλληση και Επιλογή όλων. Σύρετε με δύο δάχτυλα για κύλιση."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En el trackpad, arrastra para mover el puntero y toca para hacer clic. Toca y arrastra para seleccionar; tocar dos veces selecciona una palabra y tres veces una línea. Toca con dos dedos, o toca **Clic derecho**, para Copiar, Pegar y Seleccionar todo. Arrastra con dos dedos para desplazarte. Un ratón conectado mueve el mismo puntero."
+            "value": "En el trackpad, arrastra para mover el puntero y toca para hacer clic. Toca y arrastra para seleccionar; tocar dos veces selecciona una palabra y tres veces una línea. Toca con dos dedos, o toca **Clic derecho**, para Copiar, Pegar y Seleccionar todo. Arrastra con dos dedos para desplazarte."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sur le trackpad, faites glisser pour déplacer le pointeur et touchez pour cliquer. Touchez, puis faites glisser, pour sélectionner ; toucher deux fois sélectionne un mot et trois fois une ligne. Touchez avec deux doigts, ou touchez **Clic droit**, pour Copier, Coller et Tout sélectionner. Faites glisser avec deux doigts pour défiler. Une souris connectée déplace le même pointeur."
+            "value": "Sur le trackpad, faites glisser pour déplacer le pointeur et touchez pour cliquer. Touchez, puis faites glisser, pour sélectionner ; toucher deux fois sélectionne un mot et trois fois une ligne. Touchez avec deux doigts, ou touchez **Clic droit**, pour Copier, Coller et Tout sélectionner. Faites glisser avec deux doigts pour défiler."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "במשטח המגע, גררו כדי להזיז את המצביע והקישו ללחיצה. הקישו ואז גררו כדי לבחור; הקשה כפולה בוחרת מילה והקשה משולשת בוחרת שורה. הקישו עם שתי אצבעות, או הקישו **לחיצה ימנית**, ל״העתק״, ל״הדבק״ ול״בחר הכול״. גררו עם שתי אצבעות לגלילה. עכבר מחובר מזיז את אותו מצביע."
+            "value": "במשטח המגע, גררו כדי להזיז את המצביע והקישו ללחיצה. הקישו ואז גררו כדי לבחור; הקשה כפולה בוחרת מילה והקשה משולשת בוחרת שורה. הקישו עם שתי אצבעות, או הקישו **לחיצה ימנית**, ל״העתק״, ל״הדבק״ ול״בחר הכול״. גררו עם שתי אצבעות לגלילה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ट्रैकपैड पर पॉइंटर हिलाने के लिए ड्रैग करें और क्लिक के लिए टैप करें। चुनने के लिए टैप करें, फिर ड्रैग करें; दो बार टैप करने से शब्द और तीन बार टैप करने से पंक्ति चुनी जाती है। कॉपी करें, पेस्ट करें और सभी चुनें के लिए दो उँगलियों से टैप करें, या **राइट-क्लिक** टैप करें। स्क्रॉल के लिए दो उँगलियों से ड्रैग करें। जुड़ा हुआ माउस उसी पॉइंटर को हिलाता है।"
+            "value": "ट्रैकपैड पर पॉइंटर हिलाने के लिए ड्रैग करें और क्लिक के लिए टैप करें। चुनने के लिए टैप करें, फिर ड्रैग करें; दो बार टैप करने से शब्द और तीन बार टैप करने से पंक्ति चुनी जाती है। कॉपी करें, पेस्ट करें और सभी चुनें के लिए दो उँगलियों से टैप करें, या **राइट-क्लिक** टैप करें। स्क्रॉल के लिए दो उँगलियों से ड्रैग करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sul trackpad, trascina per muovere il puntatore e tocca per fare clic. Tocca e poi trascina per selezionare; due tocchi selezionano una parola e tre una riga. Tocca con due dita, o tocca **Clic destro**, per Copia, Incolla e Seleziona tutto. Trascina con due dita per scorrere. Un mouse collegato muove lo stesso puntatore."
+            "value": "Sul trackpad, trascina per muovere il puntatore e tocca per fare clic. Tocca e poi trascina per selezionare; due tocchi selezionano una parola e tre una riga. Tocca con due dita, o tocca **Clic destro**, per Copia, Incolla e Seleziona tutto. Trascina con due dita per scorrere."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "トラックパッドでは、ドラッグでポインタを動かし、タップでクリックします。タップしてからドラッグすると選択でき、ダブルタップで単語、トリプルタップで行を選択します。2本指でタップするか**右クリック**をタップすると、コピー、ペースト、すべてを選択が使えます。2本指でドラッグするとスクロールします。接続したマウスも同じポインタを動かします。"
+            "value": "トラックパッドでは、ドラッグでポインタを動かし、タップでクリックします。タップしてからドラッグすると選択でき、ダブルタップで単語、トリプルタップで行を選択します。2本指でタップするか**右クリック**をタップすると、コピー、ペースト、すべてを選択が使えます。2本指でドラッグするとスクロールします。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "트랙패드에서 드래그하면 포인터가 움직이고 탭하면 클릭됩니다. 탭한 다음 드래그하면 선택되며, 두 번 탭하면 단어, 세 번 탭하면 줄이 선택됩니다. 두 손가락으로 탭하거나 **오른쪽 클릭**을 탭하면 복사, 붙여넣기, 전체 선택을 사용할 수 있습니다. 두 손가락으로 드래그하면 스크롤됩니다. 연결된 마우스도 같은 포인터를 움직입니다."
+            "value": "트랙패드에서 드래그하면 포인터가 움직이고 탭하면 클릭됩니다. 탭한 다음 드래그하면 선택되며, 두 번 탭하면 단어, 세 번 탭하면 줄이 선택됩니다. 두 손가락으로 탭하거나 **오른쪽 클릭**을 탭하면 복사, 붙여넣기, 전체 선택을 사용할 수 있습니다. 두 손가락으로 드래그하면 스크롤됩니다."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "На трекпаде проведите пальцем, чтобы двигать указатель, и коснитесь, чтобы кликнуть. Коснитесь, затем проведите, чтобы выделить; двойное касание выделяет слово, тройное — строку. Коснитесь двумя пальцами или нажмите **Правый клик**, чтобы выбрать «Скопировать», «Вставить» и «Выбрать все». Проведите двумя пальцами для прокрутки. Подключённая мышь двигает тот же указатель."
+            "value": "На трекпаде проведите пальцем, чтобы двигать указатель, и коснитесь, чтобы кликнуть. Коснитесь, затем проведите, чтобы выделить; двойное касание выделяет слово, тройное — строку. Коснитесь двумя пальцами или нажмите **Правый клик**, чтобы выбрать «Скопировать», «Вставить» и «Выбрать все». Проведите двумя пальцами для прокрутки."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ట్రాక్‌ప్యాడ్‌పై పాయింటర్‌ను కదిలించడానికి డ్రాగ్ చేయండి, క్లిక్ చేయడానికి ట్యాప్ చేయండి. ఎంచుకోవడానికి ట్యాప్ చేసి, ఆపై డ్రాగ్ చేయండి; డబుల్-ట్యాప్ పదాన్ని, ట్రిపుల్-ట్యాప్ లైన్‌ను ఎంచుకుంటుంది. కాపీ, పేస్ట్, అన్నీ ఎంచుకోండి కోసం రెండు వేళ్లతో ట్యాప్ చేయండి, లేదా **రైట్-క్లిక్** ట్యాప్ చేయండి. స్క్రోల్ చేయడానికి రెండు వేళ్లతో డ్రాగ్ చేయండి. కనెక్ట్ చేసిన మౌస్ అదే పాయింటర్‌ను కదిలిస్తుంది."
+            "value": "ట్రాక్‌ప్యాడ్‌పై పాయింటర్‌ను కదిలించడానికి డ్రాగ్ చేయండి, క్లిక్ చేయడానికి ట్యాప్ చేయండి. ఎంచుకోవడానికి ట్యాప్ చేసి, ఆపై డ్రాగ్ చేయండి; డబుల్-ట్యాప్ పదాన్ని, ట్రిపుల్-ట్యాప్ లైన్‌ను ఎంచుకుంటుంది. కాపీ, పేస్ట్, అన్నీ ఎంచుకోండి కోసం రెండు వేళ్లతో ట్యాప్ చేయండి, లేదా **రైట్-క్లిక్** ట్యాప్ చేయండి. స్క్రోల్ చేయడానికి రెండు వేళ్లతో డ్రాగ్ చేయండి."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "На трекпаді проведіть пальцем, щоб рухати вказівник, і торкніться, щоб клікнути. Торкніться, потім проведіть, щоб виділити; подвійне торкання виділяє слово, потрійне — рядок. Торкніться двома пальцями або натисніть **Правий клік**, щоб вибрати «Скопіювати», «Вставити» і «Вибрати все». Проведіть двома пальцями для прокручування. Під'єднана миша рухає той самий вказівник."
+            "value": "На трекпаді проведіть пальцем, щоб рухати вказівник, і торкніться, щоб клікнути. Торкніться, потім проведіть, щоб виділити; подвійне торкання виділяє слово, потрійне — рядок. Торкніться двома пальцями або натисніть **Правий клік**, щоб вибрати «Скопіювати», «Вставити» і «Вибрати все». Проведіть двома пальцями для прокручування."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在触控板上，拖移可移动指针，轻点即点按。轻点后拖移可选择；轻点两下选择一个词，轻点三下选择一行。用两指轻点，或轻点**右键点按**，可使用拷贝、粘贴和全选。用两指拖移即滚动。连接的鼠标会移动同一个指针。"
+            "value": "在触控板上，拖移可移动指针，轻点即点按。轻点后拖移可选择；轻点两下选择一个词，轻点三下选择一行。用两指轻点，或轻点**右键点按**，可使用拷贝、粘贴和全选。用两指拖移即滚动。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在觸控板上，拖移可移動指標，輕點即點按。輕點後拖移可選取；輕點兩下選取一個詞，輕點三下選取一行。用兩指輕點，或輕點**右鍵點按**，可使用拷貝、貼上和全選。用兩指拖移即捲動。連接的滑鼠會移動同一個指標。"
+            "value": "在觸控板上，拖移可移動指標，輕點即點按。輕點後拖移可選取；輕點兩下選取一個詞，輕點三下選取一行。用兩指輕點，或輕點**右鍵點按**，可使用拷貝、貼上和全選。用兩指拖移即捲動。"
           }
         }
       }
@@ -35658,6 +36274,182 @@
         }
       }
     },
+    "The mouse moves the pointer on the glasses. Click to click, right-click copies what's selected, the wheel scrolls. The keyboard still types into the terminal.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفأرة تحرّك المؤشر على النظارة. النقر ينقر، والنقر يمين ينسخ المحدد، والعجلة تمرّر. تظل لوحة المفاتيح تكتب في الطرفية."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το ποντίκι κινεί τον δείκτη στα γυαλιά. Το κλικ κάνει κλικ, το δεξιό κλικ αντιγράφει την επιλογή, ο τροχός κάνει κύλιση. Το πληκτρολόγιο συνεχίζει να πληκτρολογεί στο τερματικό."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El ratón mueve el puntero en las gafas. El clic hace clic, el clic derecho copia lo seleccionado y la rueda desplaza. El teclado sigue escribiendo en el terminal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La souris déplace le pointeur sur les lunettes. Le clic clique, le clic droit copie la sélection, la molette fait défiler. Le clavier continue de saisir dans le terminal."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העכבר מזיז את המצביע במשקפיים. לחיצה לוחצת, לחיצה ימנית מעתיקה את הנבחר, והגלגלת גוללת. המקלדת ממשיכה להקליד במסוף."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "माउस चश्मे पर पॉइंटर को हिलाता है। क्लिक से क्लिक होता है, राइट-क्लिक चुने हुए को कॉपी करता है, और व्हील स्क्रॉल करता है। कीबोर्ड अब भी टर्मिनल में टाइप करता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il mouse muove il puntatore sugli occhiali. Il clic fa clic, il clic destro copia la selezione, la rotellina scorre. La tastiera continua a scrivere nel terminale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マウスでグラス上のポインタを動かします。クリックでクリック、右クリックで選択部分をコピー、ホイールでスクロールします。キーボードは引き続きターミナルに入力されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마우스로 안경의 포인터를 움직입니다. 클릭하면 클릭되고, 오른쪽 클릭하면 선택한 내용이 복사되며, 휠로 스크롤합니다. 키보드는 계속 터미널에 입력됩니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мышь двигает указатель на очках. Клик кликает, правый клик копирует выделенное, колесо прокручивает. Клавиатура по-прежнему печатает в терминал."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మౌస్ కళ్లద్దాలపై పాయింటర్‌ను కదిలిస్తుంది. క్లిక్ చేస్తే క్లిక్ అవుతుంది, రైట్-క్లిక్ ఎంచుకున్నదాన్ని కాపీ చేస్తుంది, వీల్ స్క్రోల్ చేస్తుంది. కీబోర్డ్ ఇప్పటికీ టెర్మినల్‌లో టైప్ చేస్తుంది."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Миша рухає вказівник на окулярах. Клік клікає, правий клік копіює виділене, колесо прокручує. Клавіатура, як і раніше, друкує в терміналі."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鼠标可移动眼镜上的指针。左键点按，右键点按会拷贝所选内容，滚轮用于滚动。键盘仍会输入到终端。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滑鼠可移動眼鏡上的指標。左鍵點按，右鍵點按會拷貝所選內容，滾輪用於捲動。鍵盤仍會輸入到終端機。"
+          }
+        }
+      }
+    },
+    "The phone's pointer is locked: the mouse stays on the glasses.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مؤشر الهاتف مقفل: تبقى الفأرة على النظارة."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο δείκτης του τηλεφώνου είναι κλειδωμένος: το ποντίκι μένει στα γυαλιά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El puntero del teléfono está bloqueado: el ratón se queda en las gafas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le pointeur du téléphone est verrouillé : la souris reste sur les lunettes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המצביע של הטלפון נעול: העכבר נשאר במשקפיים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोन का पॉइंटर लॉक है: माउस चश्मे पर ही रहता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il puntatore del telefono è bloccato: il mouse resta sugli occhiali."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone のポインタはロックされています。マウスはグラス上にとどまります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone의 포인터가 잠겨 있습니다. 마우스는 안경에 머뭅니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Указатель телефона заблокирован: мышь остаётся на очках."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఫోన్ పాయింటర్ లాక్ అయింది: మౌస్ కళ్లద్దాలపైనే ఉంటుంది."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вказівник телефона заблоковано: миша лишається на окулярах."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手机的指针已锁定：鼠标会保持在眼镜上。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手機的指標已鎖定：滑鼠會保持在眼鏡上。"
+          }
+        }
+      }
+    },
     "The private key is made inside this iPhone's Secure Enclave and can never leave it. Every connection asks for Face ID.": {
       "localizations": {
         "ar": {
@@ -39586,6 +40378,182 @@
         }
       }
     },
+    "Use Mouse": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدام الفأرة"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Χρήση ποντικιού"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar ratón"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser la souris"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שימוש בעכבר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "माउस इस्तेमाल करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa mouse"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マウスを使用"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마우스 사용"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Использовать мышь"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మౌస్ ఉపయోగించండి"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використати мишу"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用鼠标"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用滑鼠"
+          }
+        }
+      }
+    },
+    "Use Trackpad": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدام لوحة التتبع"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Χρήση Trackpad"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar trackpad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser le trackpad"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שימוש במשטח מגע"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ट्रैकपैड इस्तेमाल करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa trackpad"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トラックパッドを使用"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "트랙패드 사용"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Использовать трекпад"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ట్రాక్‌ప్యాడ్ ఉపయోగించండి"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використати трекпад"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用触控板"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用觸控板"
+          }
+        }
+      }
+    },
     "Use the tabs along the bottom to move between **Connections**, **Snippets**, **Keychain**, and **Port Forwarding**.": {
       "localizations": {
         "ar": {
@@ -41342,6 +42310,182 @@
           "stringUnit": {
             "state": "translated",
             "value": "例如 644"
+          }
+        }
+      }
+    },
+    "iOS didn't lock the phone's pointer, so the mouse may still stop at the phone's edges.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يقفل iOS مؤشر الهاتف، لذا قد تتوقف الفأرة عند حواف الهاتف."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το iOS δεν κλείδωσε τον δείκτη του τηλεφώνου, οπότε το ποντίκι μπορεί να σταματά στις άκρες του τηλεφώνου."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS no bloqueó el puntero del teléfono, así que el ratón aún puede detenerse en los bordes del teléfono."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS n’a pas verrouillé le pointeur du téléphone ; la souris peut donc encore s’arrêter aux bords du téléphone."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS לא נעל את המצביע של הטלפון, ולכן העכבר עשוי עדיין להיעצר בקצוות הטלפון."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS ने फ़ोन का पॉइंटर लॉक नहीं किया, इसलिए माउस अब भी फ़ोन के किनारों पर रुक सकता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS non ha bloccato il puntatore del telefono, quindi il mouse potrebbe ancora fermarsi ai bordi del telefono."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS が iPhone のポインタをロックしなかったため、マウスが iPhone の端で止まることがあります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS가 iPhone의 포인터를 잠그지 않아서 마우스가 iPhone 가장자리에서 멈출 수 있습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS не заблокировал указатель телефона, поэтому мышь может по-прежнему упираться в края телефона."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS ఫోన్ పాయింటర్‌ను లాక్ చేయలేదు, కాబట్టి మౌస్ ఇప్పటికీ ఫోన్ అంచుల వద్ద ఆగవచ్చు."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS не заблокувала вказівник телефона, тому миша може й далі зупинятися на краях телефона."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 没有锁定手机的指针，因此鼠标仍可能在手机边缘停住。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 沒有鎖定手機的指標，因此滑鼠仍可能在手機邊緣停住。"
+          }
+        }
+      }
+    },
+    "iOS reports no pointer lock on this phone.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفيد iOS بعدم وجود قفل للمؤشر على هذا الهاتف."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το iOS αναφέρει ότι δεν υπάρχει κλείδωμα δείκτη σε αυτό το τηλέφωνο."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS indica que este teléfono no tiene bloqueo de puntero."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS signale qu’il n’y a pas de verrouillage du pointeur sur ce téléphone."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS מדווח שאין נעילת מצביע בטלפון הזה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS बताता है कि इस फ़ोन पर पॉइंटर लॉक नहीं है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS segnala che questo telefono non ha il blocco del puntatore."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この iPhone ではポインタのロックがないと iOS が報告しています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS가 이 iPhone에 포인터 잠금이 없다고 알려 줍니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS сообщает, что на этом телефоне нет блокировки указателя."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ ఫోన్‌లో పాయింటర్ లాక్ లేదని iOS చెబుతోంది."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS повідомляє, що на цьому телефоні немає блокування вказівника."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 报告此手机没有指针锁定。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 回報此手機沒有指標鎖定。"
           }
         }
       }

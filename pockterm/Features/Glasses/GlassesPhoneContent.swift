@@ -20,6 +20,8 @@ struct GlassesPhoneContent: View {
     @State private var containerBottom: CGFloat = 0
     @State private var keyboardTop: CGFloat = .infinity
     @AppStorage("glassesPhonePane") private var pane = GlassesPhonePane.trackpad
+    @AppStorage(GlassesMouseInput.enabledKey) private var mouseOn = false
+    private let mouse = GlassesMouseInput.shared.status
 
     private var keyboardOverlap: CGFloat { max(0, containerBottom - keyboardTop) }
 
@@ -43,6 +45,7 @@ struct GlassesPhoneContent: View {
                     .accessibilityIdentifier("glasses-phone-pane")
                     switch pane {
                     case .trackpad:
+                        if mouse.connected && !mouseOn { MouseOffBanner() }
                         GlassesTrackpadView()
                     case .files:
                         FilesBrowserView(model: session.files, embedded: true,
@@ -59,6 +62,9 @@ struct GlassesPhoneContent: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(keyboardOverlapReader)
+        .background(MouseModePresenter(isOn: mouseOn && session.status == .connected,
+                                       terminal: session.terminalView)
+            .frame(width: 0, height: 0))
     }
 
     private var keyboardOverlapReader: some View {

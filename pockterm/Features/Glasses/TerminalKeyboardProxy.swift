@@ -42,6 +42,10 @@ final class TerminalKeyboardProxy: UIView, UITextInput {
     override init(frame: CGRect) {
         super.init(frame: frame)
         relay.proxy = self
+        // Mouse Mode covers the phone; the keyboard keeps typing into the
+        // terminal, so take focus back once it's up or gone.
+        NotificationCenter.default.addObserver(self, selector: #selector(mouseModeChanged),
+                                               name: .glassesMouseModeChanged, object: nil)
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
@@ -55,6 +59,22 @@ final class TerminalKeyboardProxy: UIView, UITextInput {
         wantsFocus = true
         focusAttempts = 0
         attemptFocus()
+    }
+
+    @objc private func mouseModeChanged() {
+        // Mouse Mode's own keyboard had the terminal: take its input back.
+        guard target != nil, !hasPresentedMouseMode else { return }
+        target?.inputDelegate = relay
+        if !isFirstResponder { requestFocus() }
+    }
+
+    private var hasPresentedMouseMode: Bool {
+        var top = window?.rootViewController
+        while let next = top?.presentedViewController {
+            if next is MouseModeController { return true }
+            top = next
+        }
+        return false
     }
 
     override func didMoveToWindow() {
