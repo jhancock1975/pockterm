@@ -494,3 +494,37 @@ private func clickTimes(_ pointer: GlassesPointer, _ times: Int, startsDrag: Boo
     #expect(MouseModeController.fraction(of: CGPoint(x: 220, y: 70), in: bounds, safeArea: safe).y < 0)
     #expect(MouseModeController.fraction(of: CGPoint(x: 428, y: 910), in: bounds, safeArea: safe) == CGPoint(x: 1, y: 1))
 }
+
+/// Mouse Mode's shield: a touch from the mouse (iOS turns the phone
+/// pointer's click into a touch) is a click on the glasses; a finger's isn't.
+@Test func mouseModeTellsAClickFromAFinger() {
+    let hover = CGPoint(x: 200, y: 300)
+    // Where the pointer last hovered: the mouse clicking.
+    #expect(ClickShield.isMouseTouch(at: CGPoint(x: 202, y: 301), lastHover: hover, pointerTouch: false, began: 10, lastPress: nil))
+    // A pointer touch, or a button just pressed.
+    #expect(ClickShield.isMouseTouch(at: .zero, lastHover: nil, pointerTouch: true, began: 10, lastPress: nil))
+    #expect(ClickShield.isMouseTouch(at: .zero, lastHover: nil, pointerTouch: false, began: 10, lastPress: 9.9))
+    // A finger: somewhere else, with no button.
+    #expect(!ClickShield.isMouseTouch(at: CGPoint(x: 220, y: 800), lastHover: hover, pointerTouch: false, began: 10, lastPress: nil))
+    #expect(!ClickShield.isMouseTouch(at: CGPoint(x: 220, y: 800), lastHover: nil, pointerTouch: false, began: 10, lastPress: 5))
+}
+
+/// The mouse's click, arriving as a touch, reaches a program that asked for
+/// mouse reports (Herdr, tmux, emacs) as one press and one release, even when
+/// iOS also reports the mouse button.
+@Test @MainActor func aClickFromThePhonesPointerReachesTheProgram() {
+    let (view, capture) = terminal()
+    view.feed(text: "\u{1B}[?1000h\u{1B}[?1006h")
+    let pointer = GlassesPointer()
+    pointer.target = view
+    let mouse = GlassesMouseInput()
+    mouse.pointer = pointer
+    mouse.isEnabled = { true }
+
+    mouse.touchClick(.began, fractionX: 0, fractionY: 0)
+    mouse.button(.left, isPressed: true)
+    mouse.touchClick(.ended, fractionX: 0, fractionY: 0)
+    mouse.button(.left, isPressed: false)
+    let sent = String(decoding: capture.bytes, as: UTF8.self)
+    #expect(sent == "\u{1B}[<0;1;1M\u{1B}[<0;1;1m", "sent \(sent.debugDescription)")
+}
