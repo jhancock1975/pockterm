@@ -415,3 +415,39 @@ private func clickTimes(_ pointer: GlassesPointer, _ times: Int, startsDrag: Boo
     // A key with no Latin equivalent (F1) is left alone too.
     #expect(HardwareKeys.bytes(characters: "\u{F704}", keyCode: 58, control: true, meta: false, shift: false) == nil)
 }
+
+// MARK: - Bluetooth mouse setting
+
+/// Off (the default): a Bluetooth mouse neither moves nor clicks, so the
+/// trackpad's pointer is the only one. On: it does both. A release always
+/// goes through, so switching off mid-drag leaves no button held.
+@Test @MainActor func theBluetoothMouseOnlyWorksWhenSwitchedOn() {
+    let (view, capture) = terminal()
+    view.feed(text: "\u{1B}[?1000h\u{1B}[?1006h")
+    let pointer = GlassesPointer()
+    pointer.target = view
+    let mouse = GlassesMouseInput()
+    mouse.pointer = pointer
+    var on = false
+    mouse.isEnabled = { on }
+
+    mouse.moved(dx: 50, dy: 50)
+    mouse.button(.left, isPressed: true)
+    mouse.scrolled(3)
+    #expect(pointer.location == nil)
+    #expect(capture.bytes.isEmpty)
+
+    on = true
+    mouse.moved(dx: 50, dy: -50)
+    #expect(pointer.location != nil)
+    mouse.button(.left, isPressed: true)
+    on = false
+    mouse.button(.left, isPressed: false)
+    let sent = String(decoding: capture.bytes, as: UTF8.self)
+    #expect(sent.hasSuffix("M") == false && sent.contains("M") && sent.hasSuffix("m"), "sent \(sent.debugDescription)")
+}
+
+@Test func theBluetoothMouseIsOffUntilChosen() {
+    let defaults = UserDefaults(suiteName: "mouse-default-\(UUID())")!
+    #expect(defaults.bool(forKey: GlassesMouseInput.enabledKey) == false)
+}

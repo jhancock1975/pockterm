@@ -497,6 +497,14 @@ nothing selected; Select All, Copy), tap-then-drag selecting (launched with
 apart) and Paste reaching a waiting `read` (`/tmp/pockterm-trackpad-paste`).
 Keep the pasted lines short: macOS caps a tty input line at 1024 bytes.
 
+`testGlassesMouseMode` (~9 min) launches with `-fakeMouseConnected YES` (the
+sim has no GCMouse): the trackpad's Use Mouse banner, Mouse Mode coming up,
+typing reaching the shell through Mouse Mode's own keyboard proxy, and Use
+Trackpad going back. Never pass `-glassesBluetoothMouse` as a launch argument:
+the argument domain overrides the app's own writes, so Use Mouse silently does
+nothing. The sim reports no pointer lock (no pointer), so the lock itself is
+only observable on a device, in Mouse Mode's status line.
+
 `testGlassesQuickReplug` replugs the glasses display (`screenConfig ... power
 off`, a short gap, `on`) at each checkpoint, which is what coming back from
 the background does on a device. Before the container handoff in

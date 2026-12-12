@@ -127,6 +127,7 @@ private extension View {
 
 private struct SettingsHomeView: View {
     let secretStore: SecretStore
+    @AppStorage(GlassesMouseInput.enabledKey) private var glassesMouse = false
     @Binding var path: NavigationPath
 
     var body: some View {
@@ -146,6 +147,14 @@ private struct SettingsHomeView: View {
                     ConnectionSettingsView()
                 } label: {
                     Label("Connection", systemImage: "network")
+                }
+                Section {
+                    Toggle(isOn: $glassesMouse) {
+                        Label("Bluetooth Mouse on Glasses", systemImage: "computermouse")
+                    }
+                    .accessibilityIdentifier("settings-glasses-mouse")
+                } footer: {
+                    Text("Off: with glasses connected, the phone is the trackpad and a Bluetooth mouse is ignored. On: the mouse moves the pointer on the glasses, and the phone shows Mouse Mode.")
                 }
             }
             .navigationTitle("Settings")

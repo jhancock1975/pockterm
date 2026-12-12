@@ -1876,6 +1876,41 @@ final class VerifyDriverUITests: XCTestCase {
         print("KEYS>>>" + data.map { String(format: "%02x", $0) }.joined(separator: " ") + "<<<")
     }
 
+    /// Bluetooth mouse off by default with glasses connected: the trackpad
+    /// shows a banner, Use Mouse brings up Mouse Mode (which asks iOS for the
+    /// pointer lock), typing still reaches the terminal, and Use Trackpad goes
+    /// back. Launched with `-fakeMouseConnected YES`: the sim has no GCMouse.
+    func testGlassesMouseMode() throws {
+        try? FileManager.default.removeItem(atPath: "/tmp/pockterm-mousemode")
+        let app = XCUIApplication()
+        app.launchArguments += ["-fakeMouseConnected", "YES"]
+        app.launch()
+        try connectToMac(app)
+        XCTAssertTrue(app.buttons["Text Size on Glasses"].waitForExistence(timeout: 10), app.debugDescription)
+        let useMouse = app.buttons["glasses-use-mouse"]
+        let back = app.buttons["glasses-use-trackpad"]
+        // Left on by an earlier run: Mouse Mode is up on its own; go back first.
+        if back.waitForExistence(timeout: 6) {
+            print("MOUSEMODE>>> setting was on: Mouse Mode came up by itself")
+            back.tap()
+        }
+        XCTAssertTrue(useMouse.waitForExistence(timeout: 10), "no banner: \(app.debugDescription)")
+        attach(app, name: "mm-1-banner")
+        useMouse.tap()
+        XCTAssertTrue(back.waitForExistence(timeout: 10), "no Mouse Mode: \(app.debugDescription)")
+        Thread.sleep(forTimeInterval: 2)
+        print("MOUSEMODE>>> lock line: \(app.staticTexts["glasses-mouse-lock-state"].label)")
+        attach(app, name: "mm-2-mouse-mode")
+        app.typeKey("e", modifierFlags: []); app.typeText("cho typed-in-mouse-mode > /tmp/pockterm-mousemode\n")
+        Thread.sleep(forTimeInterval: 2)
+        back.tap()
+        XCTAssertTrue(useMouse.waitForExistence(timeout: 10), "banner didn't come back: \(app.debugDescription)")
+        attach(app, name: "mm-3-back")
+        let typed = (try? String(contentsOfFile: "/tmp/pockterm-mousemode", encoding: .utf8)) ?? "nil"
+        print("MOUSEMODE>>> typed=\(typed.trimmingCharacters(in: .whitespacesAndNewlines))")
+        XCTAssertEqual(typed.trimmingCharacters(in: .whitespacesAndNewlines), "typed-in-mouse-mode")
+    }
+
     /// Glasses mode, Cmd-V after the phone has been touched elsewhere: a tap
     /// in the file list, then with the keyboard hidden.
     func testCmdVPasteAfterFocusMoves() throws {
