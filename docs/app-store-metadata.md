@@ -9,7 +9,7 @@ Pockterm — SSH & SFTP Client
 Terminal, keys & AI assistant
 
 ## Promotional text (max 170, editable anytime without review)
-New: mosh support. Sessions now survive switching networks and your phone sleeping, and the AI assistant can use a model you host yourself. Free and open source.
+New: a mouse pointer on your video glasses, with the phone as a trackpad or a Bluetooth mouse, and Google Gemini in the AI assistant. Free and open source.
 
 ## Description (max 4000)
 Pockterm is a native SSH and SFTP client built for iPhone. Free and open source.
@@ -24,6 +24,7 @@ BIG SCREEN
 - Plug in video glasses like VITURE, or a monitor or TV, and the terminal fills that screen
 - Your phone keeps the keyboard and key bar, and shows the session's files where the terminal was
 - Its own text size for the glasses, a Paste button, and PgUp/PgDn through the scrollback
+- A mouse pointer on the glasses: use the phone as a trackpad, or a Bluetooth mouse
 
 MANAGE
 - Organize hosts into groups
@@ -50,22 +51,13 @@ OPEN SOURCE
 - The full source is on GitHub under the Apache 2.0 licence: github.com/jhancock1975/pockterm
 
 ## Keywords (max 100, comma-separated, no spaces)
-ssh,sftp,terminal,shell,console,mosh,server,port forward,tunnel,ssh client,devops,sysadmin,ai,llm
+shell,console,server,vps,raspberry,pi,tunnel,port,scp,remote,bash,homelab,glasses,viture,mosh,llm
 
-Changed for 1.14: `mosh` and `llm` added. Keywords live on the version record, so this goes
-in with the next version, and every locale gets its own (each translated set needs `mosh`
-and `llm` too, still under 100 characters). Brand names (OpenAI, ChatGPT, Gemini, Claude)
-stay out of the keywords: guideline 2.3.7 treats other companies' trademarks there as
-keyword stuffing. They belong in the description, where they say what the app works with.
-
-## Next release (1.14) — store changes already decided
-- Keywords: the set above, in every locale.
-- Description, AI ASSISTANT section, every locale: add Google (Gemini) to the
-  bring-your-own-key provider list.
-- What's New: the Google (Gemini) provider; Help's privacy paragraph is translated again
-  (since 1.11 it showed in English in every language).
-- pockterm.com: add Google to the home page's provider list, and deploy the privacy pages
-  that already name Google.
+The app name already carries ssh, sftp and client, and Apple indexes the name, so they stay
+out of the keywords. Every locale has its own set (with mosh and llm), each under 100
+characters. Brand names (OpenAI, ChatGPT, Gemini, Claude) stay out: guideline 2.3.7 treats
+other companies' trademarks there as keyword stuffing. They belong in the description, where
+they say what the app works with. (viture has been in since 1.9 and passed review.)
 
 ## Support URL
 https://pockterm.com
@@ -86,7 +78,7 @@ is user-supplied content, not app content.
 ---
 
 ## App Review Notes (CRITICAL — put in the "Notes" field)
-<!-- Copied from the 1.13 submission. Apple caps this field at 4000 characters, so drop the oldest New in paragraph when adding one. -->
+<!-- As submitted for 1.14. Apple caps this field at 4000 characters, so drop the oldest New in paragraph when adding one. -->
 Pockterm is an SSH/SFTP client. To review the core functionality you need a server to connect to. A demo SSH host is standing by:
 
     Host: <DEMO_HOST_IP>
@@ -96,11 +88,11 @@ Pockterm is an SSH/SFTP client. To review the core functionality you need a serv
 
 Steps: open the Connections tab (called Hosts before 1.12), tap +, choose New Host, enter the address, then tap New Credentials, enter the username, choose Password, enter the password and Save. Back on the host, set Credentials to the ones you just made and Save. Tap the host and accept its host key. You will get a live shell. There is no time limit on the host-key prompt; take as long as you like to read it.
 
+New in 1.14: with an external display or video glasses connected (glasses mode), the phone shows a trackpad that moves a mouse pointer on the external display, and a connected Bluetooth mouse can drive it through Mouse Mode. Both need an external display to try and can be skipped. The AI Assistant gains Google (Gemini) as a bring-your-own-key provider. Ctrl and Meta from a hardware keyboard now work while a non-Latin input source is active, and an automatic reconnect returns to a tmux session on any tmux socket.
 New in 1.13: a host can run its session over mosh, so it survives a network change or the phone sleeping. To try it: in Connections, swipe left on the demo host (or long-press it) and tap Edit, turn on Use Mosh, Save, and tap the host. The app logs in over SSH, starts mosh-server (installed on the demo host, with UDP ports 60000-61000 open) and carries on over UDP. UDP Ports, under Use Mosh, limits mosh to the ports a firewall opens; leave it empty for the demo host. The AI Assistant gains a Self-Hosted provider for a model the user runs on their own computer with Ollama or llama.cpp, at an address they enter. It needs no API key and sends nothing to Pockterm or any third party.
 New in 1.12: when a connection drops (for example, switch to Airplane Mode for a few seconds, then back), the session reconnects on its own; if the shell was inside tmux, it goes back into the same tmux session. Settings, Connection has Reconnect Automatically (on by default) and Reopen in tmux. In the Keychain tab, + now offers a Secure Enclave key: the private key is made inside the iPhone's Secure Enclave and every use asks for Face ID (this needs a device with Face ID or Touch ID; the demo host accepts the password, so no key is needed for review). The Hosts tab is renamed Connections, and a Hosts | Credentials switch at its top lists saved credentials, which can now be edited and deleted.
 New in 1.11: the optional AI Assistant can use Meta (Muse) as a fifth bring-your-own-key provider, alongside Anthropic, OpenAI, OpenRouter and Hugging Face, and AI Assistant settings have a Get an API key link that opens the selected provider's key page. The key bar above the keyboard now ends with a Customize key that opens Key Bar settings (reorder, remove or add keys); Done returns to the terminal.
 New in 1.10: in the Keychain tab, tap a key to open it. The key screen shows the whole public key with Copy Public Key and Share Public Key buttons, for adding it to a server's authorized_keys. Code in Arabic and Hebrew help text now reads in the right order.
-New in 1.9.3: one fix. The Hide Keyboard button at the end of the key bar above the keyboard did nothing; it now puts the keyboard away. Tap the terminal to bring it back.
 
 The AI Assistant (Settings, AI Assistant) is optional, requires the reviewer's own provider API key or a self-hosted model, and can be skipped for review.
 
