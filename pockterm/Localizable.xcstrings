@@ -13916,6 +13916,94 @@
         }
       }
     },
+    "Following the phone's pointer: anywhere on the phone is the same place on the glasses.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتبع مؤشر الهاتف: أي نقطة على الهاتف هي النقطة نفسها على النظارة."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ακολουθεί τον δείκτη του τηλεφώνου: κάθε σημείο στο τηλέφωνο είναι το ίδιο σημείο στα γυαλιά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiendo el puntero del teléfono: cada punto del teléfono es el mismo punto en las gafas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suit le pointeur du téléphone : chaque point du téléphone correspond au même point sur les lunettes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עוקב אחרי המצביע של הטלפון: כל נקודה בטלפון היא אותה נקודה במשקפיים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोन के पॉइंटर का अनुसरण: फ़ोन पर हर जगह चश्मे पर वही जगह है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segue il puntatore del telefono: ogni punto del telefono è lo stesso punto sugli occhiali."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhoneのポインタに追従中：iPhone上のどこでも、グラスの同じ位置になります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "휴대폰 포인터를 따라가는 중: 휴대폰의 모든 위치가 안경의 같은 위치입니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Следует за указателем телефона: любая точка на телефоне — та же точка на очках."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఫోన్ పాయింటర్‌ను అనుసరిస్తోంది: ఫోన్‌లోని ప్రతి చోటు గ్లాసెస్‌పై అదే చోటు."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Слідує за вказівником телефона: будь-яка точка на телефоні — та сама точка на окулярах."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在跟随手机的指针：手机上的任何位置都对应眼镜上的同一位置。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在跟隨手機的指標：手機上的任何位置都對應眼鏡上的同一位置。"
+          }
+        }
+      }
+    },
     "For **Key**, select one of your keys.": {
       "localizations": {
         "ar": {

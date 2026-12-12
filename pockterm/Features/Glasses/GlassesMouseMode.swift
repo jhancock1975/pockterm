@@ -31,6 +31,22 @@ final class MouseModeController: UIHostingController<MouseModeView> {
         keyboard.isAccessibilityElement = false
         keyboard.target = terminal
         view.addSubview(keyboard)
+        view.addGestureRecognizer(UIHoverGestureRecognizer(target: self, action: #selector(hovered(_:))))
+    }
+
+    /// The phone's pointer over Mouse Mode, which covers the whole phone,
+    /// placed at the same spot on the glasses. A small margin, so the
+    /// glasses' edges are reachable without the pointer having to sit
+    /// exactly on the phone's.
+    @objc private func hovered(_ hover: UIHoverGestureRecognizer) {
+        guard hover.state == .began || hover.state == .changed else { return }
+        let bounds = view.bounds
+        let margin: CGFloat = 12
+        guard bounds.width > margin * 2, bounds.height > margin * 2 else { return }
+        let point = hover.location(in: view)
+        GlassesMouseInput.shared.hovered(
+            fractionX: (point.x - margin) / (bounds.width - margin * 2),
+            fractionY: (point.y - margin) / (bounds.height - margin * 2))
     }
 
     @available(*, unavailable)
@@ -52,6 +68,7 @@ final class MouseModeController: UIHostingController<MouseModeView> {
         // Hand the terminal back before the glasses keyboard takes focus again.
         _ = keyboard.resignFirstResponder()
         keyboard.target = nil
+        GlassesMouseInput.shared.stopHover()
     }
 
     override func viewDidDisappear(_ animated: Bool) {
@@ -77,9 +94,9 @@ struct MouseModeView: View {
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.white.opacity(0.7))
             Text(lockLine)
-                .font(.footnote)
+                .font(.callout.bold())
                 .multilineTextAlignment(.center)
-                .foregroundStyle(.white.opacity(0.5))
+                .foregroundStyle(.yellow)
                 .accessibilityIdentifier("glasses-mouse-lock-state")
             Spacer()
             Button {
@@ -104,6 +121,9 @@ struct MouseModeView: View {
 
     private var lockLine: String {
         if !status.connected { return String(localized: "No mouse is connected.") }
+        if status.followsPhone {
+            return String(localized: "Following the phone's pointer: anywhere on the phone is the same place on the glasses.")
+        }
         switch locked {
         case true?: return String(localized: "The phone's pointer is locked: the mouse stays on the glasses.")
         case false?: return String(localized: "iOS didn't lock the phone's pointer, so the mouse may still stop at the phone's edges.")
