@@ -54,6 +54,18 @@ ADVISORY_PACKAGES = {
     "SwiftTerm": "swiftterm",
 }
 
+# The version each hold stops below. A release under the ceiling can still be
+# taken, and SwiftPM will take it on the next resolve: SwiftTerm 1.21.0 (a
+# hardening release cut from the 1.18 line) sat under the 1.99.0 ceiling while
+# this check reported SwiftTerm only as "held". Held entries without a ceiling
+# (Citadel) are pinned exactly.
+CEILING = {
+    "bigint": "6.0.0",
+    "swift-crypto": "4.0.0",
+    "swift-nio-ssh": "0.4.0",
+    "swiftterm": "1.99.0",
+}
+
 # Updates we deliberately cannot or should not take, so the check reports them
 # as context instead of nagging every run.
 CAPPED = {
@@ -167,6 +179,16 @@ def pins():
     return {p["identity"]: p["state"].get("version") for p in data["pins"]}
 
 
+def newest_below(repo, ceiling, current):
+    """The newest tag of `repo` above `current` and below `ceiling`, or None."""
+    if not ceiling:
+        return None
+    tags = [t.get("name", "") for t in (gh_json(f"repos/{repo}/tags?per_page=100") or [])]
+    top, cur = parse_version(ceiling), parse_version(current)
+    found = [t for t in tags if cur < parse_version(t) < top and not re.search(r"-|alpha|beta|rc", t)]
+    return max(found, key=parse_version) if found else None
+
+
 def check_dependencies(current):
     print("1. DEPENDENCY VERSIONS")
     stale = 0
@@ -180,6 +202,12 @@ def check_dependencies(current):
         latest = (gh_json(f"repos/{repo}/releases/latest") or {}).get("tag_name", "")
         if latest and parse_version(latest) > parse_version(version):
             if identity in CAPPED:
+                under = newest_below(repo, CEILING.get(identity), version)
+                if under:
+                    print(f"   ^  {identity:<24} {version:<10} -> {under} (under the hold; "
+                          f"{latest} exists; {CAPPED[identity]})")
+                    stale += 1
+                    continue
                 print(f"   -- {identity:<24} {version:<10} ({latest} exists; {CAPPED[identity]})")
                 continue
             print(f"   ^  {identity:<24} {version:<10} -> {latest}")
