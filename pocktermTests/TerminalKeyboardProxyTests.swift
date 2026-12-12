@@ -451,3 +451,33 @@ private func clickTimes(_ pointer: GlassesPointer, _ times: Int, startsDrag: Boo
     let defaults = UserDefaults(suiteName: "mouse-default-\(UUID())")!
     #expect(defaults.bool(forKey: GlassesMouseInput.enabledKey) == false)
 }
+
+/// In Mouse Mode the phone's pointer places the glasses pointer at the same
+/// fraction of the screen, edges included, and the mouse's raw movement is
+/// ignored meanwhile so it doesn't move twice.
+@Test @MainActor func mouseModeFollowsThePhonesPointer() {
+    let (view, _) = terminal()
+    let pointer = GlassesPointer()
+    pointer.target = view
+    let mouse = GlassesMouseInput()
+    mouse.pointer = pointer
+    mouse.isEnabled = { true }
+    var clock: TimeInterval = 100
+    mouse.now = { clock }
+
+    mouse.hovered(fractionX: 0.5, fractionY: -0.2)
+    #expect(pointer.location?.y == 0)
+    #expect(pointer.location?.x == view.bounds.width / 2)
+    mouse.moved(dx: 0, dy: -40)
+    #expect(pointer.location?.y == 0)
+
+    mouse.hovered(fractionX: 1.3, fractionY: 1.3)
+    #expect(pointer.location == CGPoint(x: view.bounds.width - 1, y: view.bounds.height - 1))
+
+    // No hover for a while (the phone's pointer is locked): raw movement again.
+    clock += 1
+    mouse.moved(dx: 0, dy: 40)
+    #expect(pointer.location!.y < view.bounds.height - 1)
+    mouse.stopHover()
+    #expect(!mouse.status.followsPhone)
+}

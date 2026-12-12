@@ -82,6 +82,20 @@ final class GlassesPointer {
         drag()
     }
 
+    /// Puts the pointer at the same fraction of the glasses terminal (0...1
+    /// each way) as the phone's own pointer is across Mouse Mode: an absolute
+    /// mapping, so the phone's edges can't stop it short of the glasses' edges.
+    func place(fractionX: CGFloat, fractionY: CGFloat) {
+        guard onGlasses, let target else { return }
+        let size = target.bounds.size
+        guard size.width > 0, size.height > 0 else { return }
+        func clamp(_ v: CGFloat) -> CGFloat { min(max(v, 0), 1) }
+        location = CGPoint(x: min(clamp(fractionX) * size.width, size.width - 1),
+                           y: min(clamp(fractionY) * size.height, size.height - 1))
+        show()
+        drag()
+    }
+
     /// `startsDrag` is a press that begins a drag (the trackpad's tap, then
     /// drag): it starts a fresh selection rather than counting as the next
     /// click of a double or triple click.
@@ -321,8 +335,34 @@ final class GlassesMouseInput {
 
     func moved(dx: Float, dy: Float) {
         guard isEnabled() else { return }
+        // While the phone's pointer is driving it, the same mouse's raw
+        // movement would move it twice.
+        if let hover = lastHover, now() - hover < Self.hoverHold { return }
         pointer.move(dx: CGFloat(dx), dy: CGFloat(-dy))
     }
+
+    /// Mouse Mode's view of where the phone's own pointer is, as a fraction
+    /// of the phone's screen. iOS on iPhone keeps its pointer on the phone
+    /// even when asked to lock it, and raw mouse movement stops when that
+    /// pointer meets the phone's edge. Following the phone's pointer instead
+    /// means every point on the phone is a point on the glasses.
+    func hovered(fractionX: CGFloat, fractionY: CGFloat) {
+        guard isEnabled() else { return }
+        lastHover = now()
+        status.followsPhone = true
+        pointer.place(fractionX: fractionX, fractionY: fractionY)
+    }
+
+    /// Mouse Mode going away: raw movement drives the pointer again.
+    func stopHover() {
+        lastHover = nil
+        status.followsPhone = false
+    }
+
+    /// How long after the last hover raw movement stays ignored.
+    static let hoverHold: TimeInterval = 0.5
+    private var lastHover: TimeInterval?
+    var now: () -> TimeInterval = { CACurrentMediaTime() }
 
     func button(_ which: GlassesPointer.Button, isPressed: Bool) {
         // A release always goes through, so turning the mouse off mid-drag
@@ -345,4 +385,7 @@ final class GlassesMouseInput {
 @MainActor @Observable
 final class MouseStatus {
     var connected = false
+    /// Whether Mouse Mode is following the phone's pointer (hover events
+    /// arrive) rather than raw mouse movement.
+    var followsPhone = false
 }
