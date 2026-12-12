@@ -481,3 +481,16 @@ private func clickTimes(_ pointer: GlassesPointer, _ times: Int, startsDrag: Boo
     mouse.stopHover()
     #expect(!mouse.status.followsPhone)
 }
+
+/// The top of the glasses is where the phone's pointer meets the top of the
+/// safe area (below the Dynamic Island), not the top of the screen it can't
+/// reach.
+@Test @MainActor func mouseModeMapsTheSafeAreaToTheGlasses() {
+    let bounds = CGRect(x: 0, y: 0, width: 440, height: 956)
+    let safe = UIEdgeInsets(top: 62, left: 0, bottom: 34, right: 0)
+    let top = MouseModeController.fraction(of: CGPoint(x: 220, y: 74), in: bounds, safeArea: safe)
+    #expect(top.y == 0)
+    #expect(top.x == 0.5)
+    #expect(MouseModeController.fraction(of: CGPoint(x: 220, y: 70), in: bounds, safeArea: safe).y < 0)
+    #expect(MouseModeController.fraction(of: CGPoint(x: 428, y: 910), in: bounds, safeArea: safe) == CGPoint(x: 1, y: 1))
+}

@@ -363,6 +363,8 @@ final class GlassesMouseInput {
 
     /// How long after the last hover raw movement stays ignored.
     static let hoverHold: TimeInterval = 0.5
+    /// The phone's pointer, in Mouse Mode's points, for its debug line.
+    var phonePoint: CGPoint?
     private var lastHover: TimeInterval?
     var now: () -> TimeInterval = { CACurrentMediaTime() }
 
