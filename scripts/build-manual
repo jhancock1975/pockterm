@@ -197,6 +197,7 @@ def load_catalog():
 
 INLINE_CODE = re.compile(r"`([^`]+)`")
 BOLD = re.compile(r"\*\*(.+?)\*\*")
+LINK = re.compile(r"\[([^\]]+)\]\((https://[^)\s]+)\)")
 
 
 def markup(text):
@@ -208,6 +209,7 @@ def markup(text):
     out = html.escape(text, quote=False)
     out = INLINE_CODE.sub(lambda m: f'<code dir="ltr">{m.group(1)}</code>', out)
     out = BOLD.sub(lambda m: f"<strong>{m.group(1)}</strong>", out)
+    out = LINK.sub(lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', out)
     return out
 
 
