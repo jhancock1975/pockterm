@@ -1,0 +1,82 @@
+#!/bin/bash
+# Proves the AI assistant is off for the China mainland App Store region and
+# on everywhere else, on a simulator, with no manual steps.
+#
+#   scripts/test-china-ai
+#
+# Uses the iPhone glasses simulator from scripts/make-glasses-simulator (the
+# one scripts/test-glasses sets up with a key and a localhost host; this
+# script does that setup too if it's missing). Runs
+# ChinaAIUITests/testAISurfaces twice:
+#
+#   china   storefrontOverride=CHN: no AI Settings row, no assistant text in
+#           the privacy help, no AI button on the terminal
+#   other   no override, first launch (nothing cached): all three are back
+#
+# A simulator has no App Store account, so "other" also exercises the
+# fallback when StoreKit returns no storefront.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+SKILL=.claude/skills/verify
+OUT=${TMPDIR:-/tmp}/pockterm-test-china-ai
+DD=build/glasses-dd
+APP=John-Hancock.pockterm
+rm -rf "$OUT"; mkdir -p "$OUT"
+
+cleanup() {
+    [[ -n "${UDID:-}" ]] && xcrun simctl spawn "$UDID" defaults delete $APP storefrontOverride 2>/dev/null
+    "$SKILL/cleanup.sh" >/dev/null 2>&1 || echo "warning: $SKILL/cleanup.sh failed; check git status"
+}
+trap cleanup EXIT
+
+xctest() {  # name test timeout [env...]
+    local log="$OUT/$1.log" name=$1 test=$2 limit=$3; shift 3
+    env "$@" timeout "$limit" xcodebuild test-without-building -project pockterm.xcodeproj \
+        -scheme pocktermUI -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath "$DD" \
+        -only-testing:"pocktermUITests/$test" >"$log" 2>&1
+    grep -q "Test Case .* passed (" "$log"
+}
+store() { echo "$(xcrun simctl get_app_container "$UDID" $APP data 2>/dev/null)/Library/Application Support/default.store"; }
+
+echo "==> installing the UI-test harness and building"
+ruby "$SKILL/add_uitest_target.rb" >/dev/null && ruby "$SKILL/add_scheme.rb" >/dev/null || { echo "harness install failed"; exit 1; }
+if ! xcodebuild build-for-testing -project pockterm.xcodeproj -scheme pocktermUI \
+        -destination 'generic/platform=iOS Simulator' -derivedDataPath "$DD" \
+        -skipPackagePluginValidation >"$OUT/build.log" 2>&1; then
+    grep -m5 "error:" "$OUT/build.log"; echo "build failed: $OUT/build.log"; exit 1
+fi
+
+UDID=$(scripts/make-glasses-simulator --boot | tail -1)
+echo "    simulator $UDID"
+xcrun simctl spawn "$UDID" defaults write $APP steadyCaret -bool YES
+
+if [[ -z "$(sqlite3 "$(store)" 'SELECT ZPUBLICKEYOPENSSH FROM ZSSHKEYRECORD LIMIT 1;' 2>/dev/null)" ]]; then
+    xctest key VerifyDriverUITests/testPhase1GenerateKey 300 || { echo "key generation failed: $OUT/key.log"; exit 1; }
+fi
+KEY=$(sqlite3 "$(store)" 'SELECT ZPUBLICKEYOPENSSH FROM ZSSHKEYRECORD LIMIT 1;' | awk '{print $1, $2}')
+grep -qF "${KEY#* }" ~/.ssh/authorized_keys 2>/dev/null || echo "$KEY verify@pockterm-glasses-iphone" >> ~/.ssh/authorized_keys
+if [[ -z "$(sqlite3 "$(store)" "SELECT Z_PK FROM ZHOST WHERE ZADDRESS = 'localhost' LIMIT 1;" 2>/dev/null)" ]]; then
+    xctest host VerifyDriverUITests/testPhase2KeyboardFix 900 || { echo "host creation failed: $OUT/host.log"; exit 1; }
+fi
+
+FAILED=0
+run() {  # name expect-ai override|-
+    xcrun simctl terminate "$UDID" $APP 2>/dev/null
+    xcrun simctl spawn "$UDID" defaults delete $APP aiStorefrontCountry 2>/dev/null
+    if [[ $3 == - ]]; then
+        xcrun simctl spawn "$UDID" defaults delete $APP storefrontOverride 2>/dev/null
+    else
+        xcrun simctl spawn "$UDID" defaults write $APP storefrontOverride "$3"
+    fi
+    if xctest "$1" ChinaAIUITests/testAISurfaces 600 TEST_RUNNER_EXPECT_AI="$2"; then
+        local after; after=$(grep -oE "AI_ROW_AFTER>>>[0-9.]+" "$OUT/$1.log" | head -1 | cut -d'>' -f4)
+        local seen=hidden; [[ $2 == yes ]] && seen=shown
+        echo "    $1: PASS (assistant $seen${after:+, settings row after ${after%.*} s})"
+    else
+        echo "    $1: FAIL $OUT/$1.log"; FAILED=1
+    fi
+}
+run china no CHN
+run other yes -
+echo "logs and screenshots: $OUT"
+exit $FAILED

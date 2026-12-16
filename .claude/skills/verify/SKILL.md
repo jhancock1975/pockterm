@@ -183,6 +183,19 @@ state is the reliable signal that the save landed.
 That clears it from the simulator Keychain without erasing the simulator, which
 would also destroy the host and SSH key the harness depends on.
 
+## The assistant is off in China mainland
+
+`scripts/test-china-ai` proves it: it runs `ChinaAIUITests` once with the
+app's `storefrontOverride` default set to `CHN` (no AI Settings row, no
+assistant text in the privacy help, no AI button on the terminal) and once
+without it (all three back). A simulator has no App Store account, so
+StoreKit gives no storefront; the app then falls back to the device region.
+
+**Driving the assistant on a simulator:** make sure `storefrontOverride` is
+not set (`xcrun simctl spawn <udid> defaults delete John-Hancock.pockterm
+storefrontOverride`), and on a first launch allow up to 5 s for the
+Settings row to appear while StoreKit is asked.
+
 ## A self-hosted model server
 
 `testSelfHostedAssistant` switches the assistant to **Self-Hosted**, saves the

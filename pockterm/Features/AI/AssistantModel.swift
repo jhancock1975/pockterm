@@ -109,6 +109,9 @@ final class AssistantModel {
     func send(_ prompt: String) {
         let text = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !isStreaming else { return }
+        // The UI hides the assistant in China mainland; this is the backstop,
+        // so nothing ever reaches a model from a CHN storefront.
+        guard AIAvailability.shared.isAvailable else { return }
         errorMessage = nil
 
         let provider = settings.activeProvider
