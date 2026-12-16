@@ -183,7 +183,7 @@ struct SessionTabsView: View {
                     // AI sits on the leading edge, opposite the chip's close
                     // button. Trailing, it landed hard against that red ✕ —
                     // a frequently-tapped control touching a destructive one.
-                    if let session = manager.active {
+                    if let session = manager.active, AIAvailability.shared.isAvailable {
                         Button {
                             // Drop the terminal's keyboard first: a sheet
                             // presented under an already-visible keyboard gets

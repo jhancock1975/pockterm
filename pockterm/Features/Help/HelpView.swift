@@ -21,6 +21,28 @@ struct HelpTopic: Identifiable {
     let icon: String
     let summary: LocalizedStringResource
     let blocks: [HelpBlock]
+
+    /// China mainland has no assistant (see AIAvailability), so its guide
+    /// doesn't describe one: the blocks and bullets about it are dropped.
+    /// Matched on the source text rather than restructured, because
+    /// scripts/build-manual parses HelpContent.swift and the web manual must
+    /// not change.
+    func withoutAI() -> HelpTopic {
+        let kept: [HelpBlock] = blocks.compactMap { block in
+            switch block {
+            case .paragraph(let text), .heading(let text):
+                return Self.mentionsAI(text) ? nil : block
+            case .bullets(let items):
+                let rest = items.filter { !Self.mentionsAI($0) }
+                return rest.isEmpty ? nil : .bullets(rest)
+            }
+        }
+        return HelpTopic(title: title, icon: icon, summary: summary, blocks: kept)
+    }
+
+    static func mentionsAI(_ text: LocalizedStringResource) -> Bool {
+        text.key.contains("Assistant") || text.key.contains("AI ")
+    }
 }
 
 /// Help prose is authored with inline markdown emphasis (`**bold**`, backticks).
@@ -81,10 +103,14 @@ struct HelpView: View {
 struct HelpTopicView: View {
     let topic: HelpTopic
 
+    private var blocks: [HelpBlock] {
+        AIAvailability.shared.isAvailable ? topic.blocks : topic.withoutAI().blocks
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                ForEach(Array(topic.blocks.enumerated()), id: \.offset) { _, block in
+                ForEach(Array(blocks.enumerated()), id: \.offset) { _, block in
                     switch block {
                     case .paragraph(let text):
                         Text(helpMarkdown(text))

@@ -12,6 +12,7 @@ struct pocktermApp: App {
                         forwards: container.forwards)
                 .modelContainer(container.modelContainer)
                 .background { GlassesSceneAccessory().accessibilityHidden(true) }
+                .task { AIAvailability.shared.start() }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active {
                         container.modelRefresher.refreshStaleCatalogs()

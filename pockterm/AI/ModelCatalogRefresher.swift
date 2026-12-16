@@ -24,7 +24,7 @@ final class ModelCatalogRefresher {
     }
 
     func refreshStaleCatalogs() {
-        guard !running else { return }
+        guard !running, AIAvailability.shared.isAvailable else { return }
         let keyed = AIProvider.allCases.filter {
             $0.requiresAPIKey
                 ? ((try? keyStore.key(for: $0)) ?? nil)?.isEmpty == false

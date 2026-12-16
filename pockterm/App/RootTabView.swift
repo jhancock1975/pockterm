@@ -184,10 +184,12 @@ private struct SettingsHomeView: View {
     var body: some View {
         NavigationStack(path: $path) {
             List {
-                NavigationLink {
-                    AISettingsView(secretStore: secretStore)
-                } label: {
-                    Label("AI Assistant", systemImage: "sparkles")
+                if AIAvailability.shared.isAvailable {
+                    NavigationLink {
+                        AISettingsView(secretStore: secretStore)
+                    } label: {
+                        Label("AI Assistant", systemImage: "sparkles")
+                    }
                 }
                 NavigationLink {
                     KeyBarSettingsView()
