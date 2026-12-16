@@ -92,6 +92,24 @@ final class IPadWindowsUITests: XCTestCase {
         sleep(30)
     }
 
+    /// Issue #66: typing after starting tmux in glasses mode. Private socket,
+    /// so the user's own tmux server is never touched.
+    func testGlassesTmuxTyping() throws {
+        let app = XCUIApplication()
+        app.launch()
+        let hostRow = app.buttons.matching(
+            NSPredicate(format: "label CONTAINS 'localhost'")).firstMatch
+        XCTAssertTrue(hostRow.waitForExistence(timeout: 10), app.debugDescription)
+        hostRow.tap()
+        XCTAssertTrue(app.buttons["Text Size on Glasses"].waitForExistence(timeout: 20),
+                      "not in glasses mode: \(app.debugDescription)")
+        sleep(3)
+        app.typeText("tmux -L pockterm-issue66 new -s t66\n")
+        sleep(5)
+        app.typeText("echo TMUX-TYPED-$TMUX_PANE > /tmp/pockterm-issue66\n")
+        sleep(5)
+    }
+
     /// Glasses trackpad on iPad: two strokes right, then two left, each
     /// marked in the log. The runner screenshots the external display every
     /// second and finds the arrow in each frame (it hides 4 s after moving).
