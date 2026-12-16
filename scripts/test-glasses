@@ -1,0 +1,208 @@
+#!/bin/bash
+# Runs the glasses-mode tests on simulators with an external display, with no
+# manual steps, and prints a pass/fail table.
+#
+#   scripts/test-glasses              # iPhone and iPad
+#   scripts/test-glasses --iphone     # one of them
+#   scripts/test-glasses --ipad
+#
+# For each device it creates/boots a glasses simulator
+# (scripts/make-glasses-simulator), builds the app and the verify skill's UI
+# tests, makes sure the simulator has a key authorized for this Mac and a
+# "mac" host for localhost, then runs:
+#
+#   typing     testGlassesHold: in glasses mode, typing reaches the shell
+#              (the test writes /tmp/pockterm-glasses-ipad on the Mac)
+#   tmux       testGlassesTmuxTyping: typing still reaches the shell inside
+#              tmux (#66). Private socket -L pockterm-issue66, killed after.
+#   pointer    testGlassesTrackpadPointer: trackpad strokes move the arrow on
+#              the glasses. The arrow hides 4 s after moving and each XCUITest
+#              step waits up to 60 s for idle, so the test can't look for it;
+#              this script screenshots the external display twice a second
+#              and finds the arrow in the frames.
+#   windowed   iPad only: typing again under Windowed Apps,
+#   stage      and under Stage Manager (switched in Settings by
+#              IPadMultitaskingUITests; put back to Full Screen Apps after).
+#
+# Each simulator gets the app's steadyCaret default: a blinking caret is an
+# animation that never ends, and XCUITest would wait 60 s for idle before
+# every step (a 260 s test takes 21 s without it).
+#
+# Leaves behind, on purpose: the simulators, and one line per simulator in
+# ~/.ssh/authorized_keys tagged verify@pockterm-glasses-<device>. The UI-test
+# harness is always removed from the project (cleanup.sh) on exit.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+ROOT=$PWD
+SKILL=.claude/skills/verify
+OUT=${TMPDIR:-/tmp}/pockterm-test-glasses
+DD=build/glasses-dd
+rm -rf "$OUT"; mkdir -p "$OUT"
+
+DEVICES=(iphone ipad)
+case "${1:-}" in
+    --iphone) DEVICES=(iphone) ;;
+    --ipad) DEVICES=(ipad) ;;
+    "") ;;
+    *) sed -n 2,8p "$0"; exit 2 ;;
+esac
+
+RESULTS=()
+FAILED=0
+record() {  # device test PASS|FAIL detail
+    RESULTS+=("$(printf '%-7s %-9s %-5s %s' "$1" "$2" "$3" "$4")")
+    [[ $3 == PASS ]] || FAILED=1
+    echo "    $2: $3 $4"
+}
+
+cleanup() {
+    [[ -n "${MODE_UDID:-}" ]] && set_mode "$MODE_UDID" "Full Screen Apps" >/dev/null 2>&1
+    tmux -L pockterm-issue66 kill-server 2>/dev/null
+    "$SKILL/cleanup.sh" >/dev/null 2>&1 || echo "warning: $SKILL/cleanup.sh failed; check git status"
+}
+trap cleanup EXIT
+
+# xctest udid name test [timeout] -> log at $OUT/name.log, returns 0 if passed
+xctest() {
+    local log="$OUT/$2.log"
+    timeout "${4:-900}" xcodebuild test-without-building -project pockterm.xcodeproj \
+        -scheme pocktermUI -destination "platform=iOS Simulator,id=$1" -derivedDataPath "$DD" \
+        -only-testing:"pocktermUITests/$3" >"$log" 2>&1
+    grep -q "Test Case .* passed (" "$log"
+}
+
+set_mode() {  # udid "Full Screen Apps"|"Windowed Apps"|"Stage Manager"
+    TEST_RUNNER_MULTITASKING="$2" xctest "$1" "mode-${2// /-}" IPadMultitaskingUITests 200
+}
+
+store() { echo "$(xcrun simctl get_app_container "$1" John-Hancock.pockterm data 2>/dev/null)/Library/Application Support/default.store"; }
+
+# Exits 0 if the frames in $1 taken at or after epoch $2 show the arrow at
+# x positions at least 300 px apart (it moved).
+pointer_moved() {
+    python3 - "$1" "$2" <<'EOF'
+import glob, os, struct, subprocess, sys
+folder, since = sys.argv[1], float(sys.argv[2])
+xs = []
+for png in sorted(glob.glob(os.path.join(folder, "f-*.png"))):
+    if int(os.path.basename(png)[2:-4]) < since:
+        continue
+    bmp = png[:-4] + ".bmp"
+    subprocess.run(["sips", "-s", "format", "bmp", "-Z", "480", png, "--out", bmp],
+                   capture_output=True)
+    try:
+        data = open(bmp, "rb").read()
+    except OSError:
+        continue
+    off, = struct.unpack_from("<I", data, 10)
+    w, h = struct.unpack_from("<ii", data, 18)
+    bpp, = struct.unpack_from("<H", data, 28)
+    step = bpp // 8
+    stride = (w * step + 3) & ~3
+    full_w = 1920 / w
+    found = None
+    for row in range(abs(h)):
+        y = (abs(h) - 1 - row) if h > 0 else row   # bottom-up when h > 0
+        if y < abs(h) * 0.08:                       # skip the login lines
+            continue
+        line = data[off + row * stride: off + row * stride + w * step]
+        for x in range(w):
+            p = line[x * step: x * step + 3]
+            if min(p) > 150:
+                found = x if found is None else min(found, x)
+    if found is not None:
+        xs.append(found * full_w)
+print("arrow x positions:", sorted(set(int(x) for x in xs)))
+sys.exit(0 if xs and max(xs) - min(xs) >= 300 else 1)
+EOF
+}
+
+echo "==> installing the UI-test harness and building"
+ruby "$SKILL/add_uitest_target.rb" >/dev/null && ruby "$SKILL/add_scheme.rb" >/dev/null || { echo "harness install failed"; exit 1; }
+if ! xcodebuild build-for-testing -project pockterm.xcodeproj -scheme pocktermUI \
+        -destination 'generic/platform=iOS Simulator' -derivedDataPath "$DD" \
+        -skipPackagePluginValidation >"$OUT/build.log" 2>&1; then
+    grep -m5 "error:" "$OUT/build.log"; echo "build failed: $OUT/build.log"; exit 1
+fi
+
+BOOTED=()
+for dev in "${DEVICES[@]}"; do
+    for u in ${BOOTED[@]+"${BOOTED[@]}"}; do xcrun simctl shutdown "$u" 2>/dev/null; done
+    echo "==> $dev"
+    if [[ $dev == ipad ]]; then
+        UDID=$(BASE="iPad Pro 13-inch (M5)" NAME="iPad Pro 13 (Glasses)" scripts/make-glasses-simulator --boot | tail -1)
+    else
+        UDID=$(scripts/make-glasses-simulator --boot | tail -1)
+    fi
+    BOOTED+=("$UDID")
+    xcrun simctl spawn "$UDID" defaults write John-Hancock.pockterm steadyCaret -bool YES
+    echo "    simulator $UDID"
+
+    # A key, authorized here; then a host for localhost (phase 2 makes it
+    # and accepts the host key).
+    if [[ -z "$(sqlite3 "$(store "$UDID")" 'SELECT ZPUBLICKEYOPENSSH FROM ZSSHKEYRECORD LIMIT 1;' 2>/dev/null)" ]]; then
+        xctest "$UDID" "$dev-key" VerifyDriverUITests/testPhase1GenerateKey 300 \
+            || { record "$dev" setup FAIL "key generation, $OUT/$dev-key.log"; continue; }
+    fi
+    KEY=$(sqlite3 "$(store "$UDID")" 'SELECT ZPUBLICKEYOPENSSH FROM ZSSHKEYRECORD LIMIT 1;' | awk '{print $1, $2}')
+    grep -qF "${KEY#* }" ~/.ssh/authorized_keys 2>/dev/null || echo "$KEY verify@pockterm-glasses-$dev" >> ~/.ssh/authorized_keys
+    if [[ -z "$(sqlite3 "$(store "$UDID")" "SELECT Z_PK FROM ZHOST WHERE ZADDRESS = 'localhost' LIMIT 1;" 2>/dev/null)" ]]; then
+        xctest "$UDID" "$dev-host" VerifyDriverUITests/testPhase2KeyboardFix 900 \
+            || { record "$dev" setup FAIL "host creation, $OUT/$dev-host.log"; continue; }
+    fi
+
+    typing() {  # name
+        rm -f /tmp/pockterm-glasses-ipad
+        if xctest "$UDID" "$dev-$1" IPadWindowsUITests/testGlassesHold 600 \
+                && grep -q GLASSES-TYPED /tmp/pockterm-glasses-ipad 2>/dev/null; then
+            record "$dev" "$1" PASS "typed into the shell in glasses mode"
+        else
+            record "$dev" "$1" FAIL "$OUT/$dev-$1.log"
+        fi
+    }
+    typing typing
+
+    rm -f /tmp/pockterm-issue66
+    if xctest "$UDID" "$dev-tmux" IPadWindowsUITests/testGlassesTmuxTyping 600 \
+            && grep -q "TMUX-TYPED-%" /tmp/pockterm-issue66 2>/dev/null; then
+        record "$dev" tmux PASS "typed inside tmux ($(cat /tmp/pockterm-issue66))"
+    else
+        record "$dev" tmux FAIL "$OUT/$dev-tmux.log"
+    fi
+    tmux -L pockterm-issue66 kill-server 2>/dev/null
+
+    FRAMES="$OUT/$dev-frames"; mkdir -p "$FRAMES"
+    xctest "$UDID" "$dev-pointer" IPadWindowsUITests/testGlassesTrackpadPointer 600 &
+    TEST_PID=$!
+    while kill -0 $TEST_PID 2>/dev/null; do
+        xcrun simctl io "$UDID" screenshot --display=external "$FRAMES/f-$(date +%s).png" >/dev/null 2>&1
+        sleep 0.5
+    done
+    wait $TEST_PID; PASSED=$?
+    FIRST=$(grep -m1 -oE "POINTER_STROKE 0 [0-9]+" "$OUT/$dev-pointer.log" | awk '{print $3}')
+    if (( PASSED == 0 )) && [[ -n $FIRST ]] && WHERE=$(pointer_moved "$FRAMES" "$FIRST"); then
+        record "$dev" pointer PASS "$WHERE"
+    else
+        record "$dev" pointer FAIL "${WHERE:-no strokes}, $OUT/$dev-pointer.log"
+    fi
+    rm -f "$FRAMES"/*.bmp
+
+    if [[ $dev == ipad ]]; then
+        MODE_UDID=$UDID
+        for mode in "Windowed Apps:windowed" "Stage Manager:stage"; do
+            if set_mode "$UDID" "${mode%%:*}"; then
+                typing "${mode##*:}"
+            else
+                record "$dev" "${mode##*:}" FAIL "couldn't switch to ${mode%%:*}"
+            fi
+        done
+        set_mode "$UDID" "Full Screen Apps" || echo "warning: couldn't put $UDID back to Full Screen Apps"
+        MODE_UDID=
+    fi
+done
+
+echo
+echo "device  test      result"
+printf "%s\n" ${RESULTS[@]+"${RESULTS[@]}"}
+echo "logs: $OUT"
+exit $FAILED

@@ -1,3 +1,4 @@
+import Foundation
 import SwiftTerm
 
 extension CursorStyle {
@@ -26,5 +27,26 @@ extension TerminalSession.Status {
         case .connecting, .connected: return true
         case .failed, .closed, .idleDisconnected, .reconnecting, .connectionLost: return false
         }
+    }
+}
+
+/// UI tests set `steadyCaret` (`simctl spawn <udid> defaults write
+/// John-Hancock.pockterm steadyCaret -bool YES`, or `-steadyCaret YES` as a
+/// launch argument). A blinking caret is a UIKit animation that repeats
+/// forever, so XCUITest never sees the app go idle and waits its full 60 s
+/// before every step. Never set in normal use.
+enum CaretBlink {
+    static var disabled: Bool { UserDefaults.standard.bool(forKey: "steadyCaret") }
+
+    static func style(_ requested: CursorStyle) -> CursorStyle {
+        disabled ? requested.steady : requested
+    }
+}
+
+/// The terminal view, with the caret held steady when `CaretBlink.disabled`,
+/// including when the server asks for a blinking one (DECSCUSR).
+final class PocktermTerminalView: TerminalView {
+    override func cursorStyleChanged(source: Terminal, newStyle: CursorStyle) {
+        super.cursorStyleChanged(source: source, newStyle: CaretBlink.style(newStyle))
     }
 }

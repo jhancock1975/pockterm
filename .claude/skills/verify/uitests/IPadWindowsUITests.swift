@@ -87,9 +87,9 @@ final class IPadWindowsUITests: XCTestCase {
                       "not in glasses mode: \(app.debugDescription)")
         print("WINDOW_FRAME \(app.windows.firstMatch.frame) SCREEN \(XCUIScreen.main.screenshot().image.size)")
         print("GLASSES_READY>>>")
-        sleep(30)
+        sleep(3)
         app.typeText("echo GLASSES-TYPED > /tmp/pockterm-glasses-ipad\n")
-        sleep(30)
+        sleep(5)
     }
 
     /// Issue #66: typing after starting tmux in glasses mode. Private socket,
