@@ -135,11 +135,15 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
         self.secretStore = secretStore
         self.modelContext = modelContext
         self.title = host.label
-        self.terminalView = TerminalView()
+        self.terminalView = PocktermTerminalView()
         let resolvedSize = EffectiveHostSettings.resolve(host: host).fontSize
         self.currentFontSize = resolvedSize
         self.baselineFontSize = resolvedSize
         terminalView.terminalDelegate = proxy
+        if CaretBlink.disabled {
+            let terminal = terminalView.getTerminal()
+            terminalView.cursorStyleChanged(source: terminal, newStyle: terminal.options.cursorStyle)
+        }
         terminalView.inputAccessoryView = KeyBarView(terminalView: terminalView)
         proxy.onInput = { [weak self] bytes in self?.handleInput(bytes) }
         proxy.onSize = { [weak self] cols, rows in

@@ -571,6 +571,17 @@ and is only the harness still being installed.
 Optionally remove the `verify@pockterm` line from `~/.ssh/authorized_keys` if
 the simulator app's key should no longer be able to SSH into the Mac.
 
+## Steady caret: do this first on any simulator
+
+```bash
+xcrun simctl spawn <udid> defaults write John-Hancock.pockterm steadyCaret -bool YES
+```
+
+A blinking caret is a UIKit animation that repeats forever, so XCUITest never
+sees the app go idle and waits its full 60 s before every action. With
+`steadyCaret` the caret holds still (`CaretBlink` in CaretLiveness.swift):
+the #66 tmux test went from 261 s to 21 s. Glasses tests: `scripts/test-glasses`.
+
 ## iPad
 
 - Build the harness with `TARGETED_DEVICE_FAMILY=1,2` on the xcodebuild line
