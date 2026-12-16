@@ -10,17 +10,20 @@ Things worth doing, not yet scheduled. Newest first.
 
 The iPad build (device family 1,2) was driven end to end on the iPad Pro
 13-inch simulator: SSH connect, software keyboard and key bar, assistant
-sheet, minimize/restore, a second window, landscape, and Ctrl-C and typing
-from a hardware keyboard. Left open:
+sheet, minimize/restore, a second window, landscape, Ctrl-C and typing
+from a hardware keyboard, and glasses mode. Left open:
 
-- **Glasses mode on iPad is untested.** iPads with Stage Manager extend the
-  desktop to an external display instead of giving the app the
-  non-interactive external-display scene, so glasses mode most likely never
-  starts there; dragging a pockterm window onto the display is the iPad way,
-  and the one-window-owns-the-terminal rule makes that work. iPads without
-  Stage Manager probably behave like an iPhone. `make-glasses-simulator` only
-  clones iPhone device types. Its strings also say "phone" (trackpad, Mouse
-  Mode footer), in all 14 languages.
+- **Glasses mode on iPad works in the simulator, in the default (full-screen
+  apps) multitasking mode** (2026-12-16, `BASE="iPad Pro 13-inch (M5)"
+  scripts/make-glasses-simulator --boot`): the terminal fills the external
+  display, the iPad shows Trackpad/Files, the key bar and the keyboard, and
+  typing on the iPad reaches the shell. Not tried: iPadOS windowed mode /
+  Stage Manager, where an external display may become an extended desktop
+  rather than the non-interactive scene glasses mode uses (then dragging a
+  pockterm window onto it is the iPad way, and the one-window-owns-the-
+  terminal rule covers it), and the trackpad pointer itself. The glasses
+  strings still say "phone" (trackpad, Mouse Mode footer), in all 14
+  languages.
 - **Hardware keyboard hiding the software keyboard** could not be shown in the
   simulator: with Device Hub running, keys arrive as hardware events but the
   software keyboard stayed up. Real iPads hide it on their own.

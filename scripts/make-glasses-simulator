@@ -43,7 +43,9 @@ BOOT=0
 BASE="${BASE:-iPhone 17 Pro}"
 RUNTIME="${RUNTIME:-com.apple.CoreSimulator.SimRuntime.iOS-26-5}"
 NAME="${NAME:-iPhone 17 Pro (Glasses)}"
-TYPE_ID="com.pockterm.SimDeviceType.iPhone-17-Pro-External-Display"
+# From BASE, so an iPad works too ("iPhone 17 Pro" gives the original id):
+#   BASE="iPad Pro 13-inch (M5)" NAME="iPad Pro 13 (Glasses)" scripts/make-glasses-simulator --boot
+TYPE_ID="com.pockterm.SimDeviceType.$(printf %s "$BASE" | tr -c 'A-Za-z0-9' '-')-External-Display"
 
 SRC="/Library/Developer/CoreSimulator/Profiles/DeviceTypes/$BASE.simdevicetype"
 DST_DIR="$HOME/Library/Developer/CoreSimulator/Profiles/DeviceTypes"
