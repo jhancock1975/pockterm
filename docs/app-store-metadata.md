@@ -9,10 +9,10 @@ Pockterm — SSH & SFTP Client
 Terminal, keys & AI assistant
 
 ## Promotional text (max 170, editable anytime without review)
-New: a mouse pointer on your video glasses, with the phone as a trackpad or a Bluetooth mouse, and Google Gemini in the AI assistant. Free and open source.
+New: Pockterm runs natively on iPad, with a full-screen terminal, a sidebar, landscape and hardware keyboards. Free and open source.
 
 ## Description (max 4000)
-Pockterm is a native SSH and SFTP client built for iPhone. Free and open source.
+Pockterm is a native SSH and SFTP client built for iPhone and iPad. Free and open source.
 
 CONNECT
 - SSH into your servers with passwords or Ed25519/RSA keys
@@ -78,7 +78,7 @@ is user-supplied content, not app content.
 ---
 
 ## App Review Notes (CRITICAL — put in the "Notes" field)
-<!-- As submitted for 1.14. Apple caps this field at 4000 characters, so drop the oldest New in paragraph when adding one. -->
+<!-- As submitted for 1.15. Apple caps this field at 4000 characters, so drop the oldest New in paragraph when adding one. -->
 Pockterm is an SSH/SFTP client. To review the core functionality you need a server to connect to. A demo SSH host is standing by:
 
     Host: <DEMO_HOST_IP>
@@ -88,11 +88,10 @@ Pockterm is an SSH/SFTP client. To review the core functionality you need a serv
 
 Steps: open the Connections tab (called Hosts before 1.12), tap +, choose New Host, enter the address, then tap New Credentials, enter the username, choose Password, enter the password and Save. Back on the host, set Credentials to the ones you just made and Save. Tap the host and accept its host key. You will get a live shell. There is no time limit on the host-key prompt; take as long as you like to read it.
 
+New in 1.15: Pockterm runs natively on iPad. Everything above works the same there; the tabs sit in a bar at the top, and the sidebar button lists all five. An iPad can show the app in two windows: the terminal appears in one, and the other shows a bar to bring it over. A hardware keyboard works in the terminal, Ctrl keys included.
 New in 1.14: with an external display or video glasses connected (glasses mode), the phone shows a trackpad that moves a mouse pointer on the external display, and a connected Bluetooth mouse can drive it through Mouse Mode. Both need an external display to try and can be skipped. The AI Assistant gains Google (Gemini) as a bring-your-own-key provider. Ctrl and Meta from a hardware keyboard now work while a non-Latin input source is active, and an automatic reconnect returns to a tmux session on any tmux socket.
 New in 1.13: a host can run its session over mosh, so it survives a network change or the phone sleeping. To try it: in Connections, swipe left on the demo host (or long-press it) and tap Edit, turn on Use Mosh, Save, and tap the host. The app logs in over SSH, starts mosh-server (installed on the demo host, with UDP ports 60000-61000 open) and carries on over UDP. UDP Ports, under Use Mosh, limits mosh to the ports a firewall opens; leave it empty for the demo host. The AI Assistant gains a Self-Hosted provider for a model the user runs on their own computer with Ollama or llama.cpp, at an address they enter. It needs no API key and sends nothing to Pockterm or any third party.
 New in 1.12: when a connection drops (for example, switch to Airplane Mode for a few seconds, then back), the session reconnects on its own; if the shell was inside tmux, it goes back into the same tmux session. Settings, Connection has Reconnect Automatically (on by default) and Reopen in tmux. In the Keychain tab, + now offers a Secure Enclave key: the private key is made inside the iPhone's Secure Enclave and every use asks for Face ID (this needs a device with Face ID or Touch ID; the demo host accepts the password, so no key is needed for review). The Hosts tab is renamed Connections, and a Hosts | Credentials switch at its top lists saved credentials, which can now be edited and deleted.
-New in 1.11: the optional AI Assistant can use Meta (Muse) as a fifth bring-your-own-key provider, alongside Anthropic, OpenAI, OpenRouter and Hugging Face, and AI Assistant settings have a Get an API key link that opens the selected provider's key page. The key bar above the keyboard now ends with a Customize key that opens Key Bar settings (reorder, remove or add keys); Done returns to the terminal.
-New in 1.10: in the Keychain tab, tap a key to open it. The key screen shows the whole public key with Copy Public Key and Share Public Key buttons, for adding it to a server's authorized_keys. Code in Arabic and Hebrew help text now reads in the right order.
 
 The AI Assistant (Settings, AI Assistant) is optional, requires the reviewer's own provider API key or a self-hosted model, and can be skipped for review.
 
@@ -118,4 +117,4 @@ submission.)
    review notes into App Store Connect. Tear down after approval.
 2. ~~Host the privacy policy~~ DONE → https://pockterm.com/privacy.html (moved off GitHub Pages when the repo went private; the old URL 404s).
 3. ~~Answer export compliance~~ DONE → `ITSAppUsesNonExemptEncryption = NO`; build 2 reports `usesNonExemptEncryption: false` (auto-cleared).
-4. ~~Capture screenshots~~ DONE for 1.1 → 4 × 6.9" iPhone (1320×2868) uploaded (TARGETED_DEVICE_FAMILY is now iPhone-only = 1).
+4. ~~Capture screenshots~~ DONE for 1.1 → 4 × 6.9" iPhone (1320×2868) uploaded. From 1.15 the app is iPhone and iPad (TARGETED_DEVICE_FAMILY = 1,2): 4 × 13" iPad (2064×2752) per locale, made with .claude/skills/verify/capture-store-shots.py.
