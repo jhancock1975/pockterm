@@ -1,4 +1,5 @@
 import Testing
+import Foundation
 import SwiftData
 @testable import pockterm
 
@@ -94,4 +95,59 @@ private struct Fixture {
     f.manager.focus(f.session)
     #expect(f.manager.activeID == f.session.id)
     #expect(f.manager.isTerminalPresented)
+}
+
+// MARK: - iPad windows: the terminal belongs to one window
+
+@Test @MainActor func terminalShowsOnlyInTheWindowThatWasKeyWhenRevealed() throws {
+    let f = try Fixture()
+    let a = UUID(), b = UUID()
+    f.manager.minimize()
+    f.manager.windowBecameKey(a)
+    f.manager.reveal()
+    #expect(f.manager.presentsTerminal(in: a))
+    #expect(!f.manager.presentsTerminal(in: b))
+    #expect(f.manager.showsResumeBar(in: b))
+    #expect(!f.manager.showsResumeBar(in: a))
+}
+
+@Test @MainActor func revealInAnotherWindowMovesTheTerminalThere() throws {
+    let f = try Fixture()
+    let a = UUID(), b = UUID()
+    f.manager.windowBecameKey(a)
+    f.manager.reveal()
+    f.manager.reveal(in: b)
+    #expect(f.manager.presentsTerminal(in: b))
+    #expect(!f.manager.presentsTerminal(in: a))
+    #expect(f.manager.showsResumeBar(in: a))
+}
+
+@Test @MainActor func keyChangeAloneDoesNotMoveAPresentedTerminal() throws {
+    let f = try Fixture()
+    let a = UUID(), b = UUID()
+    f.manager.windowBecameKey(a)
+    f.manager.reveal()
+    f.manager.windowBecameKey(b)
+    #expect(f.manager.presentsTerminal(in: a))
+    #expect(!f.manager.presentsTerminal(in: b))
+}
+
+@Test @MainActor func closingTheOwningWindowHandsTheTerminalToTheKeyWindow() throws {
+    let f = try Fixture()
+    let a = UUID(), b = UUID()
+    f.manager.windowBecameKey(a)
+    f.manager.reveal()
+    f.manager.windowBecameKey(b)
+    f.manager.windowClosed(a)
+    #expect(f.manager.presentsTerminal(in: b))
+}
+
+@Test @MainActor func singleWindowBehavesAsBefore() throws {
+    let f = try Fixture()
+    let a = UUID()
+    // iPhone: no key notification needed for the one window to present.
+    #expect(f.manager.presentsTerminal(in: a))
+    f.manager.minimize()
+    #expect(!f.manager.presentsTerminal(in: a))
+    #expect(f.manager.showsResumeBar(in: a))
 }

@@ -75,9 +75,8 @@ struct GlassesPhoneContent: View {
                 .onChange(of: bottom) { containerBottom = bottom }
                 .onReceive(NotificationCenter.default.publisher(
                     for: UIResponder.keyboardWillChangeFrameNotification)) { note in
-                    guard let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey]
-                                     as? NSValue)?.cgRectValue else { return }
-                    keyboardTop = end.minY
+                    guard let top = KeyboardGeometry.top(from: note) else { return }
+                    keyboardTop = top
                 }
                 .onReceive(NotificationCenter.default.publisher(
                     for: UIResponder.keyboardWillHideNotification)) { _ in

@@ -528,3 +528,26 @@ private func clickTimes(_ pointer: GlassesPointer, _ times: Int, startsDrag: Boo
     let sent = String(decoding: capture.bytes, as: UTF8.self)
     #expect(sent == "\u{1B}[<0;1;1M\u{1B}[<0;1;1m", "sent \(sent.debugDescription)")
 }
+
+// MARK: - KeyboardGeometry (assistant / glasses input-bar avoidance)
+
+/// An iPad window that does not start at the screen's origin, as in iPadOS
+/// windowing: the docked keyboard's top must come out in window coordinates.
+@Test func keyboardTopIsConvertedIntoTheWindow() {
+    let keyboard = CGRect(x: 0, y: 1031, width: 1032, height: 345)
+    let windowOrigin = CGPoint(x: 120, y: 200)
+    let top = KeyboardGeometry.top(of: keyboard, screenWidth: 1032) {
+        $0.offsetBy(dx: -windowOrigin.x, dy: -windowOrigin.y)
+    }
+    #expect(top == 831)
+}
+
+@Test func fullScreenWindowKeepsTheRawKeyboardTop() {
+    let keyboard = CGRect(x: 0, y: 1031, width: 1032, height: 345)
+    #expect(KeyboardGeometry.top(of: keyboard, screenWidth: 1032) { $0 } == 1031)
+}
+
+@Test func floatingKeyboardCoversNothing() {
+    let floating = CGRect(x: 300, y: 600, width: 320, height: 260)
+    #expect(KeyboardGeometry.top(of: floating, screenWidth: 1032) { $0 } == .infinity)
+}

@@ -15,7 +15,7 @@ final class VerifyDriverUITests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
 
-        app.tabBars.buttons["Keychain"].tap()
+        app.openTab("Keychain")
 
         // If a "verify" key already exists (rerun), just print it.
         let existing = app.staticTexts.matching(
@@ -44,7 +44,7 @@ final class VerifyDriverUITests: XCTestCase {
     func testKeyDetailCopyAndShare() throws {
         let app = XCUIApplication()
         app.launch()
-        app.tabBars.buttons["Keychain"].tap()
+        app.openTab("Keychain")
 
         let label = "issue22-\(Int(Date().timeIntervalSince1970))"
         app.navigationBars.buttons.firstMatch.tap() // the + button
@@ -86,7 +86,7 @@ final class VerifyDriverUITests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
 
-        app.tabBars.buttons["Connections"].tap()
+        app.openTab("Connections")
 
         // Only build the host once; reruns reuse it.
         let hostRow = app.buttons.matching(
@@ -267,7 +267,7 @@ final class VerifyDriverUITests: XCTestCase {
         app.launch()
 
         // 1. Hosts list (seed the host if this is a clean install).
-        app.tabBars.buttons["Connections"].tap()
+        app.openTab("Connections")
         let hostRow = app.buttons.matching(
             NSPredicate(format: "label CONTAINS 'localhost' OR label CONTAINS 'mac'")).firstMatch
         if !hostRow.waitForExistence(timeout: 2) {
@@ -330,13 +330,13 @@ final class VerifyDriverUITests: XCTestCase {
         if app.buttons["Minimize"].exists { app.buttons["Minimize"].tap() }
         Thread.sleep(forTimeInterval: 1)
         if app.tabBars.buttons["Keychain"].exists {
-            app.tabBars.buttons["Keychain"].tap()
+            app.openTab("Keychain")
             Thread.sleep(forTimeInterval: 1)
             attach(app, name: "sc4-keychain")
         }
         // 6. Settings → AI Assistant config.
         if app.tabBars.buttons["Settings"].exists {
-            app.tabBars.buttons["Settings"].tap()
+            app.openTab("Settings")
             Thread.sleep(forTimeInterval: 0.5)
             if app.buttons["AI Assistant"].exists {
                 app.buttons["AI Assistant"].tap()
@@ -356,7 +356,7 @@ final class VerifyDriverUITests: XCTestCase {
         app.launch()
 
         // Connect (seed the host on a clean install).
-        app.tabBars.buttons["Connections"].tap()
+        app.openTab("Connections")
         let hostRow = app.buttons.matching(
             NSPredicate(format: "label CONTAINS 'localhost' OR label CONTAINS 'mac'")).firstMatch
         if !hostRow.waitForExistence(timeout: 2) { try createHost(app) }
@@ -436,7 +436,7 @@ final class VerifyDriverUITests: XCTestCase {
         if app.buttons["Minimize"].exists { app.buttons["Minimize"].tap() }
         Thread.sleep(forTimeInterval: 1)
         if app.tabBars.buttons["Settings"].exists {
-            app.tabBars.buttons["Settings"].tap()
+            app.openTab("Settings")
             Thread.sleep(forTimeInterval: 0.6)
             let connection = app.buttons.matching(
                 NSPredicate(format: "label CONTAINS 'Connection'")).firstMatch
@@ -498,7 +498,7 @@ final class VerifyDriverUITests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
 
-        app.tabBars.buttons["Connections"].tap()
+        app.openTab("Connections")
         let hostRow = app.buttons.matching(
             NSPredicate(format: "label CONTAINS 'localhost'")).firstMatch
         if !hostRow.waitForExistence(timeout: 2) {
@@ -577,7 +577,7 @@ final class VerifyDriverUITests: XCTestCase {
     func testKeyBarOcclusionGeometry() throws {
         let app = XCUIApplication()
         app.launch()
-        app.tabBars.buttons["Connections"].tap()
+        app.openTab("Connections")
 
         let hostRow = app.buttons.matching(
             NSPredicate(format: "label CONTAINS 'localhost' OR label CONTAINS 'mac'")).firstMatch
@@ -656,7 +656,7 @@ final class VerifyDriverUITests: XCTestCase {
     func testFileBrowserShowsDates() throws {
         let app = XCUIApplication()
         app.launch()
-        app.tabBars.buttons["Connections"].tap()
+        app.openTab("Connections")
 
         let hostRow = app.buttons.matching(
             NSPredicate(format: "label CONTAINS 'localhost' OR label CONTAINS 'mac'")).firstMatch
@@ -750,7 +750,7 @@ final class VerifyDriverUITests: XCTestCase {
     /// Connects and walks down to the directory with real files in it — the
     /// shared opening move for the two file-browser phases.
     private func openRendersDirectory(_ app: XCUIApplication) throws {
-        app.tabBars.buttons["Connections"].tap()
+        app.openTab("Connections")
 
         let hostRow = app.buttons.matching(
             NSPredicate(format: "label CONTAINS 'localhost' OR label CONTAINS 'mac'")).firstMatch
@@ -977,7 +977,7 @@ final class VerifyDriverUITests: XCTestCase {
     /// Connects to the Mac's sshd and waits for the shell, without opening the
     /// file browser.
     private func connectToMac(_ app: XCUIApplication) throws {
-        app.tabBars.buttons["Connections"].tap()
+        app.openTab("Connections")
         let hostRow = app.buttons.matching(
             NSPredicate(format: "label CONTAINS 'localhost' OR label CONTAINS 'mac'")).firstMatch
         if !hostRow.waitForExistence(timeout: 2) { try createHost(app) }
@@ -1007,7 +1007,7 @@ final class VerifyDriverUITests: XCTestCase {
     func testTmuxEmacsModeLine() throws {
         let app = XCUIApplication()
         app.launch()
-        app.tabBars.buttons["Connections"].tap()
+        app.openTab("Connections")
 
         let hostRow = app.buttons.matching(
             NSPredicate(format: "label CONTAINS 'localhost' OR label CONTAINS 'mac'")).firstMatch
@@ -1061,7 +1061,7 @@ final class VerifyDriverUITests: XCTestCase {
     func testKeyBarOcclusionAtInitialLogin() throws {
         let app = XCUIApplication()
         app.launch()
-        app.tabBars.buttons["Connections"].tap()
+        app.openTab("Connections")
 
         let hostRow = app.buttons.matching(
             NSPredicate(format: "label CONTAINS 'localhost' OR label CONTAINS 'mac'")).firstMatch
@@ -1147,10 +1147,18 @@ final class VerifyDriverUITests: XCTestCase {
         // The form is longer than the screen: scroll to it.
         let newCreds = app.buttons["New Credentials"]
         if app.buttons["Dismiss Keyboard"].exists { app.buttons["Dismiss Keyboard"].tap() }
+        // iPad: the form sheet fits once the software keyboard is down, and
+        // the rows under it are not even created until then.
+        let hideKey = app.keyboards.buttons.matching(NSPredicate(format:
+            "label CONTAINS[c] 'hide keyboard' OR label CONTAINS[c] 'dismiss'")).firstMatch
+        if !(newCreds.exists && newCreds.isHittable), hideKey.exists { hideKey.tap(); sleep(1) }
         for _ in 0..<6 where !(newCreds.exists && newCreds.isHittable) {
             // Drag the form itself (collectionViews.firstMatch is the host
             // list behind the sheet, and a swipe on a text field selects).
-            let from = app.switches["Use Mosh"].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
+            // The "Use Mosh" switch this used to start from became the
+            // Protocol picker; a section header is plain text on both idioms.
+            let anchor = app.staticTexts["Connection"].firstMatch
+            let from = anchor.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
             from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: -400)))
         }
         newCreds.tap()
@@ -1174,10 +1182,13 @@ final class VerifyDriverUITests: XCTestCase {
 
         // Back in the host editor: pick the identity.
         let idPicker = app.buttons.matching(
-            NSPredicate(format: "(label CONTAINS 'Credentials' OR label CONTAINS 'None') AND NOT label CONTAINS 'New'")).firstMatch
+            // NOT the bare 'Credentials' segment of the host list: on iPad it
+            // stays hittable beside the form sheet, and tapping it dismisses
+            // the sheet.
+            NSPredicate(format: "(label CONTAINS 'Credentials' OR label CONTAINS 'None') AND NOT label CONTAINS 'New' AND label != 'Credentials'")).firstMatch
         XCTAssertTrue(idPicker.waitForExistence(timeout: 5), app.debugDescription)
         idPicker.tap()
-        let johnItem = app.buttons["john"]
+        let johnItem = app.buttons["john"].firstMatch
         XCTAssertTrue(johnItem.waitForExistence(timeout: 5), app.debugDescription)
         johnItem.tap()
         app.navigationBars.buttons["Save"].tap()
@@ -1584,7 +1595,7 @@ final class VerifyDriverUITests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
 
-        app.tabBars.buttons["Settings"].tap()
+        app.openTab("Settings")
         app.collectionViews.buttons.matching(NSPredicate(format: "label CONTAINS 'AI Assistant'")).firstMatch.tap()
         let provider = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Provider'")).firstMatch
         XCTAssertTrue(provider.waitForExistence(timeout: 10), app.debugDescription)
@@ -1647,7 +1658,7 @@ final class VerifyDriverUITests: XCTestCase {
     func testGoogleProvider() throws {
         let app = XCUIApplication()
         app.launch()
-        app.tabBars.buttons["Settings"].tap()
+        app.openTab("Settings")
         app.collectionViews.buttons.matching(NSPredicate(format: "label CONTAINS 'AI Assistant'")).firstMatch.tap()
         let provider = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Provider'")).firstMatch
         XCTAssertTrue(provider.waitForExistence(timeout: 10), app.debugDescription)
@@ -1690,7 +1701,7 @@ final class VerifyDriverUITests: XCTestCase {
     func testCredentialsPane() throws {
         let app = XCUIApplication()
         app.launch()
-        app.tabBars.buttons["Connections"].tap()
+        app.openTab("Connections")
         attach(app, name: "cred-0-hosts")
         app.segmentedControls.buttons["Credentials"].tap()
         let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'john'")).firstMatch

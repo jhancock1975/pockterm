@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import SwiftData
 import UniformTypeIdentifiers
 
@@ -190,9 +191,8 @@ struct AssistantView: View {
                 .onChange(of: bottom) { containerBottom = bottom }
                 .onReceive(NotificationCenter.default.publisher(
                     for: UIResponder.keyboardWillChangeFrameNotification)) { note in
-                    guard let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey]
-                                     as? NSValue)?.cgRectValue else { return }
-                    keyboardTop = end.minY
+                    guard let top = KeyboardGeometry.top(from: note) else { return }
+                    keyboardTop = top
                 }
                 .onReceive(NotificationCenter.default.publisher(
                     for: UIResponder.keyboardWillHideNotification)) { _ in
@@ -351,5 +351,34 @@ private struct MessageBubble: View {
                     in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
             .strokeBorder(Color.accentColor.opacity(0.4), lineWidth: 1))
+    }
+}
+
+/// Where the keyboard's top edge is, in the coordinates SwiftUI's `.global`
+/// uses: the window's, not the screen's. On iPhone they are the same; an iPad
+/// window can be smaller than the screen and sit anywhere on it, and the raw
+/// notification frame put the input bar in the wrong place there.
+enum KeyboardGeometry {
+    /// nil when the notification carries no frame. `.infinity` for a keyboard
+    /// not docked across the bottom (iPad's floating keyboard), which covers
+    /// nothing the input bar should move for.
+    static func top(from note: Notification) -> CGFloat? {
+        guard let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey]
+                         as? NSValue)?.cgRectValue else { return nil }
+        let window = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows)
+            .first(where: \.isKeyWindow)
+        guard let window else { return end.minY }
+        return top(of: end, screenWidth: window.screen.bounds.width) {
+            window.convert($0, from: window.screen.coordinateSpace)
+        }
+    }
+
+    /// The pure part, for tests: `toWindow` maps a screen rect into the window.
+    static func top(of keyboard: CGRect, screenWidth: CGFloat,
+                    toWindow: (CGRect) -> CGRect) -> CGFloat {
+        if keyboard.width < screenWidth - 1 { return .infinity }
+        return toWindow(keyboard).minY
     }
 }
