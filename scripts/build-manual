@@ -306,6 +306,9 @@ def build(code, direction, sections, catalog, missing):
         if code == "en":
             return key
         entry = catalog.get(key, {}).get("localizations", {}).get(code, {})
+        # A string with device variations: the web manual uses "other", the
+        # iPhone wording, as it always has.
+        entry = entry.get("variations", {}).get("device", {}).get("other", entry)
         value = entry.get("stringUnit", {}).get("value")
         if not value:
             missing.append((code, key))
