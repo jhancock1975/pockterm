@@ -85,10 +85,33 @@ final class IPadWindowsUITests: XCTestCase {
         hostRow.tap()
         XCTAssertTrue(app.buttons["Text Size on Glasses"].waitForExistence(timeout: 20),
                       "not in glasses mode: \(app.debugDescription)")
+        print("WINDOW_FRAME \(app.windows.firstMatch.frame) SCREEN \(XCUIScreen.main.screenshot().image.size)")
         print("GLASSES_READY>>>")
         sleep(30)
         app.typeText("echo GLASSES-TYPED > /tmp/pockterm-glasses-ipad\n")
         sleep(30)
+    }
+
+    /// Glasses trackpad on iPad: two strokes right, then two left, each
+    /// marked in the log. The runner screenshots the external display every
+    /// second and finds the arrow in each frame (it hides 4 s after moving).
+    func testGlassesTrackpadPointer() throws {
+        let app = XCUIApplication()
+        app.launch()
+        let hostRow = app.buttons.matching(
+            NSPredicate(format: "label CONTAINS 'localhost'")).firstMatch
+        XCTAssertTrue(hostRow.waitForExistence(timeout: 10), app.debugDescription)
+        hostRow.tap()
+        let pad = app.descendants(matching: .any)["glasses-trackpad"]
+        XCTAssertTrue(pad.waitForExistence(timeout: 20), "no trackpad: \(app.debugDescription)")
+        let left = pad.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5))
+        let right = pad.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+        for (n, (from, to)) in [(left, right), (left, right), (right, left), (right, left)].enumerated() {
+            print("POINTER_STROKE \(n) \(Date().timeIntervalSince1970)")
+            from.press(forDuration: 0.1, thenDragTo: to, withVelocity: 600, thenHoldForDuration: 0.5)
+            print("POINTER_STROKE_DONE \(n) \(Date().timeIntervalSince1970)")
+        }
+        sleep(6)
     }
 
     private func shot(_ app: XCUIApplication, _ name: String) {

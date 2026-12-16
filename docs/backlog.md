@@ -13,17 +13,22 @@ The iPad build (device family 1,2) was driven end to end on the iPad Pro
 sheet, minimize/restore, a second window, landscape, Ctrl-C and typing
 from a hardware keyboard, and glasses mode. Left open:
 
-- **Glasses mode on iPad works in the simulator, in the default (full-screen
-  apps) multitasking mode** (2026-12-16, `BASE="iPad Pro 13-inch (M5)"
-  scripts/make-glasses-simulator --boot`): the terminal fills the external
-  display, the iPad shows Trackpad/Files, the key bar and the keyboard, and
-  typing on the iPad reaches the shell. Not tried: iPadOS windowed mode /
-  Stage Manager, where an external display may become an extended desktop
-  rather than the non-interactive scene glasses mode uses (then dragging a
-  pockterm window onto it is the iPad way, and the one-window-owns-the-
-  terminal rule covers it), and the trackpad pointer itself. The glasses
-  strings still say "phone" (trackpad, Mouse Mode footer), in all 14
-  languages.
+- **Glasses mode on iPad works in the simulator in all three multitasking
+  modes** (Full Screen Apps, Windowed Apps, Stage Manager; 2026-12-16,
+  `BASE="iPad Pro 13-inch (M5)" scripts/make-glasses-simulator --boot`, mode
+  switched by `IPadMultitaskingUITests` with `TEST_RUNNER_MULTITASKING`): the
+  terminal fills the external display, the iPad shows Trackpad/Files, the key
+  bar and the keyboard, typing reaches the shell, and trackpad strokes move
+  the pointer on the glasses (`testGlassesTrackpadPointer`, found in
+  once-a-second `simctl io screenshot --display=external` frames, since the
+  arrow hides 4 s after moving). The strings that said "phone" have iPad
+  variants (String Catalog device variations) in every language.
+  **Unproven:** the simulator's display arrives as AirPlay, which iPadOS
+  hands to the app as the non-interactive scene in every mode. A wired USB-C
+  display under Stage Manager or windowed apps may instead become an extended
+  desktop that pockterm never gets a scene for; then the user drags a
+  pockterm window onto it, and the one-window-owns-the-terminal rule covers
+  that. Only a real iPad and display can settle it.
 - **Hardware keyboard hiding the software keyboard** could not be shown in the
   simulator: with Device Hub running, keys arrive as hardware events but the
   software keyboard stayed up. Real iPads hide it on their own.

@@ -34,6 +34,9 @@ def units(entry):
             yield lang, loc["stringUnit"].get("value", "")
         for cat in (loc.get("variations", {}).get("plural") or {}).values():
             yield lang, cat.get("stringUnit", {}).get("value", "")
+        # Device variations: "ipad" for iPad wording, "other" for the rest.
+        for cat in (loc.get("variations", {}).get("device") or {}).values():
+            yield lang, cat.get("stringUnit", {}).get("value", "")
 
 
 def main():
@@ -54,7 +57,9 @@ def main():
         for lang, value in units(entry):
             seen.add(lang)
             langs.add(lang)
-            if sorted(SPEC.findall(key)) != sorted(SPEC.findall(value)):
+            # %1$@ and %@ are the same argument type; only the order differs.
+            kinds = lambda t: sorted(re.sub(r"\d+\$", "", m) for m in SPEC.findall(t))
+            if kinds(key) != kinds(value):
                 problems.append(f"{lang}: format specifiers differ — {key[:60]!r}")
             for marker in ("**", "`"):
                 if key.count(marker) != value.count(marker):
