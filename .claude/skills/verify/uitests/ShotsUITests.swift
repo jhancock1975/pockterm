@@ -92,10 +92,15 @@ final class ShotsUITests: XCTestCase {
         Thread.sleep(forTimeInterval: 2.5)
         shoot("1-live-theme-switch")
 
-        // The sheet stays up after a tap by design; swipe it away.
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55))
-           .press(forDuration: 0.05,
-                  thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 1.0)))
+        // The sheet stays up after a tap by design; swipe it away. On iPad it
+        // is a form sheet in the middle of the screen: tap outside it instead.
+        if app.windows.firstMatch.frame.width > 700 {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.5)).tap()
+        } else {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55))
+               .press(forDuration: 0.05,
+                      thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 1.0)))
+        }
         Thread.sleep(forTimeInterval: 2.5)
 
         // --- 3: pinch to zoom the terminal ---------------------------------
@@ -111,13 +116,26 @@ final class ShotsUITests: XCTestCase {
 
         app.openTab(label("L_SETTINGS", "Settings"))
         Thread.sleep(forTimeInterval: 1.5)
-        let connection = app.buttons[label("L_CONNECTION", "Connection")].firstMatch
-        if connection.waitForExistence(timeout: 5) {
-            connection.tap()
-        } else {
-            app.staticTexts[label("L_CONNECTION", "Connection")].firstMatch.tap()
+        // The Settings row, not a tab: in Japanese, Chinese and Korean the
+        // Connections tab and the Connection row share a word, so only a
+        // button below the top bar counts. On iPad the tap could also land
+        // while the sidebar was still closing: retry until the row is gone
+        // (the Connection page was pushed over it).
+        let name = label("L_CONNECTION", "Connection")
+        func row() -> XCUIElement? {
+            app.buttons.matching(NSPredicate(format: "label == %@", name))
+                .allElementsBoundByIndex.first { $0.frame.minY > 120 && $0.isHittable }
         }
-        Thread.sleep(forTimeInterval: 2.5)
+        var waited = 0
+        while row() == nil && waited < 10 { Thread.sleep(forTimeInterval: 0.5); waited += 1 }
+        XCTAssertNotNil(row(), "no Connection row\n\(app.debugDescription)")
+        for _ in 0..<3 {
+            guard let r = row() else { break }
+            r.tap()
+            Thread.sleep(forTimeInterval: 2)
+        }
+        XCTAssertNil(row(), "Connection page did not open\n\(app.debugDescription)")
+        Thread.sleep(forTimeInterval: 1)
         shoot("4-keepalive-setting")
     }
 
