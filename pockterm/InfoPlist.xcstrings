@@ -180,7 +180,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pockterm 会连接到你本地网络上的服务器和 AI 模型。"
+            "value": "Pockterm 会连接到你本地网络上的服务器。"
           }
         },
         "zh-Hant": {

@@ -87,6 +87,17 @@ def export(result, lang, out):
     return got
 
 
+CHINA_LANGS = {"zh-Hans"}
+
+
+def china(udid, on):
+    """Set or clear the app's storefrontOverride (CHN) on the simulator."""
+    cmd = ["xcrun", "simctl", "spawn", udid, "defaults"]
+    cmd += (["write", "John-Hancock.pockterm", "storefrontOverride", "CHN"] if on
+            else ["delete", "John-Hancock.pockterm", "storefrontOverride"])
+    subprocess.run(cmd, capture_output=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--udid", required=True)
@@ -97,6 +108,10 @@ def main():
     failed = []
     for lang in a.langs.split(","):
         ok = False
+        # The Simplified Chinese listing is what China mainland sees, where the
+        # app has no AI assistant (AIAvailability): shoot it that way, or the
+        # terminal's AI button shows up in the China store.
+        china(a.udid, lang in CHINA_LANGS)
         for attempt in (1, 2):
             t0 = time.time()
             passed = run(a.udid, lang, a.out / f"{lang}.xcresult", a.out / f"{lang}.log")
@@ -108,6 +123,7 @@ def main():
                 break
         if not ok:
             failed.append(lang)
+    china(a.udid, False)
     print("FAILED:", ",".join(failed) if failed else "none", flush=True)
     sys.exit(1 if failed else 0)
 
