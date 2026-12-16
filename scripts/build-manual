@@ -299,6 +299,16 @@ FAVICON = ("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='
            "<path d='M16.5 21h7' stroke='%2340d17f' stroke-width='2.5' stroke-linecap='round'/></svg>")
 
 
+# Languages whose pages describe the app as China mainland gets it: no AI
+# assistant (pockterm/AI/AIAvailability.swift). zh-Hans is what China reads.
+# Same rule as HelpTopic.mentionsAI in the app, on the English source text.
+NO_AI = {"zh-Hans"}
+
+
+def mentions_ai(text):
+    return "Assistant" in text or "AI " in text
+
+
 def build(code, direction, sections, catalog, missing):
     c = CHROME[code]
 
@@ -329,6 +339,10 @@ def build(code, direction, sections, catalog, missing):
             if topic["summary"]:
                 body.append(f'    <p class="summary">{html.escape(tr(topic["summary"]))}</p>')
             for kind, items in topic["blocks"]:
+                if code in NO_AI:
+                    items = [i for i in items if not mentions_ai(i)]
+                    if not items:
+                        continue
                 if kind == "paragraph":
                     body.append(f"    <p>{markup(tr(items[0]))}</p>")
                 elif kind == "heading":

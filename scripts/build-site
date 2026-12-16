@@ -45,6 +45,7 @@ CONTENT = ROOT / "site/content.json"
 # so no page falls back to the English one.
 HAS_VIDEO = set(ORDER)
 
+ASSIST_HEADING = 34  # text-node index of the Assist card's heading
 NODE = re.compile(r">([^<>]{1,300})<")
 UNSPACED = {"ja", "zh-Hans", "zh-Hant"}
 
@@ -109,6 +110,11 @@ def build(code, template, data):
             return ">" + lead + strings[str(idx)] + trail + "<"
         return m.group(0)
     body = NODE.sub(repl, body)
+    if code in data.get("no_ai", []):
+        # China mainland has no AI assistant (AIAvailability), and it reads
+        # the Simplified Chinese page: drop the Assist card there.
+        heading = strings.get(str(ASSIST_HEADING)) or "Assist (optional)"
+        body = sub_once(r'\s*<div class="card">\s*<h3>' + re.escape(heading) + r'</h3>.*?</div>', "", body)
 
     # Replace the whole switcher rather than its nodes: the number of
     # languages differs from the template's, and its aria-label is copy too.
