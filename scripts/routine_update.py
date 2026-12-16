@@ -20,6 +20,7 @@ import argparse
 import json
 import re
 import subprocess
+import tempfile
 import sys
 from pathlib import Path
 
@@ -420,13 +421,19 @@ def main():
         print("RE-RESOLVING DEPENDENCIES")
         # A plain -resolvePackageDependencies reuses cached workspace state and
         # will report "no changes" even when updates exist. Resolving into a
-        # throwaway derived-data path forces a real re-resolution.
+        # throwaway derived-data path forces a real re-resolution. It must be
+        # new each time: a fixed path keeps its package clones between runs,
+        # and a stale clone hid swift-asn1 1.8.1 (2026-12-16).
         RESOLVED.unlink(missing_ok=True)
-        subprocess.run(
-            ["xcodebuild", "-project", "pockterm.xcodeproj", "-scheme", "pockterm",
-             "-derivedDataPath", "/tmp/pockterm-resolve", "-skipPackagePluginValidation",
-             "-resolvePackageDependencies"],
-            cwd=REPO, capture_output=True, text=True)
+        with tempfile.TemporaryDirectory(prefix="pockterm-resolve-") as dd:
+            run = subprocess.run(
+                ["xcodebuild", "-project", "pockterm.xcodeproj", "-scheme", "pockterm",
+                 "-derivedDataPath", dd, "-skipPackagePluginValidation",
+                 "-resolvePackageDependencies"],
+                cwd=REPO, capture_output=True, text=True)
+        if run.returncode != 0 or not RESOLVED.exists():
+            print(run.stdout[-2000:] + run.stderr[-2000:])
+            sys.exit("resolve failed; restore Package.resolved with git checkout")
         after = pins()
         changes = [f"   {k}: {current.get(k)} -> {after[k]}"
                    for k in after if current.get(k) != after[k]]
