@@ -9,8 +9,8 @@
 set -e
 export AWS_PAGER=""
 REGION=us-east-1
-aws ec2 terminate-instances --region $REGION --instance-ids i-0530ae03adf6abcd1
-aws ec2 wait instance-terminated --region $REGION --instance-ids i-0530ae03adf6abcd1
-aws ec2 release-address --region $REGION --allocation-id eipalloc-0ab48ad714df48fc6
-aws ec2 delete-security-group --region $REGION --group-id sg-0a744f7144ad50758 2>/dev/null || true
+aws ec2 terminate-instances --region $REGION --instance-ids i-042e4d081e76e6389
+aws ec2 wait instance-terminated --region $REGION --instance-ids i-042e4d081e76e6389
+aws ec2 release-address --region $REGION --allocation-id eipalloc-072580a831efaec88
+aws ec2 delete-security-group --region $REGION --group-id sg-018f86c779e218390 2>/dev/null || true
 echo "demo host torn down."

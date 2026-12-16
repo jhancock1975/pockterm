@@ -186,7 +186,17 @@ final class DemoHostUITests: XCTestCase {
         addr.tap()
         addr.typeText(address)
 
-        app.buttons["New Credentials"].tap()
+        // The form has grown (keep-alive, reconnect, tmux, mosh) and the
+        // credentials section now starts below the fold of a lazy list.
+        let dismiss = app.buttons["Dismiss Keyboard"]
+        if dismiss.exists { dismiss.tap() }
+        let newCredentials = app.buttons["New Credentials"]
+        for _ in 0..<8 where !newCredentials.exists {
+            app.swipeUp()
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        XCTAssertTrue(newCredentials.waitForExistence(timeout: 3), app.debugDescription)
+        newCredentials.tap()
         let idLabel = app.textFields["Label"]
         XCTAssertTrue(idLabel.waitForExistence(timeout: 5), app.debugDescription)
         idLabel.tap()
@@ -201,8 +211,15 @@ final class DemoHostUITests: XCTestCase {
         pw.typeText(password)
         app.navigationBars.buttons["Save"].tap()
 
+        // iOS offers to save the password in Passwords; decline, or the
+        // prompt covers the host editor.
+        let notNow = app.buttons["Not Now"]
+        if notNow.waitForExistence(timeout: 3) { notNow.tap() }
+
+        // "Credentials, None": the picker. A bare "Credentials" is the
+        // Hosts | Credentials switch on the list behind the sheet.
         let idPicker = app.buttons.matching(
-            NSPredicate(format: "label BEGINSWITH 'Credentials'")).firstMatch
+            NSPredicate(format: "label BEGINSWITH 'Credentials,'")).firstMatch
         XCTAssertTrue(idPicker.waitForExistence(timeout: 5), app.debugDescription)
         idPicker.tap()
         // Earlier runs leave credentials of the same name behind; any will do.
