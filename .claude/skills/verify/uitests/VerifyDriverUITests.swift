@@ -1506,7 +1506,7 @@ final class VerifyDriverUITests: XCTestCase {
 
         // Review Focus 2: closing the last session leaves nothing behind.
         app.buttons["Close Session"].firstMatch.tap()
-        XCTAssertTrue(app.tabBars.buttons["Connections"].waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label == %@", "Connections")).firstMatch.waitForExistence(timeout: 5), app.debugDescription)
         XCTAssertFalse(app.keyboards.firstMatch.exists, "keyboard left up with no session")
         attach(app, name: "g5-all-closed")
     }
@@ -1543,7 +1543,7 @@ final class VerifyDriverUITests: XCTestCase {
 
         // Minimized: the cover goes, the glasses stay connected and go idle.
         app.buttons["Minimize"].tap()
-        XCTAssertTrue(app.tabBars.buttons["Connections"].waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label == %@", "Connections")).firstMatch.waitForExistence(timeout: 10), app.debugDescription)
         glassesCheckpoint("minimized")
     }
 

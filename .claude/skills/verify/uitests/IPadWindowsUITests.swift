@@ -74,6 +74,23 @@ final class IPadWindowsUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["Connection Failed"].exists, "session died rotating")
     }
 
+    /// Glasses on iPad: connect, then hold still so the runner can screenshot
+    /// both displays (`simctl io <udid> screenshot --display=external`).
+    func testGlassesHold() throws {
+        let app = XCUIApplication()
+        app.launch()
+        let hostRow = app.buttons.matching(
+            NSPredicate(format: "label CONTAINS 'localhost'")).firstMatch
+        XCTAssertTrue(hostRow.waitForExistence(timeout: 10), app.debugDescription)
+        hostRow.tap()
+        XCTAssertTrue(app.buttons["Text Size on Glasses"].waitForExistence(timeout: 20),
+                      "not in glasses mode: \(app.debugDescription)")
+        print("GLASSES_READY>>>")
+        sleep(30)
+        app.typeText("echo GLASSES-TYPED > /tmp/pockterm-glasses-ipad\n")
+        sleep(30)
+    }
+
     private func shot(_ app: XCUIApplication, _ name: String) {
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         a.name = name
