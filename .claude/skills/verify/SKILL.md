@@ -570,3 +570,29 @@ and is only the harness still being installed.
 
 Optionally remove the `verify@pockterm` line from `~/.ssh/authorized_keys` if
 the simulator app's key should no longer be able to SSH into the Mac.
+
+## iPad
+
+- Build the harness with `TARGETED_DEVICE_FAMILY=1,2` on the xcodebuild line
+  and pass the iPad's UDID (`name=` is ambiguous once two sims are booted).
+  The iPad Pro 13-inch (M5) simulator captures at 2064x2752, the App Store's
+  13-inch iPad size.
+- Tabs: call `app.openTab("Settings")` (uitests/TabNav.swift), never
+  `app.tabBars`. iPad has no UITabBar: tabs are buttons in a floating top bar,
+  later ones sit behind "Next Page", and `ToggleSideBar` opens the full list.
+- Form sheets leave the screen behind them hittable on iPad, and a tap there
+  dismisses the sheet. Queries must not match labels from the list behind.
+- `IPadWindowsUITests` opens a second window from the Home Screen icon's
+  "New Window" menu and checks only one window shows the terminal.
+- Hardware keyboard: `ConnectHardwareKeyboard` only applies while Device Hub
+  (`/Applications/Xcode.app/Contents/Applications/DeviceHub.app`) is running.
+  Without it, `typeKey(.., modifierFlags: .control)` arrives as a plain letter:
+  a harness artifact, not an app bug.
+- Every XCUITest action waits up to 60 s for an idle app; the caret never
+  idles and `_setUsesQuiescenceWaiting:` no longer works in Xcode 27. Send a
+  whole command per `typeText`, not per key.
+
+## Store screenshots
+
+`/tmp/pockterm-demo` (the "aurora" repo the shots `cd` into) is wiped on
+reboot: run `make-demo-repo.sh` before capturing.

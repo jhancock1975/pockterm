@@ -4,6 +4,36 @@ Things worth doing, not yet scheduled. Newest first.
 
 ---
 
+## iPad: what the first iPad release does not cover
+
+**Recorded:** 2026-12-16.
+
+The iPad build (device family 1,2) was driven end to end on the iPad Pro
+13-inch simulator: SSH connect, software keyboard and key bar, assistant
+sheet, minimize/restore, a second window, landscape, and Ctrl-C and typing
+from a hardware keyboard. Left open:
+
+- **Glasses mode on iPad is untested.** iPads with Stage Manager extend the
+  desktop to an external display instead of giving the app the
+  non-interactive external-display scene, so glasses mode most likely never
+  starts there; dragging a pockterm window onto the display is the iPad way,
+  and the one-window-owns-the-terminal rule makes that work. iPads without
+  Stage Manager probably behave like an iPhone. `make-glasses-simulator` only
+  clones iPhone device types. Its strings also say "phone" (trackpad, Mouse
+  Mode footer), in all 14 languages.
+- **Hardware keyboard hiding the software keyboard** could not be shown in the
+  simulator: with Device Hub running, keys arrive as hardware events but the
+  software keyboard stayed up. Real iPads hide it on their own.
+- **Up-arrow history from a hardware keyboard on iPad** was not reached: every
+  XCUITest action waits 60 s for an idle app (the caret never idles, and the
+  private quiescence switch no longer works in Xcode 27), and the run ran out
+  of time. Arrow keys are covered on iPhone by the glasses key tests.
+- **Settings sits behind the top tab bar's overflow arrow in portrait**, even
+  on the 13-inch: the bar is capped in width. The sidebar button lists all
+  five tabs, and landscape opens with the sidebar showing.
+
+---
+
 ## Mosh typing prediction (local echo)
 
 **Recorded:** 2026-11-28.

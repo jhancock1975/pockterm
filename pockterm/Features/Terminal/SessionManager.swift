@@ -53,6 +53,7 @@ final class SessionManager {
         if isGlassesMode { session.setGlassesMode(true, fontSize: glassesFontSize) }
         sessions.append(session)
         activeID = session.id
+        terminalWindow = keyWindow
         isMinimized = false
         Task { await session.start() }
     }
@@ -69,7 +70,48 @@ final class SessionManager {
     }
 
     func reveal() {
+        terminalWindow = keyWindow
         isMinimized = false
+    }
+
+    // MARK: - Windows (iPad)
+
+    // An iPad can show the app in more than one window, but a terminal view
+    // can only be in one of them. The terminal belongs to the window that was
+    // key when it was opened or revealed; the others show the resume bar.
+
+    /// The window most recently made key. Set by each window's root view.
+    private(set) var keyWindow: UUID?
+    /// The window the terminal is shown in. nil: whichever window is key, or
+    /// the only window (iPhone).
+    private(set) var terminalWindow: UUID?
+
+    func windowBecameKey(_ window: UUID) {
+        keyWindow = window
+    }
+
+    func windowClosed(_ window: UUID) {
+        if keyWindow == window { keyWindow = nil }
+        if terminalWindow == window { terminalWindow = nil }
+    }
+
+    /// Brings the terminal on screen in a specific window, taking it from any
+    /// other window: the resume bar's tap.
+    func reveal(in window: UUID) {
+        terminalWindow = window
+        isMinimized = false
+    }
+
+    private func owns(_ window: UUID) -> Bool {
+        (terminalWindow ?? keyWindow ?? window) == window
+    }
+
+    func presentsTerminal(in window: UUID) -> Bool {
+        isTerminalPresented && owns(window)
+    }
+
+    func showsResumeBar(in window: UUID) -> Bool {
+        active != nil && (isMinimized || !owns(window))
     }
 
     func close(_ session: TerminalSession) {

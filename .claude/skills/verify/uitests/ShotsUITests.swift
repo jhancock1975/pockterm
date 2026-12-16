@@ -31,7 +31,7 @@ final class ShotsUITests: XCTestCase {
         app.launch()
 
         // Key first.
-        app.tabBars.buttons.element(boundBy: 2).tap()          // Keychain
+        app.openTab("Keychain")
         let existing = app.staticTexts.matching(
             NSPredicate(format: "label BEGINSWITH 'ssh-ed25519'")).firstMatch
         if !existing.waitForExistence(timeout: 2) {
@@ -109,7 +109,7 @@ final class ShotsUITests: XCTestCase {
         if minimize.waitForExistence(timeout: 5) { minimize.tap() }
         Thread.sleep(forTimeInterval: 2)
 
-        app.tabBars.buttons.element(boundBy: 4).tap()     // Settings
+        app.openTab(label("L_SETTINGS", "Settings"))
         Thread.sleep(forTimeInterval: 1.5)
         let connection = app.buttons[label("L_CONNECTION", "Connection")].firstMatch
         if connection.waitForExistence(timeout: 5) {
