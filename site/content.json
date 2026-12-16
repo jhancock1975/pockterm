@@ -39,7 +39,7 @@
    "4": "Download on the App&nbsp;Store",
    "5": "User Guide",
    "6": "Source code",
-   "7": "Requires iOS 18 or later",
+   "7": "Requires iOS 18 / iPadOS 18 or later",
    "26": "Full-screen console apps render properly — not as garbled text.",
    "27": "What it does",
    "28": "Connect",
@@ -60,7 +60,7 @@
    "48": "Source code",
    "49": "Privacy",
    "51": "Contact",
-   "52": "© 2026 John Hancock. Pockterm — SSH &amp; SFTP for iPhone."
+   "52": "© 2026 John Hancock. Pockterm — SSH &amp; SFTP for iPhone and iPad."
   },
   "es": {
    "1": "Cliente SSH y SFTP inteligente",
@@ -69,7 +69,7 @@
    "4": "Descargar en el App&nbsp;Store",
    "5": "Guía del usuario",
    "6": "Código fuente",
-   "7": "Requiere iOS 18 o posterior",
+   "7": "Requiere iOS 18 / iPadOS 18 o posterior",
    "26": "Las aplicaciones de consola a pantalla completa se ven como deben, no como texto ilegible.",
    "27": "Qué hace",
    "28": "Conectar",
@@ -81,7 +81,7 @@
    "34": "Asistir (opcional)",
    "35": "Un asistente de IA desactivado por defecto. Trae tu propia clave para Anthropic, OpenAI, OpenRouter, Hugging Face o Meta (Muse), o ejecuta tu propio modelo con Ollama o llama.cpp. Te dice qué proveedor va a recibir la salida del terminal antes de enviar nada.",
    "36": "Pantalla grande",
-   "37": "Conecta unas gafas de vídeo como las VITURE, o un monitor o un televisor, y el terminal ocupa esa pantalla. El teléfono conserva el teclado y muestra los archivos de la sesión donde estaba el terminal.",
+   "37": "Conecta unas gafas de vídeo como las VITURE, o un monitor o un televisor, y el terminal ocupa esa pantalla. El iPhone o el iPad conserva el teclado y muestra los archivos de la sesión donde estaba el terminal.",
    "38": "Por qué existe.",
    "39": "Ningún terminal gratuito de iPhone hacía lo que yo quería:",
    "41": ",",
@@ -92,7 +92,7 @@
    "48": "Código fuente",
    "49": "Privacidad",
    "51": "Contacto",
-   "52": "© 2026 John Hancock. Pockterm — SSH y SFTP para iPhone."
+   "52": "© 2026 John Hancock. Pockterm — SSH y SFTP para iPhone y iPad."
   },
   "ar": {
    "1": "عميل ذكي لـ SSH وSFTP",
@@ -101,7 +101,7 @@
    "4": "التنزيل من App&nbsp;Store",
    "5": "دليل المستخدم",
    "6": "الشيفرة المصدرية",
-   "7": "يتطلب iOS 18 أو أحدث",
+   "7": "يتطلب iOS 18 / iPadOS 18 أو أحدث",
    "26": "تطبيقات الطرفية بملء الشاشة تُعرض كما ينبغي، لا كنص مشوّه.",
    "27": "ماذا يفعل",
    "28": "الاتصال",
@@ -113,7 +113,7 @@
    "34": "المساعدة (اختياري)",
    "35": "مساعد ذكاء اصطناعي معطّل افتراضيًا. استخدم مفتاحك الخاص مع Anthropic أو OpenAI أو OpenRouter أو Hugging Face أو Meta (Muse)، أو شغّل نموذجك الخاص عبر Ollama أو llama.cpp. يخبرك بالمزوّد الذي سيستلم مخرجات الطرفية قبل إرسال أي شيء.",
    "36": "الشاشة الكبيرة",
-   "37": "صِل نظارة فيديو مثل VITURE، أو شاشة أو تلفازًا، فتملأ الطرفية تلك الشاشة. يحتفظ هاتفك بلوحة المفاتيح ويعرض ملفات الجلسة مكان الطرفية.",
+   "37": "صِل نظارة فيديو مثل VITURE، أو شاشة أو تلفازًا، فتملأ الطرفية تلك الشاشة. يحتفظ iPhone أو iPad بلوحة المفاتيح ويعرض ملفات الجلسة مكان الطرفية.",
    "38": "لماذا وُجد.",
    "39": "لم تفعل أي طرفية مجانية على iPhone ما أردته:",
    "41": "،",
@@ -124,7 +124,7 @@
    "48": "الشيفرة المصدرية",
    "49": "الخصوصية",
    "51": "اتصل بنا",
-   "52": "© 2026 John Hancock. Pockterm — SSH و SFTP لـ iPhone."
+   "52": "© 2026 John Hancock. Pockterm — SSH و SFTP لـ iPhone وiPad."
   },
   "he": {
    "1": "לקוח חכם ל-SSH ול-SFTP",
@@ -133,7 +133,7 @@
    "4": "הורדה מ-App&nbsp;Store",
    "5": "מדריך למשתמש",
    "6": "קוד מקור",
-   "7": "דורש iOS 18 ומעלה",
+   "7": "דורש iOS 18 / iPadOS 18 ומעלה",
    "26": "יישומי מסוף במסך מלא נראים כמו שצריך, לא כטקסט משובש.",
    "27": "מה הוא עושה",
    "28": "חיבור",
@@ -145,7 +145,7 @@
    "34": "סיוע (רשות)",
    "35": "עוזר בינה מלאכותית שכבוי כברירת מחדל. הביאו מפתח משלכם עבור Anthropic, OpenAI, OpenRouter, Hugging Face או Meta (Muse), או הריצו מודל משלכם עם Ollama או llama.cpp. הוא מציג לכם איזה ספק עומד לקבל את פלט המסוף לפני שנשלח משהו.",
    "36": "מסך גדול",
-   "37": "חיבור משקפי וידאו כמו VITURE, מסך או טלוויזיה מעביר אליהם את המסוף במסך מלא. הטלפון שומר על המקלדת ומציג את קובצי ההפעלה במקום המסוף.",
+   "37": "חיבור משקפי וידאו כמו VITURE, מסך או טלוויזיה מעביר אליהם את המסוף במסך מלא. ה-iPhone או ה-iPad שומר על המקלדת ומציג את קובצי ההפעלה במקום המסוף.",
    "38": "למה הוא קיים.",
    "39": "אף מסוף חינמי ל-iPhone לא עשה את מה שרציתי:",
    "41": ",",
@@ -156,7 +156,7 @@
    "48": "קוד מקור",
    "49": "פרטיות",
    "51": "צור קשר",
-   "52": "© 2026 John Hancock. Pockterm — SSH ו-SFTP ל-iPhone."
+   "52": "© 2026 John Hancock. Pockterm — SSH ו-SFTP ל-iPhone ו-iPad."
   },
   "zh-Hans": {
    "1": "智能 SSH 与 SFTP 客户端",
@@ -165,7 +165,7 @@
    "4": "在 App&nbsp;Store 下载",
    "5": "用户指南",
    "6": "源代码",
-   "7": "需要 iOS 18 或更高版本",
+   "7": "需要 iOS 18 / iPadOS 18 或更高版本",
    "26": "全屏终端程序显示正常，不会变成乱码。",
    "27": "它能做什么",
    "28": "连接",
@@ -177,7 +177,7 @@
    "34": "助手（可选）",
    "35": "AI 助手默认关闭。可自带 Anthropic、OpenAI、OpenRouter、Hugging Face 或 Meta (Muse) 的密钥，也可用 Ollama 或 llama.cpp 运行你自己的模型。在发送任何数据之前，它会告诉你由哪个服务商接收终端输出。",
    "36": "大屏幕",
-   "37": "连接 VITURE 等视频眼镜，或显示器、电视，终端就会铺满那块屏幕。手机保留键盘，并在原来显示终端的地方显示会话的文件。",
+   "37": "连接 VITURE 等视频眼镜，或显示器、电视，终端就会铺满那块屏幕。iPhone 或 iPad 保留键盘，并在原来显示终端的地方显示会话的文件。",
    "38": "为什么会有它。",
    "39": "iPhone 上没有一款免费终端能做到我想要的：",
    "41": "、",
@@ -188,7 +188,7 @@
    "48": "源代码",
    "49": "隐私",
    "51": "联系",
-   "52": "© 2026 John Hancock. Pockterm — 适用于 iPhone 的 SSH 与 SFTP。"
+   "52": "© 2026 John Hancock. Pockterm — 适用于 iPhone 和 iPad 的 SSH 与 SFTP。"
   },
   "zh-Hant": {
    "1": "智慧型 SSH 與 SFTP 用戶端",
@@ -197,7 +197,7 @@
    "4": "在 App&nbsp;Store 下載",
    "5": "使用手冊",
    "6": "原始碼",
-   "7": "需要 iOS 18 或更新版本",
+   "7": "需要 iOS 18 / iPadOS 18 或更新版本",
    "26": "全螢幕終端程式顯示正常，不會變成亂碼。",
    "27": "它能做什麼",
    "28": "連線",
@@ -209,7 +209,7 @@
    "34": "協助（選用）",
    "35": "AI 助理預設關閉。可自帶 Anthropic、OpenAI、OpenRouter、Hugging Face 或 Meta (Muse) 的金鑰，也可用 Ollama 或 llama.cpp 執行你自己的模型。在傳送任何資料之前，它會告訴你由哪個服務商接收終端機輸出。",
    "36": "大螢幕",
-   "37": "連接 VITURE 等影像眼鏡，或顯示器、電視，終端機就會佔滿那個螢幕。手機保留鍵盤，並在原本顯示終端機的地方顯示工作階段的檔案。",
+   "37": "連接 VITURE 等影像眼鏡，或顯示器、電視，終端機就會佔滿那個螢幕。iPhone 或 iPad 保留鍵盤，並在原本顯示終端機的地方顯示工作階段的檔案。",
    "38": "為什麼會有它。",
    "39": "iPhone 上沒有一款免費終端機能做到我想要的：",
    "41": "、",
@@ -220,7 +220,7 @@
    "48": "原始碼",
    "49": "隱私",
    "51": "聯絡",
-   "52": "© 2026 John Hancock. Pockterm — 適用於 iPhone 的 SSH 與 SFTP。"
+   "52": "© 2026 John Hancock. Pockterm — 適用於 iPhone 和 iPad 的 SSH 與 SFTP。"
   },
   "it": {
    "1": "Client SSH e SFTP intelligente",
@@ -229,7 +229,7 @@
    "4": "Scarica sull'App&nbsp;Store",
    "5": "Guida utente",
    "6": "Codice sorgente",
-   "7": "Richiede iOS 18 o successivo",
+   "7": "Richiede iOS 18 / iPadOS 18 o successivo",
    "26": "Le applicazioni da console a schermo intero si vedono come si deve, non come testo confuso.",
    "27": "Che cosa fa",
    "28": "Connetti",
@@ -241,7 +241,7 @@
    "34": "Assisti (facoltativo)",
    "35": "Un assistente AI disattivato per impostazione predefinita. Porta la tua chiave per Anthropic, OpenAI, OpenRouter, Hugging Face o Meta (Muse), oppure esegui il tuo modello con Ollama o llama.cpp. Ti dice quale provider sta per ricevere l'output del terminale prima che venga inviato qualsiasi cosa.",
    "36": "Schermo grande",
-   "37": "Collega degli occhiali video come i VITURE, oppure un monitor o una TV, e il terminale riempie quello schermo. Il telefono mantiene la tastiera e mostra i file della sessione al posto del terminale.",
+   "37": "Collega degli occhiali video come i VITURE, oppure un monitor o una TV, e il terminale riempie quello schermo. L'iPhone o l'iPad mantiene la tastiera e mostra i file della sessione al posto del terminale.",
    "38": "Perché esiste.",
    "39": "Nessuno dei terminali gratuiti per iPhone faceva quello che volevo:",
    "41": ",",
@@ -252,7 +252,7 @@
    "48": "Codice sorgente",
    "49": "Privacy",
    "51": "Contatti",
-   "52": "© 2026 John Hancock. Pockterm — SSH e SFTP per iPhone."
+   "52": "© 2026 John Hancock. Pockterm — SSH e SFTP per iPhone e iPad."
   },
   "fr": {
    "1": "Client SSH et SFTP intelligent",
@@ -261,7 +261,7 @@
    "4": "Télécharger dans l'App&nbsp;Store",
    "5": "Guide de l'utilisateur",
    "6": "Code source",
-   "7": "Nécessite iOS 18 ou version ultérieure",
+   "7": "Nécessite iOS 18 / iPadOS 18 ou version ultérieure",
    "26": "Les applications console en plein écran s'affichent correctement, et non comme du texte brouillé.",
    "27": "Ce qu'il fait",
    "28": "Se connecter",
@@ -273,7 +273,7 @@
    "34": "Assister (facultatif)",
    "35": "Un assistant IA désactivé par défaut. Apportez votre propre clé pour Anthropic, OpenAI, OpenRouter, Hugging Face ou Meta (Muse), ou exécutez votre propre modèle avec Ollama ou llama.cpp. Il nomme le fournisseur sur le point de recevoir la sortie de votre terminal avant tout envoi.",
    "36": "Grand écran",
-   "37": "Branchez des lunettes vidéo comme les VITURE, ou un moniteur ou un téléviseur, et le terminal occupe tout cet écran. Le téléphone garde le clavier et affiche les fichiers de la session à la place du terminal.",
+   "37": "Branchez des lunettes vidéo comme les VITURE, ou un moniteur ou un téléviseur, et le terminal occupe tout cet écran. L'iPhone ou l'iPad garde le clavier et affiche les fichiers de la session à la place du terminal.",
    "38": "Pourquoi il existe.",
    "39": "Aucun terminal iPhone gratuit ne faisait ce que je voulais :",
    "41": ",",
@@ -284,7 +284,7 @@
    "48": "Code source",
    "49": "Confidentialité",
    "51": "Contact",
-   "52": "© 2026 John Hancock. Pockterm — SSH et SFTP pour iPhone."
+   "52": "© 2026 John Hancock. Pockterm — SSH et SFTP pour iPhone et iPad."
   },
   "el": {
    "1": "Έξυπνος πελάτης SSH/SFTP",
@@ -293,7 +293,7 @@
    "4": "Λήψη από το App&nbsp;Store",
    "5": "Οδηγός χρήσης",
    "6": "Πηγαίος κώδικας",
-   "7": "Απαιτεί iOS 18 ή νεότερο",
+   "7": "Απαιτεί iOS 18 / iPadOS 18 ή νεότερο",
    "26": "Οι εφαρμογές κονσόλας πλήρους οθόνης εμφανίζονται σωστά, όχι σαν αλλοιωμένο κείμενο.",
    "27": "Τι κάνει",
    "28": "Σύνδεση",
@@ -305,7 +305,7 @@
    "34": "Βοήθεια (προαιρετικά)",
    "35": "Ένας βοηθός AI ανενεργός εξ ορισμού. Φέρτε το δικό σας κλειδί για Anthropic, OpenAI, OpenRouter, Hugging Face ή Meta (Muse), ή τρέξτε το δικό σας μοντέλο με Ollama ή llama.cpp. Σας λέει ποιος πάροχος πρόκειται να λάβει την έξοδο του τερματικού πριν σταλεί οτιδήποτε.",
    "36": "Μεγάλη οθόνη",
-   "37": "Συνδέστε γυαλιά βίντεο όπως τα VITURE, ή μια οθόνη ή τηλεόραση, και το τερματικό γεμίζει εκείνη την οθόνη. Το τηλέφωνο κρατά το πληκτρολόγιο και δείχνει τα αρχεία της συνεδρίας εκεί όπου ήταν το τερματικό.",
+   "37": "Συνδέστε γυαλιά βίντεο όπως τα VITURE, ή μια οθόνη ή τηλεόραση, και το τερματικό γεμίζει εκείνη την οθόνη. Το iPhone ή το iPad κρατά το πληκτρολόγιο και δείχνει τα αρχεία της συνεδρίας εκεί όπου ήταν το τερματικό.",
    "38": "Γιατί υπάρχει.",
    "39": "Κανένα δωρεάν τερματικό για iPhone δεν έκανε αυτό που ήθελα:",
    "41": ",",
@@ -316,7 +316,7 @@
    "48": "Πηγαίος κώδικας",
    "49": "Απόρρητο",
    "51": "Επικοινωνία",
-   "52": "© 2026 John Hancock. Pockterm — SSH και SFTP για iPhone."
+   "52": "© 2026 John Hancock. Pockterm — SSH και SFTP για iPhone και iPad."
   },
   "ru": {
    "1": "Умный SSH- и SFTP-клиент",
@@ -325,7 +325,7 @@
    "4": "Загрузить в App&nbsp;Store",
    "5": "Руководство пользователя",
    "6": "Исходный код",
-   "7": "Требуется iOS 18 или новее",
+   "7": "Требуется iOS 18 / iPadOS 18 или новее",
    "26": "Полноэкранные консольные программы отображаются как надо, а не искажённым текстом.",
    "27": "Что он умеет",
    "28": "Подключение",
@@ -337,7 +337,7 @@
    "34": "Помощь (по желанию)",
    "35": "ИИ-ассистент, выключенный по умолчанию. Используйте свой ключ для Anthropic, OpenAI, OpenRouter, Hugging Face или Meta (Muse) либо запустите собственную модель с Ollama или llama.cpp. Он называет провайдера, который вот-вот получит вывод терминала, прежде чем что-либо отправить.",
    "36": "Большой экран",
-   "37": "Подключите видеоочки, например VITURE, или монитор либо телевизор — и терминал займёт весь этот экран. На телефоне останется клавиатура, а на месте терминала появятся файлы сессии.",
+   "37": "Подключите видеоочки, например VITURE, или монитор либо телевизор — и терминал займёт весь этот экран. На iPhone или iPad останется клавиатура, а на месте терминала появятся файлы сессии.",
    "38": "Зачем он нужен.",
    "39": "Ни один бесплатный терминал для iPhone не делал того, что мне было нужно:",
    "41": ",",
@@ -348,7 +348,7 @@
    "48": "Исходный код",
    "49": "Конфиденциальность",
    "51": "Связаться",
-   "52": "© 2026 John Hancock. Pockterm — SSH и SFTP для iPhone."
+   "52": "© 2026 John Hancock. Pockterm — SSH и SFTP для iPhone и iPad."
   },
   "uk": {
    "1": "Розумний SSH- і SFTP-клієнт",
@@ -357,7 +357,7 @@
    "4": "Завантажити в App&nbsp;Store",
    "5": "Посібник користувача",
    "6": "Вихідний код",
-   "7": "Потрібна iOS 18 або новіша",
+   "7": "Потрібна iOS 18 / iPadOS 18 або новіша",
    "26": "Повноекранні консольні програми відображаються як слід, а не спотвореним текстом.",
    "27": "Що він уміє",
    "28": "Підключення",
@@ -369,7 +369,7 @@
    "34": "Допомога (за бажанням)",
    "35": "ШІ-асистент, вимкнений за замовчуванням. Використовуйте власний ключ для Anthropic, OpenAI, OpenRouter, Hugging Face або Meta (Muse) чи запустіть власну модель з Ollama або llama.cpp. Він називає провайдера, що ось-ось отримає вивід термінала, перш ніж щось надіслати.",
    "36": "Великий екран",
-   "37": "Під'єднайте відеоокуляри, наприклад VITURE, або монітор чи телевізор — і термінал займе весь цей екран. На телефоні залишиться клавіатура, а на місці термінала з'являться файли сесії.",
+   "37": "Під'єднайте відеоокуляри, наприклад VITURE, або монітор чи телевізор — і термінал займе весь цей екран. На iPhone чи iPad залишиться клавіатура, а на місці термінала з'являться файли сесії.",
    "38": "Навіщо він потрібен.",
    "39": "Жоден безкоштовний термінал для iPhone не робив того, що мені було потрібно:",
    "41": ",",
@@ -380,7 +380,7 @@
    "48": "Вихідний код",
    "49": "Приватність",
    "51": "Зв'язатися",
-   "52": "© 2026 John Hancock. Pockterm — SSH і SFTP для iPhone."
+   "52": "© 2026 John Hancock. Pockterm — SSH і SFTP для iPhone і iPad."
   },
   "ja": {
    "1": "スマートな SSH・SFTP クライアント",
@@ -389,7 +389,7 @@
    "4": "App&nbsp;Store でダウンロード",
    "5": "ユーザガイド",
    "6": "ソースコード",
-   "7": "iOS 18 以降が必要",
+   "7": "iOS 18 / iPadOS 18 以降が必要",
    "26": "全画面のコンソールアプリが、文字化けせずきちんと表示されます。",
    "27": "できること",
    "28": "接続",
@@ -401,7 +401,7 @@
    "34": "アシスト（任意）",
    "35": "既定でオフの AI アシスタント。Anthropic、OpenAI、OpenRouter、Hugging Face、Meta (Muse) はご自身のキーで利用でき、Ollama や llama.cpp で独自のモデルを動かすこともできます。ターミナルの出力を受け取るプロバイダの名前を、送信前にお知らせします。",
    "36": "大画面",
-   "37": "VITURE などのビデオグラスや、モニタ、テレビをつなぐと、ターミナルがその画面いっぱいに表示されます。iPhone にはキーボードが残り、ターミナルがあった場所にセッションのファイルが表示されます。",
+   "37": "VITURE などのビデオグラスや、モニタ、テレビをつなぐと、ターミナルがその画面いっぱいに表示されます。iPhone や iPad にはキーボードが残り、ターミナルがあった場所にセッションのファイルが表示されます。",
    "38": "作った理由。",
    "39": "無料の iPhone 用ターミナルで、望みどおりのものはありませんでした。",
    "41": "、",
@@ -412,7 +412,7 @@
    "48": "ソースコード",
    "49": "プライバシー",
    "51": "お問い合わせ",
-   "52": "© 2026 John Hancock. Pockterm — iPhone のための SSH・SFTP。"
+   "52": "© 2026 John Hancock. Pockterm — iPhone・iPad のための SSH・SFTP。"
   },
   "ko": {
    "1": "스마트한 SSH·SFTP 클라이언트",
@@ -421,7 +421,7 @@
    "4": "App&nbsp;Store에서 다운로드",
    "5": "사용 설명서",
    "6": "소스 코드",
-   "7": "iOS 18 이상 필요",
+   "7": "iOS 18 / iPadOS 18 이상 필요",
    "26": "전체 화면 콘솔 앱이 깨진 글자가 아니라 제대로 표시됩니다.",
    "27": "할 수 있는 일",
    "28": "연결",
@@ -433,7 +433,7 @@
    "34": "어시스트(선택)",
    "35": "기본값이 꺼짐인 AI 어시스턴트입니다. Anthropic, OpenAI, OpenRouter, Hugging Face, Meta (Muse)는 본인의 키를 사용하고, Ollama나 llama.cpp로 직접 모델을 실행할 수도 있습니다. 터미널 출력을 받게 될 제공업체의 이름을 전송 전에 알려줍니다.",
    "36": "큰 화면",
-   "37": "VITURE 같은 비디오 안경이나 모니터, TV를 연결하면 터미널이 그 화면을 가득 채웁니다. iPhone에는 키보드가 그대로 남고, 터미널이 있던 자리에 세션의 파일이 표시됩니다.",
+   "37": "VITURE 같은 비디오 안경이나 모니터, TV를 연결하면 터미널이 그 화면을 가득 채웁니다. iPhone이나 iPad에는 키보드가 그대로 남고, 터미널이 있던 자리에 세션의 파일이 표시됩니다.",
    "38": "만든 이유.",
    "39": "무료 iPhone 터미널 중 원하는 것을 해주는 앱이 없었습니다:",
    "41": ",",
@@ -444,7 +444,7 @@
    "48": "소스 코드",
    "49": "개인정보 보호",
    "51": "문의",
-   "52": "© 2026 John Hancock. Pockterm — iPhone을 위한 SSH·SFTP."
+   "52": "© 2026 John Hancock. Pockterm — iPhone·iPad를 위한 SSH·SFTP."
   },
   "hi": {
    "1": "स्मार्ट SSH और SFTP क्लाइंट",
@@ -453,7 +453,7 @@
    "4": "App&nbsp;Store से डाउनलोड करें",
    "5": "उपयोगकर्ता गाइड",
    "6": "सोर्स कोड",
-   "7": "iOS 18 या बाद का संस्करण आवश्यक",
+   "7": "iOS 18 / iPadOS 18 या बाद का संस्करण आवश्यक",
    "26": "पूरी स्क्रीन वाले कंसोल ऐप ठीक से दिखते हैं, बिगड़े हुए टेक्स्ट की तरह नहीं।",
    "27": "यह क्या करता है",
    "28": "कनेक्ट करें",
@@ -465,7 +465,7 @@
    "34": "सहायता (वैकल्पिक)",
    "35": "एक AI सहायक जो डिफ़ॉल्ट रूप से बंद रहता है। Anthropic, OpenAI, OpenRouter, Hugging Face या Meta (Muse) के लिए अपनी कुंजी लाएँ, या Ollama अथवा llama.cpp से अपना मॉडल चलाएँ। कुछ भी भेजे जाने से पहले वह बताता है कि कौन-सा प्रदाता आपके टर्मिनल का आउटपुट पाने वाला है।",
    "36": "बड़ी स्क्रीन",
-   "37": "VITURE जैसा वीडियो चश्मा, या कोई मॉनिटर या टीवी जोड़ें, और टर्मिनल उस पूरी स्क्रीन पर दिखता है। फ़ोन पर कीबोर्ड बना रहता है, और जहाँ टर्मिनल था वहाँ सत्र की फ़ाइलें दिखती हैं।",
+   "37": "VITURE जैसा वीडियो चश्मा, या कोई मॉनिटर या टीवी जोड़ें, और टर्मिनल उस पूरी स्क्रीन पर दिखता है। iPhone या iPad पर कीबोर्ड बना रहता है, और जहाँ टर्मिनल था वहाँ सत्र की फ़ाइलें दिखती हैं।",
    "38": "यह क्यों बना।",
    "39": "iPhone के किसी भी मुफ़्त टर्मिनल ने वह नहीं किया जो मैं चाहता था:",
    "41": ",",
@@ -476,7 +476,7 @@
    "48": "सोर्स कोड",
    "49": "निजता",
    "51": "संपर्क",
-   "52": "© 2026 John Hancock. Pockterm — iPhone के लिए SSH और SFTP।"
+   "52": "© 2026 John Hancock. Pockterm — iPhone और iPad के लिए SSH और SFTP।"
   },
   "te": {
    "1": "స్మార్ట్ SSH మరియు SFTP క్లయింట్",
@@ -485,7 +485,7 @@
    "4": "App&nbsp;Store నుండి డౌన్‌లోడ్ చేయండి",
    "5": "వినియోగదారు గైడ్",
    "6": "సోర్స్ కోడ్",
-   "7": "iOS 18 లేదా తర్వాతి వెర్షన్ అవసరం",
+   "7": "iOS 18 / iPadOS 18 లేదా తర్వాతి వెర్షన్ అవసరం",
    "26": "పూర్తి స్క్రీన్ కన్సోల్ యాప్‌లు చెడిపోయిన టెక్స్ట్‌లా కాకుండా సరిగ్గా కనిపిస్తాయి.",
    "27": "ఇది ఏమి చేస్తుంది",
    "28": "కనెక్ట్",
@@ -497,7 +497,7 @@
    "34": "సహాయం (ఐచ్ఛికం)",
    "35": "డిఫాల్ట్‌గా ఆఫ్‌లో ఉండే AI సహాయకుడు. Anthropic, OpenAI, OpenRouter, Hugging Face లేదా Meta (Muse) కోసం మీ సొంత కీని ఉపయోగించండి, లేదా Ollama లేదా llama.cpp తో మీ సొంత మోడల్‌ను నడపండి. ఏదైనా పంపే ముందు మీ టెర్మినల్ అవుట్‌పుట్‌ను ఏ ప్రొవైడర్ అందుకోబోతున్నాడో అది చెబుతుంది.",
    "36": "పెద్ద స్క్రీన్",
-   "37": "VITURE వంటి వీడియో కళ్లద్దాలను, లేదా మానిటర్ లేదా టీవీని కనెక్ట్ చేయండి, టెర్మినల్ ఆ స్క్రీన్ మొత్తం నిండుతుంది. ఫోన్‌లో కీబోర్డ్ అలాగే ఉంటుంది, టెర్మినల్ ఉన్న చోట సెషన్ ఫైళ్లు కనిపిస్తాయి.",
+   "37": "VITURE వంటి వీడియో కళ్లద్దాలను, లేదా మానిటర్ లేదా టీవీని కనెక్ట్ చేయండి, టెర్మినల్ ఆ స్క్రీన్ మొత్తం నిండుతుంది. iPhone లేదా iPadలో కీబోర్డ్ అలాగే ఉంటుంది, టెర్మినల్ ఉన్న చోట సెషన్ ఫైళ్లు కనిపిస్తాయి.",
    "38": "ఇది ఎందుకు ఉంది.",
    "39": "iPhone కోసం ఉన్న ఉచిత టెర్మినల్‌లలో ఏదీ నాకు కావాల్సినది చేయలేదు:",
    "41": ",",
@@ -508,69 +508,69 @@
    "48": "సోర్స్ కోడ్",
    "49": "గోప్యత",
    "51": "సంప్రదించండి",
-   "52": "© 2026 John Hancock. Pockterm — iPhone కోసం SSH మరియు SFTP."
+   "52": "© 2026 John Hancock. Pockterm — iPhone మరియు iPad కోసం SSH మరియు SFTP."
   }
  },
  "head": {
   "en": {
-   "title": "Pockterm — SSH & SFTP for iPhone",
-   "description": "A native SSH and SFTP client for iPhone. Free, with no account, no subscription and no tracking."
+   "title": "Pockterm — SSH & SFTP for iPhone and iPad",
+   "description": "A native SSH and SFTP client for iPhone and iPad. Free, with no account, no subscription and no tracking."
   },
   "es": {
-   "title": "Pockterm — SSH y SFTP para iPhone",
-   "description": "Un cliente SSH y SFTP nativo para iPhone. Gratis, sin cuenta, sin suscripción y sin rastreo."
+   "title": "Pockterm — SSH y SFTP para iPhone y iPad",
+   "description": "Un cliente SSH y SFTP nativo para iPhone y iPad. Gratis, sin cuenta, sin suscripción y sin rastreo."
   },
   "fr": {
-   "title": "Pockterm — SSH et SFTP pour iPhone",
-   "description": "Un client SSH et SFTP natif pour iPhone. Gratuit, sans compte, sans abonnement et sans suivi."
+   "title": "Pockterm — SSH et SFTP pour iPhone et iPad",
+   "description": "Un client SSH et SFTP natif pour iPhone et iPad. Gratuit, sans compte, sans abonnement et sans suivi."
   },
   "it": {
-   "title": "Pockterm — SSH e SFTP per iPhone",
-   "description": "Un client SSH e SFTP nativo per iPhone. Gratis, senza account, senza abbonamento e senza tracciamento."
+   "title": "Pockterm — SSH e SFTP per iPhone e iPad",
+   "description": "Un client SSH e SFTP nativo per iPhone e iPad. Gratis, senza account, senza abbonamento e senza tracciamento."
   },
   "el": {
-   "title": "Pockterm — SSH και SFTP για iPhone",
-   "description": "Ένας εγγενής πελάτης SSH και SFTP για iPhone. Δωρεάν, χωρίς λογαριασμό, χωρίς συνδρομή και χωρίς παρακολούθηση."
+   "title": "Pockterm — SSH και SFTP για iPhone και iPad",
+   "description": "Ένας εγγενής πελάτης SSH και SFTP για iPhone και iPad. Δωρεάν, χωρίς λογαριασμό, χωρίς συνδρομή και χωρίς παρακολούθηση."
   },
   "ru": {
-   "title": "Pockterm — SSH и SFTP для iPhone",
-   "description": "Нативный SSH- и SFTP-клиент для iPhone. Бесплатно, без учётной записи, без подписки и без отслеживания."
+   "title": "Pockterm — SSH и SFTP для iPhone и iPad",
+   "description": "Нативный SSH- и SFTP-клиент для iPhone и iPad. Бесплатно, без учётной записи, без подписки и без отслеживания."
   },
   "uk": {
-   "title": "Pockterm — SSH і SFTP для iPhone",
-   "description": "Нативний SSH- і SFTP-клієнт для iPhone. Безкоштовно, без облікового запису, без підписки й без стеження."
+   "title": "Pockterm — SSH і SFTP для iPhone і iPad",
+   "description": "Нативний SSH- і SFTP-клієнт для iPhone і iPad. Безкоштовно, без облікового запису, без підписки й без стеження."
   },
   "ar": {
-   "title": "Pockterm — SSH و SFTP لـ iPhone",
-   "description": "عميل SSH وSFTP أصلي لـ iPhone. مجاني، بلا حساب ولا اشتراك ولا تتبّع."
+   "title": "Pockterm — SSH و SFTP لـ iPhone وiPad",
+   "description": "عميل SSH وSFTP أصلي لـ iPhone وiPad. مجاني، بلا حساب ولا اشتراك ولا تتبّع."
   },
   "he": {
-   "title": "Pockterm — SSH ו-SFTP ל-iPhone",
-   "description": "לקוח SSH ו-SFTP נייטיב ל-iPhone. חינם, בלי חשבון, בלי מנוי ובלי מעקב."
+   "title": "Pockterm — SSH ו-SFTP ל-iPhone ו-iPad",
+   "description": "לקוח SSH ו-SFTP נייטיב ל-iPhone ו-iPad. חינם, בלי חשבון, בלי מנוי ובלי מעקב."
   },
   "hi": {
-   "title": "Pockterm — iPhone के लिए SSH और SFTP",
-   "description": "iPhone के लिए एक नेटिव SSH और SFTP क्लाइंट। मुफ़्त — कोई खाता नहीं, कोई सदस्यता नहीं और कोई ट्रैकिंग नहीं।"
+   "title": "Pockterm — iPhone और iPad के लिए SSH और SFTP",
+   "description": "iPhone और iPad के लिए एक नेटिव SSH और SFTP क्लाइंट। मुफ़्त — कोई खाता नहीं, कोई सदस्यता नहीं और कोई ट्रैकिंग नहीं।"
   },
   "te": {
-   "title": "Pockterm — iPhone కోసం SSH మరియు SFTP",
-   "description": "iPhone కోసం నేటివ్ SSH మరియు SFTP క్లయింట్. ఉచితం — ఖాతా లేదు, సబ్‌స్క్రిప్షన్ లేదు, ట్రాకింగ్ లేదు."
+   "title": "Pockterm — iPhone మరియు iPad కోసం SSH మరియు SFTP",
+   "description": "iPhone మరియు iPad కోసం నేటివ్ SSH మరియు SFTP క్లయింట్. ఉచితం — ఖాతా లేదు, సబ్‌స్క్రిప్షన్ లేదు, ట్రాకింగ్ లేదు."
   },
   "ja": {
-   "title": "Pockterm — iPhone のための SSH・SFTP",
-   "description": "iPhone 向けのネイティブな SSH・SFTP クライアント。無料で、アカウント不要、サブスクなし、トラッキングなし。"
+   "title": "Pockterm — iPhone・iPad のための SSH・SFTP",
+   "description": "iPhone・iPad 向けのネイティブな SSH・SFTP クライアント。無料で、アカウント不要、サブスクなし、トラッキングなし。"
   },
   "ko": {
-   "title": "Pockterm — iPhone을 위한 SSH·SFTP",
-   "description": "iPhone을 위한 네이티브 SSH·SFTP 클라이언트. 무료이며 계정, 구독, 추적이 없습니다."
+   "title": "Pockterm — iPhone·iPad를 위한 SSH·SFTP",
+   "description": "iPhone·iPad를 위한 네이티브 SSH·SFTP 클라이언트. 무료이며 계정, 구독, 추적이 없습니다."
   },
   "zh-Hans": {
-   "title": "Pockterm — 适用于 iPhone 的 SSH 与 SFTP",
-   "description": "适用于 iPhone 的原生 SSH 与 SFTP 客户端。免费，无需账户，没有订阅，没有追踪。"
+   "title": "Pockterm — 适用于 iPhone 和 iPad 的 SSH 与 SFTP",
+   "description": "适用于 iPhone 和 iPad 的原生 SSH 与 SFTP 客户端。免费，无需账户，没有订阅，没有追踪。"
   },
   "zh-Hant": {
-   "title": "Pockterm — 適用於 iPhone 的 SSH 與 SFTP",
-   "description": "適用於 iPhone 的原生 SSH 與 SFTP 用戶端。免費，免帳號，沒有訂閱，沒有追蹤。"
+   "title": "Pockterm — 適用於 iPhone 和 iPad 的 SSH 與 SFTP",
+   "description": "適用於 iPhone 和 iPad 的原生 SSH 與 SFTP 用戶端。免費，免帳號，沒有訂閱，沒有追蹤。"
   }
  },
  "switch_label": {
