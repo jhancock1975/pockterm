@@ -137,6 +137,10 @@ def collect_sales(session, cfg, start, end):
         for row in rows(tsv):
             units = int(row.get("Units", 0) or 0)
             ptype = row.get("Product Type Identifier", "?")
+            # Since 1.15 is universal, Apple also reports 1F/3F/7F (universal)
+            # and 1T/3T/7T (iPad) next to plain 1/3/7: same meaning.
+            if len(ptype) == 2 and ptype[0] in "137" and ptype[1] in "FT":
+                ptype = ptype[0]
             stats["by_type"][ptype] += units
             stats["by_country"][row.get("Country Code", "?")] += units
             stats["by_version"][row.get("Version", "?")] += units
