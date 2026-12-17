@@ -20,7 +20,7 @@
 #              step waits up to 60 s for idle, so the test can't look for it;
 #              this script screenshots the external display twice a second
 #              and finds the arrow in the frames.
-#   keyboard   the key bar and soft keyboard in every glasses mode: trackpad
+#   keyboard   (portrait, then kbd-land in landscape) the key bar and soft keyboard in every glasses mode: trackpad
 #              mode has them, Mouse Mode brings them up with its Keyboard
 #              button, and the Keyboard button on the glasses (clicked with
 #              the glasses pointer, from the trackpad or the mouse) does too
@@ -180,6 +180,11 @@ for dev in "${DEVICES[@]}"; do
         record "$dev" keyboard PASS "key bar and keyboard in trackpad and Mouse Mode, Keyboard button on the glasses"
     else
         record "$dev" keyboard FAIL "$OUT/$dev-keyboard.log"
+    fi
+    if TEST_RUNNER_ORIENTATION=landscape xctest "$UDID" "$dev-keyboard-landscape" GlassesKeyBarUITests 900; then
+        record "$dev" kbd-land PASS "the same, with the phone in landscape"
+    else
+        record "$dev" kbd-land FAIL "$OUT/$dev-keyboard-landscape.log"
     fi
 
     FRAMES="$OUT/$dev-frames"; mkdir -p "$FRAMES"
