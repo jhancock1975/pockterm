@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftTerm
+import GameController
 
 /// Everything the glasses show: the active session's terminal, full screen
 /// and nothing else, or an idle screen when there's no terminal to show.
@@ -20,6 +21,7 @@ struct GlassesRootView: View {
                         SessionStatusView(session: session, manager: manager)
                             .environment(\.dynamicTypeSize, .accessibility2)
                             .allowsHitTesting(false)
+                        GlassesKeyboardButton()
                     }
                 }
             case .idle:
@@ -28,7 +30,12 @@ struct GlassesRootView: View {
         }
         .ignoresSafeArea()
         // A connected mouse drives a pointer on the glasses (#67).
-        .onAppear { GlassesMouseInput.shared.start() }
+        .onAppear {
+            GlassesMouseInput.shared.start()
+            GlassesPointer.shared.onHotspot = {
+                NotificationCenter.default.post(name: .glassesToggleKeyboard, object: nil)
+            }
+        }
         .onChange(of: pointerTarget.map(ObjectIdentifier.init), initial: true) {
             GlassesPointer.shared.target = pointerTarget
         }
@@ -48,6 +55,53 @@ struct GlassesRootView: View {
                                activeID: manager.activeID,
                                sessionIDs: manager.sessions.map(\.id),
                                isMinimized: manager.isMinimized)
+    }
+}
+
+extension Notification.Name {
+    /// The glasses' Keyboard button was clicked: the phone shows or hides its
+    /// keyboard and key bar.
+    static let glassesToggleKeyboard = Notification.Name("pockterm.glassesToggleKeyboard")
+}
+
+/// A small control in the glasses' bottom-right corner, clicked with the
+/// glasses pointer (trackpad or mouse): it brings up the phone's keyboard
+/// with the key bar (ctrl, esc, arrows...), or takes it away. It's drawn here
+/// and never touched; `GlassesPointer` runs it when a click lands on it.
+/// Dimmer while a hardware keyboard is attached, but always there.
+private struct GlassesKeyboardButton: View {
+    @State private var hardwareKeyboard = GCKeyboard.coalesced != nil
+
+    var body: some View {
+        VStack {
+            Spacer()
+            HStack {
+                Spacer()
+                Label("Keyboard", systemImage: "keyboard")
+                    .font(.system(size: 22, weight: .semibold))
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .background(.black.opacity(0.6), in: Capsule())
+                    .overlay(Capsule().stroke(.white.opacity(0.5), lineWidth: 1))
+                    .foregroundStyle(.white)
+                    .opacity(hardwareKeyboard ? 0.4 : 0.85)
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
+                        // Out to the screen's corner too, which a pointer pressed
+                        // into the corner reaches; the edges can't be overshot.
+                        GlassesPointer.shared.hotspot = CGRect(
+                            x: $0.minX - 8, y: $0.minY - 8, width: $0.width + 8 + 200, height: $0.height + 8 + 200)
+                    }
+                    .accessibilityIdentifier("glasses-keyboard-button")
+            }
+        }
+        .padding(16)
+        .allowsHitTesting(false)
+        .onReceive(NotificationCenter.default.publisher(for: .GCKeyboardDidConnect)) { _ in
+            hardwareKeyboard = GCKeyboard.coalesced != nil
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .GCKeyboardDidDisconnect)) { _ in
+            hardwareKeyboard = GCKeyboard.coalesced != nil
+        }
     }
 }
 

@@ -33,6 +33,20 @@ final class GlassesPointer {
         }
     }
 
+    /// A control drawn on the glasses (the Keyboard button), in window
+    /// coordinates. A left click on it runs `onHotspot` instead of reaching
+    /// the terminal, so it can't leak a click into mouse reporting.
+    var hotspot: CGRect?
+    var onHotspot: (() -> Void)?
+
+    /// Whether `location` is over the hotspot.
+    private var overHotspot: Bool {
+        guard let target, let location, let hotspot, target.window != nil else { return false }
+        let rect = target.convert(hotspot, from: nil)
+            .offsetBy(dx: -target.contentOffset.x, dy: -target.contentOffset.y)
+        return rect.contains(location)
+    }
+
     /// Points the pointer moves per unit of mouse movement.
     var speed: CGFloat = 1.5
 
@@ -108,6 +122,10 @@ final class GlassesPointer {
         _ = placed()
         guard let target, let cell = screenCell() else { return }
         show()
+        if button == .left, overHotspot {
+            onHotspot?()
+            return
+        }
         pressed = button
         lastCell = cell
         let terminal = target.getTerminal()

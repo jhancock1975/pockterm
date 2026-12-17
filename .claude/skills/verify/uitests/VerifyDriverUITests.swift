@@ -1926,7 +1926,7 @@ final class VerifyDriverUITests: XCTestCase {
     /// hovers, then the click arrives as a touch (`-fakeMousePointer YES`
     /// makes each tap do both). A program on the Mac with SGR mouse reporting
     /// on must get a press and a release at the top-left cell (the phone's
-    /// top edge reaches the glasses' top row), the middle, and the bottom-right
+    /// top edge reaches the glasses' top row), the middle, and the bottom-left
     /// cell. Raw bytes land in `/tmp/pockterm-clicks`, `stty size` in
     /// `/tmp/pockterm-size`.
     func testGlassesMouseModeClicks() throws {
@@ -1958,7 +1958,7 @@ final class VerifyDriverUITests: XCTestCase {
         click(0.5, 0.5)
         // Below the safe area (the last row), but above the home indicator's
         // strip (the bottom 34 pt), where iOS keeps touches for its home gesture.
-        click(0.985, 0.95)
+        click(0.015, 0.95)   // bottom-left: the bottom-right cell is the Keyboard button
         Thread.sleep(forTimeInterval: 1)
         attach(app, name: "clicks-mouse-mode")
         back.tap()
@@ -1986,8 +1986,8 @@ final class VerifyDriverUITests: XCTestCase {
         XCTAssertEqual(presses[0].0, 1, "top-left col")
         XCTAssertEqual(presses[0].1, 1, "top-left row: the top of the glasses")
         XCTAssertTrue(abs(presses[1].0 - cols / 2) <= 2 && abs(presses[1].1 - rows / 2) <= 2, "middle \(presses[1]) of \(cols)x\(rows)")
-        XCTAssertEqual(presses[2].0, cols, "bottom-right col")
-        XCTAssertEqual(presses[2].1, rows, "bottom-right row")
+        XCTAssertEqual(presses[2].0, 1, "bottom-left col")
+        XCTAssertEqual(presses[2].1, rows, "bottom-left row")
     }
 
     /// Glasses mode, Cmd-V after the phone has been touched elsewhere: a tap

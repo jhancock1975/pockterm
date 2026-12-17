@@ -46,6 +46,15 @@ final class TerminalKeyboardProxy: UIView, UITextInput {
         // terminal, so take focus back once it's up or gone.
         NotificationCenter.default.addObserver(self, selector: #selector(mouseModeChanged),
                                                name: .glassesMouseModeChanged, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(toggleRequested),
+                                               name: .glassesToggleKeyboard, object: nil)
+    }
+
+    /// The glasses' Keyboard button was clicked. Mouse Mode has its own
+    /// proxy and answers for itself.
+    @objc private func toggleRequested() {
+        guard target != nil, window != nil, !hasPresentedMouseMode else { return }
+        if isFirstResponder { _ = resignFirstResponder() } else { requestFocus() }
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
@@ -111,7 +120,12 @@ final class TerminalKeyboardProxy: UIView, UITextInput {
     /// Mouse Mode turns this off: the key bar sits in iOS's keyboard window,
     /// where the phone's pointer, which maps onto the glasses, would click
     /// its keys while you meant to click the bottom of the glasses.
-    var showsKeyBar = true
+    var showsKeyBar = true {
+        didSet {
+            guard showsKeyBar != oldValue, isFirstResponder else { return }
+            reloadInputViews()
+        }
+    }
 
     override var inputAccessoryView: UIView? { showsKeyBar ? target?.inputAccessoryView : nil }
 
