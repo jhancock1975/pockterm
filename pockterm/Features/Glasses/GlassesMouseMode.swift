@@ -28,11 +28,18 @@ final class MouseModeController: UIHostingController<MouseModeView> {
     /// glasses; a finger's tap on Use Trackpad is passed on.
     private let shield = ClickShield()
     private let trackpadButton: ButtonFrame
+    private let keyboardButton: ButtonFrame
+    private let state: MouseModeState
 
     init(terminal: TerminalView) {
         let trackpadButton = ButtonFrame()
+        let keyboardButton = ButtonFrame()
+        let state = MouseModeState()
         self.trackpadButton = trackpadButton
-        super.init(rootView: MouseModeView(trackpadButton: trackpadButton))
+        self.keyboardButton = keyboardButton
+        self.state = state
+        super.init(rootView: MouseModeView(trackpadButton: trackpadButton,
+                                           keyboardButton: keyboardButton, state: state))
         modalPresentationStyle = .overFullScreen
         // Lets Mouse Mode hide the status bar: over it, the phone's pointer
         // reported nothing, which kept the glasses pointer off the top rows.
@@ -42,10 +49,35 @@ final class MouseModeController: UIHostingController<MouseModeView> {
         keyboard.isAccessibilityElement = false
         keyboard.target = terminal
         keyboard.showsKeyBar = false
+        // iPad draws a shortcuts bar (undo, redo, paste) even over an empty
+        // keyboard, in the keyboard window above the click shield: a grey
+        // strip along the bottom where clicks never reached the glasses.
+        keyboard.inputAssistantItem.leadingBarButtonGroups = []
+        keyboard.inputAssistantItem.trailingBarButtonGroups = []
         view.addSubview(keyboard)
+        NotificationCenter.default.addObserver(forName: .glassesToggleKeyboard, object: nil,
+                                               queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.toggleKeyboard() }
+        }
+        // Mouse Mode starts without the keyboard. Show Keyboard brings it up
+        // with the key bar, and the key bar's Hide Keyboard takes it away;
+        // the proxy then goes back to holding the keyboard silently, so a
+        // hardware keyboard still types.
+        keyboard.onFocusChange = { [weak self] up in
+            guard let self else { return }
+            self.state.keyboardUp = up && self.keyboard.showsKeyBar
+            if !up, self.keyboard.showsKeyBar, !self.closing {
+                self.keyboard.showsKeyBar = false
+                DispatchQueue.main.async { [weak self] in self?.keyboard.requestFocus() }
+            }
+        }
         shield.onTap = { [weak self] point in
-            guard let self, let frame = self.trackpadButton.frame, frame.contains(point) else { return }
-            UserDefaults.standard.set(false, forKey: GlassesMouseInput.enabledKey)
+            guard let self else { return }
+            if let frame = self.keyboardButton.frame, frame.contains(point) {
+                self.toggleKeyboard()
+            } else if let frame = self.trackpadButton.frame, frame.contains(point) {
+                UserDefaults.standard.set(false, forKey: GlassesMouseInput.enabledKey)
+            }
         }
         #if DEBUG
         // UI tests (`-fakeMousePointer YES`): the sim has no Bluetooth mouse,
@@ -56,6 +88,7 @@ final class MouseModeController: UIHostingController<MouseModeView> {
                 guard let self else { return }
                 let inWindow = self.view.convert(point, to: nil)
                 if self.trackpadButton.frame?.contains(inWindow) == true { return }
+                if self.keyboardButton.frame?.contains(inWindow) == true { return }
                 self.pointerHovered(at: point)
             }
         }
@@ -66,6 +99,26 @@ final class MouseModeController: UIHostingController<MouseModeView> {
             GlassesMouseInput.shared.touchClick(phase, fractionX: fraction.x, fractionY: fraction.y)
         }
         view.addGestureRecognizer(UIHoverGestureRecognizer(target: self, action: #selector(hovered(_:))))
+    }
+
+    private var closing = false
+
+    /// The soft keyboard and key bar sit in iOS's keyboard window, above the
+    /// click shield, so while they're up they take the pointer's clicks over
+    /// the bottom of the phone (the bottom of the glasses). That is why they
+    /// are a choice made with a button and not always on.
+    private func toggleKeyboard() {
+        if keyboard.showsKeyBar {
+            // Let go entirely, the way the key bar's Hide Keyboard does: on
+            // iPad, swapping the keyboard for an empty one left a grey shell.
+            // onFocusChange takes the proxy's silent hold back.
+            _ = keyboard.resignFirstResponder()
+            state.keyboardUp = false
+        } else {
+            keyboard.showsKeyBar = true
+            if !keyboard.isFirstResponder { keyboard.requestFocus() }
+            state.keyboardUp = true
+        }
     }
 
     /// The phone's pointer over Mouse Mode, which covers the whole phone,
@@ -120,6 +173,7 @@ final class MouseModeController: UIHostingController<MouseModeView> {
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         // Hand the terminal back before the glasses keyboard takes focus again.
+        closing = true
         _ = keyboard.resignFirstResponder()
         keyboard.target = nil
         GlassesMouseInput.shared.stopHover()
@@ -200,8 +254,17 @@ final class ClickShield: UIView {
     }
 }
 
+@Observable final class MouseModeState {
+    var keyboardUp = false
+}
+
 struct MouseModeView: View {
     let trackpadButton: ButtonFrame
+    let keyboardButton: ButtonFrame
+    let state: MouseModeState
+    @State private var containerBottom: CGFloat = 0
+    @State private var keyboardTop: CGFloat = .infinity
+    private var keyboardOverlap: CGFloat { max(0, containerBottom - keyboardTop) }
     @AppStorage(GlassesMouseInput.enabledKey) private var mouseOn = false
     @State private var locked: Bool?
     private let status = GlassesMouseInput.shared.status
@@ -209,14 +272,18 @@ struct MouseModeView: View {
     var body: some View {
         VStack(spacing: 18) {
             Spacer()
+            if !state.keyboardUp {
             Image(systemName: "computermouse")
                 .font(.system(size: 56))
                 .foregroundStyle(.white.opacity(0.8))
+            }
             Text("Mouse on Glasses")
                 .font(.title2.bold())
+            if !state.keyboardUp {
             Text("The mouse moves the pointer on the glasses. Click to click, right-click copies what's selected, the wheel scrolls. The keyboard still types into the terminal.")
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.white.opacity(0.7))
+            }
             Text(lockLine)
                 .font(.callout.bold())
                 .multilineTextAlignment(.center)
@@ -230,6 +297,15 @@ struct MouseModeView: View {
             #endif
             Spacer()
             Button {
+                // The shield takes the touch and toggles; see toggleKeyboard.
+            } label: {
+                Label(state.keyboardUp ? "Hide Keyboard" : "Show Keyboard", systemImage: "keyboard")
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("glasses-mouse-keyboard")
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { keyboardButton.frame = $0 }
+            Button {
                 mouseOn = false
             } label: {
                 Label("Use Trackpad", systemImage: "hand.point.up.left")
@@ -240,6 +316,20 @@ struct MouseModeView: View {
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { trackpadButton.frame = $0 }
         }
         .padding(28)
+        .padding(.bottom, keyboardOverlap)
+        .animation(.easeOut(duration: 0.2), value: keyboardOverlap)
+        .background(GeometryReader { geo in
+            let bottom = geo.frame(in: .global).maxY
+            Color.clear
+                .onAppear { containerBottom = bottom }
+                .onChange(of: bottom) { containerBottom = bottom }
+        })
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
+            if let top = KeyboardGeometry.top(from: note) { keyboardTop = top }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+            keyboardTop = .infinity
+        }
         .foregroundStyle(.white)
         .environment(\.colorScheme, .dark)
         .onReceive(NotificationCenter.default.publisher(for: UIPointerLockState.didChangeNotification)) { _ in
