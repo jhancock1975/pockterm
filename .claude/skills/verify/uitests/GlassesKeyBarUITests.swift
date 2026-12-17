@@ -3,7 +3,15 @@ import XCTest
 /// Glasses mode and the key bar. Run on a glasses simulator
 /// (scripts/make-glasses-simulator); the phone's keyboard window holds the bar.
 final class GlassesKeyBarUITests: XCTestCase {
-    override func setUp() { continueAfterFailure = true }
+    /// `TEST_RUNNER_ORIENTATION=landscape` runs every test with the phone
+    /// turned sideways (scripts/test-glasses does both).
+    override func setUp() {
+        continueAfterFailure = true
+        let landscape = ProcessInfo.processInfo.environment["ORIENTATION"] == "landscape"
+        XCUIDevice.shared.orientation = landscape ? .landscapeLeft : .portrait
+    }
+
+    override func tearDown() { XCUIDevice.shared.orientation = .portrait }
 
     private func connect(_ extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
