@@ -6,6 +6,8 @@
 
 **A native SSH and SFTP client for iPhone. Free, open source, with no account and no tracking.**
 
+English | [简体中文](README.zh-CN.md)
+
 [![Download on the App Store](https://img.shields.io/badge/Download-App%20Store-0D96F6?logo=apple&logoColor=white)](https://apps.apple.com/app/id6789968094)
 [![Licence: Apache 2.0](https://img.shields.io/badge/Licence-Apache%202.0-blue)](LICENSE)
 
