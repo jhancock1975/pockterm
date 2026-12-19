@@ -48719,6 +48719,1766 @@
           }
         }
       }
+    },
+    "Post-quantum": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poscuántico"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Post-quantique"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Post-quantistico"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Постквантовый"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Постквантовий"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μετα-κβαντικό"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما بعد الكم"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פוסט-קוונטי"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पोस्ट-क्वांटम"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ポスト量子"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "양자 내성"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పోస్ట్-క్వాంటమ్"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "后量子"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "後量子"
+          }
+        }
+      }
+    },
+    "Classical": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clásico"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classique"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classico"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Классический"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Класичний"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κλασικό"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كلاسيكي"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קלאסי"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्लासिकल"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "従来方式"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기존 방식"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "క్లాసికల్"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "经典"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "經典"
+          }
+        }
+      }
+    },
+    "Not connected yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún sin conectar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas encore connecté"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non ancora connesso"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ещё не подключались"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ще не підключалися"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν έχει συνδεθεί ακόμη"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم الاتصال بعد"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדיין לא התחברת"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी कनेक्ट नहीं हुआ"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだ接続していません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 연결되지 않음"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇంకా కనెక్ట్ కాలేదు"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未连接"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未連線"
+          }
+        }
+      }
+    },
+    "Shows how this connection's keys were exchanged": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra cómo se intercambiaron las claves de esta conexión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indique comment les clés de cette connexion ont été échangées"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra come sono state scambiate le chiavi di questa connessione"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показывает, как были обменяны ключи этого соединения"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показує, як було обміняно ключі цього з'єднання"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δείχνει πώς ανταλλάχθηκαν τα κλειδιά αυτής της σύνδεσης"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض كيف تم تبادل مفاتيح هذا الاتصال"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מציג כיצד הוחלפו המפתחות של החיבור הזה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दिखाता है कि इस कनेक्शन की कुंजियाँ कैसे बदली गईं"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この接続の鍵がどのように交換されたかを表示します"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 연결의 키가 어떻게 교환되었는지 보여 줍니다"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ కనెక్షన్ కీలు ఎలా మార్పిడి అయ్యాయో చూపుతుంది"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示此连接的密钥是如何交换的"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示此連線的金鑰是如何交換的"
+          }
+        }
+      }
+    },
+    "Key Exchange": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intercambio de claves"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échange de clés"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scambio di chiavi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обмен ключами"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обмін ключами"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανταλλαγή κλειδιών"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبادل المفاتيح"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלפת מפתחות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुंजी विनिमय"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鍵交換"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키 교환"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "కీ మార్పిడి"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "密钥交换"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "金鑰交換"
+          }
+        }
+      }
+    },
+    "Post-quantum key exchange": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intercambio de claves poscuántico"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échange de clés post-quantique"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scambio di chiavi post-quantistico"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Постквантовый обмен ключами"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Постквантовий обмін ключами"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μετα-κβαντική ανταλλαγή κλειδιών"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبادل مفاتيح مقاوم للحوسبة الكمية"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלפת מפתחות פוסט-קוונטית"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पोस्ट-क्वांटम कुंजी विनिमय"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ポスト量子鍵交換"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "양자 내성 키 교환"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పోస్ట్-క్వాంటమ్ కీ మార్పిడి"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "后量子密钥交换"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "後量子金鑰交換"
+          }
+        }
+      }
+    },
+    "Classical key exchange": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intercambio de claves clásico"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échange de clés classique"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scambio di chiavi classico"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Классический обмен ключами"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Класичний обмін ключами"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κλασική ανταλλαγή κλειδιών"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبادل مفاتيح كلاسيكي"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלפת מפתחות קלאסית"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्लासिकल कुंजी विनिमय"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "従来の鍵交換"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기존 키 교환"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "క్లాసికల్ కీ మార్పిడి"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "经典密钥交换"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "經典金鑰交換"
+          }
+        }
+      }
+    },
+    "Algorithm": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algoritmo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algorithme"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algoritmo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Алгоритм"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Алгоритм"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αλγόριθμος"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخوارزمية"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אלגוריתם"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एल्गोरिदम"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アルゴリズム"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알고리즘"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అల్గారిథమ్"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "算法"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "演算法"
+          }
+        }
+      }
+    },
+    "The session keys were agreed with post-quantum key exchange (ML-KEM-768 + X25519). It protects the keys against future quantum attacks (\"harvest now, decrypt later\"). The server's host key and signatures are still classical.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las claves de sesión se acordaron con intercambio de claves poscuántico (ML-KEM-768 + X25519). Protege las claves frente a futuros ataques cuánticos («recolectar ahora, descifrar después»). La clave de host y las firmas del servidor siguen siendo clásicas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les clés de session ont été convenues par un échange de clés post-quantique (ML-KEM-768 + X25519). Il protège les clés contre de futures attaques quantiques (« récolter maintenant, déchiffrer plus tard »). La clé d'hôte et les signatures du serveur restent classiques."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le chiavi di sessione sono state concordate con uno scambio di chiavi post-quantistico (ML-KEM-768 + X25519). Protegge le chiavi da futuri attacchi quantistici (\"harvest now, decrypt later\"). La chiave host e le firme del server restano classiche."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключи сеанса согласованы с помощью постквантового обмена ключами (ML-KEM-768 + X25519). Он защищает ключи от будущих квантовых атак («собрать сейчас, расшифровать потом»). Ключ хоста и подписи сервера остаются классическими."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключі сеансу узгоджено за допомогою постквантового обміну ключами (ML-KEM-768 + X25519). Він захищає ключі від майбутніх квантових атак («збирай зараз, розшифровуй потім»). Ключ хоста й підписи сервера залишаються класичними."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τα κλειδιά συνεδρίας συμφωνήθηκαν με μετα-κβαντική ανταλλαγή κλειδιών (ML-KEM-768 + X25519). Προστατεύει τα κλειδιά από μελλοντικές κβαντικές επιθέσεις («συλλογή τώρα, αποκρυπτογράφηση αργότερα»). Το κλειδί υπολογιστή και οι υπογραφές του διακομιστή παραμένουν κλασικά."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الاتفاق على مفاتيح الجلسة باستخدام تبادل مفاتيح مقاوم للحوسبة الكمية (ML-KEM-768 + X25519). وهو يحمي المفاتيح من الهجمات الكمية المستقبلية («اجمع الآن، فك التشفير لاحقًا»). أما مفتاح المضيف وتواقيع الخادم فما زالت كلاسيكية."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מפתחות ההפעלה סוכמו באמצעות החלפת מפתחות פוסט-קוונטית (ML-KEM-768 + X25519). היא מגינה על המפתחות מפני התקפות קוונטיות עתידיות (\"אסוף עכשיו, פענח אחר כך\"). מפתח המארח והחתימות של השרת נשארים קלאסיים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सत्र की कुंजियाँ पोस्ट-क्वांटम कुंजी विनिमय (ML-KEM-768 + X25519) से तय हुईं। यह कुंजियों को भविष्य के क्वांटम हमलों (\"अभी इकट्ठा करो, बाद में डिक्रिप्ट करो\") से बचाता है। सर्वर की होस्ट कुंजी और हस्ताक्षर अभी भी क्लासिकल हैं।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セッション鍵はポスト量子鍵交換（ML-KEM-768 + X25519）で合意されました。将来の量子攻撃（「今収集し、後で解読する」）から鍵を守ります。サーバーのホスト鍵と署名は従来方式のままです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세션 키는 양자 내성 키 교환(ML-KEM-768 + X25519)으로 합의되었습니다. 앞으로의 양자 공격(\"지금 수집하고 나중에 해독\")으로부터 키를 보호합니다. 서버의 호스트 키와 서명은 여전히 기존 방식입니다."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సెషన్ కీలు పోస్ట్-క్వాంటమ్ కీ మార్పిడి (ML-KEM-768 + X25519) ద్వారా అంగీకరించబడ్డాయి. ఇది భవిష్యత్ క్వాంటమ్ దాడుల (\"ఇప్పుడే సేకరించి, తర్వాత డిక్రిప్ట్ చేయడం\") నుండి కీలను రక్షిస్తుంది. సర్వర్ హోస్ట్ కీ, సంతకాలు ఇంకా క్లాసికల్‌గానే ఉన్నాయి."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会话密钥通过后量子密钥交换（ML-KEM-768 + X25519）协商而成。它能保护密钥免受未来量子攻击（“先收集，后解密”）。服务器的主机密钥和签名仍是经典算法。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工作階段金鑰是透過後量子金鑰交換（ML-KEM-768 + X25519）協商而成。它能保護金鑰免受未來量子攻擊（「先蒐集，後解密」）。伺服器的主機金鑰與簽章仍是經典演算法。"
+          }
+        }
+      }
+    },
+    "This connection did not use post-quantum key exchange. The server needs OpenSSH 9.9 or later for mlkem768x25519-sha256; OpenSSH 10 makes it the default.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta conexión no usó intercambio de claves poscuántico. El servidor necesita OpenSSH 9.9 o posterior para mlkem768x25519-sha256; OpenSSH 10 lo usa de forma predeterminada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette connexion n'a pas utilisé l'échange de clés post-quantique. Le serveur doit avoir OpenSSH 9.9 ou plus récent pour mlkem768x25519-sha256 ; OpenSSH 10 l'utilise par défaut."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa connessione non ha usato lo scambio di chiavi post-quantistico. Per mlkem768x25519-sha256 il server richiede OpenSSH 9.9 o successivo; OpenSSH 10 lo usa per impostazione predefinita."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это соединение не использовало постквантовый обмен ключами. Для mlkem768x25519-sha256 на сервере нужен OpenSSH 9.9 или новее; в OpenSSH 10 он включён по умолчанию."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Це з'єднання не використовувало постквантовий обмін ключами. Для mlkem768x25519-sha256 на сервері потрібен OpenSSH 9.9 або новіший; в OpenSSH 10 його ввімкнено за замовчуванням."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτή η σύνδεση δεν χρησιμοποίησε μετα-κβαντική ανταλλαγή κλειδιών. Ο διακομιστής χρειάζεται OpenSSH 9.9 ή νεότερο για το mlkem768x25519-sha256· το OpenSSH 10 το έχει ως προεπιλογή."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يستخدم هذا الاتصال تبادل مفاتيح مقاومًا للحوسبة الكمية. يحتاج الخادم إلى OpenSSH 9.9 أو أحدث لدعم mlkem768x25519-sha256؛ وفي OpenSSH 10 هو الخيار الافتراضي."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החיבור הזה לא השתמש בהחלפת מפתחות פוסט-קוונטית. השרת צריך OpenSSH 9.9 ומעלה בשביל mlkem768x25519-sha256; ב-OpenSSH 10 זו ברירת המחדל."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस कनेक्शन में पोस्ट-क्वांटम कुंजी विनिमय का उपयोग नहीं हुआ। mlkem768x25519-sha256 के लिए सर्वर पर OpenSSH 9.9 या नया चाहिए; OpenSSH 10 में यह डिफ़ॉल्ट है।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この接続ではポスト量子鍵交換は使われませんでした。mlkem768x25519-sha256 にはサーバー側で OpenSSH 9.9 以降が必要です。OpenSSH 10 では既定になっています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 연결은 양자 내성 키 교환을 사용하지 않았습니다. mlkem768x25519-sha256을 쓰려면 서버에 OpenSSH 9.9 이상이 필요하며, OpenSSH 10에서는 기본값입니다."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ కనెక్షన్ పోస్ట్-క్వాంటమ్ కీ మార్పిడిని ఉపయోగించలేదు. mlkem768x25519-sha256 కోసం సర్వర్‌కు OpenSSH 9.9 లేదా కొత్తది కావాలి; OpenSSH 10లో ఇది డిఫాల్ట్."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此连接没有使用后量子密钥交换。服务器需要 OpenSSH 9.9 或更高版本才支持 mlkem768x25519-sha256；OpenSSH 10 将其设为默认。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此連線沒有使用後量子金鑰交換。伺服器需要 OpenSSH 9.9 或更新版本才支援 mlkem768x25519-sha256；OpenSSH 10 將其設為預設。"
+          }
+        }
+      }
+    },
+    "Post-quantum key exchange also needs iOS 26 on this device.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El intercambio de claves poscuántico también requiere iOS 26 en este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'échange de clés post-quantique nécessite aussi iOS 26 sur cet appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo scambio di chiavi post-quantistico richiede anche iOS 26 su questo dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для постквантового обмена ключами на этом устройстве также нужна iOS 26."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для постквантового обміну ключами на цьому пристрої також потрібна iOS 26."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η μετα-κβαντική ανταλλαγή κλειδιών απαιτεί επίσης iOS 26 σε αυτήν τη συσκευή."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتطلب تبادل المفاتيح المقاوم للحوسبة الكمية أيضًا iOS 26 على هذا الجهاز."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלפת מפתחות פוסט-קוונטית דורשת גם iOS 26 במכשיר הזה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पोस्ट-क्वांटम कुंजी विनिमय के लिए इस डिवाइस पर iOS 26 भी चाहिए।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ポスト量子鍵交換には、このデバイスで iOS 26 も必要です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "양자 내성 키 교환을 쓰려면 이 기기에 iOS 26도 필요합니다."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పోస్ట్-క్వాంటమ్ కీ మార్పిడికి ఈ పరికరంలో iOS 26 కూడా కావాలి."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此设备还需要 iOS 26 才能使用后量子密钥交换。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此裝置還需要 iOS 26 才能使用後量子金鑰交換。"
+          }
+        }
+      }
+    },
+    "Connect to this host to see how its keys are exchanged.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conéctate a este host para ver cómo se intercambian sus claves."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez-vous à cet hôte pour voir comment ses clés sont échangées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connettiti a questo host per vedere come vengono scambiate le sue chiavi."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключитесь к этому хосту, чтобы увидеть, как обмениваются его ключи."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підключіться до цього хоста, щоб побачити, як обмінюються його ключі."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Συνδεθείτε σε αυτόν τον υπολογιστή για να δείτε πώς ανταλλάσσονται τα κλειδιά του."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتصل بهذا المضيف لترى كيف يتم تبادل مفاتيحه."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התחבר למארח הזה כדי לראות כיצד מוחלפים המפתחות שלו."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस होस्ट से कनेक्ट करें और देखें कि उसकी कुंजियाँ कैसे बदली जाती हैं।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このホストに接続すると、鍵がどのように交換されるかを確認できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 호스트에 연결하면 키가 어떻게 교환되는지 볼 수 있습니다."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ హోస్ట్ కీలు ఎలా మార్పిడి అవుతాయో చూడటానికి దానికి కనెక్ట్ చేయండి."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接到此主机，即可查看其密钥是如何交换的。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連線到此主機，即可查看其金鑰是如何交換的。"
+          }
+        }
+      }
+    },
+    "Require Post-quantum": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exigir poscuántico"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exiger le post-quantique"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richiedi post-quantistico"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Требовать постквантовый"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вимагати постквантовий"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Απαίτηση μετα-κβαντικού"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اشتراط ما بعد الكم"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דרוש פוסט-קוונטי"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पोस्ट-क्वांटम अनिवार्य करें"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ポスト量子を必須にする"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "양자 내성 필수"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పోస్ట్-క్వాంటమ్ తప్పనిసరి"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要求后量子"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要求後量子"
+          }
+        }
+      }
+    },
+    "Last Key Exchange": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último intercambio de claves"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernier échange de clés"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimo scambio di chiavi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Последний обмен ключами"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Останній обмін ключами"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τελευταία ανταλλαγή κλειδιών"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر تبادل للمفاتيح"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלפת המפתחות האחרונה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिछला कुंजी विनिमय"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前回の鍵交換"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마지막 키 교환"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "చివరి కీ మార్పిడి"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次密钥交换"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次金鑰交換"
+          }
+        }
+      }
+    },
+    "Post-quantum key exchange needs iOS 26 or later. On this device every connection uses classical key exchange.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El intercambio de claves poscuántico requiere iOS 26 o posterior. En este dispositivo, todas las conexiones usan intercambio de claves clásico."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'échange de clés post-quantique nécessite iOS 26 ou plus récent. Sur cet appareil, toutes les connexions utilisent l'échange de clés classique."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo scambio di chiavi post-quantistico richiede iOS 26 o successivo. Su questo dispositivo ogni connessione usa lo scambio di chiavi classico."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для постквантового обмена ключами нужна iOS 26 или новее. На этом устройстве все соединения используют классический обмен ключами."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для постквантового обміну ключами потрібна iOS 26 або новіша. На цьому пристрої всі з'єднання використовують класичний обмін ключами."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η μετα-κβαντική ανταλλαγή κλειδιών απαιτεί iOS 26 ή νεότερο. Σε αυτήν τη συσκευή κάθε σύνδεση χρησιμοποιεί κλασική ανταλλαγή κλειδιών."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتطلب تبادل المفاتيح المقاوم للحوسبة الكمية iOS 26 أو أحدث. على هذا الجهاز تستخدم كل الاتصالات تبادل المفاتيح الكلاسيكي."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלפת מפתחות פוסט-קוונטית דורשת iOS 26 ומעלה. במכשיר הזה כל החיבורים משתמשים בהחלפת מפתחות קלאסית."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पोस्ट-क्वांटम कुंजी विनिमय के लिए iOS 26 या नया चाहिए। इस डिवाइस पर हर कनेक्शन क्लासिकल कुंजी विनिमय इस्तेमाल करता है।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ポスト量子鍵交換には iOS 26 以降が必要です。このデバイスでは、すべての接続が従来の鍵交換を使います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "양자 내성 키 교환에는 iOS 26 이상이 필요합니다. 이 기기에서는 모든 연결이 기존 키 교환을 사용합니다."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పోస్ట్-క్వాంటమ్ కీ మార్పిడికి iOS 26 లేదా కొత్తది కావాలి. ఈ పరికరంలో ప్రతి కనెక్షన్ క్లాసికల్ కీ మార్పిడిని ఉపయోగిస్తుంది."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "后量子密钥交换需要 iOS 26 或更高版本。在此设备上，所有连接都使用经典密钥交换。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "後量子金鑰交換需要 iOS 26 或更新版本。在此裝置上，所有連線都使用經典金鑰交換。"
+          }
+        }
+      }
+    },
+    "Off: Pockterm offers post-quantum key exchange first and falls back to classical for servers that lack it. On: it offers only post-quantum (ML-KEM-768 + X25519) and refuses a server that can't do it. That needs OpenSSH 9.9 or later on the server.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivado: Pockterm ofrece primero el intercambio de claves poscuántico y recurre al clásico con los servidores que no lo tienen. Activado: ofrece solo el poscuántico (ML-KEM-768 + X25519) y rechaza un servidor que no pueda usarlo. Requiere OpenSSH 9.9 o posterior en el servidor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivé : Pockterm propose d'abord l'échange de clés post-quantique, puis se rabat sur le classique pour les serveurs qui ne l'ont pas. Activé : il ne propose que le post-quantique (ML-KEM-768 + X25519) et refuse un serveur qui ne le gère pas. Cela demande OpenSSH 9.9 ou plus récent sur le serveur."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disattivato: Pockterm propone prima lo scambio di chiavi post-quantistico e ripiega su quello classico con i server che non lo supportano. Attivato: propone solo il post-quantistico (ML-KEM-768 + X25519) e rifiuta un server che non può usarlo. Richiede OpenSSH 9.9 o successivo sul server."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выкл.: Pockterm сначала предлагает постквантовый обмен ключами и переходит на классический для серверов, которые его не поддерживают. Вкл.: предлагается только постквантовый (ML-KEM-768 + X25519), а сервер без его поддержки отклоняется. На сервере нужен OpenSSH 9.9 или новее."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вимк.: Pockterm спершу пропонує постквантовий обмін ключами й переходить на класичний для серверів, які його не підтримують. Увімк.: пропонується лише постквантовий (ML-KEM-768 + X25519), а сервер без його підтримки відхиляється. На сервері потрібен OpenSSH 9.9 або новіший."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανενεργό: το Pockterm προσφέρει πρώτα μετα-κβαντική ανταλλαγή κλειδιών και πέφτει σε κλασική για διακομιστές που δεν την έχουν. Ενεργό: προσφέρει μόνο μετα-κβαντική (ML-KEM-768 + X25519) και απορρίπτει διακομιστή που δεν μπορεί να τη χρησιμοποιήσει. Απαιτεί OpenSSH 9.9 ή νεότερο στον διακομιστή."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوقف: يعرض Pockterm تبادل المفاتيح المقاوم للحوسبة الكمية أولًا ثم يعود إلى الكلاسيكي مع الخوادم التي لا تدعمه. قيد التشغيل: يعرض فقط التبادل المقاوم للحوسبة الكمية (ML-KEM-768 + X25519) ويرفض الخادم الذي لا يستطيع ذلك. يتطلب ذلك OpenSSH 9.9 أو أحدث على الخادم."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבוי: Pockterm מציע קודם החלפת מפתחות פוסט-קוונטית וחוזר לקלאסית בשרתים שאין להם אותה. פועל: מציע רק פוסט-קוונטית (ML-KEM-768 + X25519) ודוחה שרת שאינו יכול לעמוד בכך. נדרש OpenSSH 9.9 ומעלה בשרת."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बंद: Pockterm पहले पोस्ट-क्वांटम कुंजी विनिमय प्रस्तुत करता है और जिन सर्वरों में यह नहीं है उनके लिए क्लासिकल पर लौट आता है। चालू: यह केवल पोस्ट-क्वांटम (ML-KEM-768 + X25519) प्रस्तुत करता है और जो सर्वर इसे नहीं कर सकता उसे अस्वीकार करता है। इसके लिए सर्वर पर OpenSSH 9.9 या नया चाहिए।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフ：Pockterm はまずポスト量子鍵交換を提示し、対応していないサーバーには従来方式で接続します。オン：ポスト量子（ML-KEM-768 + X25519）のみを提示し、対応していないサーバーは拒否します。サーバー側で OpenSSH 9.9 以降が必要です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "끔: Pockterm이 양자 내성 키 교환을 먼저 제시하고, 지원하지 않는 서버에는 기존 방식으로 대체합니다. 켬: 양자 내성(ML-KEM-768 + X25519)만 제시하고, 이를 지원하지 않는 서버는 거부합니다. 서버에 OpenSSH 9.9 이상이 필요합니다."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఆఫ్: Pockterm ముందుగా పోస్ట్-క్వాంటమ్ కీ మార్పిడిని అందిస్తుంది, అది లేని సర్వర్లకు క్లాసికల్‌కు మారుతుంది. ఆన్: పోస్ట్-క్వాంటమ్ (ML-KEM-768 + X25519) మాత్రమే అందిస్తుంది, అది చేయలేని సర్వర్‌ను తిరస్కరిస్తుంది. దీనికి సర్వర్‌లో OpenSSH 9.9 లేదా కొత్తది కావాలి."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭：Pockterm 优先提供后量子密钥交换，对不支持的服务器回退到经典方式。开启：只提供后量子（ML-KEM-768 + X25519），并拒绝无法使用它的服务器。这需要服务器运行 OpenSSH 9.9 或更高版本。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關閉：Pockterm 優先提供後量子金鑰交換，對不支援的伺服器則回退到經典方式。開啟：只提供後量子（ML-KEM-768 + X25519），並拒絕無法使用它的伺服器。這需要伺服器執行 OpenSSH 9.9 或更新版本。"
+          }
+        }
+      }
+    },
+    "No hosts yet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay hosts."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun hôte pour l'instant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora nessun host."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хостов пока нет."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хостів поки немає."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν υπάρχουν ακόμη υπολογιστές."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد مضيفات بعد."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין עדיין מארחים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी कोई होस्ट नहीं।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホストはまだありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 호스트가 없습니다."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇంకా హోస్ట్‌లు లేవు."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有主机。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚無主機。"
+          }
+        }
+      }
+    },
+    "Shows the key exchange each host used the last time you connected. Post-quantum key exchange (ML-KEM-768 + X25519) protects session keys against future quantum attacks (\"harvest now, decrypt later\"). Host keys and signatures are still classical. A host shows Classical when its server is older than OpenSSH 9.9, or when this device runs an iOS earlier than 26.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra el intercambio de claves que usó cada host la última vez que te conectaste. El intercambio de claves poscuántico (ML-KEM-768 + X25519) protege las claves de sesión frente a futuros ataques cuánticos («recolectar ahora, descifrar después»). Las claves de host y las firmas siguen siendo clásicas. Un host aparece como Clásico cuando su servidor es anterior a OpenSSH 9.9 o cuando este dispositivo usa una versión de iOS anterior a la 26."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indique l'échange de clés utilisé par chaque hôte lors de votre dernière connexion. L'échange de clés post-quantique (ML-KEM-768 + X25519) protège les clés de session contre de futures attaques quantiques (« récolter maintenant, déchiffrer plus tard »). Les clés d'hôte et les signatures restent classiques. Un hôte apparaît comme Classique quand son serveur est antérieur à OpenSSH 9.9, ou quand cet appareil tourne sous une version d'iOS antérieure à 26."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra lo scambio di chiavi usato da ogni host l'ultima volta che ti sei connesso. Lo scambio di chiavi post-quantistico (ML-KEM-768 + X25519) protegge le chiavi di sessione da futuri attacchi quantistici (\"harvest now, decrypt later\"). Le chiavi host e le firme restano classiche. Un host risulta Classico quando il suo server è precedente a OpenSSH 9.9 o quando questo dispositivo usa una versione di iOS precedente alla 26."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показывает обмен ключами, который каждый хост использовал при последнем подключении. Постквантовый обмен ключами (ML-KEM-768 + X25519) защищает ключи сеанса от будущих квантовых атак («собрать сейчас, расшифровать потом»). Ключи хоста и подписи остаются классическими. Хост помечается как Классический, если его сервер старше OpenSSH 9.9 или на этом устройстве установлена iOS старше 26."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показує обмін ключами, який кожен хост використав під час останнього підключення. Постквантовий обмін ключами (ML-KEM-768 + X25519) захищає ключі сеансу від майбутніх квантових атак («збирай зараз, розшифровуй потім»). Ключі хоста й підписи залишаються класичними. Хост позначається як Класичний, якщо його сервер старший за OpenSSH 9.9 або на цьому пристрої встановлено iOS старішу за 26."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δείχνει την ανταλλαγή κλειδιών που χρησιμοποίησε κάθε υπολογιστής την τελευταία φορά που συνδεθήκατε. Η μετα-κβαντική ανταλλαγή κλειδιών (ML-KEM-768 + X25519) προστατεύει τα κλειδιά συνεδρίας από μελλοντικές κβαντικές επιθέσεις («συλλογή τώρα, αποκρυπτογράφηση αργότερα»). Τα κλειδιά υπολογιστή και οι υπογραφές παραμένουν κλασικά. Ένας υπολογιστής εμφανίζεται ως Κλασικό όταν ο διακομιστής του είναι παλαιότερος από OpenSSH 9.9 ή όταν αυτή η συσκευή έχει iOS παλαιότερο του 26."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض تبادل المفاتيح الذي استخدمه كل مضيف في آخر اتصال لك. يحمي تبادل المفاتيح المقاوم للحوسبة الكمية (ML-KEM-768 + X25519) مفاتيح الجلسة من الهجمات الكمية المستقبلية («اجمع الآن، فك التشفير لاحقًا»). ما زالت مفاتيح المضيف والتواقيع كلاسيكية. يظهر المضيف كلاسيكيًا عندما يكون خادمه أقدم من OpenSSH 9.9 أو عندما يعمل هذا الجهاز بإصدار iOS أقدم من 26."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מציג את החלפת המפתחות שכל מארח השתמש בה בחיבור האחרון שלך. החלפת מפתחות פוסט-קוונטית (ML-KEM-768 + X25519) מגינה על מפתחות ההפעלה מפני התקפות קוונטיות עתידיות (\"אסוף עכשיו, פענח אחר כך\"). מפתחות המארח והחתימות נשארים קלאסיים. מארח מופיע כקלאסי כשהשרת שלו ישן מ-OpenSSH 9.9, או כשהמכשיר הזה מריץ iOS קודם ל-26."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर होस्ट ने आपके पिछले कनेक्शन में कौन-सा कुंजी विनिमय इस्तेमाल किया, यह दिखाता है। पोस्ट-क्वांटम कुंजी विनिमय (ML-KEM-768 + X25519) सत्र की कुंजियों को भविष्य के क्वांटम हमलों (\"अभी इकट्ठा करो, बाद में डिक्रिप्ट करो\") से बचाता है। होस्ट कुंजियाँ और हस्ताक्षर अभी भी क्लासिकल हैं। होस्ट तब क्लासिकल दिखता है जब उसका सर्वर OpenSSH 9.9 से पुराना हो या यह डिवाइस iOS 26 से पुराने संस्करण पर हो।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各ホストが前回の接続で使った鍵交換を表示します。ポスト量子鍵交換（ML-KEM-768 + X25519）は、将来の量子攻撃（「今収集し、後で解読する」）からセッション鍵を守ります。ホスト鍵と署名は従来方式のままです。サーバーが OpenSSH 9.9 より古い場合、またはこのデバイスが iOS 26 より前の場合、ホストは「従来方式」と表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "각 호스트가 마지막으로 연결했을 때 사용한 키 교환을 보여 줍니다. 양자 내성 키 교환(ML-KEM-768 + X25519)은 앞으로의 양자 공격(\"지금 수집하고 나중에 해독\")으로부터 세션 키를 보호합니다. 호스트 키와 서명은 여전히 기존 방식입니다. 서버가 OpenSSH 9.9보다 오래되었거나 이 기기의 iOS가 26보다 낮으면 호스트가 기존 방식으로 표시됩니다."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ప్రతి హోస్ట్ మీరు చివరిసారి కనెక్ట్ చేసినప్పుడు ఉపయోగించిన కీ మార్పిడిని చూపుతుంది. పోస్ట్-క్వాంటమ్ కీ మార్పిడి (ML-KEM-768 + X25519) సెషన్ కీలను భవిష్యత్ క్వాంటమ్ దాడుల (\"ఇప్పుడే సేకరించి, తర్వాత డిక్రిప్ట్ చేయడం\") నుండి రక్షిస్తుంది. హోస్ట్ కీలు, సంతకాలు ఇంకా క్లాసికల్‌గానే ఉన్నాయి. సర్వర్ OpenSSH 9.9 కంటే పాతదైనా, లేదా ఈ పరికరం iOS 26 కంటే పాత వెర్షన్‌లో ఉన్నా హోస్ట్ క్లాసికల్‌గా కనిపిస్తుంది."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示每台主机上次连接时使用的密钥交换。后量子密钥交换（ML-KEM-768 + X25519）能保护会话密钥免受未来量子攻击（“先收集，后解密”）。主机密钥和签名仍是经典算法。当服务器的 OpenSSH 低于 9.9，或此设备的 iOS 低于 26 时，主机会显示为“经典”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示每台主機上次連線時使用的金鑰交換。後量子金鑰交換（ML-KEM-768 + X25519）能保護工作階段金鑰免受未來量子攻擊（「先蒐集，後解密」）。主機金鑰與簽章仍是經典演算法。當伺服器的 OpenSSH 低於 9.9，或此裝置的 iOS 低於 26 時，主機會顯示為「經典」。"
+          }
+        }
+      }
+    },
+    "This server doesn't support post-quantum key exchange, and this host requires it. The server needs OpenSSH 9.9 or later. Turn off Require Post-quantum on the host to connect anyway.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este servidor no admite el intercambio de claves poscuántico y este host lo exige. El servidor necesita OpenSSH 9.9 o posterior. Desactiva «Exigir poscuántico» en el host para conectarte de todos modos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce serveur ne prend pas en charge l'échange de clés post-quantique, et cet hôte l'exige. Le serveur doit avoir OpenSSH 9.9 ou plus récent. Désactivez « Exiger le post-quantique » sur l'hôte pour vous connecter quand même."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo server non supporta lo scambio di chiavi post-quantistico e questo host lo richiede. Il server richiede OpenSSH 9.9 o successivo. Disattiva \"Richiedi post-quantistico\" sull'host per connetterti comunque."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот сервер не поддерживает постквантовый обмен ключами, а для этого хоста он обязателен. На сервере нужен OpenSSH 9.9 или новее. Выключите «Требовать постквантовый» для хоста, чтобы всё же подключиться."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цей сервер не підтримує постквантовий обмін ключами, а для цього хоста він обов'язковий. На сервері потрібен OpenSSH 9.9 або новіший. Вимкніть «Вимагати постквантовий» для хоста, щоб усе одно підключитися."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτός ο διακομιστής δεν υποστηρίζει μετα-κβαντική ανταλλαγή κλειδιών και ο υπολογιστής την απαιτεί. Ο διακομιστής χρειάζεται OpenSSH 9.9 ή νεότερο. Απενεργοποιήστε το «Απαίτηση μετα-κβαντικού» στον υπολογιστή για να συνδεθείτε παρ' όλα αυτά."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا الخادم لا يدعم تبادل المفاتيح المقاوم للحوسبة الكمية، وهذا المضيف يشترطه. يحتاج الخادم إلى OpenSSH 9.9 أو أحدث. أوقف «اشتراط ما بعد الكم» في المضيف للاتصال على أي حال."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השרת הזה אינו תומך בהחלפת מפתחות פוסט-קוונטית, והמארח הזה דורש אותה. השרת צריך OpenSSH 9.9 ומעלה. כבה את \"דרוש פוסט-קוונטי\" במארח כדי להתחבר בכל זאת."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह सर्वर पोस्ट-क्वांटम कुंजी विनिमय का समर्थन नहीं करता, और इस होस्ट को यह अनिवार्य है। सर्वर पर OpenSSH 9.9 या नया चाहिए। फिर भी कनेक्ट करने के लिए होस्ट पर \"पोस्ट-क्वांटम अनिवार्य करें\" बंद करें।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このサーバーはポスト量子鍵交換に対応していませんが、このホストでは必須に設定されています。サーバーには OpenSSH 9.9 以降が必要です。それでも接続するには、ホストの「ポスト量子を必須にする」をオフにしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 서버는 양자 내성 키 교환을 지원하지 않지만 이 호스트는 이를 필수로 요구합니다. 서버에 OpenSSH 9.9 이상이 필요합니다. 그래도 연결하려면 호스트에서 \"양자 내성 필수\"를 끄세요."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ సర్వర్ పోస్ట్-క్వాంటమ్ కీ మార్పిడికి మద్దతివ్వదు, ఈ హోస్ట్‌కు అది తప్పనిసరి. సర్వర్‌కు OpenSSH 9.9 లేదా కొత్తది కావాలి. అయినా కనెక్ట్ కావాలంటే హోస్ట్‌లో \"పోస్ట్-క్వాంటమ్ తప్పనిసరి\" ఆఫ్ చేయండి."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此服务器不支持后量子密钥交换，而此主机要求使用它。服务器需要 OpenSSH 9.9 或更高版本。若仍要连接，请在该主机上关闭“要求后量子”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此伺服器不支援後量子金鑰交換，而此主機要求使用它。伺服器需要 OpenSSH 9.9 或更新版本。若仍要連線，請在該主機上關閉「要求後量子」。"
+          }
+        }
+      }
+    },
+    "This host requires post-quantum key exchange, which needs iOS 26 or later. Turn off Require Post-quantum on the host to connect.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este host exige intercambio de claves poscuántico, que requiere iOS 26 o posterior. Desactiva «Exigir poscuántico» en el host para conectarte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet hôte exige l'échange de clés post-quantique, qui nécessite iOS 26 ou plus récent. Désactivez « Exiger le post-quantique » sur l'hôte pour vous connecter."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo host richiede lo scambio di chiavi post-quantistico, che richiede iOS 26 o successivo. Disattiva \"Richiedi post-quantistico\" sull'host per connetterti."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для этого хоста обязателен постквантовый обмен ключами, которому нужна iOS 26 или новее. Выключите «Требовать постквантовый» для хоста, чтобы подключиться."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для цього хоста обов'язковий постквантовий обмін ключами, якому потрібна iOS 26 або новіша. Вимкніть «Вимагати постквантовий» для хоста, щоб підключитися."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτός ο υπολογιστής απαιτεί μετα-κβαντική ανταλλαγή κλειδιών, που χρειάζεται iOS 26 ή νεότερο. Απενεργοποιήστε το «Απαίτηση μετα-κβαντικού» στον υπολογιστή για να συνδεθείτε."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا المضيف يشترط تبادل مفاتيح مقاومًا للحوسبة الكمية، وهو يتطلب iOS 26 أو أحدث. أوقف «اشتراط ما بعد الكم» في المضيف للاتصال."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המארח הזה דורש החלפת מפתחות פוסט-קוונטית, שדורשת iOS 26 ומעלה. כבה את \"דרוש פוסט-קוונטי\" במארח כדי להתחבר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस होस्ट को पोस्ट-क्वांटम कुंजी विनिमय अनिवार्य है, जिसके लिए iOS 26 या नया चाहिए। कनेक्ट करने के लिए होस्ट पर \"पोस्ट-क्वांटम अनिवार्य करें\" बंद करें।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このホストはポスト量子鍵交換を必須としていますが、これには iOS 26 以降が必要です。接続するには、ホストの「ポスト量子を必須にする」をオフにしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 호스트는 양자 내성 키 교환을 필수로 요구하며, 이를 쓰려면 iOS 26 이상이 필요합니다. 연결하려면 호스트에서 \"양자 내성 필수\"를 끄세요."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ హోస్ట్‌కు పోస్ట్-క్వాంటమ్ కీ మార్పిడి తప్పనిసరి, దానికి iOS 26 లేదా కొత్తది కావాలి. కనెక్ట్ కావడానికి హోస్ట్‌లో \"పోస్ట్-క్వాంటమ్ తప్పనిసరి\" ఆఫ్ చేయండి."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此主机要求后量子密钥交换，而它需要 iOS 26 或更高版本。若要连接，请在该主机上关闭“要求后量子”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此主機要求後量子金鑰交換，而它需要 iOS 26 或更新版本。若要連線，請在該主機上關閉「要求後量子」。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

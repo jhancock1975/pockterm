@@ -201,6 +201,12 @@ private struct SettingsHomeView: View {
                 } label: {
                     Label("Connection", systemImage: "network")
                 }
+                NavigationLink {
+                    PostQuantumAuditView()
+                } label: {
+                    Label("Post-quantum", systemImage: "lock.shield")
+                }
+                .accessibilityIdentifier("settings-post-quantum")
                 Section {
                     Toggle(isOn: $glassesMouse) {
                         Label("Bluetooth Mouse on Glasses", systemImage: "computermouse")

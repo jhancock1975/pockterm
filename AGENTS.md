@@ -32,8 +32,8 @@ Say which one, rather than going quiet with a dirty tree.
 
 ## Citadel and swift-nio-ssh are our own forks
 
-Since the move to our own forks, `jhancock1975/Citadel` (`0.12.0-pockterm.1`)
-and `jhancock1975/swift-nio-ssh` (`0.15.5-pockterm.1`) are pinned exactly.
+Since the move to our own forks, `jhancock1975/Citadel` (`0.12.0-pockterm.2`)
+and `jhancock1975/swift-nio-ssh` (`0.15.5-pockterm.2`) are pinned exactly.
 Citadel no longer holds back bigint, swift-crypto or swift-nio-ssh. Details and
 the upgrade procedure are in `docs/dependency-policy.md`.
 

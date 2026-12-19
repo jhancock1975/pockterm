@@ -63,6 +63,7 @@ final class ForwardRunner: HostKeyDeciding {
                 try await connectCheckingHostKey { validate in
                     try await service.connect(creds, onHostKey: validate)
                 }
+                HostConnection.recordKeyExchange(await service.negotiatedKeyExchange, on: host)
                 switch type {
                 case .local:
                     let bound = try await service.startLocal(bindHost: "127.0.0.1", bindPort: bindPort,

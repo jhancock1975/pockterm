@@ -58,6 +58,11 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
     }
 
     var title: String
+    /// The key exchange this session's SSH connection negotiated, such as
+    /// `mlkem768x25519-sha256`. nil until connected. For a mosh session this is
+    /// the SSH leg, which signs in and starts mosh-server.
+    private(set) var keyExchange: String?
+    var keyExchangeKind: KeyExchangeKind { PostQuantum.classify(keyExchange) }
     /// Assign through `setStatus` — the caret has to be kept in step with it.
     private(set) var status: Status = .connecting
     var pendingHostKey: PendingHostKey?
@@ -278,6 +283,8 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
         try await connectCheckingHostKey { [engine] validate in
             try await engine.connect(creds, onHostKey: validate)
         }
+        keyExchange = await engine.negotiatedKeyExchange
+        HostConnection.recordKeyExchange(keyExchange, on: host)
         shellGeneration += 1
         let generation = shellGeneration
         // The terminal's real size, not a guess. This used to open every

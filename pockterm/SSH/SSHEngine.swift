@@ -34,18 +34,30 @@ actor SSHEngine {
 
     var isConnected: Bool { client?.isConnected ?? false }
 
+    /// The key exchange the live connection negotiated, e.g.
+    /// `mlkem768x25519-sha256`. nil when not connected.
+    private(set) var negotiatedKeyExchange: String?
+
     func connect(_ creds: SSHCredentials,
                  onHostKey: @escaping @Sendable (PresentedHostKey) async -> Bool) async throws {
         let method = try await creds.authenticationMethod()
         let validator = CallbackHostKeyValidator(address: creds.host, port: creds.port, decide: onHostKey)
-        client = try await SSHClient.connect(
-            host: creds.host,
-            port: creds.port,
-            authenticationMethod: method,
-            hostKeyValidator: .custom(validator),
-            reconnect: .never,
-            algorithms: .pockterm
-        )
+        let algorithms = try creds.algorithms()
+        do {
+            let connected = try await SSHClient.connect(
+                host: creds.host,
+                port: creds.port,
+                authenticationMethod: method,
+                hostKeyValidator: .custom(validator),
+                reconnect: .never,
+                algorithms: algorithms
+            )
+            client = connected
+            nonisolated(unsafe) let unsafeClient = connected
+            negotiatedKeyExchange = try? await unsafeClient.negotiatedKeyExchangeAlgorithm()
+        } catch {
+            throw PostQuantum.translate(error, requirePostQuantum: creds.requirePostQuantum)
+        }
     }
 
     /// Opens an interactive shell. `onOutput` is called with raw terminal bytes
@@ -220,6 +232,7 @@ actor SSHEngine {
             try? await unsafeClient.close()
         }
         client = nil
+        negotiatedKeyExchange = nil
         inputContinuation = nil
     }
 }

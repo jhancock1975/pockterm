@@ -24,7 +24,7 @@ extension SSHAlgorithms {
     /// Enumerated here rather than taken from Citadel's `SSHAlgorithms.all` so
     /// that what we are willing to negotiate is our decision, recorded, and
     /// cannot widen underneath us when Citadel moves.
-    static let pockterm: SSHAlgorithms = {
+    nonisolated static let pockterm: SSHAlgorithms = {
         var algorithms = SSHAlgorithms()
         algorithms.transportProtectionSchemes = .add([
             AES128CTR.self,

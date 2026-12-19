@@ -631,3 +631,19 @@ the #66 tmux test went from 261 s to 21 s. Glasses tests: `scripts/test-glasses`
 
 `/tmp/pockterm-demo` (the "aurora" repo the shots `cd` into) is wiped on
 reboot: run `make-demo-repo.sh` before capturing.
+
+## Post-quantum key exchange
+
+`PostQuantumUITests` covers the badge, the info sheet, the Settings audit and
+Require Post-quantum. The Mac's sshd (OpenSSH 10) negotiates
+`mlkem768x25519-sha256`; the classical cases need a throwaway sshd limited to
+`KexAlgorithms curve25519-sha256`:
+
+```bash
+scripts/pq-test-sshd start      # 127.0.0.1:2297, current user, own host key
+# ... run -only-testing:pocktermUITests/PostQuantumUITests ...
+scripts/pq-test-sshd stop       # kills only the pid it wrote
+```
+
+The tests add their own hosts (`pqmac`, `pqclassic`, `pqstrict`,
+`pqstrictmac`) using the existing `john` credentials, and leave them behind.

@@ -8,6 +8,14 @@ enum CredentialResult {
 
 /// Shared connection helpers used by both the terminal and SFTP.
 enum HostConnection {
+    /// Remembers the key exchange a connection negotiated, for the host
+    /// audit. A nil name leaves the earlier record alone.
+    @MainActor
+    static func recordKeyExchange(_ name: String?, on host: Host) {
+        guard let name, !name.isEmpty, host.lastKeyExchange != name else { return }
+        host.lastKeyExchange = name
+    }
+
     /// Resolves credentials for a host using effective (group-inherited)
     /// settings plus secrets from the store. Returns the credentials, or a
     /// user-facing error message.
@@ -42,6 +50,7 @@ enum HostConnection {
             }
         }
         return .success(SSHCredentials(host: host.address, port: effective.port,
-                                       username: identity.username, auth: auth))
+                                       username: identity.username, auth: auth,
+                                       requirePostQuantum: host.requirePostQuantum))
     }
 }

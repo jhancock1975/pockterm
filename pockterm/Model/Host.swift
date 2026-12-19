@@ -63,6 +63,14 @@ enum HostProtocol: String, CaseIterable, Identifiable {
     // Literal inline default, for the same migration reason as useMosh.
     var moshPorts: String = ""
 
+    /// Offer only the post-quantum key exchange, and refuse a server that
+    /// cannot do it. Off by default.
+    // Literal inline default, for the same migration reason as useMosh.
+    var requirePostQuantum: Bool = false
+    /// The key exchange the last connection to this host negotiated, such as
+    /// `mlkem768x25519-sha256`. nil until the host has been connected to.
+    var lastKeyExchange: String?
+
     var hostProtocol: HostProtocol {
         get { HostProtocol(rawValue: protocolRaw) ?? .ssh }
         set { protocolRaw = newValue.rawValue }

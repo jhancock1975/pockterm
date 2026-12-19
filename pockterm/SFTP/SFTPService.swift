@@ -7,20 +7,28 @@ import NIOCore
 /// key validation reuses the same prompt flow as the terminal.
 actor SFTPService {
     private var client: SSHClient?
+    private(set) var negotiatedKeyExchange: String?
     private var sftp: SFTPClient?
 
     func connect(_ creds: SSHCredentials,
                  onHostKey: @escaping @Sendable (PresentedHostKey) async -> Bool) async throws {
         let method = try await creds.authenticationMethod()
         let validator = CallbackHostKeyValidator(address: creds.host, port: creds.port, decide: onHostKey)
-        nonisolated(unsafe) let connection = try await SSHClient.connect(
-            host: creds.host,
-            port: creds.port,
-            authenticationMethod: method,
-            hostKeyValidator: .custom(validator),
-            reconnect: .never,
-            algorithms: .pockterm)
+        let algorithms = try creds.algorithms()
+        nonisolated(unsafe) let connection: SSHClient
+        do {
+            connection = try await SSHClient.connect(
+                host: creds.host,
+                port: creds.port,
+                authenticationMethod: method,
+                hostKeyValidator: .custom(validator),
+                reconnect: .never,
+                algorithms: algorithms)
+        } catch {
+            throw PostQuantum.translate(error, requirePostQuantum: creds.requirePostQuantum)
+        }
         client = connection
+        negotiatedKeyExchange = try? await connection.negotiatedKeyExchangeAlgorithm()
         sftp = try await connection.openSFTP()
     }
 

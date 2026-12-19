@@ -96,6 +96,23 @@ struct HostEditorView: View {
                     }
                 }
                 Section {
+                    Toggle("Require Post-quantum", isOn: $host.requirePostQuantum)
+                        .disabled(!PostQuantum.osSupportsPostQuantum)
+                        .accessibilityIdentifier("host-require-pq")
+                    LabeledContent("Last Key Exchange") {
+                        Text(PostQuantumAudit.statusText(for: host.lastKeyExchange))
+                    }
+                    .accessibilityIdentifier("host-last-kex")
+                } header: {
+                    Text("Post-quantum")
+                } footer: {
+                    if !PostQuantum.osSupportsPostQuantum {
+                        Text("Post-quantum key exchange needs iOS 26 or later. On this device every connection uses classical key exchange.")
+                    } else {
+                        Text("Off: Pockterm offers post-quantum key exchange first and falls back to classical for servers that lack it. On: it offers only post-quantum (ML-KEM-768 + X25519) and refuses a server that can't do it. That needs OpenSSH 9.9 or later on the server.")
+                    }
+                }
+                Section {
                     Picker("Credentials", selection: $host.identity) {
                         Text("None").tag(Identity?.none)
                         ForEach(identities) { id in

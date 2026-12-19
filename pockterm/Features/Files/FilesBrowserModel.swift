@@ -84,6 +84,7 @@ final class FilesBrowserModel: HostKeyDeciding {
             try await connectCheckingHostKey { [sftp] validate in
                 try await sftp.connect(creds, onHostKey: validate)
             }
+            HostConnection.recordKeyExchange(await sftp.negotiatedKeyExchange, on: host)
             let home = try await sftp.homeDirectory()
             await navigate(to: home)
         } catch {
