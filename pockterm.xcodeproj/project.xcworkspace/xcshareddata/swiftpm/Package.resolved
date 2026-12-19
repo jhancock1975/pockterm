@@ -1,22 +1,22 @@
 {
-  "originHash" : "9bdaf435f502a1690e0f5d1ce7a64ed1c76a86143d30566d9892e73d1b233e98",
+  "originHash" : "34a1b6bfd2da23276386dea1be2d3e5898caed04794f47570c22e628b01c1a8e",
   "pins" : [
     {
       "identity" : "bigint",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/attaswift/BigInt.git",
       "state" : {
-        "revision" : "e07e00fa1fd435143a2dcf8b7eec9a7710b2fdfe",
-        "version" : "5.7.0"
+        "revision" : "63feef7820abb1a8fb08587d7da56bb0b7db8751",
+        "version" : "6.0.1"
       }
     },
     {
       "identity" : "citadel",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/orlandos-nl/Citadel.git",
+      "location" : "https://github.com/jhancock1975/Citadel.git",
       "state" : {
-        "revision" : "a054a77eff9f2ef03051022a096377794dc16140",
-        "version" : "0.12.0"
+        "revision" : "880d30623ac30cc8f9bcd959aaa720ebd5759a73",
+        "version" : "0.12.0-pockterm.1"
       }
     },
     {
@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-crypto.git",
       "state" : {
-        "revision" : "95ba0316a9b733e92bb6b071255ff46263bbe7dc",
-        "version" : "3.15.1"
+        "revision" : "df01f95c89b1e93435419ed15ffd51c9d98293db",
+        "version" : "5.4.0"
       }
     },
     {
@@ -85,10 +85,10 @@
     {
       "identity" : "swift-nio-ssh",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Joannis/swift-nio-ssh.git",
+      "location" : "https://github.com/jhancock1975/swift-nio-ssh.git",
       "state" : {
-        "revision" : "791437a67f5394b13060314c778c0f63124803b1",
-        "version" : "0.3.5"
+        "revision" : "db9ee8bfced468be50b502d43391ee6ebbb9cd46",
+        "version" : "0.15.5-pockterm.1"
       }
     },
     {
