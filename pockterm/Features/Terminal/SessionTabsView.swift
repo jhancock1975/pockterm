@@ -174,7 +174,12 @@ struct SessionTabsView: View {
         VStack(spacing: 6) {
             ZStack {
                 if let active = manager.active {
-                    activeSessionChip(active)
+                    VStack(spacing: 3) {
+                        activeSessionChip(active)
+                        if active.status == .connected {
+                            KeyExchangeBadge(session: active)
+                        }
+                    }
                 } else {
                     Text("Terminal").font(.headline).foregroundStyle(.white)
                 }

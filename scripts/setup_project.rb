@@ -18,6 +18,7 @@ def add_pkg(project, app, url, requirement, product)
     ref.requirement = requirement
     project.root_object.package_references << ref
   end
+  ref.requirement = requirement
   return if app.package_product_dependencies.any? { |d| d.product_name == product }
   dep = project.new(Xcodeproj::Project::Object::XCSwiftPackageProductDependency)
   dep.package = ref
@@ -33,7 +34,16 @@ end
 add_pkg(project, app, 'https://github.com/migueldeicaza/SwiftTerm.git',
         { kind: 'versionRange', minimumVersion: '1.20.0', maximumVersion: '1.99.0' }, 'SwiftTerm')
 add_pkg(project, app, 'https://github.com/jhancock1975/Citadel.git',
-        { kind: 'exactVersion', version: '0.12.0-pockterm.1' }, 'Citadel')
+        { kind: 'exactVersion', version: '0.12.0-pockterm.2' }, 'Citadel')
+# swift-nio-ssh is a pin only (no product of its own): the fork is declared at
+# the root so Citadel's dependency on it resolves to our tag.
+pin = project.root_object.package_references.find { |r| r.respond_to?(:repositoryURL) && r.repositoryURL == 'https://github.com/jhancock1975/swift-nio-ssh.git' }
+unless pin
+  pin = project.new(Xcodeproj::Project::Object::XCRemoteSwiftPackageReference)
+  pin.repositoryURL = 'https://github.com/jhancock1975/swift-nio-ssh.git'
+  project.root_object.package_references << pin
+end
+pin.requirement = { kind: 'exactVersion', version: '0.15.5-pockterm.2' }
 # swift-crypto is pulled in transitively by Citadel, but SSHEngine needs to
 # construct Citadel's `Curve25519.Signing.PrivateKey` (swift-crypto's type, not
 # CryptoKit's) from a raw seed, so it must be a direct product dependency.

@@ -8,6 +8,7 @@ import NIOSSH
 /// Owns an SSH connection and a running tunnel (local, dynamic, or remote).
 actor PortForwardService {
     private var client: SSHClient?
+    private(set) var negotiatedKeyExchange: String?
     private var serverChannel: Channel?
     private var remoteTask: Task<Void, Error>?
     private let group: EventLoopGroup = MultiThreadedEventLoopGroup.singleton
@@ -16,12 +17,20 @@ actor PortForwardService {
                  onHostKey: @escaping @Sendable (PresentedHostKey) async -> Bool) async throws {
         let method = try await creds.authenticationMethod()
         let validator = CallbackHostKeyValidator(address: creds.host, port: creds.port, decide: onHostKey)
-        client = try await SSHClient.connect(
-            host: creds.host, port: creds.port,
-            authenticationMethod: method,
-            hostKeyValidator: .custom(validator),
-            reconnect: .never,
-            algorithms: .pockterm)
+        let algorithms = try creds.algorithms()
+        do {
+            let connected = try await SSHClient.connect(
+                host: creds.host, port: creds.port,
+                authenticationMethod: method,
+                hostKeyValidator: .custom(validator),
+                reconnect: .never,
+                algorithms: algorithms)
+            client = connected
+            nonisolated(unsafe) let unsafeClient = connected
+            negotiatedKeyExchange = try? await unsafeClient.negotiatedKeyExchangeAlgorithm()
+        } catch {
+            throw PostQuantum.translate(error, requirePostQuantum: creds.requirePostQuantum)
+        }
     }
 
     /// Listens on `bindHost:bindPort` and forwards each connection to

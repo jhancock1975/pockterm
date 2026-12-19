@@ -9,10 +9,12 @@
 /* Begin PBXBuildFile section */
 		0073731D3B118E146274D836 /* ModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45F04BEA86184EFB2FA84445 /* ModelTests.swift */; };
 		019B659E5251BAFF877E9DBA /* SSHConfigParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 803CF0CE7C87106C0FEA65D2 /* SSHConfigParserTests.swift */; };
+		02AE3790519D90272739AAE2 /* PostQuantumTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 465D671E06A93B7E65213C8B /* PostQuantumTests.swift */; };
 		118E2C2E087A6E88DE6B9084 /* RequestEncoderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECA036038EE00E63BE543278 /* RequestEncoderTests.swift */; };
 		1A2B3C4D5E6F7A8B9C0D1E2F /* KeepAliveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F3E4D5C6B7A8C9D0E1F2A3B /* KeepAliveTests.swift */; };
 		1D93E161EBD8F64385DEA2DD /* KnownHostsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D244E6BCA6F44A2D3141774E /* KnownHostsStoreTests.swift */; };
 		1E7FFD61DAEFAFC69A4BCB89 /* HostKeyIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E162F790C5AB3945D81D844D /* HostKeyIntegrationTests.swift */; };
+		22CD421FF53FBC9A4628E16C /* GlassesKeyboardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B929AAEF0B6CCA541D5A95C1 /* GlassesKeyboardTests.swift */; };
 		2688A6EDE5C2905829E6D8FC /* KeyManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1CC17F2AF1DC22FBB595ADF /* KeyManagerTests.swift */; };
 		2E286BE151022704117C8332 /* SessionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D8FC038179DE3F367473341 /* SessionManagerTests.swift */; };
 		2FE3769B7B4264677F1063C1 /* AISettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC83DF8560A2D3E865F9D47E /* AISettingsTests.swift */; };
@@ -93,6 +95,7 @@
 		406CA7CA103381F3CE41E490 /* FileSortTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FileSortTests.swift; sourceTree = "<group>"; };
 		427315EDFA91F9E4CE70604B /* EnclaveKeyTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EnclaveKeyTests.swift; sourceTree = "<group>"; };
 		45F04BEA86184EFB2FA84445 /* ModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ModelTests.swift; sourceTree = "<group>"; };
+		465D671E06A93B7E65213C8B /* PostQuantumTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PostQuantumTests.swift; sourceTree = "<group>"; };
 		4A0377838C7EA731D65D9BF8 /* MarginModeFilterTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MarginModeFilterTests.swift; sourceTree = "<group>"; };
 		4F4DAD39E3AE0B96C102D0E8 /* ShellEndIntegrationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShellEndIntegrationTests.swift; sourceTree = "<group>"; };
 		52A0DDCC2FF01A30003F2522 /* pockterm.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = pockterm.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -118,6 +121,7 @@
 		A15B3DDBB7CBB60A227FBBE9 /* AIProviderTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AIProviderTests.swift; sourceTree = "<group>"; };
 		AB75EEDC69CC4D34A28E66BE /* UploadNamingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UploadNamingTests.swift; sourceTree = "<group>"; };
 		B3F3000B6760FEB5FD9F16D3 /* MoshTransportTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MoshTransportTests.swift; sourceTree = "<group>"; };
+		B929AAEF0B6CCA541D5A95C1 /* GlassesKeyboardTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassesKeyboardTests.swift; sourceTree = "<group>"; };
 		BC83DF8560A2D3E865F9D47E /* AISettingsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AISettingsTests.swift; sourceTree = "<group>"; };
 		C742E9BBFD4E8FEBD6685C8F /* PortForwardModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PortForwardModelTests.swift; sourceTree = "<group>"; };
 		C76CBC9F7A224157FCBEC5AD /* pocktermTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = pocktermTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -253,6 +257,8 @@
 				2436367E6EC934FD29BCB17C /* ScreenResetTests.swift */,
 				E1FD10BEA47E1E6E1B674A73 /* CaretBlinkTests.swift */,
 				6BE9F3471BEE210F04A86F11 /* AIAvailabilityTests.swift */,
+				B929AAEF0B6CCA541D5A95C1 /* GlassesKeyboardTests.swift */,
+				465D671E06A93B7E65213C8B /* PostQuantumTests.swift */,
 			);
 			path = pocktermTests;
 			sourceTree = "<group>";
@@ -449,6 +455,8 @@
 				5A05C980F39DC037CFA1AF61 /* ScreenResetTests.swift in Sources */,
 				B02BE611D002FB5AAD535C81 /* CaretBlinkTests.swift in Sources */,
 				F15C574A4BD7F13461E7D8E9 /* AIAvailabilityTests.swift in Sources */,
+				22CD421FF53FBC9A4628E16C /* GlassesKeyboardTests.swift in Sources */,
+				02AE3790519D90272739AAE2 /* PostQuantumTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -745,7 +753,7 @@
 			repositoryURL = "https://github.com/jhancock1975/Citadel.git";
 			requirement = {
 				kind = exactVersion;
-				version = 0.12.0-pockterm.1;
+				version = "0.12.0-pockterm.2";
 			};
 		};
 		FAB56937996A0B7C9FECB1FC /* XCRemoteSwiftPackageReference "swift-nio-ssh" */ = {
@@ -753,7 +761,7 @@
 			repositoryURL = "https://github.com/jhancock1975/swift-nio-ssh.git";
 			requirement = {
 				kind = exactVersion;
-				version = 0.15.5-pockterm.1;
+				version = "0.15.5-pockterm.2";
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

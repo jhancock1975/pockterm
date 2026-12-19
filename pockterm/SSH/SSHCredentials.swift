@@ -21,6 +21,14 @@ nonisolated struct SSHCredentials {
     let port: Int
     let username: String
     let auth: SSHAuth
+    /// Offer only the post-quantum key exchange (see `PostQuantum.algorithms`).
+    var requirePostQuantum = false
+
+    /// The algorithm set for this connection. Shared by the shell, SFTP and
+    /// port forwards so they cannot disagree about it.
+    func algorithms() throws -> SSHAlgorithms {
+        try PostQuantum.algorithms(requirePostQuantum: requirePostQuantum)
+    }
 }
 
 nonisolated extension SSHCredentials {

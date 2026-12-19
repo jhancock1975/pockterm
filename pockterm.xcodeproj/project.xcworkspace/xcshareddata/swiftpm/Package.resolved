@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jhancock1975/Citadel.git",
       "state" : {
-        "revision" : "880d30623ac30cc8f9bcd959aaa720ebd5759a73",
-        "version" : "0.12.0-pockterm.1"
+        "revision" : "f85fa557058821144073c4ae93c574ed4f8cac20",
+        "version" : "0.12.0-pockterm.2"
       }
     },
     {
@@ -87,8 +87,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jhancock1975/swift-nio-ssh.git",
       "state" : {
-        "revision" : "db9ee8bfced468be50b502d43391ee6ebbb9cd46",
-        "version" : "0.15.5-pockterm.1"
+        "revision" : "0dc5495e1a7cbf515ef6787fb44763862db8f633",
+        "version" : "0.15.5-pockterm.2"
       }
     },
     {

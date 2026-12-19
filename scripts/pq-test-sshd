@@ -1,0 +1,48 @@
+#!/bin/bash
+# A throwaway OpenSSH server on 127.0.0.1:2297 that offers only
+# curve25519-sha256 for key exchange, for the post-quantum UI tests (the
+# "classical server" cases). Runs as the current user, not root, with its own
+# config and host key under one scratch directory.
+#
+#   scripts/pq-test-sshd start    # authorizes the same keys as ~/.ssh/authorized_keys
+#   scripts/pq-test-sshd stop     # kills only the sshd this script started, by its pid
+#
+# PQ_SSHD_DIR overrides the scratch directory (default /tmp/pockterm-pq-sshd).
+set -euo pipefail
+DIR=${PQ_SSHD_DIR:-/tmp/pockterm-pq-sshd}
+PORT=${PQ_SSHD_PORT:-2297}
+
+case "${1:-}" in
+start)
+    mkdir -p "$DIR"; chmod 700 "$DIR"
+    [[ -f "$DIR/host_key" ]] || ssh-keygen -q -t ed25519 -N '' -f "$DIR/host_key"
+    cp ~/.ssh/authorized_keys "$DIR/authorized_keys"; chmod 600 "$DIR/authorized_keys"
+    cat > "$DIR/sshd_config" <<EOF
+Port $PORT
+ListenAddress 127.0.0.1
+HostKey $DIR/host_key
+PidFile $DIR/sshd.pid
+AuthorizedKeysFile $DIR/authorized_keys
+KexAlgorithms curve25519-sha256
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+UsePAM no
+StrictModes no
+LogLevel VERBOSE
+EOF
+    /usr/sbin/sshd -t -f "$DIR/sshd_config"
+    /usr/sbin/sshd -f "$DIR/sshd_config" -E "$DIR/sshd.log"
+    sleep 1
+    echo "sshd pid $(cat "$DIR/sshd.pid") on 127.0.0.1:$PORT"
+    ;;
+stop)
+    if [[ -f "$DIR/sshd.pid" ]]; then
+        kill "$(cat "$DIR/sshd.pid")" && rm -f "$DIR/sshd.pid" && echo stopped
+    else
+        echo "no pid file in $DIR"
+    fi
+    ;;
+*)
+    echo "usage: $0 start|stop" >&2; exit 2 ;;
+esac
