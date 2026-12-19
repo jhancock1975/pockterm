@@ -13,9 +13,12 @@ final class GlassesKeyBarUITests: XCTestCase {
 
     override func tearDown() { XCUIDevice.shared.orientation = .portrait }
 
-    private func connect(_ extra: [String] = []) -> XCUIApplication {
+    /// `resetPick: false` keeps the keyboard the user last switched to, from
+    /// an earlier launch; every other test starts with none picked.
+    private func connect(_ extra: [String] = [], resetPick: Bool = true) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += extra
+        if resetPick { app.launchArguments += ["-resetGlassesKeyboardPreference", "YES"] }
         app.launch()
         let hostRow = app.buttons.matching(
             NSPredicate(format: "label CONTAINS 'localhost'")).firstMatch
@@ -47,13 +50,14 @@ final class GlassesKeyBarUITests: XCTestCase {
         XCTAssertTrue(bar.exists, "no key bar in glasses mode")
     }
 
-    /// Mouse Mode: the phone is the mouse's surface, so it starts without a
-    /// keyboard; Show Keyboard brings it up with the key bar, the key bar's
+    /// Mouse Mode with a hardware keyboard attached (`-fakeHardwareKeyboard
+    /// YES`; with none, the keyboard is drawn on the glasses instead, below):
+    /// the phone is the mouse's surface, so it starts without a keyboard; Show Keyboard brings it up with the key bar, the key bar's
     /// Hide Keyboard (or the button) takes it down, and a click above the
     /// keyboard still reaches the glasses.
     func testKeyboardInMouseMode() throws {
         let app = connect(["-fakeMouseConnected", "YES", "-fakeMousePointer", "YES",
-                           "-glassesBluetoothMouse", "YES"])
+                           "-glassesBluetoothMouse", "YES", "-fakeHardwareKeyboard", "YES"])
         XCTAssertTrue(app.buttons["glasses-use-trackpad"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.keyboards.firstMatch.exists, "keyboard up before asking")
         let toggle = app.buttons["glasses-mouse-keyboard"]
@@ -99,7 +103,7 @@ final class GlassesKeyBarUITests: XCTestCase {
     func testGlassesKeyboardButtonInMouseMode() throws {
         try? FileManager.default.removeItem(atPath: "/tmp/pockterm-kbbtn")
         let app = connect(["-fakeMouseConnected", "YES", "-fakeMousePointer", "YES",
-                           "-glassesBluetoothMouse", "YES"])
+                           "-glassesBluetoothMouse", "YES", "-fakeHardwareKeyboard", "YES"])
         let back = app.buttons["glasses-use-trackpad"]
         XCTAssertTrue(back.waitForExistence(timeout: 10))
         XCTAssertFalse(app.keyboards.firstMatch.exists)
@@ -148,6 +152,39 @@ final class GlassesKeyBarUITests: XCTestCase {
         shot("glasses-trackpad-2-shown")
     }
 
+    /// Plain glasses mode: the trackpad drives the pointer to the Screen
+    /// Keyboard button (bottom left), and a tap clicks it. The keyboard is
+    /// drawn on the glasses, and the phone's keyboard goes away (it's a switch).
+    func testGlassesScreenKeyboardOnTrackpad() throws {
+        let app = connect()
+        let pad = app.descendants(matching: .any)["glasses-trackpad"]
+        XCTAssertTrue(pad.waitForExistence(timeout: 10))
+        let state = app.staticTexts["glasses-screen-kb-state"]
+        XCTAssertTrue(state.waitForExistence(timeout: 10))
+        XCTAssertEqual(state.label, "kb down")
+        XCTAssertTrue(app.keyboards.firstMatch.exists, "the phone's keyboard isn't up on the trackpad")
+        let a = pad.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.1))
+        let b = pad.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.9))
+        for _ in 0..<4 { a.press(forDuration: 0.1, thenDragTo: b, withVelocity: 800, thenHoldForDuration: 0.1) }
+        pad.tap()
+        let up = NSPredicate(format: "label == 'kb up'")
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: up, object: state)], timeout: 10),
+                       .completed, "the Screen Keyboard button showed no keyboard on the glasses")
+        XCTAssertTrue(waitGone(app.keyboards.firstMatch), "the phone's keyboard stayed up: the button switches to the glasses'")
+        shot("screenkb-trackpad")
+        // Tap again: the pointer is now over the glasses' keyboard, not the button.
+        // Its Hide key is at the bottom right of it.
+        for _ in 0..<4 {
+            pad.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.9))
+                .press(forDuration: 0.1, thenDragTo: pad.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.9)),
+                       withVelocity: 800, thenHoldForDuration: 0.1)
+        }
+        pad.tap()
+        let down = NSPredicate(format: "label == 'kb down'")
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: down, object: state)], timeout: 10),
+                       .completed, "the Hide key, clicked with the trackpad, left the keyboard up")
+    }
+
     /// The key bar's ctrl, meta and esc reach the remote shell with no hardware
     /// keyboard: `cat -v` shows the bytes it receives (^A, ^[x, ^[), and ctrl-D
     /// at the start of a line ends it.
@@ -193,12 +230,225 @@ final class GlassesKeyBarUITests: XCTestCase {
     /// The same in Mouse Mode, after Show Keyboard.
     func testKeyBarModifiersInMouseMode() throws {
         let app = connect(["-fakeMouseConnected", "YES", "-fakeMousePointer", "YES",
-                           "-glassesBluetoothMouse", "YES"])
+                           "-glassesBluetoothMouse", "YES", "-fakeHardwareKeyboard", "YES"])
         let toggle = app.buttons["glasses-mouse-keyboard"]
         XCTAssertTrue(toggle.waitForExistence(timeout: 10))
         toggle.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
         exerciseModifiers(app, tag: "mouse")
+    }
+
+    // MARK: The keyboard drawn on the glasses
+
+    /// Mouse Mode with no hardware keyboard (`-fakeHardwareKeyboard NO`).
+    private func connectMouseNoKeyboard(resetPick: Bool = true) -> XCUIApplication {
+        connect(["-fakeMouseConnected", "YES", "-fakeMousePointer", "YES",
+                 "-glassesBluetoothMouse", "YES", "-fakeHardwareKeyboard", "NO"], resetPick: resetPick)
+    }
+
+    private func keyBarGlassesButton(_ app: XCUIApplication) -> XCUIElement {
+        app.buttons["keybar-glasses-keyboard"]
+    }
+
+    private func waitFor(_ e: XCUIElement, _ format: String, _ timeout: TimeInterval = 10) -> Bool {
+        XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: format), object: e)],
+                         timeout: timeout) == .completed
+    }
+
+    private func glassesKeyboardIsUp(_ app: XCUIApplication) -> Bool {
+        app.staticTexts["glasses-kb-state"].label == "kb up"
+    }
+
+    private func showGlassesKeyboard(_ app: XCUIApplication) {
+        let toggle = app.buttons["glasses-mouse-keyboard"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10))
+        toggle.tap()
+        let up = NSPredicate(format: "label == 'kb up'")
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(
+            predicate: up, object: app.staticTexts["glasses-kb-state"])], timeout: 10), .completed,
+                       "the glasses' keyboard didn't come up")
+        sleep(1)
+    }
+
+    /// Where each of the glasses' keys is on the phone (the pointer position
+    /// that reaches it): the app says, in development builds, since the test
+    /// can't see the glasses. `char: [x, y, needsShift]` as fractions.
+    private func keyMap(_ app: XCUIApplication) -> [String: [Double]] {
+        let json = (app.staticTexts["glasses-kb-state"].value as? String) ?? ""
+        let map = (try? JSONSerialization.jsonObject(with: Data(json.utf8))) as? [String: [Double]]
+        XCTAssertNotNil(map, "no key map: \(json)")
+        return map ?? [:]
+    }
+
+    /// Clicks glasses keys by name ("a", "ctrl", "return", "space"...), with the
+    /// phone's pointer; a character that needs Shift clicks Shift first.
+    private func click(_ app: XCUIApplication, _ keys: [String]) {
+        let map = keyMap(app)
+        let window = app.windows.containing(.button, identifier: "glasses-use-trackpad").firstMatch
+        func tap(_ name: String) {
+            guard let k = map[name] else { return XCTFail("no glasses key \(name)") }
+            window.coordinate(withNormalizedOffset: CGVector(dx: k[0], dy: k[1])).tap()
+        }
+        for name in keys {
+            if let k = map[name], k[2] == 1 { tap("shift") }
+            tap(name)
+        }
+    }
+
+    private func typeOnGlasses(_ app: XCUIApplication, _ text: String) {
+        click(app, text.map { c in
+            switch c {
+            case " ": return "space"
+            case "\n": return "return"
+            default: return String(c)
+            }
+        })
+    }
+
+    private func contents(_ path: String) -> String {
+        (try? String(contentsOfFile: path, encoding: .utf8)) ?? ""
+    }
+
+    /// Show Keyboard in Mouse Mode with no hardware keyboard puts the keyboard
+    /// on the glasses and leaves the phone's alone (it would cover the part
+    /// of the phone the mouse clicks on); its Hide key takes it away.
+    func testGlassesScreenKeyboardReplacesPhoneKeyboard() throws {
+        let app = connectMouseNoKeyboard()
+        XCTAssertTrue(app.buttons["glasses-use-trackpad"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.keyboards.firstMatch.exists)
+        showGlassesKeyboard(app)
+        shot("screenkb-1-up")
+        XCTAssertFalse(app.keyboards.firstMatch.exists, "the phone's keyboard came up")
+        XCTAssertFalse(app.buttons["Hide Keyboard"].exists && keyBarHideKey(app) != nil, "the phone's key bar came up")
+        XCTAssertTrue(glassesKeyboardIsUp(app))
+        XCTAssertEqual(app.buttons["glasses-mouse-keyboard"].label, "Hide Keyboard")
+        click(app, ["hide"])
+        sleep(1)
+        XCTAssertFalse(glassesKeyboardIsUp(app), "the Hide key left the keyboard up")
+        XCTAssertFalse(app.keyboards.firstMatch.exists)
+        shot("screenkb-2-hidden")
+        // The button brings it back.
+        showGlassesKeyboard(app)
+        XCTAssertFalse(app.keyboards.firstMatch.exists, "the phone's keyboard came up the second time")
+    }
+
+    /// Typing with the glasses' keys, clicked with the pointer.
+    func testGlassesScreenKeyboardTypes() throws {
+        let file = "/tmp/pockterm-glasskb"
+        try? FileManager.default.removeItem(atPath: file)
+        let app = connectMouseNoKeyboard()
+        showGlassesKeyboard(app)
+        typeOnGlasses(app, "echo GLASSKB > \(file)\n")
+        shot("screenkb-3-typed")
+        sleep(2)
+        XCTAssertTrue(contents(file).contains("GLASSKB"), "typing didn't arrive: \(contents(file).debugDescription)")
+    }
+
+    /// Ctrl and Meta latch for the next key, as on the key bar: `cat -v` shows
+    /// the bytes (^A, ^[x), and Ctrl-D ends it.
+    func testGlassesScreenKeyboardModifiers() throws {
+        let out = "/tmp/pockterm-glasskb-ctrl", back = "/tmp/pockterm-glasskb-back"
+        for f in [out, back] { try? FileManager.default.removeItem(atPath: f) }
+        let app = connectMouseNoKeyboard()
+        showGlassesKeyboard(app)
+        typeOnGlasses(app, "cat -v > \(out)\n")
+        sleep(1)
+        click(app, ["ctrl", "a", "meta", "x", "esc", "return"])
+        shot("screenkb-4-modifiers")
+        click(app, ["ctrl", "d"])
+        sleep(1)
+        typeOnGlasses(app, "echo BACK > \(back)\n")
+        sleep(2)
+        let got = contents(out)
+        print("GLASSKB-CTRL cat -v saw: \(got.debugDescription)")
+        XCTAssertTrue(got.contains("^A"), "ctrl+a didn't arrive: \(got.debugDescription)")
+        XCTAssertTrue(got.contains("^[x"), "meta+x didn't arrive: \(got.debugDescription)")
+        XCTAssertTrue(got.contains("^[\n") || got.hasSuffix("^["), "esc didn't arrive: \(got.debugDescription)")
+        XCTAssertTrue(contents(back).contains("BACK"), "the shell didn't come back after ctrl+d")
+    }
+
+    /// Touch typists can have the phone's keyboard: the glasses' Phone Keyboard
+    /// key switches to it (iOS keyboard and key bar up, the glasses' gone), the
+    /// key bar's Glasses button switches back, and typing works after each.
+    func testSwitchBetweenGlassesAndPhoneKeyboards() throws {
+        let one = "/tmp/pockterm-switch-1", two = "/tmp/pockterm-switch-2", three = "/tmp/pockterm-switch-3"
+        for f in [one, two, three] { try? FileManager.default.removeItem(atPath: f) }
+        let app = connectMouseNoKeyboard()
+        showGlassesKeyboard(app)
+        typeOnGlasses(app, "echo ONE > \(one)\n")
+
+        click(app, ["phone"])
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10), "the Phone Keyboard key showed no keyboard")
+        XCTAssertTrue(keyBarGlassesButton(app).waitForExistence(timeout: 5), "no Glasses button on the key bar")
+        XCTAssertTrue(waitFor(app.staticTexts["glasses-kb-state"], "label == 'kb down'"), "the glasses' keyboard stayed up")
+        XCTAssertNotNil(keyBarHideKey(app), "no key bar")
+        shot("switch-1-phone")
+        app.typeText("echo TWO > \(two)\n")
+
+        keyBarGlassesButton(app).tap()
+        XCTAssertTrue(waitFor(app.staticTexts["glasses-kb-state"], "label == 'kb up'"), "the Glasses button didn't bring the glasses' keyboard up")
+        XCTAssertTrue(waitGone(app.keyboards.firstMatch), "the phone's keyboard stayed up")
+        sleep(1)
+        shot("switch-2-glasses")
+        typeOnGlasses(app, "echo THREE > \(three)\n")
+        sleep(2)
+        XCTAssertTrue(contents(one).contains("ONE"), "typing on the glasses: \(contents(one))")
+        XCTAssertTrue(contents(two).contains("TWO"), "typing on the phone: \(contents(two))")
+        XCTAssertTrue(contents(three).contains("THREE"), "typing on the glasses after switching back: \(contents(three))")
+    }
+
+    /// The last choice is remembered across a relaunch: the Show Keyboard
+    /// button then opens that keyboard.
+    func testKeyboardChoiceIsRemembered() throws {
+        var app = connectMouseNoKeyboard()
+        showGlassesKeyboard(app)
+        click(app, ["phone"])
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
+        app.terminate()
+
+        app = connectMouseNoKeyboard(resetPick: false)
+        let toggle = app.buttons["glasses-mouse-keyboard"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10))
+        toggle.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10), "relaunched: Show Keyboard didn't open the phone's, the last choice")
+        XCTAssertEqual(app.staticTexts["glasses-kb-state"].label, "kb down")
+        // And back to the glasses', also remembered.
+        keyBarGlassesButton(app).tap()
+        XCTAssertTrue(waitFor(app.staticTexts["glasses-kb-state"], "label == 'kb up'"))
+        app.terminate()
+
+        app = connectMouseNoKeyboard(resetPick: false)
+        XCTAssertTrue(app.buttons["glasses-mouse-keyboard"].waitForExistence(timeout: 10))
+        app.buttons["glasses-mouse-keyboard"].tap()
+        XCTAssertTrue(waitFor(app.staticTexts["glasses-kb-state"], "label == 'kb up'"), "relaunched: Show Keyboard didn't open the glasses'")
+        XCTAssertFalse(app.keyboards.firstMatch.exists, "the phone's keyboard came up too")
+    }
+
+    /// A click on a glasses key is the keyboard's alone: with mouse reporting
+    /// on, a click in the terminal reaches the program (a press and a
+    /// release, ESC [ M), and a click on a key reaches nothing but the key.
+    func testGlassesScreenKeyboardClickStaysOffTheTerminal() throws {
+        let out = "/tmp/pockterm-glasskb-click"
+        try? FileManager.default.removeItem(atPath: out)
+        let app = connectMouseNoKeyboard()
+        showGlassesKeyboard(app)
+        typeOnGlasses(app, "printf '\\033[?1000h'; cat -v > \(out)\n")
+        sleep(2)
+        let clicksBefore = clicks(app)
+        click(app, ["a", "b"])
+        sleep(1)
+        XCTAssertEqual(clicks(app), clicksBefore + 2, "the key clicks weren't counted as clicks")
+        let window = app.windows.containing(.button, identifier: "glasses-use-trackpad").firstMatch
+        window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)).tap()
+        sleep(1)
+        click(app, ["return", "ctrl", "d"])
+        sleep(2)
+        let got = contents(out)
+        print("GLASSKB-CLICK cat -v saw: \(got.debugDescription)")
+        XCTAssertTrue(got.contains("ab"), "the keys didn't type: \(got.debugDescription)")
+        // One click in the terminal: a press and a release.
+        XCTAssertEqual(got.components(separatedBy: "^[[M").count - 1, 2,
+                       "key clicks leaked into the terminal as mouse events: \(got.debugDescription)")
     }
 
     private func keyBarHideKey(_ app: XCUIApplication) -> XCUIElement? {

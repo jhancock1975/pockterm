@@ -9,7 +9,36 @@ final class KeyBarView: UIInputView, UIInputViewAudioFeedback {
     private weak var terminalView: TerminalView?
     /// Glasses mode: PgUp and PgDn scroll the terminal itself, since nothing
     /// on the glasses can be swiped. See `KeyBarKey.localScroll`.
-    var scrollsLocally = false
+    var scrollsLocally = false {
+        didSet {
+            glassesButton.isHidden = !scrollsLocally
+            dismissLeadingPlain?.isActive = !scrollsLocally
+            dismissLeadingAfterGlasses?.isActive = scrollsLocally
+        }
+    }
+    private var dismissLeadingPlain: NSLayoutConstraint?
+    private var dismissLeadingAfterGlasses: NSLayoutConstraint?
+    /// Glasses mode: switches to the keyboard drawn on the glasses.
+    private lazy var glassesButton: UIButton = {
+        let button = UIButton(type: .system)
+        var config = UIButton.Configuration.gray()
+        config.baseForegroundColor = .label
+        config.background.backgroundColor = UIColor(white: 0.28, alpha: 1)
+        config.cornerStyle = .medium
+        config.image = UIImage(systemName: "eyeglasses",
+                               withConfiguration: UIImage.SymbolConfiguration(pointSize: 14))
+        config.imagePadding = 5
+        config.attributedTitle = AttributedString(
+            String(localized: "Glasses"), attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 15)]))
+        config.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10)
+        config.titleLineBreakMode = .byClipping
+        button.configuration = config
+        button.accessibilityLabel = String(localized: "Glasses Keyboard")
+        button.accessibilityIdentifier = "keybar-glasses-keyboard"
+        button.isHidden = true
+        button.addTarget(self, action: #selector(switchToGlassesKeyboard), for: .touchDown)
+        return button
+    }()
     /// Whoever is showing this bar, when it isn't the terminal: in glasses
     /// mode, the phone's TerminalKeyboardProxy. Set and cleared by the proxy.
     weak var keyboardOwner: UIResponder?
@@ -53,6 +82,11 @@ final class KeyBarView: UIInputView, UIInputViewAudioFeedback {
         let dismiss = makeButton(for: .hideKeyboard)
         dismissPad.translatesAutoresizingMaskIntoConstraints = false
         dismissPad.contentView.addSubview(dismiss)
+        glassesButton.translatesAutoresizingMaskIntoConstraints = false
+        dismissPad.contentView.addSubview(glassesButton)
+        dismissLeadingPlain = dismiss.leadingAnchor.constraint(equalTo: dismissPad.leadingAnchor, constant: 6)
+        dismissLeadingAfterGlasses = dismiss.leadingAnchor.constraint(equalTo: glassesButton.trailingAnchor, constant: 5)
+        dismissLeadingPlain?.isActive = true
         addSubview(dismissPad)
 
         NSLayoutConstraint.activate([
@@ -71,9 +105,10 @@ final class KeyBarView: UIInputView, UIInputViewAudioFeedback {
             dismissPad.topAnchor.constraint(equalTo: topAnchor),
             dismissPad.bottomAnchor.constraint(equalTo: bottomAnchor),
             dismissPad.trailingAnchor.constraint(equalTo: safeAreaLayoutGuide.trailingAnchor),
-            dismiss.leadingAnchor.constraint(equalTo: dismissPad.leadingAnchor, constant: 6),
             dismiss.trailingAnchor.constraint(equalTo: dismissPad.trailingAnchor, constant: -6),
             dismiss.centerYAnchor.constraint(equalTo: dismissPad.centerYAnchor),
+            glassesButton.leadingAnchor.constraint(equalTo: dismissPad.leadingAnchor, constant: 6),
+            glassesButton.centerYAnchor.constraint(equalTo: dismissPad.centerYAnchor),
         ])
 
         reloadKeys()
@@ -262,6 +297,12 @@ final class KeyBarView: UIInputView, UIInputViewAudioFeedback {
     @objc private func syncModifierButtons() {
         ctrlButton?.setHighlightedState(terminalView?.controlModifier ?? false)
         metaButton?.setHighlightedState(terminalView?.metaModifier ?? false)
+    }
+
+    @objc private func switchToGlassesKeyboard() {
+        UIDevice.current.playInputClick()
+        // Puts the phone's keyboard away (through the notification) and the glasses' up.
+        GlassesScreenKeyboard.shared.switchToGlasses()
     }
 
     @objc private func hideKeyboard() {

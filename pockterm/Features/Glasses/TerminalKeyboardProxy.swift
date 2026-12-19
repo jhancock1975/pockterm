@@ -48,13 +48,38 @@ final class TerminalKeyboardProxy: UIView, UITextInput {
                                                name: .glassesMouseModeChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(toggleRequested),
                                                name: .glassesToggleKeyboard, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(showPhoneRequested),
+                                               name: .glassesShowPhoneKeyboard, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(hidePhoneRequested),
+                                               name: .glassesHidePhoneKeyboard, object: nil)
     }
 
     /// The glasses' Keyboard button was clicked. Mouse Mode has its own
     /// proxy and answers for itself.
     @objc private func toggleRequested() {
         guard target != nil, window != nil, !hasPresentedMouseMode else { return }
-        if isFirstResponder { _ = resignFirstResponder() } else { requestFocus() }
+        let glasses = GlassesScreenKeyboard.shared
+        // Either one up, the button puts it away; else the one the user picked
+        // (the phone's, with no pick: it comes up by itself on the trackpad).
+        if glasses.isUp {
+            glasses.isUp = false
+        } else if isFirstResponder {
+            _ = resignFirstResponder()
+        } else if GlassesKeyboardChoice.preferred(inMouseMode: false) == .glasses {
+            glasses.isUp = true
+        } else {
+            requestFocus()
+        }
+    }
+
+    @objc private func showPhoneRequested() {
+        guard target != nil, window != nil, !hasPresentedMouseMode else { return }
+        if !isFirstResponder { requestFocus() }
+    }
+
+    @objc private func hidePhoneRequested() {
+        guard target != nil, window != nil, !hasPresentedMouseMode, isFirstResponder else { return }
+        _ = resignFirstResponder()
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }

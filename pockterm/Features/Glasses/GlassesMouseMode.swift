@@ -55,6 +55,14 @@ final class MouseModeController: UIHostingController<MouseModeView> {
         keyboard.inputAssistantItem.leadingBarButtonGroups = []
         keyboard.inputAssistantItem.trailingBarButtonGroups = []
         view.addSubview(keyboard)
+        NotificationCenter.default.addObserver(forName: .glassesShowPhoneKeyboard, object: nil,
+                                               queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.showPhoneKeyboard() }
+        }
+        NotificationCenter.default.addObserver(forName: .glassesHidePhoneKeyboard, object: nil,
+                                               queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.hidePhoneKeyboard() }
+        }
         NotificationCenter.default.addObserver(forName: .glassesToggleKeyboard, object: nil,
                                                queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.toggleKeyboard() }
@@ -87,8 +95,12 @@ final class MouseModeController: UIHostingController<MouseModeView> {
             shield.beforeTouch = { [weak self] point in
                 guard let self else { return }
                 let inWindow = self.view.convert(point, to: nil)
-                if self.trackpadButton.frame?.contains(inWindow) == true { return }
-                if self.keyboardButton.frame?.contains(inWindow) == true { return }
+                // With the glasses' keyboard up, every part of the phone is a
+                // place on the glasses (a mouse click is never a tap on these).
+                if !GlassesScreenKeyboard.shared.isUp {
+                    if self.trackpadButton.frame?.contains(inWindow) == true { return }
+                    if self.keyboardButton.frame?.contains(inWindow) == true { return }
+                }
                 self.pointerHovered(at: point)
             }
         }
@@ -108,6 +120,23 @@ final class MouseModeController: UIHostingController<MouseModeView> {
     /// the bottom of the phone (the bottom of the glasses). That is why they
     /// are a choice made with a button and not always on.
     private func toggleKeyboard() {
+        // With no hardware keyboard the phone's keyboard is no use here: it
+        // covers the part of the phone the mouse clicks on, and wearing the
+        // glasses means not looking at the phone anyway. The keyboard is
+        // drawn on the glasses, and clicked with the pointer.
+        // Unless the user chose the phone's (the key bar, or the glasses' Phone
+        // Keyboard key): touch typists. Either one up, the button puts it away.
+        if !GlassesScreenKeyboard.hardwareKeyboardAttached {
+            let glasses = GlassesScreenKeyboard.shared
+            if glasses.isUp {
+                glasses.isUp = false
+                return
+            }
+            if !keyboard.showsKeyBar, GlassesKeyboardChoice.preferred(inMouseMode: true) == .glasses {
+                glasses.isUp = true
+                return
+            }
+        }
         if keyboard.showsKeyBar {
             // Let go entirely, the way the key bar's Hide Keyboard does: on
             // iPad, swapping the keyboard for an empty one left a grey shell.
@@ -119,6 +148,18 @@ final class MouseModeController: UIHostingController<MouseModeView> {
             if !keyboard.isFirstResponder { keyboard.requestFocus() }
             state.keyboardUp = true
         }
+    }
+
+    private func showPhoneKeyboard() {
+        keyboard.showsKeyBar = true
+        if !keyboard.isFirstResponder { keyboard.requestFocus() }
+        state.keyboardUp = true
+    }
+
+    private func hidePhoneKeyboard() {
+        guard keyboard.showsKeyBar else { return }
+        _ = keyboard.resignFirstResponder()
+        state.keyboardUp = false
     }
 
     /// The phone's pointer over Mouse Mode, which covers the whole phone,
@@ -161,10 +202,27 @@ final class MouseModeController: UIHostingController<MouseModeView> {
         if shield.superview == nil { view.addSubview(shield) }
         view.bringSubviewToFront(shield)
         shield.frame = view.bounds
+        updateDebugMap()
+    }
+
+    /// Development builds: where the glasses' keys are on the phone (UI tests
+    /// can't see the glasses), as fractions of the phone's screen.
+    private func updateDebugMap() {
+        #if DEBUG
+        let bounds = view.bounds, safe = view.safeAreaInsets
+        guard bounds.width > 0 else { return }
+        let map = GlassesScreenKeyboard.debugMap { glasses in
+            let area = bounds.inset(by: safe).insetBy(dx: 12, dy: 12)
+            return CGPoint(x: (area.minX + glasses.x * area.width) / bounds.width,
+                           y: (area.minY + glasses.y * area.height) / bounds.height)
+        }
+        if state.keyMap != map { state.keyMap = map }
+        #endif
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        GlassesScreenKeyboard.shared.mouseModeUp = true
         setNeedsUpdateOfPrefersPointerLocked()
         keyboard.requestFocus()
         NotificationCenter.default.post(name: .glassesMouseModeChanged, object: nil)
@@ -174,6 +232,7 @@ final class MouseModeController: UIHostingController<MouseModeView> {
         super.viewWillDisappear(animated)
         // Hand the terminal back before the glasses keyboard takes focus again.
         closing = true
+        GlassesScreenKeyboard.shared.mouseModeUp = false
         _ = keyboard.resignFirstResponder()
         keyboard.target = nil
         GlassesMouseInput.shared.stopHover()
@@ -256,6 +315,8 @@ final class ClickShield: UIView {
 
 @Observable final class MouseModeState {
     var keyboardUp = false
+    /// Development builds: the glasses' key positions on the phone, as JSON.
+    var keyMap = ""
 }
 
 struct MouseModeView: View {
@@ -268,6 +329,7 @@ struct MouseModeView: View {
     @AppStorage(GlassesMouseInput.enabledKey) private var mouseOn = false
     @State private var locked: Bool?
     private let status = GlassesMouseInput.shared.status
+    private let glassesKeyboard = GlassesScreenKeyboard.shared
 
     var body: some View {
         VStack(spacing: 18) {
@@ -294,12 +356,19 @@ struct MouseModeView: View {
                 .font(.caption.monospaced())
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.white.opacity(0.6))
+            // What the glasses' keyboard is doing and where its keys are, which
+            // the phone's accessibility tree can say and the glasses can't.
+            Text(verbatim: glassesKeyboard.isUp ? "kb up" : "kb down")
+                .font(.caption2)
+                .foregroundStyle(.white.opacity(0.6))
+                .accessibilityIdentifier("glasses-kb-state")
+                .accessibilityValue(state.keyMap)
             #endif
             Spacer()
             Button {
                 // The shield takes the touch and toggles; see toggleKeyboard.
             } label: {
-                Label(state.keyboardUp ? "Hide Keyboard" : "Show Keyboard", systemImage: "keyboard")
+                Label(state.keyboardUp || glassesKeyboard.isUp ? "Hide Keyboard" : "Show Keyboard", systemImage: "keyboard")
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.bordered)

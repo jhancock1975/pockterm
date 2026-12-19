@@ -24,7 +24,10 @@
 #              mode has them, Mouse Mode brings them up with its Keyboard
 #              button, and the Keyboard button on the glasses (clicked with
 #              the glasses pointer, from the trackpad or the mouse) does too
-#              (GlassesKeyBarUITests).
+#              (GlassesKeyBarUITests). With no hardware keyboard, Mouse Mode
+#              draws the keyboard on the glasses instead and the tests type,
+#              latch Ctrl/Meta and check clicks stay off the terminal with it
+#              (-fakeHardwareKeyboard NO).
 #   windowed   iPad only: typing again under Windowed Apps,
 #   stage      and under Stage Manager (switched in Settings by
 #              IPadMultitaskingUITests; put back to Full Screen Apps after).
@@ -73,7 +76,8 @@ xctest() {
     timeout "${4:-900}" xcodebuild test-without-building -project pockterm.xcodeproj \
         -scheme pocktermUI -destination "platform=iOS Simulator,id=$1" -derivedDataPath "$DD" \
         -only-testing:"pocktermUITests/$3" >"$log" 2>&1
-    grep -q "Test Case .* passed (" "$log"
+    # One passing test isn't enough when the run was a whole class.
+    grep -q "Test Case .* passed (" "$log" && ! grep -q "Test Case .* failed (" "$log"
 }
 
 set_mode() {  # udid "Full Screen Apps"|"Windowed Apps"|"Stage Manager"
@@ -109,6 +113,8 @@ for png in sorted(glob.glob(os.path.join(folder, "f-*.png"))):
     for row in range(abs(h)):
         y = (abs(h) - 1 - row) if h > 0 else row   # bottom-up when h > 0
         if y < abs(h) * 0.08:                       # skip the login lines
+            continue
+        if y > abs(h) * 0.9:                        # and the Keyboard buttons' row
             continue
         line = data[off + row * stride: off + row * stride + w * step]
         for x in range(w):
