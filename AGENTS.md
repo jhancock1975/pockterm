@@ -66,19 +66,31 @@ Migrating back therefore needs new API accepted into `apple/swift-nio-ssh`
 first, or Citadel dropping those algorithms. That is the likeliest reason the
 maintainer's own issue has had zero comments since 2026-01-08.
 
-**But pockterm uses none of it**: `SSHEngine.connect` passes no `algorithms:`,
-so it takes Citadel's empty default. Before doing any of this work, read
-Apple's 0.4 → 0.15 notes for client-affecting fixes — that is the only thing
-that decides whether the hold matters. Full costing in `docs/backlog.md`.
+**Pockterm does use it.** Since 1.7, `SSHEngine`, `SFTPService` and
+`PortForwardService` all connect with `algorithms: .pockterm`
+(`SSHAlgorithms+Pockterm.swift`), which registers AES128-CTR,
+`diffie-hellman-group14-*` and `ssh-rsa` through that pluggable API. A plain
+move to Apple's library would break every user on an old server. (This file
+said the opposite until 2026-12-19; that was wrong.)
 
-**If it ever does become work we do**, preference order:
+**Decided 2026-12-19: we own both forks (John chose this).** Upstream is not
+an option in practice: Citadel has merged nothing since 2026-04-04 and has a
+dozen PRs waiting.
 
-1. **Contribute the migration upstream** as a PR to Citadel — everyone benefits
-   and we carry no fork.
-2. **Fork Citadel** under our own account only if upstream will not take it.
-   This is a real maintenance commitment, not a shortcut; argue it explicitly.
-3. Do nothing further, and keep the holds — legitimate, but say so out loud
-   rather than by default.
+- `jhancock1975/swift-nio-ssh`: Apple's current swift-nio-ssh with the
+  pluggable-algorithm API (`NIOSSHAlgorithms`,
+  `NIOSSHKeyExchangeAlgorithmProtocol`, `NIOSSHSignatureProtocol`,
+  `NIOSSHPublicKeyProtocol`, `keyExchangeAlgorithms` on the configs) ported
+  onto it. That brings in every Apple fix since 2021.
+- `jhancock1975/Citadel`: Citadel 0.12.0 pointed at that fork, on
+  swift-crypto 5 and BigInt 6. The only change swift-crypto 5 forces is a
+  mechanical one: its BoringSSL symbols lose the `CCryptoBoringSSL_` prefix in
+  Swift.
+- **Nothing ships until this lands.** 1.17 (glasses keyboard) is held for it.
+- **Release notes say "updated libraries" and nothing more.** No security
+  detail in What's New, commit titles, PR text, issues or the site.
+- Keep both forks close to upstream. Each routine update, check Apple's
+  swift-nio-ssh releases and merge them into the fork.
 
 Context and the measured detail are in `docs/backlog.md` under the resolved
 SwiftPM identity-conflict entry.
