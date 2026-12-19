@@ -27,6 +27,7 @@ final class GlassesPointer {
         didSet {
             guard target !== oldValue else { return }
             pressed = nil
+            onKeyboard = false
             anchor = nil
             location = nil
             hide()
@@ -38,13 +39,41 @@ final class GlassesPointer {
     /// the terminal, so it can't leak a click into mouse reporting.
     var hotspot: CGRect?
     var onHotspot: (() -> Void)?
+    /// A second one: the glasses' Screen Keyboard button.
+    var secondaryHotspot: CGRect?
+    var onSecondaryHotspot: (() -> Void)?
 
-    /// Whether `location` is over the hotspot.
-    private var overHotspot: Bool {
-        guard let target, let location, let hotspot, target.window != nil else { return false }
-        let rect = target.convert(hotspot, from: nil)
+    /// The keyboard drawn on the glasses, when it's up.
+    var keyboard: GlassesScreenKeyboard = .shared
+    /// A left button went down on a key of it, and its release is still to come.
+    private var onKeyboard = false
+
+    /// Whether `location` is over `spot`.
+    private func over(_ spot: CGRect?) -> Bool {
+        guard let target, let location, let spot, target.window != nil else { return false }
+        let rect = target.convert(spot, from: nil)
             .offsetBy(dx: -target.contentOffset.x, dy: -target.contentOffset.y)
         return rect.contains(location)
+    }
+
+    /// The area the pointer moves in, in the terminal's visible-area
+    /// coordinates: the terminal, and below it the keyboard while that's up
+    /// (the terminal shrinks to make room, and the keys are clicked with
+    /// this same pointer).
+    private var extent: CGSize {
+        guard let target else { return .zero }
+        if keyboard.isUp, let window = target.window { return window.bounds.size }
+        return target.bounds.size
+    }
+
+    /// Where `location` is across the keyboard (0...1 each way), if it's over it.
+    private var keyboardPoint: CGPoint? {
+        guard keyboard.isUp, let target, let location, let window = target.window else { return nil }
+        let at = target.convert(CGPoint(x: location.x, y: location.y + target.contentOffset.y), to: window)
+        let size = window.bounds.size
+        let top = size.height * (1 - GlassesKeyboardLayout.heightFraction)
+        guard size.width > 0, at.y >= top else { return nil }
+        return CGPoint(x: at.x / size.width, y: (at.y - top) / (size.height - top))
     }
 
     /// Points the pointer moves per unit of mouse movement.
@@ -88,7 +117,7 @@ final class GlassesPointer {
     /// does its own scaling and passes false.
     func move(dx: CGFloat, dy: CGFloat, scaled: Bool = true) {
         guard onGlasses, let target, let start = placed() else { return }
-        let size = target.bounds.size
+        let size = extent
         let factor = scaled ? speed : 1
         location = CGPoint(x: min(max(start.x + dx * factor, 0), size.width - 1),
                            y: min(max(start.y + dy * factor, 0), size.height - 1))
@@ -100,8 +129,8 @@ final class GlassesPointer {
     /// each way) as the phone's own pointer is across Mouse Mode: an absolute
     /// mapping, so the phone's edges can't stop it short of the glasses' edges.
     func place(fractionX: CGFloat, fractionY: CGFloat) {
-        guard onGlasses, let target else { return }
-        let size = target.bounds.size
+        guard onGlasses, target != nil else { return }
+        let size = extent
         guard size.width > 0, size.height > 0 else { return }
         func clamp(_ v: CGFloat) -> CGFloat { min(max(v, 0), 1) }
         location = CGPoint(x: min(clamp(fractionX) * size.width, size.width - 1),
@@ -115,15 +144,27 @@ final class GlassesPointer {
     /// click of a double or triple click.
     /// Whether a button is held, so the same click arriving twice (as a
     /// mouse button and as a touch from the phone's pointer) presses once.
-    var isPressed: Bool { pressed != nil }
+    var isPressed: Bool { pressed != nil || onKeyboard }
 
     func press(_ button: Button, startsDrag: Bool = false) {
         guard onGlasses else { return }
         _ = placed()
         guard let target, let cell = screenCell() else { return }
         show()
-        if button == .left, overHotspot {
+        // The keyboard on the glasses takes the click: a key, never the terminal.
+        if let point = keyboardPoint {
+            if button == .left {
+                onKeyboard = true
+                keyboard.pointerDown(x: point.x, y: point.y)
+            }
+            return
+        }
+        if button == .left, over(hotspot) {
             onHotspot?()
+            return
+        }
+        if button == .left, over(secondaryHotspot) {
+            onSecondaryHotspot?()
             return
         }
         pressed = button
@@ -161,6 +202,11 @@ final class GlassesPointer {
     }
 
     func release(_ button: Button) {
+        if button == .left, onKeyboard {
+            onKeyboard = false
+            keyboard.pointerUp()
+            return
+        }
         guard let target, pressed == button else { return }
         pressed = nil
         anchor = nil
@@ -223,7 +269,7 @@ final class GlassesPointer {
     }
 
     private func drag() {
-        guard let target, let cell = screenCell() else { return }
+        guard keyboardPoint == nil, let target, let cell = screenCell() else { return }
         let terminal = target.getTerminal()
         switch terminal.mouseMode {
         case .off:
@@ -276,7 +322,8 @@ final class GlassesPointer {
     // MARK: Drawing
 
     private func show() {
-        guard let target, let host = target.superview, let location else { return }
+        // In the window, above the keyboard too; a terminal in no window keeps it beside it.
+        guard let target, let host = target.window ?? target.superview, let location else { return }
         if arrow.superview !== host { host.addSubview(arrow) }
         host.bringSubviewToFront(arrow)
         let tip = target.convert(CGPoint(x: location.x, y: location.y + target.contentOffset.y), to: host)

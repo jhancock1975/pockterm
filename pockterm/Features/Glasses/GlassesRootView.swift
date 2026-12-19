@@ -8,6 +8,7 @@ struct GlassesRootView: View {
     let manager: SessionManager
     let display: ExternalDisplay
     let sceneID: ObjectIdentifier
+    private let screenKeyboard = GlassesScreenKeyboard.shared
 
     var body: some View {
         ZStack {
@@ -15,13 +16,23 @@ struct GlassesRootView: View {
             switch content {
             case .terminal(let id):
                 if let session = manager.sessions.first(where: { $0.id == id }) {
-                    ZStack {
-                        TerminalHostView(terminalView: session.terminalView, avoidsKeyboard: false)
-                        // Display-only here: its buttons are live on the phone.
-                        SessionStatusView(session: session, manager: manager)
-                            .environment(\.dynamicTypeSize, .accessibility2)
-                            .allowsHitTesting(false)
-                        GlassesKeyboardButton()
+                    // The terminal gives up the bottom of the glasses to the
+                    // keyboard drawn there, rather than sitting under it.
+                    GeometryReader { geo in
+                        VStack(spacing: 0) {
+                            ZStack {
+                                TerminalHostView(terminalView: session.terminalView, avoidsKeyboard: false)
+                                // Display-only here: its buttons are live on the phone.
+                                SessionStatusView(session: session, manager: manager)
+                                    .environment(\.dynamicTypeSize, .accessibility2)
+                                    .allowsHitTesting(false)
+                                GlassesKeyboardButton()
+                            }
+                            if screenKeyboard.isUp {
+                                GlassesKeyboardView(model: screenKeyboard)
+                                    .frame(height: geo.size.height * GlassesKeyboardLayout.heightFraction)
+                            }
+                        }
                     }
                 }
             case .idle:
@@ -34,6 +45,10 @@ struct GlassesRootView: View {
             GlassesMouseInput.shared.start()
             GlassesPointer.shared.onHotspot = {
                 NotificationCenter.default.post(name: .glassesToggleKeyboard, object: nil)
+            }
+            GlassesPointer.shared.onSecondaryHotspot = {
+                let k = GlassesScreenKeyboard.shared
+                if k.isUp { k.isUp = false } else { k.switchToGlasses() }
             }
         }
         .onChange(of: pointerTarget.map(ObjectIdentifier.init), initial: true) {
@@ -70,7 +85,21 @@ extension Notification.Name {
 /// and never touched; `GlassesPointer` runs it when a click lands on it.
 /// Dimmer while a hardware keyboard is attached, but always there.
 private struct GlassesKeyboardButton: View {
-    @State private var hardwareKeyboard = GCKeyboard.coalesced != nil
+    @State private var hardwareKeyboard = GlassesScreenKeyboard.hardwareKeyboardAttached
+    @State private var screenFrame: CGRect?
+    private let screenKeyboard = GlassesScreenKeyboard.shared
+
+    /// The Screen Keyboard button, for the trackpad: there the Keyboard
+    /// button brings up the phone's keyboard. In Mouse Mode the Keyboard
+    /// button is the screen keyboard's, unless a hardware keyboard is there.
+    private var showsScreenButton: Bool { !screenKeyboard.mouseModeUp || hardwareKeyboard }
+
+    private func placeScreenHotspot() {
+        guard showsScreenButton, let f = screenFrame else { GlassesPointer.shared.secondaryHotspot = nil; return }
+        // Out to the screen's bottom-left corner, as the Keyboard button's reaches the right.
+        GlassesPointer.shared.secondaryHotspot = CGRect(
+            x: f.minX - 200, y: f.minY - 8, width: f.width + 8 + 200, height: f.height + 8 + 200)
+    }
 
     var body: some View {
         VStack {
@@ -94,13 +123,26 @@ private struct GlassesKeyboardButton: View {
                     .accessibilityIdentifier("glasses-keyboard-button")
             }
         }
+        .overlay(alignment: .bottomLeading) {
+            Label("Screen Keyboard", systemImage: "keyboard.badge.ellipsis")
+                .font(.system(size: 22, weight: .semibold))
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(.black.opacity(0.6), in: Capsule())
+                .overlay(Capsule().stroke(.white.opacity(0.5), lineWidth: 1))
+                .foregroundStyle(.white)
+                .opacity(showsScreenButton ? 0.85 : 0)
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { screenFrame = $0; placeScreenHotspot() }
+                .onChange(of: showsScreenButton) { placeScreenHotspot() }
+                .accessibilityIdentifier("glasses-screen-keyboard-button")
+        }
         .padding(16)
         .allowsHitTesting(false)
         .onReceive(NotificationCenter.default.publisher(for: .GCKeyboardDidConnect)) { _ in
-            hardwareKeyboard = GCKeyboard.coalesced != nil
+            hardwareKeyboard = GlassesScreenKeyboard.hardwareKeyboardAttached
         }
         .onReceive(NotificationCenter.default.publisher(for: .GCKeyboardDidDisconnect)) { _ in
-            hardwareKeyboard = GCKeyboard.coalesced != nil
+            hardwareKeyboard = GlassesScreenKeyboard.hardwareKeyboardAttached
         }
     }
 }

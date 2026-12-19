@@ -527,6 +527,17 @@ size`). Tap the phone's window (`windows.containing` the Use Trackpad button;
 the first window is the glasses'), and keep taps out of the bottom 34 pt:
 iOS keeps touches there for the home gesture.
 
+The keyboard drawn on the glasses (`testGlassesScreenKeyboard*` in
+`GlassesKeyBarUITests`, run by `scripts/test-glasses`): the tests can't see the
+glasses, so in Debug builds Mouse Mode (and the trackpad pane) carry a
+`glasses-kb-state` / `glasses-screen-kb-state` text saying "kb up" or "kb
+down", and Mouse Mode's carries as its value a JSON map of every key to the
+phone position that clicks it. `-fakeHardwareKeyboard YES|NO` overrides
+GCKeyboard (the sim may report a keyboard); the Mouse Mode tests that expect
+the phone's keyboard pass YES. While the glasses' keyboard is up, `-fakeMousePointer`
+stops exempting the Show Keyboard and Use Trackpad buttons, so every point on
+the phone is a place on the glasses.
+
 `testGlassesQuickReplug` replugs the glasses display (`screenConfig ... power
 off`, a short gap, `on`) at each checkpoint, which is what coming back from
 the background does on a device. Before the container handoff in

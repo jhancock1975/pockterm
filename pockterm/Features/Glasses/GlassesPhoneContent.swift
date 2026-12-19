@@ -61,6 +61,16 @@ struct GlassesPhoneContent: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        #if DEBUG
+        // UI tests can't see the glasses: whether their keyboard is up.
+        .overlay(alignment: .bottomTrailing) {
+            Text(verbatim: GlassesScreenKeyboard.shared.isUp ? "kb up" : "kb down")
+                .font(.caption2)
+                .foregroundStyle(.white.opacity(0.4))
+                .accessibilityIdentifier("glasses-screen-kb-state")
+                .allowsHitTesting(false)
+        }
+        #endif
         .background(keyboardOverlapReader)
         .background(MouseModePresenter(isOn: mouseOn && session.status == .connected,
                                        terminal: session.terminalView)
