@@ -148,6 +148,59 @@ final class GlassesKeyBarUITests: XCTestCase {
         shot("glasses-trackpad-2-shown")
     }
 
+    /// The key bar's ctrl, meta and esc reach the remote shell with no hardware
+    /// keyboard: `cat -v` shows the bytes it receives (^A, ^[x, ^[), and ctrl-D
+    /// at the start of a line ends it.
+    private func exerciseModifiers(_ app: XCUIApplication, tag: String) {
+        let out = "/tmp/pockterm-ctrl-\(tag)", back = "/tmp/pockterm-ctrl-\(tag)-back"
+        try? FileManager.default.removeItem(atPath: out)
+        try? FileManager.default.removeItem(atPath: back)
+        func key(_ label: String) -> XCUIElement {
+            let k = app.buttons.matching(NSPredicate(format: "label == %@", label)).firstMatch
+            XCTAssertTrue(k.waitForExistence(timeout: 5), "no \(label) key on the key bar")
+            return k
+        }
+        app.typeText("cat -v > \(out)\n")
+        sleep(1)
+        key("ctrl").tap()
+        app.typeText("a")
+        key("meta").tap()
+        app.typeText("x")
+        key("esc").tap()
+        app.typeText("\n")
+        key("ctrl").tap()
+        app.typeText("d")
+        sleep(1)
+        app.typeText("echo BACK > \(back)\n")
+        sleep(2)
+        let got = (try? String(contentsOfFile: out, encoding: .utf8)) ?? ""
+        print("CTRLTEST \(tag) cat -v saw: \(got.debugDescription)")
+        XCTAssertTrue(got.contains("^A"), "ctrl+a didn't arrive: \(got.debugDescription)")
+        XCTAssertTrue(got.contains("^[x"), "meta+x didn't arrive: \(got.debugDescription)")
+        XCTAssertTrue(got.contains("^[\n") || got.hasSuffix("^["), "esc didn't arrive: \(got.debugDescription)")
+        XCTAssertFalse(got.contains("echo BACK"), "ctrl+d didn't end cat: \(got.debugDescription)")
+        XCTAssertTrue(((try? String(contentsOfFile: back, encoding: .utf8)) ?? "").contains("BACK"),
+                      "shell didn't come back after ctrl+d")
+    }
+
+    /// Ctrl, Meta and Esc from the key bar in plain glasses mode.
+    func testKeyBarModifiersInTrackpadMode() throws {
+        let app = connect()
+        XCTAssertTrue(app.keyboards.firstMatch.exists, "no soft keyboard in glasses mode")
+        exerciseModifiers(app, tag: "trackpad")
+    }
+
+    /// The same in Mouse Mode, after Show Keyboard.
+    func testKeyBarModifiersInMouseMode() throws {
+        let app = connect(["-fakeMouseConnected", "YES", "-fakeMousePointer", "YES",
+                           "-glassesBluetoothMouse", "YES"])
+        let toggle = app.buttons["glasses-mouse-keyboard"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10))
+        toggle.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
+        exerciseModifiers(app, tag: "mouse")
+    }
+
     private func keyBarHideKey(_ app: XCUIApplication) -> XCUIElement? {
         let keys = app.buttons.matching(NSPredicate(format: "label == %@", "Hide Keyboard"))
         for i in 0..<keys.count where keys.element(boundBy: i).identifier != "glasses-mouse-keyboard" {
