@@ -36,47 +36,29 @@ Anything not on the list is reported and exits non-zero, even if it builds.
 | `apple/*` | Apple official. 8 of our 12 packages. |
 | `migueldeicaza/SwiftTerm` | Miguel de Icaza; 1.6k stars, active since 2019. The terminal emulator. |
 | `attaswift/BigInt` | Károly Lőrentey; 815 stars, active since 2015. Pulled in by Citadel. |
-| `orlandos-nl/Citadel` | Joannis Orlandos, Vapor core team; 380 stars, active since 2020. The SSH layer. |
-| `Joannis/swift-nio-ssh` | The Citadel author's fork of Apple's. See below. |
+| `jhancock1975/Citadel` | Our own fork of `orlandos-nl/Citadel` 0.12.0. The SSH layer. See below. |
+| `jhancock1975/swift-nio-ssh` | Our own fork of `apple/swift-nio-ssh` 0.15.5. See below. |
 
-## The one real exception: `Joannis/swift-nio-ssh`
+## Our two forks: Citadel and swift-nio-ssh
 
-Citadel cannot use `apple/swift-nio-ssh` directly — it implements an SSH
-*server*, which needs APIs Apple keeps internal (public key serialization, a
-public `sign` for server-side key exchange, multiple MACs per transport).
+Citadel needs a pluggable-algorithm API (`NIOSSHAlgorithms` and friends) that
+Apple's `swift-nio-ssh` does not have. Rather than depend on someone else's
+fork of it, we keep two forks under our own account:
 
-**Audited 2026-08-08.** It is a genuine fork of Apple's repo: the history is
-Apple's, including 113 commits by Cory Benfield (SwiftNIO lead) and commits from
-Johannes Weiss. The delta versus Apple is public-API surface, an AES-GCM crash
-fix, version-string parsing tolerance, and platform support (visionOS, Android,
-Musl). Contributors are identifiable. Nothing obfuscated, no build scripts, no
-network calls added.
+- **`jhancock1975/swift-nio-ssh`** — Apple's 0.15.5 plus that API. Tag
+  `0.15.5-pockterm.1`.
+- **`jhancock1975/Citadel`** — Citadel 0.12.0 on that fork, with swift-crypto 5
+  and BigInt 6. Tag `0.12.0-pockterm.1`.
 
-**But it forked from Apple on 2022-04-21 and is ~91 commits behind**, including
-SSH hardening Apple shipped in 2026:
+Both are pinned exactly in the project. bigint, swift-crypto and swift-nio-ssh
+are no longer held back by Citadel.
 
-- `Limit client auth attempts (#247)`
-- `Limit buffered state (#244)`
-- `Configurable max packet size (#245)`
-- `Fix readVersion() crash on bare LF as first byte (#238)`
-- `Merge commit from fork` — GitHub's wording for a private security-advisory merge
-
-**Assessed impact for this app:** most are hardening against a *hostile peer*.
-Pockterm is a client connecting to servers the user chose, so the threat model is
-a malicious or compromised server, and the realistic worst case is a crash or
-resource exhaustion rather than credential disclosure. Real, but bounded — and
-not a reason to ship an unaudited alternative.
-
-**What would fix it properly**, in order of preference:
-
-1. Citadel updates its fork against Apple's `main`. Worth asking upstream. This
-   is not our fork to maintain.
-2. Rebase Citadel's patch set onto current `apple/swift-nio-ssh` under an account
-   we control. Removes the staleness, but then we own an SSH implementation.
-3. Replace Citadel. Large, and Citadel itself is well-maintained.
-
-Re-check this whenever Citadel releases. `scripts/routine-update` reports the pin
-as deliberately held so it does not silently rot.
+**Upstream is merged by hand.** `scripts/routine-update` reports when
+`apple/swift-nio-ssh` has a release newer than 0.15.5 or `orlandos-nl/Citadel` a
+release newer than 0.12.1 (`FORK_UPSTREAM` in `scripts/routine_update.py`). When
+it does, merge it into the fork, tag a new `-pockterm.N`, bump the pins, and
+raise the merged version in `FORK_UPSTREAM`. To retire a fork, get the API
+accepted upstream and point back at the original.
 
 ## Removed
 

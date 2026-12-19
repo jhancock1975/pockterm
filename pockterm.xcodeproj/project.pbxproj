@@ -728,7 +728,7 @@
 			repositoryURL = "https://github.com/apple/swift-crypto.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.0.0;
+				minimumVersion = 5.0.0;
 			};
 		};
 		B5742933639B85271BF5F2F1 /* XCRemoteSwiftPackageReference "SwiftTerm" */ = {
@@ -742,18 +742,18 @@
 		};
 		B96B7F11E546632E230E92A1 /* XCRemoteSwiftPackageReference "Citadel" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/orlandos-nl/Citadel.git";
+			repositoryURL = "https://github.com/jhancock1975/Citadel.git";
 			requirement = {
 				kind = exactVersion;
-				version = 0.12.0;
+				version = 0.12.0-pockterm.1;
 			};
 		};
 		FAB56937996A0B7C9FECB1FC /* XCRemoteSwiftPackageReference "swift-nio-ssh" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Joannis/swift-nio-ssh.git";
+			repositoryURL = "https://github.com/jhancock1975/swift-nio-ssh.git";
 			requirement = {
-				kind = upToNextMinorVersion;
-				minimumVersion = 0.3.5;
+				kind = exactVersion;
+				version = 0.15.5-pockterm.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

@@ -30,7 +30,7 @@ RESOLVED = REPO / "pockterm.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/P
 # Pinned identity -> GitHub repo to check for releases.
 UPSTREAM = {
     "bigint": "attaswift/BigInt",
-    "citadel": "orlandos-nl/Citadel",
+    "citadel": "jhancock1975/Citadel",
     "swift-argument-parser": "apple/swift-argument-parser",
     "swift-asn1": "apple/swift-asn1",
     "swift-atomics": "apple/swift-atomics",
@@ -40,9 +40,15 @@ UPSTREAM = {
     "swift-nio": "apple/swift-nio",
     "swift-system": "apple/swift-system",
     "swiftterm": "migueldeicaza/SwiftTerm",
-    # Citadel needs a patched NIOSSH. We declare the Citadel author's own fork at
-    # the root so the source is explicit rather than inherited; see CAPPED.
-    "swift-nio-ssh": "Joannis/swift-nio-ssh",
+    "swift-nio-ssh": "jhancock1975/swift-nio-ssh",
+}
+
+# Our two forks. Their own releases are ours, so "latest" means nothing here;
+# what matters is whether the project each one tracks has shipped something we
+# have not merged yet. identity -> (upstream repo, newest release already merged).
+FORK_UPSTREAM = {
+    "swift-nio-ssh": ("apple/swift-nio-ssh", "0.15.5"),
+    "citadel": ("orlandos-nl/Citadel", "0.12.1"),
 }
 
 # Advisory package names to the identity they map to in Package.resolved.
@@ -61,37 +67,20 @@ ADVISORY_PACKAGES = {
 # this check reported SwiftTerm only as "held". Held entries without a ceiling
 # (Citadel) are pinned exactly.
 CEILING = {
-    "bigint": "6.0.0",
-    "swift-crypto": "4.0.0",
-    "swift-nio-ssh": "0.4.0",
     "swiftterm": "1.99.0",
 }
 
 # Updates we deliberately cannot or should not take, so the check reports them
 # as context instead of nagging every run.
 CAPPED = {
-    "swift-crypto": "Citadel pins <4.0.0, and 4.0.0-4.3.0 carry GHSA-9m44-rr2w-ppp7",
-    # Citadel 0.12.1 declares Wellz26/swift-nio-ssh, a 0-star third-party fork
-    # carrying a 0.3.6 tag that upstream does not have — and Citadel's range
-    # makes that tag the highest match. We hold Citadel at 0.12.0, the last
-    # release that declares the author's own fork directly, so the third-party
-    # fork is never even fetched.
+    # bigint, swift-crypto and swift-nio-ssh used to be held by Citadel. They are
+    # not any more: our Citadel fork builds on swift-crypto 5 and BigInt 6.
     #
-    # DO NOT BUMP CITADEL TO 0.12.1+ WITHOUT RE-READING docs/backlog.md.
-    # Taking that bump silently puts a zero-star account back in the graph.
-    # Verified 2026-08-29 that 0.12.0 costs us nothing: 0.12.1's only client
-    # change is additive (withExec, +57/-0, which we do not use) and its stderr
-    # fix is server-side, while SSHEngine.exec merges streams remotely itself.
-    # BigInt is transitive via Citadel and never imported by the app. Citadel
-    # declares `from: "5.2.0"`, which caps it below 6.0.0, and Citadel main
-    # still does. Taking 6.x would mean declaring BigInt at our root to force
-    # Citadel to compile against a major it doesn't claim to support — in its
-    # RSA path — and 6.0.0/6.0.1 contain only a WASI fix, CI runners, and a
-    # migration of BigInt's own tests to Swift Testing. Nothing for an iOS app.
-    # Revisit only if Citadel widens its range or an advisory lands on 5.x.
-    "bigint": "held <6.0.0 by Citadel; 6.x is a WASI fix and test migration, no iOS benefit",
-    "citadel": "held at 0.12.0; 0.12.1 declares a third-party swift-nio-ssh fork",
-    "swift-nio-ssh": "held <0.4.0 by Citadel; declared at the root, not inherited",
+    # Citadel and swift-nio-ssh are our own forks (jhancock1975). Upstream
+    # releases are merged by hand; see FORK_UPSTREAM and docs/dependency-policy.md.
+    # Do not point either back at orlandos-nl/Citadel or Joannis/swift-nio-ssh.
+    "citadel": "our fork; merge upstream releases by hand",
+    "swift-nio-ssh": "our fork; merge upstream releases by hand",
     # SwiftTerm 1.99.0 is the 2.0 preview. It removes TerminalView.getTerminal(),
     # which six of our call sites use, three of them with no public replacement
     # yet (applicationCursor, setTerminalFocus, cursorStyleChanged's Terminal).
@@ -123,12 +112,11 @@ TRUSTED_REPOS = {
         "Miguel de Icaza; 1.6k stars, active since 2019. The terminal emulator.",
     "attaswift/BigInt":
         "Karoly Lorentey; 815 stars, active since 2015. Widely used, pulled in by Citadel.",
-    "orlandos-nl/Citadel":
-        "Joannis Orlandos (Vapor core team); 380 stars, active since 2020. The SSH layer.",
-    "Joannis/swift-nio-ssh":
-        "Citadel author's fork of apple/swift-nio-ssh. History is Apple's (113 commits by "
-        "Cory Benfield); the delta is public-API and platform work Citadel needs. Audited "
-        "2026-08-08 — legitimate but 4 years behind Apple; see docs/dependency-policy.md.",
+    "jhancock1975/Citadel":
+        "Our own fork: orlandos-nl/Citadel 0.12.0 on our swift-nio-ssh fork, swift-crypto 5, BigInt 6.",
+    "jhancock1975/swift-nio-ssh":
+        "Our own fork: apple/swift-nio-ssh 0.15.5 plus the pluggable-algorithm API Citadel needs. "
+        "See docs/dependency-policy.md.",
 }
 
 findings = []
@@ -199,6 +187,18 @@ def check_dependencies(current):
             # Anything not on the known list is a fork or unusual source.
             print(f"   ?  {identity:<24} {version:<10} (no upstream mapping — review manually)")
             note("deps", f"{identity} has no known upstream; verify its source is trusted")
+            continue
+        if identity in FORK_UPSTREAM:
+            up, merged = FORK_UPSTREAM[identity]
+            tags = [t.get("name", "") for t in (gh_json(f"repos/{up}/tags?per_page=100") or [])]
+            tags = [t for t in tags if not re.search(r"-|alpha|beta|rc", t)]
+            newest = max(tags, key=parse_version) if tags else ""
+            if newest and parse_version(newest) > parse_version(merged):
+                print(f"   ^  {identity:<24} {version:<18} {up} has {newest} (merged {merged}); "
+                      f"{CAPPED[identity]}")
+                note("deps", f"{up} {newest} is newer than {merged}; merge it into our fork")
+            else:
+                print(f"   ok {identity:<24} {version:<18} ({CAPPED[identity]}; {up} still at {newest or merged})")
             continue
         latest = (gh_json(f"repos/{repo}/releases/latest") or {}).get("tag_name", "")
         if latest and parse_version(latest) > parse_version(version):
