@@ -42,6 +42,16 @@ the upgrade procedure are in `docs/dependency-policy.md`.
 a release newer than 0.12.1. Merge that upstream release into the matching fork
 by hand, tag the next `-pockterm.N`, and bump the pins.
 
+**Old servers depend on the fork's algorithm API.** `SSHEngine`, `SFTPService`
+and `PortForwardService` connect with `algorithms: .pockterm`
+(`SSHAlgorithms+Pockterm.swift`: AES128-CTR, `diffie-hellman-group14-*`,
+`ssh-rsa`). When merging upstream into the forks, keep that API and re-test
+against an OpenSSH limited to those algorithms.
+
+**Release notes for dependency moves say "updated libraries" and nothing
+more.** No security detail in What's New, commit titles, PR text, issues or
+the site.
+
 Do not point either dependency back at `orlandos-nl/Citadel`,
 `Joannis/swift-nio-ssh` or `Wellz26/swift-nio-ssh`.
 
