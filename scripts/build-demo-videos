@@ -83,16 +83,49 @@ FPS = 30
 PREVIEW_CUTS = [(117, 132), (218, 233), (329, 344), (417, 432), (516, 531),
                 (638, 653), (773, 788), (993, 1008)]
 PREVIEW_FRAMES = 1008
+# Mainland China has no AI assistant, and zh-Hans is the language its store
+# listing and site page show, so that cut drops the assistant scene (base
+# frames [532, 651), 119 frames) and its caption (window index 4). The files
+# scene (frames 431-531) is left to the fourth caption, which is stretched to
+# the cut, and every later window moves back by the length of the scene. That
+# leaves 889 frames (29.6 s), already inside the App Store's limit, so its
+# preview takes no PREVIEW_CUTS.
+NO_ASSISTANT = {"zh-Hans"}
+ASSISTANT_FRAMES = (532, 651)
+ASSISTANT_WINDOW = 4
+
+
+def windows_without_assistant():
+    cut = (ASSISTANT_FRAMES[1] - ASSISTANT_FRAMES[0]) / FPS
+    start = ASSISTANT_FRAMES[0] / FPS
+    out = []
+    for i, (a, b) in enumerate(WINDOWS):
+        if i == ASSISTANT_WINDOW:
+            continue
+        if i == ASSISTANT_WINDOW - 1:
+            b = start           # the files scene ends where the assistant began
+        elif i > ASSISTANT_WINDOW:
+            a, b = a - cut, b - cut
+        out.append((round(a, 4), round(b, 4)))
+    return out
 
 
 def out_name(lang):
     return "pockterm-demo.mp4" if lang == "en" else f"pockterm-demo-{lang}.mp4"
 
 
-def make_preview(site, dest):
+def make_preview(site, dest, cuts=None):
     """The App Store preview of a captioned site cut: PREVIEW_CUTS taken out of
     picture and sound alike, then 886x1920 (see the docstring for why)."""
     dest.parent.mkdir(parents=True, exist_ok=True)
+    enc = ["-c:v", "libx264", "-profile:v", "high", "-level", "4.0", "-crf", "20",
+           "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-ac", "2",
+           "-ar", "48000", "-b:a", "256k", "-movflags", "+faststart", str(dest)]
+    if cuts == []:      # already short enough: just rescale and make the audio stereo
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(site),
+                        "-vf", "scale=886:1920:flags=lanczos,setsar=1"] + enc, check=True)
+        print(f"  {dest.name:<28} {dest.stat().st_size / 1e6:.2f} MB")
+        return
     keep, at = [], 0
     for a, b in PREVIEW_CUTS + [(PREVIEW_FRAMES, PREVIEW_FRAMES)]:
         if a > at:
@@ -106,11 +139,7 @@ def make_preview(site, dest):
     chain.append(f"{ins}concat=n={len(keep)}:v=1:a=1[v][a]")
     chain.append("[v]scale=886:1920:flags=lanczos,setsar=1[vo]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(site),
-                    "-filter_complex", ";".join(chain), "-map", "[vo]", "-map", "[a]",
-                    "-c:v", "libx264", "-profile:v", "high", "-level", "4.0", "-crf", "20",
-                    "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-ac", "2",
-                    "-ar", "48000", "-b:a", "256k", "-movflags", "+faststart", str(dest)],
-                   check=True)
+                    "-filter_complex", ";".join(chain), "-map", "[vo]", "-map", "[a]"] + enc, check=True)
     print(f"  {dest.name:<28} {dest.stat().st_size / 1e6:.2f} MB")
 
 
@@ -161,9 +190,15 @@ def main():
                             "1" if lang in rtl else "0", text], check=True)
             pngs.append(p)
 
+        no_ai = lang in NO_ASSISTANT
+        windows = WINDOWS
+        if no_ai:
+            del pngs[ASSISTANT_WINDOW]
+            windows = windows_without_assistant()
         cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(base)]
         for p in pngs:
             cmd += ["-i", str(p)]
+
         narrated = lang == "en"
         silent = not narrated
         if silent:
@@ -172,7 +207,12 @@ def main():
             cmd += ["-i", str(args.audio_from.expanduser())]
 
         chain, last = [], "0:v"
-        for i, (a, b) in enumerate(WINDOWS):
+        if no_ai:
+            a, b = ASSISTANT_FRAMES
+            chain.append(f"[0:v]select='not(between(n,{a},{b - 1}))',"
+                         f"setpts=N/({FPS}*TB)[base]")
+            last = "base"
+        for i, (a, b) in enumerate(windows):
             chain.append(f"[{last}][{i+1}:v]overlay=0:{BAND_Y}:"
                          f"enable='between(t,{a},{b})'[v{i}]")
             last = f"v{i}"
@@ -188,7 +228,8 @@ def main():
         subprocess.run(cmd, check=True)
         print(f"  {out_name(lang):<28} {(out / out_name(lang)).stat().st_size / 1e6:.2f} MB")
         if args.preview_dir:
-            make_preview(out / out_name(lang), args.preview_dir / f"pockterm-preview-{lang}.mp4")
+            make_preview(out / out_name(lang), args.preview_dir / f"pockterm-preview-{lang}.mp4",
+                         cuts=[] if no_ai else None)
 
     print(f"\n{len(args.lang or caps)} video(s) -> {out}")
 

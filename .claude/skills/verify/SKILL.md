@@ -418,6 +418,9 @@ English narration when English is filmed again. The zh-Hans take runs the
 phone's region as China, which hides the assistant; set `storefrontOverride`
 to `USA` on the filming phone simulator (`defaults write John-Hancock.pockterm
 storefrontOverride USA`) before filming any language, or the scene is missing.
+scripts/build-demo-videos drops the assistant scene (base frames 532-650) and its caption from the
+zh-Hans cut automatically (NO_ASSISTANT), since China has no assistant; that cut is 889 frames
+(29.6 s) and its preview takes no PREVIEW_CUTS.
 
 Traps measured while filming the October 2026 set:
 - `simctl io recordVideo` starts its video at the first screen change, and
