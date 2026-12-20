@@ -19,10 +19,21 @@ Pockterm exists because none of the free iPhone terminals did what I wanted.
 Full-screen console apps — `vim`, `htop`, `tmux`, anything drawing a TUI —
 render properly instead of turning into garbled text.
 
+> **New in 1.18: post-quantum SSH.** Pockterm negotiates the hybrid
+> ML-KEM-768 + X25519 key exchange (`mlkem768x25519-sha256`, the OpenSSH 10
+> default) whenever the server offers it, so recorded traffic can't be
+> decrypted later by a quantum computer. A shield in front of the session name
+> shows green for post-quantum and grey for classical; tap it for details. Each
+> host can require post-quantum and refuse classical servers. Needs iOS 26.
+> Every release is in [CHANGELOG.md](CHANGELOG.md).
+
 ## What it does
 
 **Connect**
 - SSH with passwords or Ed25519/RSA keys
+- Post-quantum key exchange (ML-KEM-768 + X25519) with servers running
+  OpenSSH 9.9 or later, a shield showing how each session was secured, and a
+  per-host "Require post-quantum" switch
 - Host-key verification that warns you if a server's key ever changes
 - Multiple live sessions; minimise one and pick it back up from the tab bar
 - Configurable keep-alive so idle sessions stay open
@@ -74,7 +85,8 @@ Full policy: [docs/privacy-policy.md](docs/privacy-policy.md)
 
 ## Requirements
 
-iOS 18.0 or later, on iPhone or iPad.
+iOS 18.0 or later, on iPhone or iPad. The post-quantum key exchange needs
+iOS 26 or later; on older systems Pockterm uses the classical one.
 
 ## Building from source
 
@@ -233,6 +245,7 @@ Bug reports and pull requests are welcome, through
 ## Status
 
 Free, and staying that way. Actively developed — see
+[CHANGELOG.md](CHANGELOG.md) for what each release changed,
 [docs/backlog.md](docs/backlog.md) for what's next, and
 [Issues](https://github.com/jhancock1975/pockterm/issues) for bugs and requests.
 
