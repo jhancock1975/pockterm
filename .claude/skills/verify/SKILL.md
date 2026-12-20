@@ -414,7 +414,10 @@ host. Film glasses takes with `glassesPhonePane` = `files` (the script sets it);
 the phone's glasses pane now defaults to the trackpad, and the test waits for
 the file listing. The cut is 1008 frames; `build-demo-videos --preview-dir`
 cuts the 29.6 s App Store preview from it, and `--audio-from` keeps the
-English narration when English is filmed again.
+English narration when English is filmed again. The zh-Hans take runs the
+phone's region as China, which hides the assistant; set `storefrontOverride`
+to `USA` on the filming phone simulator (`defaults write John-Hancock.pockterm
+storefrontOverride USA`) before filming any language, or the scene is missing.
 
 Traps measured while filming the October 2026 set:
 - `simctl io recordVideo` starts its video at the first screen change, and
