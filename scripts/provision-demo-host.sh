@@ -30,10 +30,12 @@ PASSWORD="Review-$(LC_ALL=C tr -dc 'A-HJ-NP-Za-km-z2-9' </dev/urandom | head -c 
 set -o pipefail
 
 # Ubuntu, not Amazon Linux 2023: AL2023 has no mosh package, and App Review
-# may well turn on Use Mosh for the demo host.
-echo "==> resolving latest Ubuntu 24.04 arm64 AMI"
+# may well turn on Use Mosh for the demo host. 25.10 rather than 24.04 LTS:
+# it ships OpenSSH 10, which negotiates the post-quantum key exchange
+# (mlkem768x25519-sha256) by default, so the reviewer sees the green shield.
+echo "==> resolving latest Ubuntu 25.10 arm64 AMI"
 AMI=$(aws ssm get-parameters --region "$REGION" \
-    --names /aws/service/canonical/ubuntu/server/24.04/stable/current/arm64/hvm/ebs-gp3/ami-id \
+    --names /aws/service/canonical/ubuntu/server/25.10/stable/current/arm64/hvm/ebs-gp3/ami-id \
     --query 'Parameters[0].Value' --output text)
 echo "    $AMI"
 
