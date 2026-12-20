@@ -634,7 +634,7 @@ reboot: run `make-demo-repo.sh` before capturing.
 
 ## Post-quantum key exchange
 
-`PostQuantumUITests` covers the badge, the info sheet, the Settings audit and
+`PostQuantumUITests` covers the badge, the badge's pop-up, the Settings audit and
 Require Post-quantum. The Mac's sshd (OpenSSH 10) negotiates
 `mlkem768x25519-sha256`; the classical cases need a throwaway sshd limited to
 `KexAlgorithms curve25519-sha256`:
