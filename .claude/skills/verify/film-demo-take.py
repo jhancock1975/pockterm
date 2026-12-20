@@ -206,6 +206,10 @@ def phone(args, env):
 
 def glasses(args, env):
     prepare_simulator(args.udid, "dark")
+    # The phone's pane in glasses mode defaults to the trackpad; the cut (and
+    # the test, which waits for the listing) wants the file browser.
+    subprocess.run(["xcrun", "simctl", "spawn", args.udid, "defaults", "write", BUNDLE,
+                    "glassesPhonePane", "files"], capture_output=True)
     subprocess.run(["xcrun", "simctl", "terminate", args.udid, BUNDLE], capture_output=True)
     time.sleep(1)
     shots = args.out / "phone-shots"

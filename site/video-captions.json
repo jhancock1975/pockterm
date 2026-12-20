@@ -11,7 +11,8 @@
    "Switch themes live, and pinch to zoom.",
    "Ask the built-in assistant, using your own API key.",
    "Plug in video glasses, and the terminal fills the big screen.",
-   "No account. No subscription. No tracking."
+   "No account. No subscription. No tracking.",
+   "Post-quantum encryption: ML-KEM key exchange, on by default with OpenSSH 10."
   ],
   "es": [
    "Pockterm es un cliente SSH y SFTP gratuito para iPhone.",
@@ -20,7 +21,8 @@
    "Cambia de tema en vivo y pellizca para hacer zoom.",
    "Pregunta al asistente integrado, con tu propia clave de API.",
    "Conecta unas gafas de vídeo y el terminal llena la pantalla grande.",
-   "Sin cuenta. Sin suscripción. Sin rastreo."
+   "Sin cuenta. Sin suscripción. Sin rastreo.",
+   "Cifrado poscuántico: intercambio de claves ML-KEM, activado por defecto con OpenSSH 10."
   ],
   "fr": [
    "Pockterm est un client SSH et SFTP gratuit pour iPhone.",
@@ -29,7 +31,8 @@
    "Changez de thème en direct, et pincez pour zoomer.",
    "Interrogez l'assistant intégré, avec votre propre clé API.",
    "Branchez des lunettes vidéo, et le terminal remplit le grand écran.",
-   "Aucun compte. Aucun abonnement. Aucun suivi."
+   "Aucun compte. Aucun abonnement. Aucun suivi.",
+   "Chiffrement post-quantique : échange de clés ML-KEM, activé par défaut avec OpenSSH 10."
   ],
   "it": [
    "Pockterm è un client SSH e SFTP gratuito per iPhone.",
@@ -38,7 +41,8 @@
    "Cambia tema in tempo reale e pizzica per lo zoom.",
    "Chiedi all'assistente integrato, con la tua chiave API.",
    "Collega degli occhiali video e il terminale riempie lo schermo grande.",
-   "Nessun account. Nessun abbonamento. Nessun tracciamento."
+   "Nessun account. Nessun abbonamento. Nessun tracciamento.",
+   "Crittografia post-quantistica: scambio di chiavi ML-KEM, attivo di default con OpenSSH 10."
   ],
   "el": [
    "Το Pockterm είναι ένας δωρεάν πελάτης SSH και SFTP για iPhone.",
@@ -47,7 +51,8 @@
    "Αλλάξτε θέμα ζωντανά και τσιμπήστε για ζουμ.",
    "Ρωτήστε τον ενσωματωμένο βοηθό, με το δικό σας κλειδί API.",
    "Συνδέστε γυαλιά βίντεο και το τερματικό γεμίζει τη μεγάλη οθόνη.",
-   "Χωρίς λογαριασμό. Χωρίς συνδρομή. Χωρίς παρακολούθηση."
+   "Χωρίς λογαριασμό. Χωρίς συνδρομή. Χωρίς παρακολούθηση.",
+   "Μετα-κβαντική κρυπτογράφηση: ανταλλαγή κλειδιών ML-KEM, ενεργή από προεπιλογή με το OpenSSH 10."
   ],
   "ru": [
    "Pockterm — бесплатный клиент SSH и SFTP для iPhone.",
@@ -56,7 +61,8 @@
    "Меняйте тему на лету и сводите пальцы для масштаба.",
    "Спросите встроенного ассистента, со своим ключом API.",
    "Подключите видеоочки — и терминал займёт большой экран.",
-   "Без учётной записи. Без подписки. Без отслеживания."
+   "Без учётной записи. Без подписки. Без отслеживания.",
+   "Постквантовое шифрование: обмен ключами ML-KEM, включён по умолчанию в OpenSSH 10."
   ],
   "uk": [
    "Pockterm — безкоштовний клієнт SSH і SFTP для iPhone.",
@@ -65,7 +71,8 @@
    "Змінюйте тему наживо та зводьте пальці для масштабу.",
    "Запитайте вбудованого асистента, зі своїм ключем API.",
    "Під'єднайте відеоокуляри — і термінал займе великий екран.",
-   "Без облікового запису. Без підписки. Без стеження."
+   "Без облікового запису. Без підписки. Без стеження.",
+   "Постквантове шифрування: обмін ключами ML-KEM, увімкнений за замовчуванням в OpenSSH 10."
   ],
   "ar": [
    "Pockterm عميل SSH وSFTP مجاني للـ iPhone.",
@@ -74,7 +81,8 @@
    "بدّل السمة مباشرةً، واقرص للتكبير.",
    "اسأل المساعد المدمج، بمفتاح API الخاص بك.",
    "صِل نظارة فيديو، فتملأ الطرفية الشاشة الكبيرة.",
-   "بلا حساب. بلا اشتراك. بلا تتبّع."
+   "بلا حساب. بلا اشتراك. بلا تتبّع.",
+   "تشفير مقاوم للحوسبة الكمية: تبادل مفاتيح ML-KEM، مفعّل افتراضيًا مع OpenSSH 10."
   ],
   "he": [
    "Pockterm הוא לקוח SSH ו-SFTP חינמי ל-iPhone.",
@@ -83,7 +91,8 @@
    "החלף ערכת נושא בזמן אמת, וצבוט כדי לשנות מרחק.",
    "שאל את העוזר המובנה, עם מפתח ה-API שלך.",
    "חבר משקפי וידאו, והמסוף ממלא את המסך הגדול.",
-   "בלי חשבון. בלי מנוי. בלי מעקב."
+   "בלי חשבון. בלי מנוי. בלי מעקב.",
+   "הצפנה פוסט-קוונטית: החלפת מפתחות ML-KEM, מופעלת כברירת מחדל ב-OpenSSH 10."
   ],
   "hi": [
    "Pockterm iPhone के लिए मुफ़्त SSH और SFTP क्लाइंट है।",
@@ -92,7 +101,8 @@
    "थीम लाइव बदलें, और ज़ूम के लिए पिंच करें।",
    "अपनी API कुंजी से, अंतर्निर्मित सहायक से पूछें।",
    "वीडियो चश्मा जोड़ें, और टर्मिनल बड़ी स्क्रीन पर छा जाता है।",
-   "कोई खाता नहीं। कोई सदस्यता नहीं। कोई ट्रैकिंग नहीं।"
+   "कोई खाता नहीं। कोई सदस्यता नहीं। कोई ट्रैकिंग नहीं।",
+   "पोस्ट-क्वांटम एन्क्रिप्शन: ML-KEM कुंजी विनिमय, OpenSSH 10 में डिफ़ॉल्ट रूप से चालू।"
   ],
   "te": [
    "Pockterm iPhone కోసం ఉచిత SSH మరియు SFTP క్లయింట్.",
@@ -101,7 +111,8 @@
    "థీమ్‌ను ప్రత్యక్షంగా మార్చండి, జూమ్ కోసం పించ్ చేయండి.",
    "మీ సొంత API కీతో, అంతర్నిర్మిత సహాయకుడిని అడగండి.",
    "వీడియో కళ్లద్దాలను కనెక్ట్ చేయండి, టెర్మినల్ పెద్ద స్క్రీన్‌ను నింపుతుంది.",
-   "ఖాతా లేదు. సబ్‌స్క్రిప్షన్ లేదు. ట్రాకింగ్ లేదు."
+   "ఖాతా లేదు. సబ్‌స్క్రిప్షన్ లేదు. ట్రాకింగ్ లేదు.",
+   "పోస్ట్-క్వాంటమ్ ఎన్‌క్రిప్షన్: ML-KEM కీ మార్పిడి, OpenSSH 10తో ఆటోమేటిక్‌గా ఆన్."
   ],
   "ja": [
    "Pockterm は iPhone のための無料の SSH・SFTP クライアントです。",
@@ -110,7 +121,8 @@
    "テーマをその場で切り替え、ピンチでズーム。",
    "ご自身の API キーで、内蔵アシスタントに質問。",
    "ビデオグラスをつなげば、ターミナルが大画面いっぱいに。",
-   "アカウント不要。サブスクなし。トラッキングなし。"
+   "アカウント不要。サブスクなし。トラッキングなし。",
+   "ポスト量子暗号：ML-KEM 鍵交換は、OpenSSH 10 で標準で有効です。"
   ],
   "ko": [
    "Pockterm은 iPhone을 위한 무료 SSH·SFTP 클라이언트입니다.",
@@ -119,7 +131,8 @@
    "테마를 실시간으로 바꾸고, 손가락을 모아 확대하세요.",
    "본인의 API 키로 내장 어시스턴트에게 물어보세요.",
    "비디오 안경을 연결하면 터미널이 큰 화면을 가득 채웁니다.",
-   "계정 없음. 구독 없음. 추적 없음."
+   "계정 없음. 구독 없음. 추적 없음.",
+   "양자 내성 암호화: ML-KEM 키 교환, OpenSSH 10에서 기본으로 켜져 있습니다."
   ],
   "zh-Hans": [
    "Pockterm 是一款面向 iPhone 的免费 SSH 与 SFTP 客户端。",
@@ -128,7 +141,8 @@
    "实时切换主题，双指捏合缩放。",
    "用你自己的 API 密钥，向内置助手提问。",
    "连接视频眼镜，终端就会铺满大屏幕。",
-   "无需账户。无需订阅。不做追踪。"
+   "无需账户。无需订阅。不做追踪。",
+   "后量子加密：ML-KEM 密钥交换，OpenSSH 10 默认启用。"
   ],
   "zh-Hant": [
    "Pockterm 是一款專為 iPhone 打造的免費 SSH 與 SFTP 用戶端。",
@@ -137,7 +151,8 @@
    "即時切換主題，雙指捏合縮放。",
    "用你自己的 API 金鑰，向內建助理提問。",
    "連接影像眼鏡，終端機就會佔滿大螢幕。",
-   "無需帳號。無需訂閱。不做追蹤。"
+   "無需帳號。無需訂閱。不做追蹤。",
+   "後量子加密：ML-KEM 金鑰交換，OpenSSH 10 預設啟用。"
   ]
  }
 }
