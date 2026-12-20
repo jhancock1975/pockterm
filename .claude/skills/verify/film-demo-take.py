@@ -20,7 +20,9 @@ glasses  DemoHostUITests/testGlassesFootage on a simulator from
 
 The tests read every label they tap from Localizable.xcstrings via L_*
 variables; L_PROMPT is the question put to the assistant, written here per
-language so it answers in that language.
+language so it answers in that language. zh-Hans is filmed with no assistant
+scene (NO_ASSISTANT=1) on simulators whose storefrontOverride is CHN; every
+other language needs USA on the phone simulator.
 
 Needs the verify harness built (add_uitest_target.rb, add_scheme.rb,
 build-for-testing with -derivedDataPath matching --derived-data), and the
@@ -51,6 +53,9 @@ LOCALES = {"en": "en_US", "es": "es_ES", "fr": "fr_FR", "it": "it_IT", "el": "el
            "ru": "ru_RU", "uk": "uk_UA", "ar": "ar_SA", "he": "he_IL", "hi": "hi_IN",
            "te": "te_IN", "ja": "ja_JP", "ko": "ko_KR", "zh-Hans": "zh_CN",
            "zh-Hant": "zh_TW"}
+# Mainland China has no assistant: film these on a simulator whose
+# storefrontOverride is CHN (no AI button anywhere) and skip the scene.
+NO_ASSISTANT = {"zh-Hans"}
 PROMPTS = {
     "en": "What is using the most memory?",
     "es": "¿Qué está usando más memoria?",
@@ -78,6 +83,8 @@ def test_env(lang):
     cat = json.loads((REPO / "pockterm/Localizable.xcstrings").read_text())["strings"]
     env = {"SHOT_LANG": lang, "SHOT_LOCALE": LOCALES[lang], "L_HOST": "demo",
            "L_PROMPT": PROMPTS[lang], "DEMO_LABEL": "demo"}
+    if lang in NO_ASSISTANT:
+        env["NO_ASSISTANT"] = "1"
     for var, key in LABELS.items():
         env[var] = key if lang == "en" else \
             cat[key]["localizations"][lang]["stringUnit"]["value"]

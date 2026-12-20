@@ -89,7 +89,9 @@ PREVIEW_FRAMES = 1008
 # scene (frames 431-531) is left to the fourth caption, which is stretched to
 # the cut, and every later window moves back by the length of the scene. That
 # leaves 889 frames (29.6 s), already inside the App Store's limit, so its
-# preview takes no PREVIEW_CUTS.
+# preview takes no PREVIEW_CUTS. A base cut with scripts/cut-demo-take
+# --no-assistant is already 889 frames (filmed on a CHN simulator, it never had
+# the scene), and only its captions are shifted.
 NO_ASSISTANT = {"zh-Hans"}
 ASSISTANT_FRAMES = (532, 651)
 ASSISTANT_WINDOW = 4
@@ -108,6 +110,12 @@ def windows_without_assistant():
             a, b = a - cut, b - cut
         out.append((round(a, 4), round(b, 4)))
     return out
+
+
+def frame_count(path):
+    return int(subprocess.check_output(
+        ["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
+         "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", str(path)]))
 
 
 def out_name(lang):
@@ -207,7 +215,7 @@ def main():
             cmd += ["-i", str(args.audio_from.expanduser())]
 
         chain, last = [], "0:v"
-        if no_ai:
+        if no_ai and frame_count(base) == PREVIEW_FRAMES:
             a, b = ASSISTANT_FRAMES
             chain.append(f"[0:v]select='not(between(n,{a},{b - 1}))',"
                          f"setpts=N/({FPS}*TB)[base]")

@@ -235,9 +235,11 @@ final class PreviewUITests: XCTestCase {
 
         // --- the assistant, answering about what is on screen -----------------
         // Skipped rather than failed when unconfigured: a missing key should
-        // cost the AI scene, not the whole take.
+        // cost the AI scene, not the whole take. NO_ASSISTANT=1 skips it on
+        // purpose: the China take (storefrontOverride CHN) has no assistant
+        // button anywhere, and the cutter expects no scene.
         let assistant = app.buttons[label("L_ASSISTANT", "AI Assistant")]
-        if assistant.waitForExistence(timeout: 5) {
+        if label("NO_ASSISTANT", "") != "1" && assistant.waitForExistence(timeout: 5) {
             assistant.tap()
             beat("assistant-open")
             Thread.sleep(forTimeInterval: 2.5)

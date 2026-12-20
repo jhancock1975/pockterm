@@ -414,13 +414,17 @@ host. Film glasses takes with `glassesPhonePane` = `files` (the script sets it);
 the phone's glasses pane now defaults to the trackpad, and the test waits for
 the file listing. The cut is 1008 frames; `build-demo-videos --preview-dir`
 cuts the 29.6 s App Store preview from it, and `--audio-from` keeps the
-English narration when English is filmed again. The zh-Hans take runs the
-phone's region as China, which hides the assistant; set `storefrontOverride`
-to `USA` on the filming phone simulator (`defaults write John-Hancock.pockterm
-storefrontOverride USA`) before filming any language, or the scene is missing.
-scripts/build-demo-videos drops the assistant scene (base frames 532-650) and its caption from the
-zh-Hans cut automatically (NO_ASSISTANT), since China has no assistant; that cut is 889 frames
-(29.6 s) and its preview takes no PREVIEW_CUTS.
+English narration when English is filmed again. Film every language on a phone
+simulator whose `storefrontOverride` is `USA` (`xcrun simctl spawn <phone>
+defaults write John-Hancock.pockterm storefrontOverride USA`), or the assistant
+scene is missing, except zh-Hans: mainland China has no assistant, so film it
+with `storefrontOverride` `CHN` (on the glasses simulator too), which hides the
+small AI button in the terminal toolbar as well. `film-demo-take.py` passes
+`NO_ASSISTANT=1` for zh-Hans, so `testRecordDemo` skips the scene, and its cut is
+made with `scripts/cut-demo-take --no-assistant` (889 frames, 29.6 s, the files
+scene keeps the themes caption). `build-demo-videos` then only shifts the
+captions; it still drops the assistant scene from an older 1008-frame zh-Hans
+base. The zh-Hans preview takes no PREVIEW_CUTS.
 
 Traps measured while filming the October 2026 set:
 - `simctl io recordVideo` starts its video at the first screen change, and
