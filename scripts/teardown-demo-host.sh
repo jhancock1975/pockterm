@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tears down the Pockterm App Review demo SSH host. Run AFTER the app is approved.
-# Written by scripts/provision-demo-host.sh on 2026-12-19.
+# Written by scripts/provision-demo-host.sh on 2026-12-20.
 #
 # NEVER put AWS credentials in this file. It authenticates from the ambient AWS
 # CLI config (~/.aws/credentials, outside the repo) — no keys, no --profile, no
@@ -9,8 +9,8 @@
 set -e
 export AWS_PAGER=""
 REGION=us-east-1
-aws ec2 terminate-instances --region $REGION --instance-ids i-0a797898dabf25910
-aws ec2 wait instance-terminated --region $REGION --instance-ids i-0a797898dabf25910
-aws ec2 release-address --region $REGION --allocation-id eipalloc-07d44f055fb84ade8
-aws ec2 delete-security-group --region $REGION --group-id sg-093c8dc92ed8a8570 2>/dev/null || true
+aws ec2 terminate-instances --region $REGION --instance-ids i-071e4bd35338ac15d
+aws ec2 wait instance-terminated --region $REGION --instance-ids i-071e4bd35338ac15d
+aws ec2 release-address --region $REGION --allocation-id eipalloc-0cc9acff59c029139
+aws ec2 delete-security-group --region $REGION --group-id sg-03b7755db6501f79e 2>/dev/null || true
 echo "demo host torn down."
