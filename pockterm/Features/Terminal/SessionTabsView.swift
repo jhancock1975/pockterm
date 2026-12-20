@@ -99,6 +99,9 @@ struct SessionTabsView: View {
     @Bindable var manager: SessionManager
     @Query(sort: \Snippet.label) private var snippets: [Snippet]
     @Query(sort: \Host.label) private var hosts: [Host]
+    @State private var barWidth: CGFloat = 0
+    @State private var leadingWidth: CGFloat = 0
+    @State private var trailingWidth: CGFloat = 0
     @State private var showingHostPicker = false
     @State private var assistantSession: TerminalSession?
     @State private var themingSession: TerminalSession?
@@ -166,6 +169,15 @@ struct SessionTabsView: View {
         }
     }
 
+    /// The chip is centred over the whole bar, so it may only use twice the
+    /// gap between the centre and the wider of the two button clusters;
+    /// otherwise a long name (plus the key-exchange shield) runs into them.
+    private var chipMaxWidth: CGFloat {
+        guard barWidth > 0 else { return 220 }
+        let room = barWidth - 2 * max(leadingWidth, trailingWidth) - 8
+        return max(80, min(260, room))
+    }
+
     /// Compact header: the active session's chip centered (carrying its own
     /// close button), the AI assistant on the leading edge, and new-session,
     /// snippets, files, theme and minimise trailing. A slim tab chip row
@@ -174,93 +186,96 @@ struct SessionTabsView: View {
         VStack(spacing: 6) {
             ZStack {
                 if let active = manager.active {
-                    VStack(spacing: 3) {
-                        activeSessionChip(active)
-                        if active.status == .connected {
-                            KeyExchangeBadge(session: active)
-                        }
-                    }
+                    activeSessionChip(active)
+                        .frame(maxWidth: chipMaxWidth)
                 } else {
                     Text("Terminal").font(.headline).foregroundStyle(.white)
                 }
 
                 HStack(spacing: 12) {
-                    // AI sits on the leading edge, opposite the chip's close
-                    // button. Trailing, it landed hard against that red ✕ —
-                    // a frequently-tapped control touching a destructive one.
-                    if let session = manager.active, AIAvailability.shared.isAvailable {
-                        Button {
-                            // Drop the terminal's keyboard first: a sheet
-                            // presented under an already-visible keyboard gets
-                            // no keyboard notification, so its input bar would
-                            // lay out (covered) behind it. Whoever holds the
-                            // keyboard: the terminal, or in glasses mode the
-                            // phone's TerminalKeyboardProxy.
-                            (session.terminalView.inputAccessoryView as? KeyBarView)?
-                                .dismissKeyboard()
-                            assistantSession = session
-                        } label: {
-                            Image(systemName: "sparkles")
-                        }
-                        .accessibilityLabel("AI Assistant")
-                    }
-                    // Leading rather than trailing: five glyphs on the right
-                    // ran into the centred session chip.
-                    if manager.isGlassesMode, !glassesKeyboardUp, manager.active != nil {
-                        Button { glassesFocusRequest &+= 1 } label: {
-                            Image(systemName: "keyboard")
-                        }
-                        .accessibilityLabel("Show Keyboard")
-                    }
-                    // There's no terminal on the phone to long-press for
-                    // Paste. The system's button reads the clipboard without a
-                    // permission prompt each time.
-                    if manager.isGlassesMode, let session = manager.active {
-                        PasteButton(payloadType: String.self) { strings in
-                            guard let text = strings.first else { return }
-                            Task { @MainActor in session.terminalView.paste(text: text) }
-                        }
-                        .labelStyle(.iconOnly)
-                        .buttonBorderShape(.circle)
-                        .disabled(session.status != .connected)
-                    }
-                    Spacer()
-                    Button { showingHostPicker = true } label: {
-                        Image(systemName: "plus")
-                    }
-                    .accessibilityLabel("New Session")
-                    if !snippets.isEmpty, let session = manager.active {
-                        Menu {
-                            ForEach(snippets) { snippet in
-                                Button(snippet.label) { session.run(snippet) }
+                    HStack(spacing: 12) {
+                        // AI sits on the leading edge, opposite the chip's close
+                        // button. Trailing, it landed hard against that red ✕ —
+                        // a frequently-tapped control touching a destructive one.
+                        if let session = manager.active, AIAvailability.shared.isAvailable {
+                            Button {
+                                // Drop the terminal's keyboard first: a sheet
+                                // presented under an already-visible keyboard gets
+                                // no keyboard notification, so its input bar would
+                                // lay out (covered) behind it. Whoever holds the
+                                // keyboard: the terminal, or in glasses mode the
+                                // phone's TerminalKeyboardProxy.
+                                (session.terminalView.inputAccessoryView as? KeyBarView)?
+                                    .dismissKeyboard()
+                                assistantSession = session
+                            } label: {
+                                Image(systemName: "sparkles")
                             }
-                        } label: {
-                            Image(systemName: "text.badge.plus")
+                            .accessibilityLabel("AI Assistant")
                         }
-                        .disabled(session.status != .connected)
-                    }
-                    if let session = manager.active, !manager.isGlassesMode {
-                        Button { filesSession = session } label: {
-                            Image(systemName: "folder")
+                        // Leading rather than trailing: five glyphs on the right
+                        // ran into the centred session chip.
+                        if manager.isGlassesMode, !glassesKeyboardUp, manager.active != nil {
+                            Button { glassesFocusRequest &+= 1 } label: {
+                                Image(systemName: "keyboard")
+                            }
+                            .accessibilityLabel("Show Keyboard")
                         }
-                        .accessibilityLabel("Browse Files")
-                    }
-                    if manager.isGlassesMode {
-                        glassesControls
-                    }
-                    if let session = manager.active {
-                        Button { themingSession = session } label: {
-                            ThemeWheelIcon()
+                        // There's no terminal on the phone to long-press for
+                        // Paste. The system's button reads the clipboard without a
+                        // permission prompt each time.
+                        if manager.isGlassesMode, let session = manager.active {
+                            PasteButton(payloadType: String.self) { strings in
+                                guard let text = strings.first else { return }
+                                Task { @MainActor in session.terminalView.paste(text: text) }
+                            }
+                            .labelStyle(.iconOnly)
+                            .buttonBorderShape(.circle)
+                            .disabled(session.status != .connected)
                         }
-                        .accessibilityLabel("Terminal Theme")
-                        .disabled(session.status != .connected)
                     }
-                    Button { manager.minimize() } label: {
-                        Image(systemName: "chevron.down")
+                    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { leadingWidth = $0 }
+                    Spacer()
+                    HStack(spacing: 12) {
+                        Button { showingHostPicker = true } label: {
+                            Image(systemName: "plus")
+                        }
+                        .accessibilityLabel("New Session")
+                        if !snippets.isEmpty, let session = manager.active {
+                            Menu {
+                                ForEach(snippets) { snippet in
+                                    Button(snippet.label) { session.run(snippet) }
+                                }
+                            } label: {
+                                Image(systemName: "text.badge.plus")
+                            }
+                            .disabled(session.status != .connected)
+                        }
+                        if let session = manager.active, !manager.isGlassesMode {
+                            Button { filesSession = session } label: {
+                                Image(systemName: "folder")
+                            }
+                            .accessibilityLabel("Browse Files")
+                        }
+                        if manager.isGlassesMode {
+                            glassesControls
+                        }
+                        if let session = manager.active {
+                            Button { themingSession = session } label: {
+                                ThemeWheelIcon()
+                            }
+                            .accessibilityLabel("Terminal Theme")
+                            .disabled(session.status != .connected)
+                        }
+                        Button { manager.minimize() } label: {
+                            Image(systemName: "chevron.down")
+                        }
+                        .accessibilityLabel("Minimize")
                     }
-                    .accessibilityLabel("Minimize")
+                    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { trailingWidth = $0 }
                 }
             }
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { barWidth = $0 }
 
             if manager.sessions.count > 1 {
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -308,7 +323,12 @@ struct SessionTabsView: View {
     /// right beside it.
     private func activeSessionChip(_ session: TerminalSession) -> some View {
         let border = Color(red: 0.3, green: 0.85, blue: 1.0)
-        return HStack(spacing: 8) {
+        return HStack(spacing: 6) {
+            // How the keys were exchanged, in front of the name: a shield
+            // icon that opens a small explanation when tapped.
+            if session.status == .connected {
+                KeyExchangeBadge(session: session)
+            }
             Text(session.title)
                 .font(.headline)
                 .foregroundStyle(.white)
@@ -316,11 +336,10 @@ struct SessionTabsView: View {
                 .truncationMode(.tail)
             closeButton(session, size: .body)
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, 10)
         .padding(.vertical, 7)
         .background(Capsule().fill(.white.opacity(0.06)))
         .overlay(Capsule().strokeBorder(border.opacity(0.8), lineWidth: 1.5))
-        .frame(maxWidth: 220)
     }
 
     /// A plain red dot, in the theme wheel's red. The label is spelled out

@@ -103,6 +103,15 @@ final class PostQuantumUITests: XCTestCase {
         app.staticTexts["pq-audit-\(label)"].firstMatch
     }
 
+    /// The badge's pop-up closes with a tap outside it.
+    private func dismissPopover(_ app: XCUIApplication) {
+        XCTAssertTrue(app.otherElements["pq-info-popover"].exists, app.debugDescription)
+        let region = app.otherElements["PopoverDismissRegion"]
+        if region.exists { region.tap() }
+        else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9)).tap() }
+        XCTAssertTrue(app.otherElements["pq-info-popover"].waitForNonExistence(timeout: 3), app.debugDescription)
+    }
+
     private func openAudit(_ app: XCUIApplication) {
         app.openTab("Settings")
         let link = app.buttons["settings-post-quantum"].firstMatch
@@ -111,7 +120,7 @@ final class PostQuantumUITests: XCTestCase {
     }
 
     /// (a) and (b): the Mac's sshd is post-quantum. The badge appears, its
-    /// sheet names the algorithm, and the audit lists the host as post-quantum.
+    /// pop-up names the algorithm, and the audit lists the host as post-quantum.
     func testPostQuantumBadgeAndAudit() throws {
         let app = XCUIApplication()
         app.launch()
@@ -129,8 +138,8 @@ final class PostQuantumUITests: XCTestCase {
         let algorithm = app.staticTexts["pq-info-algorithm"].firstMatch
         XCTAssertTrue(algorithm.exists, app.debugDescription)
         XCTAssertTrue(algorithm.label.contains("mlkem768x25519-sha256"), algorithm.label)
-        attach(app, "pq-2-info-sheet")
-        app.buttons["Done"].tap()
+        attach(app, "pq-2-info-popover")
+        dismissPopover(app)
         closeSessionAndMinimize(app)
 
         openAudit(app)
@@ -161,7 +170,7 @@ final class PostQuantumUITests: XCTestCase {
         let explanation = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'OpenSSH 9.9'")).firstMatch
         XCTAssertTrue(explanation.exists, app.debugDescription)
         attach(app, "pq-5-classical-info")
-        app.buttons["Done"].tap()
+        dismissPopover(app)
         closeSessionAndMinimize(app)
 
         openAudit(app)
