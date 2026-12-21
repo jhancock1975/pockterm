@@ -36,6 +36,10 @@ extension SSHAlgorithms {
         // Spelled `publicKeyAlgorihtms` upstream. Not a typo here.
         algorithms.publicKeyAlgorihtms = .add([
             (Insecure.RSA.PublicKey.self, Insecure.RSA.Signature.self),
+            // OpenSSH 10.6's post-quantum user key. The same registry serves
+            // host keys, so a server that presents one is read like any other
+            // (see `HostKeyInspector`).
+            (MLDSA44Ed25519.PublicKey.self, MLDSA44Ed25519.Signature.self),
         ])
         return algorithms
     }()

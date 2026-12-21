@@ -7,7 +7,7 @@ import NIOSSH
 /// What an imported key turned out to be. The private half is not carried here
 /// — it stays in the text the user pasted, which goes to the Keychain.
 struct ImportedPrivateKey {
-    /// `ssh-ed25519` or `ssh-rsa`, matching `SSHKeyRecord.keyType`.
+    /// `ssh-ed25519`, `ssh-rsa` or `ssh-mldsa44-ed25519`, matching `SSHKeyRecord.keyType`.
     let keyType: String
     let publicKeyOpenSSH: String
     let isEncrypted: Bool
@@ -107,6 +107,21 @@ enum PrivateKeyImport {
         let encrypted = isEncrypted(key)
         let secret = passphrase.flatMap { $0.isEmpty ? nil : Data($0.utf8) }
         if encrypted && secret == nil { throw PrivateKeyImportError.needsPassphrase }
+
+        if PostQuantumKey.isPostQuantumKey(key) {
+            do {
+                let priv = try PostQuantumKey.parse(key, passphrase: passphrase)
+                return ImportedPrivateKey(keyType: PostQuantumKey.keyType,
+                                          publicKeyOpenSSH: priv.pub.openSSHLine(comment: comment),
+                                          isEncrypted: encrypted)
+            } catch MLDSA44Ed25519Error.needsPassphrase {
+                throw PrivateKeyImportError.needsPassphrase
+            } catch MLDSA44Ed25519Error.wrongPassphrase {
+                throw PrivateKeyImportError.wrongPassphrase
+            } catch {
+                throw PrivateKeyImportError.malformed
+            }
+        }
 
         let type: SSHKeyType
         do {

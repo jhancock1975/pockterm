@@ -60,6 +60,21 @@ it does, merge it into the fork, tag a new `-pockterm.N`, bump the pins, and
 raise the merged version in `FORK_UPSTREAM`. To retire a fork, get the API
 accepted upstream and point back at the original.
 
+## ML-DSA-44 comes from swift-crypto's BoringSSL
+
+`ssh-mldsa44-ed25519` user keys need ML-DSA-44, which CryptoKit does not have
+(it ships only 65 and 87). swift-crypto, which Citadel already pulls in, carries
+BoringSSL's ML-DSA-44, so `pockterm/SSH/MLDSA44Ed25519.swift` does
+`import CCryptoBoringSSL` and calls the `MLDSA44_*` functions directly. No new
+package, no vendored code, no pin changed.
+
+That module is swift-crypto's internal C target, not public API. **A swift-crypto
+bump must re-run the unit tests** (`scripts/test.sh --build`), in particular
+`signatureMadeByOpenSSHVerifies`, which checks a signature OpenSSH itself made,
+and the live-sshd tests in `PostQuantumKeyTests` when an OpenSSH 10.6+ sshd is
+available. If swift-crypto renames or drops the symbols, the build breaks
+loudly; if it changes behaviour, the known-answer test fails.
+
 ## Removed
 
 `Wellz26/swift-nio-ssh` — a zero-star fork created and last pushed within the

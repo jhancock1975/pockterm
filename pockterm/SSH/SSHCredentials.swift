@@ -47,6 +47,14 @@ nonisolated extension SSHCredentials {
             return .ed25519(username: username, privateKey: key)
         case .openSSHKey(let pem, let passphrase):
             let secret = passphrase.flatMap { $0.isEmpty ? nil : Data($0.utf8) }
+            // Citadel's reader does not know this key type, so it is read here
+            // and offered through a custom delegate, like an enclave key.
+            if PostQuantumKey.isPostQuantumKey(pem) {
+                guard let key = try? PostQuantumKey.parse(pem, passphrase: passphrase) else {
+                    throw SSHEngineError.invalidKey
+                }
+                return .custom(EnclaveKeyAuthentication(username: username, key: key.nioKey))
+            }
             guard let type = try? SSHKeyDetection.detectPrivateKeyType(from: pem) else {
                 throw SSHEngineError.invalidKey
             }

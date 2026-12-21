@@ -135,6 +135,12 @@ nonisolated final class EnclaveKeyAuthentication: NIOSSHClientUserAuthentication
         self.key = NIOSSHPrivateKey(secureEnclaveP256Key: key)
     }
 
+    /// Any other key Citadel has no constructor for, such as the post-quantum one.
+    init(username: String, key: NIOSSHPrivateKey) {
+        self.username = username
+        self.key = key
+    }
+
     func nextAuthenticationType(availableMethods: NIOSSHAvailableUserAuthenticationMethods,
                                 nextChallengePromise: EventLoopPromise<NIOSSHUserAuthenticationOffer?>) {
         guard !offered, availableMethods.contains(.publicKey) else {

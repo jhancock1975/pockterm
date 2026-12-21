@@ -24,6 +24,16 @@ enum KeyManager {
         return GeneratedKey(privateKeyPEM: pem, publicKeyOpenSSH: openssh, keyType: "ssh-ed25519")
     }
 
+    /// A post-quantum `ssh-mldsa44-ed25519` key pair. Unlike the Ed25519 keys
+    /// above, the private half is stored as a real `openssh-key-v1` file, so it
+    /// can be exported to OpenSSH unchanged.
+    static func generatePostQuantum(comment: String) throws -> GeneratedKey {
+        let key = try MLDSA44Ed25519.PrivateKey.generate()
+        return GeneratedKey(privateKeyPEM: PostQuantumKey.serialize(key, comment: comment),
+                            publicKeyOpenSSH: key.pub.openSSHLine(comment: comment),
+                            keyType: PostQuantumKey.keyType)
+    }
+
     /// Reconstructs the 32-byte Ed25519 seed from a Pockterm private-key PEM.
     static func seed(fromPEM pem: String) -> Data? {
         let body = pem

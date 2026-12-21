@@ -92,6 +92,11 @@ nonisolated enum HostKeyInspector {
                     sshString("ecdsa-sha2-nistp521") + sshString("nistp521")
                         + sshString(pub.x963Representation))
         }
+        // A post-quantum host key. Its wire body is one string, not the raw
+        // bytes, so it cannot take the generic route below.
+        if let pub = associated as? MLDSA44Ed25519.PublicKey {
+            return (MLDSA44Ed25519.name, Data(pub.openSSHBlob))
+        }
         // Anything registered through SSHAlgorithms — today that is ssh-rsa,
         // whose rawRepresentation is already the wire body (mpint e, mpint n).
         // Without this an RSA server's key reaches the trust prompt as
