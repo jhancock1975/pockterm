@@ -99,10 +99,17 @@ struct KeysListView: View {
         let label = newKeyLabel.isEmpty ? "key-\(Int(Date().timeIntervalSince1970))" : newKeyLabel
         let gen = KeyManager.generateEd25519(comment: "\(label)@pockterm")
         let rec = SSHKeyRecord(label: label, keyType: gen.keyType, publicKeyOpenSSH: gen.publicKeyOpenSSH)
-        try? secretStore.setString(gen.privateKeyPEM, for: rec.id.uuidString)
+        newKeyLabel = ""
+        do {
+            try secretStore.setString(gen.privateKeyPEM, for: rec.id.uuidString)
+        } catch {
+            // A key whose private half never reached the Keychain would list
+            // fine and then fail every connection, so don't keep it.
+            enclaveError = error.localizedDescription
+            return
+        }
         ctx.insert(rec)
         try? ctx.save()
-        newKeyLabel = ""
     }
 
     private func generatePostQuantum() {

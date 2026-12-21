@@ -28,7 +28,7 @@ struct MacCommands: Commands {
         }
         CommandGroup(after: .toolbar) {
             Button("Zoom In") { sessions.active?.zoom(by: 1) }
-                .keyboardShortcut("+", modifiers: .command)
+                .keyboardShortcut("=", modifiers: .command)
                 .disabled(sessions.active == nil)
             Button("Zoom Out") { sessions.active?.zoom(by: -1) }
                 .keyboardShortcut("-", modifiers: .command)
