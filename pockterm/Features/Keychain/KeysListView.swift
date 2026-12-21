@@ -10,6 +10,7 @@ struct KeysListView: View {
     @State private var showGenerate = false
     @State private var showImport = false
     @State private var showGenerateEnclave = false
+    @State private var showGeneratePostQuantum = false
     @State private var enclaveError: String?
 
     var body: some View {
@@ -52,6 +53,7 @@ struct KeysListView: View {
                     if EnclaveKey.isAvailable {
                         Button("Generate Secure Enclave Key…") { showGenerateEnclave = true }
                     }
+                    Button("Generate Post-Quantum Key…") { showGeneratePostQuantum = true }
                     Button("Import Existing Key…") { showImport = true }
                 } label: {
                     Image(systemName: "plus")
@@ -60,6 +62,15 @@ struct KeysListView: View {
             }
             .sheet(isPresented: $showImport) {
                 ImportKeyView(secretStore: secretStore)
+            }
+            .sheet(isPresented: $showGeneratePostQuantum) {
+                GeneratePostQuantumKeyView(label: $newKeyLabel, onGenerate: {
+                    showGeneratePostQuantum = false
+                    generatePostQuantum()
+                }, onCancel: {
+                    showGeneratePostQuantum = false
+                    newKeyLabel = ""
+                })
             }
             .alert("Generate Ed25519 Key", isPresented: $showGenerate) {
                 TextField("Label", text: $newKeyLabel)
@@ -92,6 +103,20 @@ struct KeysListView: View {
         ctx.insert(rec)
         try? ctx.save()
         newKeyLabel = ""
+    }
+
+    private func generatePostQuantum() {
+        let label = newKeyLabel.isEmpty ? "key-\(Int(Date().timeIntervalSince1970))" : newKeyLabel
+        newKeyLabel = ""
+        do {
+            let gen = try KeyManager.generatePostQuantum(comment: "\(label)@pockterm")
+            let rec = SSHKeyRecord(label: label, keyType: gen.keyType, publicKeyOpenSSH: gen.publicKeyOpenSSH)
+            try secretStore.setString(gen.privateKeyPEM, for: rec.id.uuidString)
+            ctx.insert(rec)
+            try? ctx.save()
+        } catch {
+            enclaveError = error.localizedDescription
+        }
     }
 
     /// Makes the key, then has Face ID confirm the enclave will sign with it

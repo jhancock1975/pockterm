@@ -13,16 +13,30 @@ struct KeyDetailView: View {
                 LabeledContent("Label", value: key.label)
                 LabeledContent("Type", value: key.keyType)
             } footer: {
-                if key.isSecureEnclave {
+                if key.keyType == PostQuantumKey.keyType {
+                    SecureEnclaveNote()
+                } else if key.isSecureEnclave {
                     Text("Made in this iPhone's Secure Enclave. The private key can't be copied or exported, even by Pockterm, and every connection asks for Face ID.")
                 }
             }
             Section {
-                PublicKeyText(text: key.publicKeyOpenSSH)
+                if key.keyType == PostQuantumKey.keyType {
+                    // About 1.8 KB of base64: not something to read on a phone.
+                    Text(key.publicKeyOpenSSH)
+                        .font(.system(.footnote, design: .monospaced))
+                        .lineLimit(3).truncationMode(.middle)
+                        .accessibilityIdentifier("publicKeyText")
+                } else {
+                    PublicKeyText(text: key.publicKeyOpenSSH)
+                }
             } header: {
                 Text("Public Key")
             } footer: {
-                Text("Add this line to the server's `~/.ssh/authorized_keys` file.")
+                if key.keyType == PostQuantumKey.keyType {
+                    Text("This key is about 1.8 KB, so it isn't shown in full. Copy or share it, then add it to the server's `~/.ssh/authorized_keys` file.")
+                } else {
+                    Text("Add this line to the server's `~/.ssh/authorized_keys` file.")
+                }
             }
             Section {
                 Button {

@@ -50479,6 +50479,622 @@
           }
         }
       }
+    },
+    "Generate Post-Quantum Key…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توليد مفتاح مقاوم للحوسبة الكمّية…"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Παραγωγή μετακβαντικού κλειδιού…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generar clave poscuántica…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Générer une clé post-quantique…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צור מפתח פוסט-קוונטי…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पोस्ट-क्वांटम कुंजी जनरेट करें…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genera chiave post-quantistica…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ポスト量子鍵を生成…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "포스트 퀀텀 키 만들기…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сгенерировать постквантовый ключ…"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పోస్ట్-క్వాంటం కీని రూపొందించు…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Згенерувати постквантовий ключ…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生成后量子密钥…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "產生後量子金鑰…"
+          }
+        }
+      }
+    },
+    "Post-Quantum Key": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفتاح مقاوم للحوسبة الكمّية"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μετακβαντικό κλειδί"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clave poscuántica"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clé post-quantique"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מפתח פוסט-קוונטי"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पोस्ट-क्वांटम कुंजी"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave post-quantistica"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ポスト量子鍵"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "포스트 퀀텀 키"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Постквантовый ключ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పోస్ట్-క్వాంటం కీ"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Постквантовий ключ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "后量子密钥"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "後量子金鑰"
+          }
+        }
+      }
+    },
+    "Creates a post-quantum key pair (ML-DSA-44 + Ed25519) stored in the Keychain. The server needs OpenSSH 10.6 or later.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينشئ زوج مفاتيح مقاومًا للحوسبة الكمّية (ML-DSA-44 + Ed25519) ويحفظه في سلسلة المفاتيح. يتطلب الخادم OpenSSH 10.6 أو أحدث."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δημιουργεί ένα μετακβαντικό ζεύγος κλειδιών (ML-DSA-44 + Ed25519) που φυλάσσεται στο Μπρελόκ. Ο διακομιστής χρειάζεται OpenSSH 10.6 ή νεότερο."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea un par de claves poscuánticas (ML-DSA-44 + Ed25519) guardado en el Llavero. El servidor necesita OpenSSH 10.6 o posterior."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crée une paire de clés post-quantiques (ML-DSA-44 + Ed25519) conservée dans le trousseau. Le serveur doit avoir OpenSSH 10.6 ou plus récent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יוצר זוג מפתחות פוסט-קוונטי (ML-DSA-44 + Ed25519) ושומר אותו במחזיק המפתחות. השרת צריך OpenSSH 10.6 ומעלה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक पोस्ट-क्वांटम कुंजी जोड़ी (ML-DSA-44 + Ed25519) बनाता है जो कीचेन में रखी जाती है। सर्वर पर OpenSSH 10.6 या उसके बाद का संस्करण होना चाहिए।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea una coppia di chiavi post-quantistiche (ML-DSA-44 + Ed25519) conservata nel Portachiavi. Il server richiede OpenSSH 10.6 o successivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ポスト量子鍵ペア（ML-DSA-44 + Ed25519）を作成し、キーチェーンに保存します。サーバには OpenSSH 10.6 以降が必要です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "포스트 퀀텀 키 쌍(ML-DSA-44 + Ed25519)을 만들어 키체인에 저장합니다. 서버에 OpenSSH 10.6 이상이 필요합니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создаёт постквантовую пару ключей (ML-DSA-44 + Ed25519), сохраняемую в связке ключей. На сервере нужен OpenSSH 10.6 или новее."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "కీచెయిన్‌లో నిల్వ చేయబడే పోస్ట్-క్వాంటం కీ జతను (ML-DSA-44 + Ed25519) సృష్టిస్తుంది. సర్వర్‌కు OpenSSH 10.6 లేదా తరువాతి వెర్షన్ అవసరం."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Створює постквантову пару ключів (ML-DSA-44 + Ed25519), яка зберігається у зв'язці ключів. На сервері потрібен OpenSSH 10.6 або новіший."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建后量子密钥对（ML-DSA-44 + Ed25519），存储在钥匙串中。服务器需要 OpenSSH 10.6 或更高版本。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "製作後量子金鑰組（ML-DSA-44 + Ed25519），儲存在鑰匙圈中。伺服器需要 OpenSSH 10.6 或更新版本。"
+          }
+        }
+      }
+    },
+    "Why not the Secure Enclave? Blame Apple.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لماذا ليس Secure Enclave؟ اللوم على Apple."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Γιατί όχι στο Secure Enclave; Φταίει η Apple."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Por qué no en el Secure Enclave? La culpa es de Apple."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pourquoi pas dans le Secure Enclave ? C'est la faute d'Apple."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "למה לא ב-Secure Enclave? תאשימו את Apple."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secure Enclave में क्यों नहीं? दोष Apple का है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perché non nel Secure Enclave? Colpa di Apple."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "なぜ Secure Enclave ではないのか？Apple のせいです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "왜 Secure Enclave가 아닌가요? Apple 탓입니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Почему не в Secure Enclave? Виновата Apple."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secure Enclave లో ఎందుకు లేదు? తప్పు Apple దే."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чому не в Secure Enclave? Винна Apple."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为什么不放进 Secure Enclave？怪 Apple。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "為什麼不放進 Secure Enclave？怪 Apple。"
+          }
+        }
+      }
+    },
+    "OpenSSH's post-quantum key pairs ML-DSA-44 with Ed25519, and Apple's Secure Enclave supports neither: Apple only offers the larger ML-DSA-65 and ML-DSA-87, and no Ed25519 at all. So Pockterm has to keep this key in your Keychain instead. It stays on this device, is available only while the device is unlocked, and is not synced to iCloud.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يقرن مفتاح OpenSSH المقاوم للحوسبة الكمّية بين ML-DSA-44 وEd25519، ولا يدعم Secure Enclave من Apple أيًّا منهما: فشركة Apple لا تقدّم سوى ML-DSA-65 وML-DSA-87 الأكبر حجمًا، ولا تقدّم Ed25519 على الإطلاق. لذلك يضطر Pockterm إلى حفظ هذا المفتاح في سلسلة المفاتيح بدلًا من ذلك. يبقى المفتاح على هذا الجهاز، ولا يتاح إلا عندما يكون الجهاز مفتوح القفل، ولا تتم مزامنته مع iCloud."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το μετακβαντικό κλειδί του OpenSSH συνδυάζει το ML-DSA-44 με το Ed25519, και το Secure Enclave της Apple δεν υποστηρίζει κανένα από τα δύο: η Apple προσφέρει μόνο τα μεγαλύτερα ML-DSA-65 και ML-DSA-87 και καθόλου Ed25519. Έτσι το Pockterm αναγκάζεται να φυλάξει αυτό το κλειδί στο Μπρελόκ σας. Μένει σε αυτή τη συσκευή, είναι διαθέσιμο μόνο όσο η συσκευή είναι ξεκλείδωτη και δεν συγχρονίζεται με το iCloud."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La clave poscuántica de OpenSSH combina ML-DSA-44 con Ed25519, y el Secure Enclave de Apple no admite ninguno de los dos: Apple solo ofrece los más grandes ML-DSA-65 y ML-DSA-87, y ningún Ed25519. Por eso Pockterm tiene que guardar esta clave en tu Llavero. Se queda en este dispositivo, solo está disponible mientras el dispositivo está desbloqueado y no se sincroniza con iCloud."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La clé post-quantique d'OpenSSH associe ML-DSA-44 et Ed25519, et le Secure Enclave d'Apple ne prend en charge ni l'un ni l'autre : Apple ne propose que les ML-DSA-65 et ML-DSA-87, plus grands, et aucun Ed25519. Pockterm doit donc conserver cette clé dans votre trousseau. Elle reste sur cet appareil, n'est disponible que lorsque l'appareil est déverrouillé et n'est pas synchronisée avec iCloud."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המפתח הפוסט-קוונטי של OpenSSH משלב ML-DSA-44 עם Ed25519, וה-Secure Enclave של Apple אינו תומך באף אחד מהם: Apple מציעה רק את ML-DSA-65 ו-ML-DSA-87 הגדולים יותר, ואין לה Ed25519 בכלל. לכן Pockterm נאלץ לשמור את המפתח הזה במחזיק המפתחות שלך. הוא נשאר במכשיר הזה, זמין רק כשהמכשיר פתוח, ואינו מסונכרן ל-iCloud."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSSH की पोस्ट-क्वांटम कुंजी ML-DSA-44 को Ed25519 के साथ जोड़ती है, और Apple का Secure Enclave इनमें से किसी को भी सपोर्ट नहीं करता: Apple केवल बड़े ML-DSA-65 और ML-DSA-87 देता है, और Ed25519 बिल्कुल नहीं। इसलिए Pockterm को यह कुंजी आपकी कीचेन में रखनी पड़ती है। यह इसी डिवाइस पर रहती है, केवल डिवाइस अनलॉक होने पर उपलब्ध होती है, और iCloud से सिंक नहीं होती।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La chiave post-quantistica di OpenSSH abbina ML-DSA-44 a Ed25519, e il Secure Enclave di Apple non supporta nessuno dei due: Apple offre solo i più grandi ML-DSA-65 e ML-DSA-87, e nessun Ed25519. Per questo Pockterm deve tenere questa chiave nel tuo Portachiavi. Resta su questo dispositivo, è disponibile solo con il dispositivo sbloccato e non viene sincronizzata con iCloud."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSSH のポスト量子鍵は ML-DSA-44 と Ed25519 を組み合わせたものですが、Apple の Secure Enclave はどちらにも対応していません。Apple が提供しているのはより大きな ML-DSA-65 と ML-DSA-87 だけで、Ed25519 はまったくありません。そのため Pockterm は、この鍵をキーチェーンに保存するしかありません。鍵はこのデバイスの中にとどまり、デバイスのロックが解除されている間だけ使用でき、iCloud とは同期されません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSSH의 포스트 퀀텀 키는 ML-DSA-44와 Ed25519를 함께 사용하는데, Apple의 Secure Enclave는 둘 다 지원하지 않습니다. Apple은 더 큰 ML-DSA-65와 ML-DSA-87만 제공하고 Ed25519는 아예 없습니다. 그래서 Pockterm은 이 키를 대신 키체인에 보관해야 합니다. 키는 이 기기에만 있고, 기기가 잠금 해제된 동안에만 사용할 수 있으며, iCloud와 동기화되지 않습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Постквантовый ключ OpenSSH объединяет ML-DSA-44 и Ed25519, а Secure Enclave от Apple не поддерживает ни то, ни другое: Apple предлагает только более крупные ML-DSA-65 и ML-DSA-87 и вообще не предлагает Ed25519. Поэтому Pockterm приходится хранить этот ключ в вашей связке ключей. Он остаётся на этом устройстве, доступен только при разблокированном устройстве и не синхронизируется с iCloud."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSSH యొక్క పోస్ట్-క్వాంటం కీ ML-DSA-44 ను Ed25519 తో జత చేస్తుంది, కానీ Apple యొక్క Secure Enclave ఈ రెండింటిలో దేనినీ సపోర్ట్ చేయదు: Apple పెద్దవైన ML-DSA-65, ML-DSA-87 లను మాత్రమే అందిస్తుంది, Ed25519 అసలు లేదు. అందుకే Pockterm ఈ కీని బదులుగా మీ కీచెయిన్‌లో ఉంచాల్సి వస్తుంది. ఇది ఈ పరికరంలోనే ఉంటుంది, పరికరం అన్‌లాక్ అయి ఉన్నప్పుడు మాత్రమే అందుబాటులో ఉంటుంది, iCloud తో సింక్ కాదు."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Постквантовий ключ OpenSSH поєднує ML-DSA-44 з Ed25519, а Secure Enclave від Apple не підтримує жодного з них: Apple пропонує лише більші ML-DSA-65 і ML-DSA-87 і зовсім не пропонує Ed25519. Тому Pockterm мусить зберігати цей ключ у вашій зв'язці ключів. Він залишається на цьому пристрої, доступний лише коли пристрій розблоковано, і не синхронізується з iCloud."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSSH 的后量子密钥把 ML-DSA-44 与 Ed25519 配对使用，而 Apple 的 Secure Enclave 两者都不支持：Apple 只提供更大的 ML-DSA-65 和 ML-DSA-87，完全没有 Ed25519。所以 Pockterm 只能把这把密钥存放在你的钥匙串里。它只保存在这台设备上，仅在设备解锁时可用，也不会同步到 iCloud。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSSH 的後量子金鑰把 ML-DSA-44 與 Ed25519 配對使用，而 Apple 的 Secure Enclave 兩者都不支援：Apple 只提供較大的 ML-DSA-65 和 ML-DSA-87，完全沒有 Ed25519。所以 Pockterm 只能把這把金鑰存放在你的鑰匙圈裡。它只保存在這台裝置上，僅在裝置解鎖時可用，也不會同步到 iCloud。"
+          }
+        }
+      }
+    },
+    "Want it in the Secure Enclave? Tell Apple at [feedbackassistant.apple.com](https://feedbackassistant.apple.com).": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تريده في Secure Enclave؟ أخبر Apple عبر [feedbackassistant.apple.com](https://feedbackassistant.apple.com)."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το θέλετε στο Secure Enclave; Πείτε το στην Apple στο [feedbackassistant.apple.com](https://feedbackassistant.apple.com)."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Lo quieres en el Secure Enclave? Díselo a Apple en [feedbackassistant.apple.com](https://feedbackassistant.apple.com)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous le voulez dans le Secure Enclave ? Dites-le à Apple sur [feedbackassistant.apple.com](https://feedbackassistant.apple.com)."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רוצים אותו ב-Secure Enclave? ספרו על כך ל-Apple ב-[feedbackassistant.apple.com](https://feedbackassistant.apple.com)."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसे Secure Enclave में चाहते हैं? Apple को [feedbackassistant.apple.com](https://feedbackassistant.apple.com) पर बताएं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo vuoi nel Secure Enclave? Dillo ad Apple su [feedbackassistant.apple.com](https://feedbackassistant.apple.com)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secure Enclave で使いたいですか？[feedbackassistant.apple.com](https://feedbackassistant.apple.com) から Apple に伝えてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secure Enclave에서 쓰고 싶으신가요? [feedbackassistant.apple.com](https://feedbackassistant.apple.com)에서 Apple에 요청하세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хотите хранить его в Secure Enclave? Напишите в Apple: [feedbackassistant.apple.com](https://feedbackassistant.apple.com)."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "దీన్ని Secure Enclave లో కావాలా? Apple కు [feedbackassistant.apple.com](https://feedbackassistant.apple.com) లో చెప్పండి."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хочете мати його в Secure Enclave? Скажіть про це Apple: [feedbackassistant.apple.com](https://feedbackassistant.apple.com)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "想让它进入 Secure Enclave？请到 [feedbackassistant.apple.com](https://feedbackassistant.apple.com) 告诉 Apple。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "想讓它進入 Secure Enclave？請到 [feedbackassistant.apple.com](https://feedbackassistant.apple.com) 告訴 Apple。"
+          }
+        }
+      }
+    },
+    "This key is about 1.8 KB, so it isn't shown in full. Copy or share it, then add it to the server's `~/.ssh/authorized_keys` file.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حجم هذا المفتاح نحو 1.8 كيلوبايت، لذا لا يُعرض كاملًا. انسخه أو شاركه، ثم أضفه إلى ملف ⁦`~/.ssh/authorized_keys`⁩ على الخادم."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτό το κλειδί είναι περίπου 1,8 KB, γι' αυτό δεν εμφανίζεται ολόκληρο. Αντιγράψτε το ή μοιραστείτε το και προσθέστε το στο αρχείο `~/.ssh/authorized_keys` του διακομιστή."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta clave pesa unos 1,8 KB, así que no se muestra completa. Cópiala o compártela y añádela al archivo `~/.ssh/authorized_keys` del servidor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette clé fait environ 1,8 Ko : elle n'est donc pas affichée en entier. Copiez-la ou partagez-la, puis ajoutez-la au fichier `~/.ssh/authorized_keys` du serveur."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המפתח הזה הוא כ-1.8 KB, ולכן הוא לא מוצג במלואו. העתק או שתף אותו, ואז הוסף אותו לקובץ ⁦`~/.ssh/authorized_keys`⁩ בשרת."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह कुंजी लगभग 1.8 KB की है, इसलिए पूरी नहीं दिखाई जाती। इसे कॉपी या शेयर करें, फिर सर्वर की `~/.ssh/authorized_keys` फ़ाइल में जोड़ें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa chiave è di circa 1,8 KB, quindi non viene mostrata per intero. Copiala o condividila, poi aggiungila al file `~/.ssh/authorized_keys` del server."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この鍵は約 1.8 KB あるため、全体は表示されません。コピーまたは共有して、サーバの `~/.ssh/authorized_keys` ファイルに追加してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 키는 약 1.8 KB여서 전체를 표시하지 않습니다. 복사하거나 공유한 다음 서버의 `~/.ssh/authorized_keys` 파일에 추가하십시오."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот ключ занимает около 1,8 КБ, поэтому целиком он не показан. Скопируйте его или поделитесь им и добавьте в файл `~/.ssh/authorized_keys` на сервере."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ కీ సుమారు 1.8 KB ఉంటుంది, కాబట్టి పూర్తిగా చూపబడదు. దీన్ని కాపీ చేయండి లేదా షేర్ చేయండి, ఆపై సర్వర్‌లోని `~/.ssh/authorized_keys` ఫైల్‌కు జోడించండి."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цей ключ займає близько 1,8 КБ, тому показаний не повністю. Скопіюйте його або поділіться ним і додайте до файлу `~/.ssh/authorized_keys` на сервері."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这把密钥约 1.8 KB，因此不会完整显示。请复制或分享它，再添加到服务器的 `~/.ssh/authorized_keys` 文件中。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這把金鑰約 1.8 KB，因此不會完整顯示。請拷貝或分享它，再加入伺服器的 `~/.ssh/authorized_keys` 檔案中。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
