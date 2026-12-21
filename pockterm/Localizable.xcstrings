@@ -50832,90 +50832,90 @@
         }
       }
     },
-    "OpenSSH's post-quantum key pairs ML-DSA-44 with Ed25519, and Apple's Secure Enclave supports neither: Apple only offers the larger ML-DSA-65 and ML-DSA-87, and no Ed25519 at all. So Pockterm has to keep this key in your Keychain instead. It stays on this iPhone, is available only while the phone is unlocked, and is not synced to iCloud.": {
+    "OpenSSH's post-quantum key pairs ML-DSA-44 with Ed25519, and Apple's Secure Enclave supports neither: Apple only offers the larger ML-DSA-65 and ML-DSA-87, and no Ed25519 at all. So Pockterm has to keep this key in your Keychain instead. It stays on this device, is available only while the device is unlocked, and is not synced to iCloud.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يقرن مفتاح OpenSSH المقاوم للحوسبة الكمّية بين ML-DSA-44 وEd25519، ولا يدعم Secure Enclave من Apple أيًّا منهما: فشركة Apple لا تقدّم سوى ML-DSA-65 وML-DSA-87 الأكبر حجمًا، ولا تقدّم Ed25519 على الإطلاق. لذلك يضطر Pockterm إلى حفظ هذا المفتاح في سلسلة المفاتيح بدلًا من ذلك. يبقى المفتاح على هذا الـ iPhone، ولا يتاح إلا عندما يكون الهاتف مفتوح القفل، ولا تتم مزامنته مع iCloud."
+            "value": "يقرن مفتاح OpenSSH المقاوم للحوسبة الكمّية بين ML-DSA-44 وEd25519، ولا يدعم Secure Enclave من Apple أيًّا منهما: فشركة Apple لا تقدّم سوى ML-DSA-65 وML-DSA-87 الأكبر حجمًا، ولا تقدّم Ed25519 على الإطلاق. لذلك يضطر Pockterm إلى حفظ هذا المفتاح في سلسلة المفاتيح بدلًا من ذلك. يبقى المفتاح على هذا الجهاز، ولا يتاح إلا عندما يكون الجهاز مفتوح القفل، ولا تتم مزامنته مع iCloud."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το μετακβαντικό κλειδί του OpenSSH συνδυάζει το ML-DSA-44 με το Ed25519, και το Secure Enclave της Apple δεν υποστηρίζει κανένα από τα δύο: η Apple προσφέρει μόνο τα μεγαλύτερα ML-DSA-65 και ML-DSA-87 και καθόλου Ed25519. Έτσι το Pockterm αναγκάζεται να φυλάξει αυτό το κλειδί στο Μπρελόκ σας. Μένει σε αυτό το iPhone, είναι διαθέσιμο μόνο όσο το τηλέφωνο είναι ξεκλείδωτο και δεν συγχρονίζεται με το iCloud."
+            "value": "Το μετακβαντικό κλειδί του OpenSSH συνδυάζει το ML-DSA-44 με το Ed25519, και το Secure Enclave της Apple δεν υποστηρίζει κανένα από τα δύο: η Apple προσφέρει μόνο τα μεγαλύτερα ML-DSA-65 και ML-DSA-87 και καθόλου Ed25519. Έτσι το Pockterm αναγκάζεται να φυλάξει αυτό το κλειδί στο Μπρελόκ σας. Μένει σε αυτή τη συσκευή, είναι διαθέσιμο μόνο όσο η συσκευή είναι ξεκλείδωτη και δεν συγχρονίζεται με το iCloud."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La clave poscuántica de OpenSSH combina ML-DSA-44 con Ed25519, y el Secure Enclave de Apple no admite ninguno de los dos: Apple solo ofrece los más grandes ML-DSA-65 y ML-DSA-87, y ningún Ed25519. Por eso Pockterm tiene que guardar esta clave en tu Llavero. Se queda en este iPhone, solo está disponible mientras el teléfono está desbloqueado y no se sincroniza con iCloud."
+            "value": "La clave poscuántica de OpenSSH combina ML-DSA-44 con Ed25519, y el Secure Enclave de Apple no admite ninguno de los dos: Apple solo ofrece los más grandes ML-DSA-65 y ML-DSA-87, y ningún Ed25519. Por eso Pockterm tiene que guardar esta clave en tu Llavero. Se queda en este dispositivo, solo está disponible mientras el dispositivo está desbloqueado y no se sincroniza con iCloud."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La clé post-quantique d'OpenSSH associe ML-DSA-44 et Ed25519, et le Secure Enclave d'Apple ne prend en charge ni l'un ni l'autre : Apple ne propose que les ML-DSA-65 et ML-DSA-87, plus grands, et aucun Ed25519. Pockterm doit donc conserver cette clé dans votre trousseau. Elle reste sur cet iPhone, n'est disponible que lorsque le téléphone est déverrouillé et n'est pas synchronisée avec iCloud."
+            "value": "La clé post-quantique d'OpenSSH associe ML-DSA-44 et Ed25519, et le Secure Enclave d'Apple ne prend en charge ni l'un ni l'autre : Apple ne propose que les ML-DSA-65 et ML-DSA-87, plus grands, et aucun Ed25519. Pockterm doit donc conserver cette clé dans votre trousseau. Elle reste sur cet appareil, n'est disponible que lorsque l'appareil est déverrouillé et n'est pas synchronisée avec iCloud."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "המפתח הפוסט-קוונטי של OpenSSH משלב ML-DSA-44 עם Ed25519, וה-Secure Enclave של Apple אינו תומך באף אחד מהם: Apple מציעה רק את ML-DSA-65 ו-ML-DSA-87 הגדולים יותר, ואין לה Ed25519 בכלל. לכן Pockterm נאלץ לשמור את המפתח הזה במחזיק המפתחות שלך. הוא נשאר ב-iPhone הזה, זמין רק כשהטלפון פתוח, ואינו מסונכרן ל-iCloud."
+            "value": "המפתח הפוסט-קוונטי של OpenSSH משלב ML-DSA-44 עם Ed25519, וה-Secure Enclave של Apple אינו תומך באף אחד מהם: Apple מציעה רק את ML-DSA-65 ו-ML-DSA-87 הגדולים יותר, ואין לה Ed25519 בכלל. לכן Pockterm נאלץ לשמור את המפתח הזה במחזיק המפתחות שלך. הוא נשאר במכשיר הזה, זמין רק כשהמכשיר פתוח, ואינו מסונכרן ל-iCloud."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSSH की पोस्ट-क्वांटम कुंजी ML-DSA-44 को Ed25519 के साथ जोड़ती है, और Apple का Secure Enclave इनमें से किसी को भी सपोर्ट नहीं करता: Apple केवल बड़े ML-DSA-65 और ML-DSA-87 देता है, और Ed25519 बिल्कुल नहीं। इसलिए Pockterm को यह कुंजी आपकी कीचेन में रखनी पड़ती है। यह इसी iPhone पर रहती है, केवल फ़ोन अनलॉक होने पर उपलब्ध होती है, और iCloud से सिंक नहीं होती।"
+            "value": "OpenSSH की पोस्ट-क्वांटम कुंजी ML-DSA-44 को Ed25519 के साथ जोड़ती है, और Apple का Secure Enclave इनमें से किसी को भी सपोर्ट नहीं करता: Apple केवल बड़े ML-DSA-65 और ML-DSA-87 देता है, और Ed25519 बिल्कुल नहीं। इसलिए Pockterm को यह कुंजी आपकी कीचेन में रखनी पड़ती है। यह इसी डिवाइस पर रहती है, केवल डिवाइस अनलॉक होने पर उपलब्ध होती है, और iCloud से सिंक नहीं होती।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La chiave post-quantistica di OpenSSH abbina ML-DSA-44 a Ed25519, e il Secure Enclave di Apple non supporta nessuno dei due: Apple offre solo i più grandi ML-DSA-65 e ML-DSA-87, e nessun Ed25519. Per questo Pockterm deve tenere questa chiave nel tuo Portachiavi. Resta su questo iPhone, è disponibile solo con il telefono sbloccato e non viene sincronizzata con iCloud."
+            "value": "La chiave post-quantistica di OpenSSH abbina ML-DSA-44 a Ed25519, e il Secure Enclave di Apple non supporta nessuno dei due: Apple offre solo i più grandi ML-DSA-65 e ML-DSA-87, e nessun Ed25519. Per questo Pockterm deve tenere questa chiave nel tuo Portachiavi. Resta su questo dispositivo, è disponibile solo con il dispositivo sbloccato e non viene sincronizzata con iCloud."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSSH のポスト量子鍵は ML-DSA-44 と Ed25519 を組み合わせたものですが、Apple の Secure Enclave はどちらにも対応していません。Apple が提供しているのはより大きな ML-DSA-65 と ML-DSA-87 だけで、Ed25519 はまったくありません。そのため Pockterm は、この鍵をキーチェーンに保存するしかありません。鍵はこの iPhone の中にとどまり、iPhone のロックが解除されている間だけ使用でき、iCloud とは同期されません。"
+            "value": "OpenSSH のポスト量子鍵は ML-DSA-44 と Ed25519 を組み合わせたものですが、Apple の Secure Enclave はどちらにも対応していません。Apple が提供しているのはより大きな ML-DSA-65 と ML-DSA-87 だけで、Ed25519 はまったくありません。そのため Pockterm は、この鍵をキーチェーンに保存するしかありません。鍵はこのデバイスの中にとどまり、デバイスのロックが解除されている間だけ使用でき、iCloud とは同期されません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSSH의 포스트 퀀텀 키는 ML-DSA-44와 Ed25519를 함께 사용하는데, Apple의 Secure Enclave는 둘 다 지원하지 않습니다. Apple은 더 큰 ML-DSA-65와 ML-DSA-87만 제공하고 Ed25519는 아예 없습니다. 그래서 Pockterm은 이 키를 대신 키체인에 보관해야 합니다. 키는 이 iPhone에만 있고, iPhone이 잠금 해제된 동안에만 사용할 수 있으며, iCloud와 동기화되지 않습니다."
+            "value": "OpenSSH의 포스트 퀀텀 키는 ML-DSA-44와 Ed25519를 함께 사용하는데, Apple의 Secure Enclave는 둘 다 지원하지 않습니다. Apple은 더 큰 ML-DSA-65와 ML-DSA-87만 제공하고 Ed25519는 아예 없습니다. 그래서 Pockterm은 이 키를 대신 키체인에 보관해야 합니다. 키는 이 기기에만 있고, 기기가 잠금 해제된 동안에만 사용할 수 있으며, iCloud와 동기화되지 않습니다."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Постквантовый ключ OpenSSH объединяет ML-DSA-44 и Ed25519, а Secure Enclave от Apple не поддерживает ни то, ни другое: Apple предлагает только более крупные ML-DSA-65 и ML-DSA-87 и вообще не предлагает Ed25519. Поэтому Pockterm приходится хранить этот ключ в вашей связке ключей. Он остаётся на этом iPhone, доступен только при разблокированном телефоне и не синхронизируется с iCloud."
+            "value": "Постквантовый ключ OpenSSH объединяет ML-DSA-44 и Ed25519, а Secure Enclave от Apple не поддерживает ни то, ни другое: Apple предлагает только более крупные ML-DSA-65 и ML-DSA-87 и вообще не предлагает Ed25519. Поэтому Pockterm приходится хранить этот ключ в вашей связке ключей. Он остаётся на этом устройстве, доступен только при разблокированном устройстве и не синхронизируется с iCloud."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSSH యొక్క పోస్ట్-క్వాంటం కీ ML-DSA-44 ను Ed25519 తో జత చేస్తుంది, కానీ Apple యొక్క Secure Enclave ఈ రెండింటిలో దేనినీ సపోర్ట్ చేయదు: Apple పెద్దవైన ML-DSA-65, ML-DSA-87 లను మాత్రమే అందిస్తుంది, Ed25519 అసలు లేదు. అందుకే Pockterm ఈ కీని బదులుగా మీ కీచెయిన్‌లో ఉంచాల్సి వస్తుంది. ఇది ఈ iPhone లోనే ఉంటుంది, ఫోన్ అన్‌లాక్ అయి ఉన్నప్పుడు మాత్రమే అందుబాటులో ఉంటుంది, iCloud తో సింక్ కాదు."
+            "value": "OpenSSH యొక్క పోస్ట్-క్వాంటం కీ ML-DSA-44 ను Ed25519 తో జత చేస్తుంది, కానీ Apple యొక్క Secure Enclave ఈ రెండింటిలో దేనినీ సపోర్ట్ చేయదు: Apple పెద్దవైన ML-DSA-65, ML-DSA-87 లను మాత్రమే అందిస్తుంది, Ed25519 అసలు లేదు. అందుకే Pockterm ఈ కీని బదులుగా మీ కీచెయిన్‌లో ఉంచాల్సి వస్తుంది. ఇది ఈ పరికరంలోనే ఉంటుంది, పరికరం అన్‌లాక్ అయి ఉన్నప్పుడు మాత్రమే అందుబాటులో ఉంటుంది, iCloud తో సింక్ కాదు."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Постквантовий ключ OpenSSH поєднує ML-DSA-44 з Ed25519, а Secure Enclave від Apple не підтримує жодного з них: Apple пропонує лише більші ML-DSA-65 і ML-DSA-87 і зовсім не пропонує Ed25519. Тому Pockterm мусить зберігати цей ключ у вашій зв'язці ключів. Він залишається на цьому iPhone, доступний лише коли телефон розблоковано, і не синхронізується з iCloud."
+            "value": "Постквантовий ключ OpenSSH поєднує ML-DSA-44 з Ed25519, а Secure Enclave від Apple не підтримує жодного з них: Apple пропонує лише більші ML-DSA-65 і ML-DSA-87 і зовсім не пропонує Ed25519. Тому Pockterm мусить зберігати цей ключ у вашій зв'язці ключів. Він залишається на цьому пристрої, доступний лише коли пристрій розблоковано, і не синхронізується з iCloud."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSSH 的后量子密钥把 ML-DSA-44 与 Ed25519 配对使用，而 Apple 的 Secure Enclave 两者都不支持：Apple 只提供更大的 ML-DSA-65 和 ML-DSA-87，完全没有 Ed25519。所以 Pockterm 只能把这把密钥存放在你的钥匙串里。它只保存在这部 iPhone 上，仅在手机解锁时可用，也不会同步到 iCloud。"
+            "value": "OpenSSH 的后量子密钥把 ML-DSA-44 与 Ed25519 配对使用，而 Apple 的 Secure Enclave 两者都不支持：Apple 只提供更大的 ML-DSA-65 和 ML-DSA-87，完全没有 Ed25519。所以 Pockterm 只能把这把密钥存放在你的钥匙串里。它只保存在这台设备上，仅在设备解锁时可用，也不会同步到 iCloud。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSSH 的後量子金鑰把 ML-DSA-44 與 Ed25519 配對使用，而 Apple 的 Secure Enclave 兩者都不支援：Apple 只提供較大的 ML-DSA-65 和 ML-DSA-87，完全沒有 Ed25519。所以 Pockterm 只能把這把金鑰存放在你的鑰匙圈裡。它只保存在這支 iPhone 上，僅在手機解鎖時可用，也不會同步到 iCloud。"
+            "value": "OpenSSH 的後量子金鑰把 ML-DSA-44 與 Ed25519 配對使用，而 Apple 的 Secure Enclave 兩者都不支援：Apple 只提供較大的 ML-DSA-65 和 ML-DSA-87，完全沒有 Ed25519。所以 Pockterm 只能把這把金鑰存放在你的鑰匙圈裡。它只保存在這台裝置上，僅在裝置解鎖時可用，也不會同步到 iCloud。"
           }
         }
       }

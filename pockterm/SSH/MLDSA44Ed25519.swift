@@ -193,6 +193,8 @@ nonisolated enum MLDSA44Ed25519 {
         }
 
         var nioKey: NIOSSHPrivateKey { NIOSSHPrivateKey(custom: self) }
+
+        deinit { withUnsafeMutableBytes(of: &mldsa) { OPENSSL_cleanse($0.baseAddress, $0.count) } }
     }
 }
 
