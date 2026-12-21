@@ -41,4 +41,73 @@ final class PostQuantumKeyUITests: XCTestCase {
                       app.debugDescription)
         attach(app, "3-detail")
     }
+
+    /// Logs in through the app's own screens with the "pq" key from
+    /// testPQ1GenerateKey. Needs the throwaway sshd on 2298 (SKILL.md) with
+    /// that key's public line in its authorized_keys; the proof is sshd's
+    /// "Accepted publickey ... MLDSA44-ED25519" log line plus the screenshot.
+    func testPQ2LoginThroughHostEditor() throws {
+        let app = XCUIApplication()
+        app.launch()
+        app.openTab("Connections")
+        let hostRow = app.buttons.matching(NSPredicate(format: "label CONTAINS 'pqhost'")).firstMatch
+        if !hostRow.waitForExistence(timeout: 2) {
+            app.navigationBars.buttons["Add"].tap()
+            app.buttons["New Host"].tap()
+            let label = app.textFields["Label"]
+            XCTAssertTrue(label.waitForExistence(timeout: 5), app.debugDescription)
+            label.tap(); label.typeText("pqhost")
+            let addr = app.textFields["Address"]
+            addr.tap(); addr.typeText("127.0.0.1")
+            let port = app.textFields["Port"]
+            port.tap()
+            port.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 6) + "2298")
+            attach(app, "p0-host")
+            let newCreds = app.buttons["New Credentials"]
+            if app.buttons["Dismiss Keyboard"].exists { app.buttons["Dismiss Keyboard"].tap() }
+            for _ in 0..<6 where !(newCreds.exists && newCreds.isHittable) {
+                let anchor = app.staticTexts["Connection"].firstMatch
+                let from = anchor.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
+                from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: -400)))
+            }
+            newCreds.tap()
+            let idLabel = app.textFields["Label"]
+            XCTAssertTrue(idLabel.waitForExistence(timeout: 5), app.debugDescription)
+            idLabel.tap(); idLabel.typeText("pqcreds")
+            let user = app.textFields["Username"]
+            user.tap(); user.typeText(ProcessInfo.processInfo.environment["PQ_USER"] ?? "john")
+            app.segmentedControls.buttons["Key"].tap()
+            let keyPicker = app.buttons.matching(
+                NSPredicate(format: "label CONTAINS 'None' OR value CONTAINS 'None'")).firstMatch
+            XCTAssertTrue(keyPicker.waitForExistence(timeout: 5), app.debugDescription)
+            keyPicker.tap()
+            let pqKey = app.buttons["pq"].firstMatch
+            XCTAssertTrue(pqKey.waitForExistence(timeout: 5), app.debugDescription)
+            pqKey.tap()
+            attach(app, "p1-creds")
+            app.navigationBars.buttons["Save"].tap()
+            let idPicker = app.buttons.matching(NSPredicate(format:
+                "(label CONTAINS 'Credentials' OR label CONTAINS 'None') AND NOT label CONTAINS 'New' AND label != 'Credentials'")).firstMatch
+            XCTAssertTrue(idPicker.waitForExistence(timeout: 5), app.debugDescription)
+            idPicker.tap()
+            let item = app.buttons["pqcreds"].firstMatch
+            XCTAssertTrue(item.waitForExistence(timeout: 5), app.debugDescription)
+            item.tap()
+            app.navigationBars.buttons["Save"].tap()
+        }
+        XCTAssertTrue(hostRow.waitForExistence(timeout: 5), app.debugDescription)
+        hostRow.tap()
+        let hostKeyAlert = app.alerts["Verify Host Key"]
+        if hostKeyAlert.waitForExistence(timeout: 8) {
+            hostKeyAlert.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Accept'")).firstMatch.tap()
+        }
+        let failed = app.staticTexts["Connection Failed"]
+        let deadline = Date().addingTimeInterval(20)
+        while Date() < deadline, app.activityIndicators.firstMatch.exists, !failed.exists {
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        Thread.sleep(forTimeInterval: 3)
+        attach(app, "p2-connected")
+        XCTAssertFalse(failed.exists, "connection failed: \(app.debugDescription)")
+    }
 }
