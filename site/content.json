@@ -592,5 +592,67 @@
   "ko": "언어",
   "hi": "भाषा",
   "te": "భాష"
+ },
+ "pq": {
+  "en": {
+   "title": "Post-quantum",
+   "body": "Pockterm uses the hybrid ML-KEM-768 + X25519 key exchange (mlkem768x25519-sha256, the OpenSSH 10 default) whenever the server supports it, so recorded traffic can't be decrypted later by a quantum computer. A shield beside the session name shows it: green is post-quantum, grey is classical, tap for details. Turn on Require post-quantum for any host to refuse anything weaker. Needs iOS 26."
+  },
+  "es": {
+   "title": "Poscuántico",
+   "body": "Pockterm usa el intercambio de claves híbrido ML-KEM-768 + X25519 (mlkem768x25519-sha256, el valor por defecto de OpenSSH 10) siempre que el servidor lo admite, para que el tráfico grabado no pueda descifrarse más tarde con un ordenador cuántico. Un escudo junto al nombre de la sesión lo indica: verde es poscuántico, gris es clásico; púlsalo para ver los detalles. Activa «Exigir poscuántico» en cualquier host para rechazar lo que sea más débil. Requiere iOS 26."
+  },
+  "fr": {
+   "title": "Post-quantique",
+   "body": "Pockterm utilise l'échange de clés hybride ML-KEM-768 + X25519 (mlkem768x25519-sha256, la valeur par défaut d'OpenSSH 10) dès que le serveur le permet : un trafic enregistré ne pourra pas être déchiffré plus tard par un ordinateur quantique. Un bouclier à côté du nom de la session l'indique : vert pour post-quantique, gris pour classique, touchez-le pour les détails. Activez « Exiger le post-quantique » pour un hôte afin de refuser tout ce qui est plus faible. Nécessite iOS 26."
+  },
+  "it": {
+   "title": "Post-quantistico",
+   "body": "Pockterm usa lo scambio di chiavi ibrido ML-KEM-768 + X25519 (mlkem768x25519-sha256, il valore predefinito di OpenSSH 10) ogni volta che il server lo supporta, così il traffico registrato non potrà essere decifrato in futuro da un computer quantistico. Uno scudo accanto al nome della sessione lo mostra: verde è post-quantistico, grigio è classico; toccalo per i dettagli. Attiva «Richiedi post-quantistico» su un host per rifiutare qualsiasi cosa più debole. Richiede iOS 26."
+  },
+  "el": {
+   "title": "Μετα-κβαντικό",
+   "body": "Το Pockterm χρησιμοποιεί την υβριδική ανταλλαγή κλειδιών ML-KEM-768 + X25519 (mlkem768x25519-sha256, η προεπιλογή του OpenSSH 10) όποτε ο διακομιστής την υποστηρίζει, ώστε η καταγεγραμμένη κίνηση να μην μπορεί να αποκρυπτογραφηθεί αργότερα από κβαντικό υπολογιστή. Μια ασπίδα δίπλα στο όνομα της συνεδρίας το δείχνει: πράσινη σημαίνει μετα-κβαντικό, γκρι σημαίνει κλασικό· πατήστε την για λεπτομέρειες. Ενεργοποιήστε το «Απαίτηση μετα-κβαντικού» για έναν υπολογιστή ώστε να απορρίπτεται οτιδήποτε ασθενέστερο. Απαιτεί iOS 26."
+  },
+  "ru": {
+   "title": "Постквантовая защита",
+   "body": "Pockterm использует гибридный обмен ключами ML-KEM-768 + X25519 (mlkem768x25519-sha256, значение по умолчанию в OpenSSH 10), если его поддерживает сервер, так что записанный трафик нельзя будет расшифровать позже на квантовом компьютере. Щит рядом с названием сеанса показывает это: зелёный — постквантовое соединение, серый — классическое; нажмите для подробностей. Включите «Требовать постквантовое» для любого хоста, чтобы отклонять всё более слабое. Нужна iOS 26."
+  },
+  "uk": {
+   "title": "Постквантовий захист",
+   "body": "Pockterm використовує гібридний обмін ключами ML-KEM-768 + X25519 (mlkem768x25519-sha256, типове значення в OpenSSH 10), коли його підтримує сервер, тож записаний трафік неможливо буде розшифрувати пізніше на квантовому комп'ютері. Щит поруч з назвою сеансу це показує: зелений — постквантове з'єднання, сірий — класичне; торкніться для подробиць. Увімкніть «Вимагати постквантове» для будь-якого хоста, щоб відхиляти все слабше. Потрібна iOS 26."
+  },
+  "ar": {
+   "title": "ما بعد الكم",
+   "body": "يستخدم Pockterm تبادل المفاتيح الهجين ML-KEM-768 + X25519 (mlkem768x25519-sha256، وهو الافتراضي في OpenSSH 10) كلما دعمه الخادم، فلا يمكن لحاسوب كمي أن يفك لاحقًا تشفير حركة مرور مسجَّلة. يوضح ذلك درع بجانب اسم الجلسة: الأخضر يعني ما بعد الكم، والرمادي يعني الكلاسيكي، واضغط عليه للتفاصيل. فعِّل «اشتراط ما بعد الكم» لأي مضيف لرفض كل ما هو أضعف. يتطلب iOS 26."
+  },
+  "he": {
+   "title": "פוסט-קוונטי",
+   "body": "Pockterm משתמש בהחלפת המפתחות ההיברידית ML-KEM-768 + X25519 (‏mlkem768x25519-sha256, ברירת המחדל של OpenSSH 10) בכל פעם שהשרת תומך בה, כך שמחשב קוונטי לא יוכל לפענח בעתיד תעבורה שהוקלטה. מגן ליד שם ההפעלה מראה זאת: ירוק הוא פוסט-קוונטי, אפור הוא קלאסי, ואפשר להקיש לפרטים. הפעילו ״דרוש פוסט-קוונטי״ עבור כל מארח כדי לדחות כל דבר חלש יותר. דורש iOS 26."
+  },
+  "hi": {
+   "title": "पोस्ट-क्वांटम",
+   "body": "जब भी सर्वर समर्थन करता है, Pockterm हाइब्रिड ML-KEM-768 + X25519 की-एक्सचेंज (mlkem768x25519-sha256, OpenSSH 10 का डिफ़ॉल्ट) इस्तेमाल करता है, ताकि रिकॉर्ड किया गया ट्रैफ़िक बाद में किसी क्वांटम कंप्यूटर से डिक्रिप्ट न हो सके। सेशन के नाम के आगे एक शील्ड यह दिखाती है: हरा मतलब पोस्ट-क्वांटम, ग्रे मतलब क्लासिकल; ब्योरे के लिए टैप करें। किसी भी होस्ट के लिए \"पोस्ट-क्वांटम ज़रूरी\" चालू करें, ताकि इससे कमज़ोर कुछ भी अस्वीकार हो। iOS 26 चाहिए।"
+  },
+  "te": {
+   "title": "పోస్ట్-క్వాంటం",
+   "body": "సర్వర్ మద్దతిచ్చినప్పుడల్లా Pockterm హైబ్రిడ్ ML-KEM-768 + X25519 కీ ఎక్స్ఛేంజ్ (mlkem768x25519-sha256, OpenSSH 10 డిఫాల్ట్) ఉపయోగిస్తుంది, కాబట్టి రికార్డ్ చేసిన ట్రాఫిక్‌ను తర్వాత క్వాంటం కంప్యూటర్ డీక్రిప్ట్ చేయలేదు. సెషన్ పేరు పక్కన ఉన్న షీల్డ్ దీన్ని చూపిస్తుంది: ఆకుపచ్చ అంటే పోస్ట్-క్వాంటం, బూడిద రంగు అంటే క్లాసికల్; వివరాల కోసం తట్టండి. ఏ హోస్ట్‌కైనా \"పోస్ట్-క్వాంటం తప్పనిసరి\" ఆన్ చేస్తే, అంతకంటే బలహీనమైనదాన్ని తిరస్కరిస్తుంది. iOS 26 అవసరం."
+  },
+  "ja": {
+   "title": "ポスト量子",
+   "body": "サーバーが対応していれば、Pockterm はハイブリッドの ML-KEM-768 + X25519 鍵交換（mlkem768x25519-sha256、OpenSSH 10 の既定）を使います。記録された通信を、後から量子コンピュータで解読されることはありません。セッション名の横の盾が状態を示します。緑はポスト量子、グレーは従来方式で、タップすると詳細が表示されます。ホストごとに「ポスト量子を必須にする」をオンにすると、それより弱い接続は拒否されます。iOS 26 が必要です。"
+  },
+  "ko": {
+   "title": "포스트 퀀텀",
+   "body": "서버가 지원하면 Pockterm은 하이브리드 ML-KEM-768 + X25519 키 교환(mlkem768x25519-sha256, OpenSSH 10 기본값)을 사용하므로, 기록된 트래픽을 나중에 양자 컴퓨터로 해독할 수 없습니다. 세션 이름 옆의 방패가 상태를 보여 줍니다. 초록은 포스트 퀀텀, 회색은 기존 방식이며, 탭하면 자세한 내용을 볼 수 있습니다. 호스트별로 '포스트 퀀텀 필수'를 켜면 그보다 약한 연결은 거부합니다. iOS 26이 필요합니다."
+  },
+  "zh-Hans": {
+   "title": "后量子",
+   "body": "只要服务器支持，Pockterm 就会使用 ML-KEM-768 + X25519 混合密钥交换（mlkem768x25519-sha256，OpenSSH 10 的默认设置），这样被录下的流量日后也无法被量子计算机解密。会话名称旁的盾牌会显示状态：绿色表示后量子，灰色表示传统方式，点按可查看详情。为任一主机打开“要求后量子”，即可拒绝任何较弱的连接。需要 iOS 26。"
+  },
+  "zh-Hant": {
+   "title": "後量子",
+   "body": "只要伺服器支援，Pockterm 就會使用 ML-KEM-768 + X25519 混合金鑰交換（mlkem768x25519-sha256，OpenSSH 10 的預設值），這樣被錄下的流量日後也無法被量子電腦解密。工作階段名稱旁的盾牌會顯示狀態：綠色代表後量子，灰色代表傳統方式，點一下可查看詳細資訊。為任一主機開啟「要求後量子」，即可拒絕任何較弱的連線。需要 iOS 26。"
+  }
  }
 }
