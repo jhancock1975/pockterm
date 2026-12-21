@@ -4,7 +4,7 @@ What changed in each App Store release of Pockterm, newest first. The text
 is the release's "What's New" from the App Store. Dates are the month each
 version was prepared for review.
 
-## 1.18 — December 2026 (in App Store review)
+## 1.18 — December 2026
 
 - Post-quantum SSH. Pockterm now uses the post-quantum key exchange (ML-KEM-768 + X25519, the default in OpenSSH 10) when the server supports it, protecting your sessions against "harvest now, decrypt later" attacks. Needs iOS 26 or later.
 - A shield in front of the session name shows how the connection was secured: green for post-quantum, grey for classical. Tap it for details.
