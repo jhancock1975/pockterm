@@ -24,11 +24,13 @@ struct GlassesSceneAccessory: UIViewControllerRepresentable {
         override func viewDidLoad() {
             super.viewDidLoad()
             view.isUserInteractionEnabled = false
+            #if !targetEnvironment(macCatalyst)
             guard #available(iOS 27, *) else { return }
             let configuration = UISceneConfiguration(
                 name: "External Display", sessionRole: .windowExternalDisplayNonInteractive)
             configuration.delegateClass = ExternalDisplaySceneDelegate.self
             registration = registerSceneAccessory(.externalNonInteractive(sceneConfiguration: configuration))
+            #endif
         }
     }
 }

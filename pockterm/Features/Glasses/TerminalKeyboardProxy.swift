@@ -350,10 +350,12 @@ private final class InputDelegateRelay: NSObject, UITextInputDelegate {
     func selectionDidChange(_ textInput: UITextInput?) { system?.selectionDidChange(proxy) }
     func textWillChange(_ textInput: UITextInput?) { system?.textWillChange(proxy) }
     func textDidChange(_ textInput: UITextInput?) { system?.textDidChange(proxy) }
+    #if !targetEnvironment(macCatalyst)
     @available(iOS 18.4, *)
     func conversationContext(_ context: UIConversationContext?, didChange textInput: UITextInput?) {
         system?.conversationContext(context, didChange: proxy)
     }
+    #endif
 }
 
 /// Puts a `TerminalKeyboardProxy` in the SwiftUI tree. Changing

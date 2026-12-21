@@ -12,6 +12,9 @@ struct pocktermApp: App {
                         forwards: container.forwards)
                 .modelContainer(container.modelContainer)
                 .background { GlassesSceneAccessory().accessibilityHidden(true) }
+                #if targetEnvironment(macCatalyst)
+                .background { MacWindowSizer().accessibilityHidden(true) }
+                #endif
                 .task { AIAvailability.shared.start() }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active {
@@ -20,5 +23,8 @@ struct pocktermApp: App {
                     }
                 }
         }
+        #if targetEnvironment(macCatalyst)
+        .commands { MacCommands(sessions: container.sessions) }
+        #endif
     }
 }

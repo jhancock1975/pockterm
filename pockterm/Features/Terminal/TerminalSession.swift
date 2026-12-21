@@ -655,6 +655,15 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
     /// Drives the reset control's visibility.
     var isZoomed: Bool { currentFontSize != baselineFontSize }
 
+    /// Session-only: step the text size up or down by `points`, clamped to the
+    /// legible band. The Mac's Zoom In / Zoom Out menu items use this.
+    func zoom(by points: Int) {
+        let size = min(TerminalZoom.maxSize, max(TerminalZoom.minSize, currentFontSize + points))
+        guard size != currentFontSize else { return }
+        currentFontSize = size
+        applyAppearance()
+    }
+
     /// Session-only: return the terminal to its baseline size and reflow.
     /// No-op when already at baseline. Never writes back to `Host`.
     func resetZoom() {
