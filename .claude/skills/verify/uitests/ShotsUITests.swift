@@ -124,7 +124,7 @@ final class ShotsUITests: XCTestCase {
         let name = label("L_CONNECTION", "Connection")
         func row() -> XCUIElement? {
             app.buttons.matching(NSPredicate(format: "label == %@", name))
-                .allElementsBoundByIndex.first { $0.frame.minY > 120 && $0.isHittable }
+                .allElementsBoundByIndex.first { $0.frame.minY > 120 && $0.frame.maxY < app.windows.firstMatch.frame.height - 100 && $0.isHittable }
         }
         var waited = 0
         while row() == nil && waited < 10 { Thread.sleep(forTimeInterval: 0.5); waited += 1 }

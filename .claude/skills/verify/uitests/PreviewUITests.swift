@@ -138,7 +138,8 @@ final class PreviewUITests: XCTestCase {
     /// scripts/cut-demo-take cuts the site video's scenes out of the
     /// recording, so each hold below is the length of a scene plus a margin:
     /// hosts list 4.4 s, top 7.0 s, the theme switch 2.9 s, files 3.4 s, the
-    /// assistant's answer 4.0 s, zoomed top 3.3 s.
+    /// assistant's answer 4.0 s, zoomed top 3.3 s, the post-quantum
+    /// shield and its pop-up 4.0 s.
     ///
     /// Every label it taps comes in as an L_* variable read from
     /// Localizable.xcstrings, and L_PROMPT is the question in that language,
@@ -234,9 +235,11 @@ final class PreviewUITests: XCTestCase {
 
         // --- the assistant, answering about what is on screen -----------------
         // Skipped rather than failed when unconfigured: a missing key should
-        // cost the AI scene, not the whole take.
+        // cost the AI scene, not the whole take. NO_ASSISTANT=1 skips it on
+        // purpose: the China take (storefrontOverride CHN) has no assistant
+        // button anywhere, and the cutter expects no scene.
         let assistant = app.buttons[label("L_ASSISTANT", "AI Assistant")]
-        if assistant.waitForExistence(timeout: 5) {
+        if label("NO_ASSISTANT", "") != "1" && assistant.waitForExistence(timeout: 5) {
             assistant.tap()
             beat("assistant-open")
             Thread.sleep(forTimeInterval: 2.5)
@@ -305,6 +308,25 @@ final class PreviewUITests: XCTestCase {
             let done = app.buttons[label("L_DONE", "Done")].firstMatch
             if done.exists { done.tap() }
             Thread.sleep(forTimeInterval: 1.5)
+        }
+
+        // --- post-quantum shield ------------------------------------------------
+        // The last scene of the cut: the green shield left of the session
+        // name, then its pop-up held open. Needs a server that negotiates
+        // mlkem768x25519-sha256 (OpenSSH 10 does by default).
+        let shield = app.buttons["pq-badge"]
+        if shield.waitForExistence(timeout: 5) {
+            beat("pq-shield")
+            Thread.sleep(forTimeInterval: 1.2)
+            shield.tap()
+            beat("pq-popover")
+            Thread.sleep(forTimeInterval: 4.5)
+            let region = app.otherElements["PopoverDismissRegion"]
+            if region.exists { region.tap() }
+            Thread.sleep(forTimeInterval: 1.5)
+            beat("pq-done")
+        } else {
+            print("BEAT|pq-shield-MISSING|0.00|0")
         }
 
         // --- settings, which is where the localization reads clearly ----------

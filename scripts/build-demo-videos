@@ -3,17 +3,17 @@
 """Rebuild the pockterm.com demo videos, one per shipped language.
 
   scripts/build-demo-videos --base-dir ~/Documents/Apps/pockterm/videos/base \\
-      [--out DIR] [--lang xx ...]
+      [--out DIR] [--lang xx ...] [--audio-from OLD-NARRATED-EN.mp4] [--preview-dir DIR]
 
 Each language's cut is filmed in that language: the app's own UI, the
 assistant asked and answering in that language, the language's captions
-burned in, and no sound. English is the narrated original and is not
-re-filmed.
+burned in, and no sound. English carries the original narration (before the
+December 2026 re-film it was not filmed again; see --audio-from).
 
 The masters live outside the repo, in ~/Documents/Apps/pockterm/videos/:
 
   base/base-<lang>.mp4   uncaptioned per-language cuts, 1320x2868, 30 fps,
-                         888 frames, no audio. Filmed and cut with the steps
+                         888 frames (1008 from December 2026), no audio. Filmed and cut with the steps
                          under "Filming the site demo video" in
                          .claude/skills/verify/SKILL.md, ending in
                          scripts/cut-demo-take. They follow the English
@@ -23,6 +23,10 @@ The masters live outside the repo, in ~/Documents/Apps/pockterm/videos/:
                          already burned in), which is also on S3.
   site-2026-10/          the captioned cuts this built from them in October
                          2026, as pockterm-demo-<lang>.mp4.
+  base-2026-12/          the December 2026 re-film: the new top bar (post-quantum
+                         shield) and a ninth scene, 1008 frames (33.6 s). English
+                         is filmed again too; its narration is kept from the
+                         old base/base-en.mp4 with --audio-from.
 
 Without --base-dir every language is built from one recording (--base, or
 the English cut on S3), which is how the first sets were made: the English
@@ -65,11 +69,86 @@ BAND_Y, BAND_H = 2440, 260
 # Caption windows, in seconds. The sixth is the glasses scene (1.9), which took
 # the place of the Arabic-UI scene so the cut stays under the App Store's 30 s
 # preview limit; the fifth and seventh end where the picture actually cuts.
-WINDOWS = [(0, 4), (4, 8), (8, 12), (12, 16), (16, 21.7), (21.7, 26.3), (26.3, 99)]
+# The eighth is the post-quantum scene (the shield and its pop-up), which sits
+# after the narration: the English audio ends at 28.9 s and is padded with
+# silence to the end of the picture.
+WINDOWS = [(0, 4), (4, 8), (8, 12), (12, 16), (16, 21.7), (21.7, 26.3),
+           (26.3, 29.6), (29.6, 99)]
+FPS = 30
+# App Store previews must be 15-30 s and the cut is 33.6 s with the post-quantum
+# scene, so the preview drops these frame ranges [first, end): half a second
+# from each pause between narration lines (the English audio is silent there,
+# so no word is lost and the cut still follows the narration), and half a
+# second from the end of the pop-up hold. 29.6 s is what is left.
+PREVIEW_CUTS = [(117, 132), (218, 233), (329, 344), (417, 432), (516, 531),
+                (638, 653), (773, 788), (993, 1008)]
+PREVIEW_FRAMES = 1008
+# Mainland China has no AI assistant, and zh-Hans is the language its store
+# listing and site page show, so that cut drops the assistant scene (base
+# frames [532, 651), 119 frames) and its caption (window index 4). The files
+# scene (frames 431-531) is left to the fourth caption, which is stretched to
+# the cut, and every later window moves back by the length of the scene. That
+# leaves 889 frames (29.6 s), already inside the App Store's limit, so its
+# preview takes no PREVIEW_CUTS. A base cut with scripts/cut-demo-take
+# --no-assistant is already 889 frames (filmed on a CHN simulator, it never had
+# the scene), and only its captions are shifted.
+NO_ASSISTANT = {"zh-Hans"}
+ASSISTANT_FRAMES = (532, 651)
+ASSISTANT_WINDOW = 4
+
+
+def windows_without_assistant():
+    cut = (ASSISTANT_FRAMES[1] - ASSISTANT_FRAMES[0]) / FPS
+    start = ASSISTANT_FRAMES[0] / FPS
+    out = []
+    for i, (a, b) in enumerate(WINDOWS):
+        if i == ASSISTANT_WINDOW:
+            continue
+        if i == ASSISTANT_WINDOW - 1:
+            b = start           # the files scene ends where the assistant began
+        elif i > ASSISTANT_WINDOW:
+            a, b = a - cut, b - cut
+        out.append((round(a, 4), round(b, 4)))
+    return out
+
+
+def frame_count(path):
+    return int(subprocess.check_output(
+        ["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
+         "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", str(path)]))
 
 
 def out_name(lang):
     return "pockterm-demo.mp4" if lang == "en" else f"pockterm-demo-{lang}.mp4"
+
+
+def make_preview(site, dest, cuts=None):
+    """The App Store preview of a captioned site cut: PREVIEW_CUTS taken out of
+    picture and sound alike, then 886x1920 (see the docstring for why)."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    enc = ["-c:v", "libx264", "-profile:v", "high", "-level", "4.0", "-crf", "20",
+           "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-ac", "2",
+           "-ar", "48000", "-b:a", "256k", "-movflags", "+faststart", str(dest)]
+    if cuts == []:      # already short enough: just rescale and make the audio stereo
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(site),
+                        "-vf", "scale=886:1920:flags=lanczos,setsar=1"] + enc, check=True)
+        print(f"  {dest.name:<28} {dest.stat().st_size / 1e6:.2f} MB")
+        return
+    keep, at = [], 0
+    for a, b in PREVIEW_CUTS + [(PREVIEW_FRAMES, PREVIEW_FRAMES)]:
+        if a > at:
+            keep.append((at, a))
+        at = b
+    chain, ins = [], ""
+    for i, (a, b) in enumerate(keep):
+        chain.append(f"[0:v]trim=start_frame={a}:end_frame={b},setpts=PTS-STARTPTS[v{i}]")
+        chain.append(f"[0:a]atrim=start={a / FPS:.4f}:end={b / FPS:.4f},asetpts=PTS-STARTPTS[a{i}]")
+        ins += f"[v{i}][a{i}]"
+    chain.append(f"{ins}concat=n={len(keep)}:v=1:a=1[v][a]")
+    chain.append("[v]scale=886:1920:flags=lanczos,setsar=1[vo]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(site),
+                    "-filter_complex", ";".join(chain), "-map", "[vo]", "-map", "[a]"] + enc, check=True)
+    print(f"  {dest.name:<28} {dest.stat().st_size / 1e6:.2f} MB")
 
 
 def main():
@@ -79,6 +158,12 @@ def main():
     ap.add_argument("--base", help="a local base cut instead of the published one on S3")
     ap.add_argument("--base-dir", type=pathlib.Path,
                     help="per-language bases, base-<lang>.mp4 (see the docstring)")
+    ap.add_argument("--audio-from", type=pathlib.Path,
+                    help="English only: take the narration from this cut (its audio is "
+                         "padded with silence to the length of the picture)")
+    ap.add_argument("--preview-dir", type=pathlib.Path,
+                    help="also write the App Store preview of each cut here, as "
+                         "pockterm-preview-<lang>.mp4 (886x1920, 29.6 s)")
     args = ap.parse_args()
 
     data = json.loads(CAPTIONS.read_text())
@@ -113,26 +198,46 @@ def main():
                             "1" if lang in rtl else "0", text], check=True)
             pngs.append(p)
 
+        no_ai = lang in NO_ASSISTANT
+        windows = WINDOWS
+        if no_ai:
+            del pngs[ASSISTANT_WINDOW]
+            windows = windows_without_assistant()
         cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(base)]
         for p in pngs:
             cmd += ["-i", str(p)]
-        silent = lang != "en"
+
+        narrated = lang == "en"
+        silent = not narrated
         if silent:
             cmd += ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono"]
+        elif args.audio_from:
+            cmd += ["-i", str(args.audio_from.expanduser())]
 
         chain, last = [], "0:v"
-        for i, (a, b) in enumerate(WINDOWS):
+        if no_ai and frame_count(base) == PREVIEW_FRAMES:
+            a, b = ASSISTANT_FRAMES
+            chain.append(f"[0:v]select='not(between(n,{a},{b - 1}))',"
+                         f"setpts=N/({FPS}*TB)[base]")
+            last = "base"
+        for i, (a, b) in enumerate(windows):
             chain.append(f"[{last}][{i+1}:v]overlay=0:{BAND_Y}:"
                          f"enable='between(t,{a},{b})'[v{i}]")
             last = f"v{i}"
         cmd += ["-filter_complex", ";".join(chain), "-map", f"[{last}]"]
-        cmd += ["-map", f"{len(pngs)+1}:a" if silent else "0:a"]
+        if narrated and args.audio_from:
+            cmd += ["-map", f"{len(pngs)+1}:a", "-af", "apad"]
+        else:
+            cmd += ["-map", f"{len(pngs)+1}:a" if silent else "0:a"]
         cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "23",
                 "-pix_fmt", "yuv420p", "-r", "30",
                 "-c:a", "aac", "-b:a", "64k", "-ar", "44100", "-shortest",
                 "-movflags", "+faststart", str(out / out_name(lang))]
         subprocess.run(cmd, check=True)
         print(f"  {out_name(lang):<28} {(out / out_name(lang)).stat().st_size / 1e6:.2f} MB")
+        if args.preview_dir:
+            make_preview(out / out_name(lang), args.preview_dir / f"pockterm-preview-{lang}.mp4",
+                         cuts=[] if no_ai else None)
 
     print(f"\n{len(args.lang or caps)} video(s) -> {out}")
 

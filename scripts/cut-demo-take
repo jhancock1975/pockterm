@@ -5,7 +5,7 @@
   scripts/cut-demo-take TAKE_DIR OUT.mp4
 
 The result is what scripts/build-demo-videos --base-dir burns captions onto:
-1320x2868, 30 fps, exactly 888 frames (29.6 s), no audio, with the scenes in
+1320x2868, 30 fps, exactly 1008 frames (33.6 s), no audio, with the scenes in
 the English master's order and cut at its frames, so the caption windows in
 build-demo-videos and site/video-captions.json line up in every language:
 
@@ -17,6 +17,15 @@ build-demo-videos and site/video-captions.json line up in every language:
     532-650   17.73-21.70    the assistant's question and answer
     651-788   21.70-26.30    glasses: external display on top, phone below
     789-887   26.30-29.60    pinch-zoomed top
+    888-1007  29.60-33.60    post-quantum shield, then its pop-up held open
+
+With --no-assistant (the zh-Hans take: mainland China has no assistant) the
+assistant scene is left out, the cut is 889 frames (29.6 s) and the later scenes
+move up by 119 frames; the files scene keeps its caption, stretched.
+
+The last scene is new in December 2026 (the shield left of the session name,
+tapped, with its pop-up held). The English narration ends at 28.9 s, so the
+scene is caption-only: build-demo-videos pads the narration with silence.
 
 TAKE_DIR holds one take, as the filming steps in the verify skill leave it:
 
@@ -52,9 +61,10 @@ import tempfile
 
 W, H, FPS = 1320, 2868, 30
 SCENES = [("hosts", 133), ("top", 211), ("theme", 87), ("files", 101),
-          ("assistant", 119), ("glasses", 138), ("zoom", 99)]
+          ("assistant", 119), ("glasses", 138), ("zoom", 99), ("pq", 120)]
 LEN = dict(SCENES)
-assert sum(LEN.values()) == 888
+assert sum(LEN.values()) == 1008
+NO_ASSISTANT = False        # set by --no-assistant: the China take, 889 frames
 
 # Glasses scene layout, measured off the English master: external display at
 # full width under a 2 px grey frame, the phone centred below it.
@@ -120,11 +130,22 @@ def phone_cuts(video):
     sheet_up = lambda y, d: d < 8 and y > 215
     files = need("the file browser", first(s, back + 3 * sec, sheet_up, sec // 2))
     closed = need("the file browser closing", first(s, files + 2 * sec, lambda y, d: d > 12, 10))
-    asst = need("the assistant", first(s, closed + sec // 2, sheet_up, sec // 2))
-    done = need("the assistant closing", first(s, asst + 5 * sec, lambda y, d: d > 10, 10))
+    if NO_ASSISTANT:        # no sheet after the file browser: the shield comes next
+        asst, done = closed, closed
+    else:
+        asst = need("the assistant", first(s, closed + sec // 2, sheet_up, sec // 2))
+        done = need("the assistant closing", first(s, asst + 5 * sec, lambda y, d: d > 10, 10))
+    # The shield's pop-up is the last thing in the take before Settings: a
+    # white card over the terminal, which pulls red-minus-blue in the band down
+    # from the beige's level for as long as it is open.
+    base_d = sorted(d for _, d in s[done + 20:done + 30])[5]
+    pq = need("the post-quantum pop-up", first(s, done + sec, lambda y, d: d < base_d - 3.5, 10))
+    pq_end = need("the pop-up closing", first(s, pq + sec, lambda y, d: d > base_d - 2, 5))
+    print(f"  phone: pop-up {pq / sec:.2f}-{pq_end / sec:.2f}s")
     print(f"  phone: hosts {hosts / sec:.2f}s, tap {tap / sec:.2f}s, theme sheet "
           f"{sheet / sec:.2f}s, Nord {nord / sec:.2f}s, back {back / sec:.2f}s, files "
-          f"{files / sec:.2f}-{closed / sec:.2f}s, assistant {asst / sec:.2f}-{done / sec:.2f}s")
+          f"{files / sec:.2f}-{closed / sec:.2f}s"
+          + ("" if NO_ASSISTANT else f", assistant {asst / sec:.2f}-{done / sec:.2f}s"))
 
     cuts = {
         "hosts": tap - 12 - LEN["hosts"],
@@ -132,11 +153,17 @@ def phone_cuts(video):
         "theme": nord - 15,
         "zoom": files - 15 - LEN["zoom"],
         "files": closed - 12 - LEN["files"],
-        "assistant": done - 12 - LEN["assistant"],
+        "pq": pq - 15,          # half a second of the closed shield, then the tap
     }
+    if not NO_ASSISTANT:
+        cuts["assistant"] = done - 12 - LEN["assistant"]
+    if cuts["pq"] + LEN["pq"] > pq_end - 3:
+        sys.exit("phone take: the pop-up was not held open long enough")
     # Each scene must sit wholly inside its stretch of the take.
     checks = [("hosts", hosts + 15), ("top", tap + 4 * sec), ("theme", sheet),
-              ("zoom", back + 4 * sec), ("files", files + 2 * sec), ("assistant", asst + 5 * sec)]
+              ("zoom", back + 4 * sec), ("files", files + 2 * sec)]
+    if not NO_ASSISTANT:
+        checks.append(("assistant", asst + 5 * sec))
     for name, earliest in checks:
         if cuts[name] < earliest:
             sys.exit(f"phone take: the {name} scene would start {(earliest - cuts[name]) / sec:.2f}s "
@@ -155,7 +182,7 @@ def phone_cuts(video):
     # The file list and the assistant's answer must be complete for their
     # whole scene: nothing on the screen may still be changing.
     full = signal(video)
-    for name in ("files", "assistant"):
+    for name in ("files",) if NO_ASSISTANT else ("files", "assistant"):
         ys = [y for y, _ in full[cuts[name]:cuts[name] + LEN[name]]]
         if max(ys) - min(ys) > 1.0:
             sys.exit(f"phone take: the screen is still changing during the {name} scene")
@@ -217,8 +244,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("take", type=pathlib.Path)
     ap.add_argument("out", type=pathlib.Path)
+    ap.add_argument("--no-assistant", action="store_true",
+                    help="a take filmed with NO_ASSISTANT=1 (zh-Hans): no assistant scene, "
+                         "889 frames")
     args = ap.parse_args()
     take = args.take
+    global SCENES, NO_ASSISTANT
+    if args.no_assistant:
+        NO_ASSISTANT = True
+        SCENES = [s for s in SCENES if s[0] != "assistant"]
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
@@ -280,8 +314,9 @@ def main():
          "-show_entries", "stream=width,height,nb_read_frames", "-of", "csv=p=0",
          str(args.out)]).decode().strip()
     print(f"  -> {args.out} ({got})")
-    if got != f"{W},{H},888":
-        sys.exit("expected 1320x2868 and 888 frames")
+    total = sum(n for _, n in SCENES)
+    if got != f"{W},{H},{total}":
+        sys.exit(f"expected 1320x2868 and {total} frames")
 
 
 if __name__ == "__main__":

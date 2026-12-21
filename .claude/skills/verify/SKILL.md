@@ -404,6 +404,28 @@ re-film rather than force it. Then look at a contact sheet of every cut
 (`ffmpeg -i x.mp4 -vf fps=1,scale=220:-1,tile=10x3 -frames:v 1 sheet.png`):
 UI and answer in the language, captions right, nothing personal on screen.
 
+**December 2026 re-film (post-quantum shield).** The phone take ends with a
+scene that taps the green shield and holds its pop-up open, so the filming host
+must run OpenSSH 9.9 or later (Ubuntu 25.10 ships 10.0; Ubuntu 24.04, which
+`provision-demo-host.sh` uses, ships 9.6 and would film the grey classical
+shield). Don't run the provisioning script for a filming host: it overwrites
+`demo-host.txt` and `teardown-demo-host.sh`, which belong to the App Review
+host. Film glasses takes with `glassesPhonePane` = `files` (the script sets it);
+the phone's glasses pane now defaults to the trackpad, and the test waits for
+the file listing. The cut is 1008 frames; `build-demo-videos --preview-dir`
+cuts the 29.6 s App Store preview from it, and `--audio-from` keeps the
+English narration when English is filmed again. Film every language on a phone
+simulator whose `storefrontOverride` is `USA` (`xcrun simctl spawn <phone>
+defaults write John-Hancock.pockterm storefrontOverride USA`), or the assistant
+scene is missing, except zh-Hans: mainland China has no assistant, so film it
+with `storefrontOverride` `CHN` (on the glasses simulator too), which hides the
+small AI button in the terminal toolbar as well. `film-demo-take.py` passes
+`NO_ASSISTANT=1` for zh-Hans, so `testRecordDemo` skips the scene, and its cut is
+made with `scripts/cut-demo-take --no-assistant` (889 frames, 29.6 s, the files
+scene keeps the themes caption). `build-demo-videos` then only shifts the
+captions; it still drops the assistant scene from an older 1008-frame zh-Hans
+base. The zh-Hans preview takes no PREVIEW_CUTS.
+
 Traps measured while filming the October 2026 set:
 - `simctl io recordVideo` starts its video at the first screen change, and
   its timestamps can jump back by seconds mid-take while the frames stay in
