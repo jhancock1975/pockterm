@@ -1345,6 +1345,12 @@
                   "state": "translated",
                   "value": "**الملفات…** يفتح منتقي الملفات الخاص بالآيفون، فيمكنك الرفع مباشرة من **iCloud Drive** أو «على الآيفون» أو أي موقع آخر في «الملفات». أما **الصور والفيديوهات…** فيرسل النسخ الأصلية من مكتبة الصور."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**الملفات…** يفتح منتقي الملفات الخاص بالـ Mac، فيمكنك الرفع مباشرة من **iCloud Drive** أو «على الـ Mac» أو أي موقع آخر في «الملفات». أما **الصور والفيديوهات…** فيرسل النسخ الأصلية من مكتبة الصور."
+                }
               }
             }
           }
@@ -1362,6 +1368,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Το **Αρχεία…** ανοίγει τον επιλογέα αρχείων του ίδιου του iPhone, ώστε να ανεβάσετε απευθείας από το **iCloud Drive**, το «Στο iPhone μου» ή οποιαδήποτε άλλη τοποθεσία των Αρχείων. Το **Φωτογραφίες και βίντεο…** στέλνει τα πρωτότυπα από τη βιβλιοθήκη φωτογραφιών σας."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Το **Αρχεία…** ανοίγει τον επιλογέα αρχείων του ίδιου του Mac, ώστε να ανεβάσετε απευθείας από το **iCloud Drive**, το «Στο Mac μου» ή οποιαδήποτε άλλη τοποθεσία των Αρχείων. Το **Φωτογραφίες και βίντεο…** στέλνει τα πρωτότυπα από τη βιβλιοθήκη φωτογραφιών σας."
                 }
               }
             }
@@ -1381,6 +1393,12 @@
                   "state": "translated",
                   "value": "**Files…** opens the iPhone's own file picker, so you can upload straight from **iCloud Drive**, On My iPhone, or any other Files location. **Photos & Videos…** sends the originals from your photo library."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Files…** opens the Mac's own file picker, so you can upload straight from **iCloud Drive**, On My Mac, or any other Files location. **Photos & Videos…** sends the originals from your photo library."
+                }
               }
             }
           }
@@ -1398,6 +1416,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "**Archivos…** abre el selector de archivos del propio iPhone, así que puedes subir directamente desde **iCloud Drive**, En mi iPhone o cualquier otra ubicación de Archivos. **Fotos y vídeos…** envía los originales de tu fototeca."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Archivos…** abre el selector de archivos del propio Mac, así que puedes subir directamente desde **iCloud Drive**, En mi Mac o cualquier otra ubicación de Archivos. **Fotos y vídeos…** envía los originales de tu fototeca."
                 }
               }
             }
@@ -1417,6 +1441,12 @@
                   "state": "translated",
                   "value": "**Fichiers…** ouvre le sélecteur de fichiers de l'iPhone : vous pouvez donc envoyer directement depuis **iCloud Drive**, Sur mon iPhone ou tout autre emplacement de Fichiers. **Photos et vidéos…** envoie les originaux de votre photothèque."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Fichiers…** ouvre le sélecteur de fichiers du Mac : vous pouvez donc envoyer directement depuis **iCloud Drive**, Sur mon Mac ou tout autre emplacement de Fichiers. **Photos et vidéos…** envoie les originaux de votre photothèque."
+                }
               }
             }
           }
@@ -1434,6 +1464,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "**קבצים…** פותח את בורר הקבצים של האייפון עצמו, כך שאפשר להעלות ישירות מ-**iCloud Drive**, מ״באייפון שלי״ או מכל מיקום אחר באפליקציית קבצים. **תמונות וסרטונים…** שולח את המקוריים מספריית התמונות שלך."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**קבצים…** פותח את בורר הקבצים של ה-Mac עצמו, כך שאפשר להעלות ישירות מ-**iCloud Drive**, מ״ב-Mac שלי״ או מכל מיקום אחר באפליקציית קבצים. **תמונות וסרטונים…** שולח את המקוריים מספריית התמונות שלך."
                 }
               }
             }
@@ -1453,6 +1489,12 @@
                   "state": "translated",
                   "value": "**फ़ाइलें…** iPhone का अपना फ़ाइल चयनकर्ता खोलता है, इसलिए आप सीधे **iCloud Drive**, «मेरे iPhone पर», या फ़ाइलों की किसी भी जगह से अपलोड कर सकते हैं। **फ़ोटो और वीडियो…** आपकी फ़ोटो लाइब्रेरी से मूल फ़ाइलें भेजता है।"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**फ़ाइलें…** Mac का अपना फ़ाइल चयनकर्ता खोलता है, इसलिए आप सीधे **iCloud Drive**, «मेरे Mac पर», या फ़ाइलों की किसी भी जगह से अपलोड कर सकते हैं। **फ़ोटो और वीडियो…** आपकी फ़ोटो लाइब्रेरी से मूल फ़ाइलें भेजता है।"
+                }
               }
             }
           }
@@ -1470,6 +1512,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "**File…** apre il selettore di file dell'iPhone, così puoi caricare direttamente da **iCloud Drive**, Su questo iPhone o qualsiasi altra posizione di File. **Foto e video…** invia gli originali dalla tua libreria foto."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**File…** apre il selettore di file del Mac, così puoi caricare direttamente da **iCloud Drive**, Su questo Mac o qualsiasi altra posizione di File. **Foto e video…** invia gli originali dalla tua libreria foto."
                 }
               }
             }
@@ -1489,6 +1537,12 @@
                   "state": "translated",
                   "value": "**ファイル…**では iPhone のファイル選択画面が開くので、**iCloud Drive**、「この iPhone 内」、その他「ファイル」内のどの場所からでも直接アップロードできます。**写真とビデオ…**では写真ライブラリのオリジナルを送信します。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**ファイル…**では Mac のファイル選択画面が開くので、**iCloud Drive**、「この Mac 内」、その他「ファイル」内のどの場所からでも直接アップロードできます。**写真とビデオ…**では写真ライブラリのオリジナルを送信します。"
+                }
               }
             }
           }
@@ -1506,6 +1560,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "**파일…**을 선택하면 iPhone의 파일 선택기가 열리므로 **iCloud Drive**, 나의 iPhone 등 파일의 어떤 위치에서든 바로 업로드할 수 있습니다. **사진 및 비디오…**는 사진 보관함의 원본을 보냅니다."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**파일…**을 선택하면 Mac의 파일 선택기가 열리므로 **iCloud Drive**, 나의 Mac 등 파일의 어떤 위치에서든 바로 업로드할 수 있습니다. **사진 및 비디오…**는 사진 보관함의 원본을 보냅니다."
                 }
               }
             }
@@ -1525,6 +1585,12 @@
                   "state": "translated",
                   "value": "**Файлы…** открывает системный выбор файлов iPhone, поэтому можно загружать прямо из **iCloud Drive**, «На iPhone» или любого другого места в «Файлах». **Фото и видео…** отправляет оригиналы из вашей медиатеки."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Файлы…** открывает системный выбор файлов Mac, поэтому можно загружать прямо из **iCloud Drive**, «На Mac» или любого другого места в «Файлах». **Фото и видео…** отправляет оригиналы из вашей медиатеки."
+                }
               }
             }
           }
@@ -1542,6 +1608,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "**ఫైల్‌లు…** iPhone సొంత ఫైల్ ఎంపికదారుని తెరుస్తుంది, కాబట్టి మీరు నేరుగా **iCloud Drive**, «నా iPhone లో», లేదా ఫైల్‌లలోని ఏ ఇతర ప్రదేశం నుండైనా అప్‌లోడ్ చేయవచ్చు. **ఫోటోలు & వీడియోలు…** మీ ఫోటో లైబ్రరీ నుండి అసలు ఫైల్‌లను పంపుతుంది."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**ఫైల్‌లు…** Mac సొంత ఫైల్ ఎంపికదారుని తెరుస్తుంది, కాబట్టి మీరు నేరుగా **iCloud Drive**, «నా Mac లో», లేదా ఫైల్‌లలోని ఏ ఇతర ప్రదేశం నుండైనా అప్‌లోడ్ చేయవచ్చు. **ఫోటోలు & వీడియోలు…** మీ ఫోటో లైబ్రరీ నుండి అసలు ఫైల్‌లను పంపుతుంది."
                 }
               }
             }
@@ -1561,6 +1633,12 @@
                   "state": "translated",
                   "value": "**Файли…** відкриває власний вибір файлів iPhone, тож можна вивантажувати просто з **iCloud Drive**, «На iPhone» чи будь-якого іншого місця у «Файлах». **Фото й відео…** надсилає оригінали з вашої медіатеки."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Файли…** відкриває власний вибір файлів Mac, тож можна вивантажувати просто з **iCloud Drive**, «На Mac» чи будь-якого іншого місця у «Файлах». **Фото й відео…** надсилає оригінали з вашої медіатеки."
+                }
               }
             }
           }
@@ -1579,6 +1657,12 @@
                   "state": "translated",
                   "value": "**文件…**会打开 iPhone 自带的文件选择器，因此你可以直接从 **iCloud 云盘**、“我的 iPhone”或“文件”中的任何其他位置上传。**照片和视频…**会发送照片图库中的原始文件。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**文件…**会打开 Mac 自带的文件选择器，因此你可以直接从 **iCloud 云盘**、“我的 Mac”或“文件”中的任何其他位置上传。**照片和视频…**会发送照片图库中的原始文件。"
+                }
               }
             }
           }
@@ -1596,6 +1680,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "**檔案…**會打開 iPhone 內建的檔案選擇器，因此你可以直接從 **iCloud 雲碟**、「在我的 iPhone 上」或「檔案」中的任何其他位置上傳。**照片和影片…**會傳送照片圖庫中的原始檔案。"
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**檔案…**會打開 Mac 內建的檔案選擇器，因此你可以直接從 **iCloud 雲碟**、「在我的 Mac 上」或「檔案」中的任何其他位置上傳。**照片和影片…**會傳送照片圖庫中的原始檔案。"
                 }
               }
             }
@@ -1883,6 +1973,12 @@
                   "state": "translated",
                   "value": "**الإنهاء عند الخمول لمدة** هو المدة التي ينتظرها mosh-server لسماع شيء من هاتفك قبل أن ينهي الجلسة. القيمة الافتراضية 96 ساعة. قد يغلق iOS تطبيق Pockterm في الخلفية دون إبلاغ الخادم، وهذا يمنع بقاء تلك الجلسات تعمل على المضيف إلى الأبد."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**الإنهاء عند الخمول لمدة** هو المدة التي ينتظرها mosh-server لسماع شيء من Mac الخاص بك قبل أن ينهي الجلسة. القيمة الافتراضية 96 ساعة. قد يغلق iOS تطبيق Pockterm في الخلفية دون إبلاغ الخادم، وهذا يمنع بقاء تلك الجلسات تعمل على المضيف إلى الأبد."
+                }
               }
             }
           }
@@ -1900,6 +1996,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Το **Έξοδος μετά από αδράνεια** είναι ο χρόνος που περιμένει το mosh-server να ακούσει από το τηλέφωνό σας πριν τερματίσει τη συνεδρία. Η προεπιλογή είναι 96 ώρες. Το iOS μπορεί να κλείσει το Pockterm στο παρασκήνιο χωρίς να ενημερώσει τον διακομιστή, και αυτό εμποδίζει τέτοιες συνεδρίες να τρέχουν για πάντα στον υπολογιστή."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Το **Έξοδος μετά από αδράνεια** είναι ο χρόνος που περιμένει το mosh-server να ακούσει από το Mac σας πριν τερματίσει τη συνεδρία. Η προεπιλογή είναι 96 ώρες. Το iOS μπορεί να κλείσει το Pockterm στο παρασκήνιο χωρίς να ενημερώσει τον διακομιστή, και αυτό εμποδίζει τέτοιες συνεδρίες να τρέχουν για πάντα στον υπολογιστή."
                 }
               }
             }
@@ -1919,6 +2021,12 @@
                   "state": "translated",
                   "value": "**Quit When Idle For** is how long mosh-server waits to hear from your phone before it ends the session. The default is 96 hours. iOS can close Pockterm in the background without telling the server, and this stops those sessions from running on the host forever."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Quit When Idle For** is how long mosh-server waits to hear from your Mac before it ends the session. The default is 96 hours. iOS can close Pockterm in the background without telling the server, and this stops those sessions from running on the host forever."
+                }
               }
             }
           }
@@ -1936,6 +2044,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "**Salir tras inactividad de** es el tiempo que mosh-server espera a saber de tu teléfono antes de terminar la sesión. Por defecto son 96 horas. iOS puede cerrar Pockterm en segundo plano sin avisar al servidor, y esto evita que esas sesiones sigan activas en el host para siempre."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Salir tras inactividad de** es el tiempo que mosh-server espera a saber de tu Mac antes de terminar la sesión. Por defecto son 96 horas. iOS puede cerrar Pockterm en segundo plano sin avisar al servidor, y esto evita que esas sesiones sigan activas en el host para siempre."
                 }
               }
             }
@@ -1955,6 +2069,12 @@
                   "state": "translated",
                   "value": "**Quitter après inactivité de** définit combien de temps mosh-server attend un signe de votre téléphone avant de mettre fin à la session. La valeur par défaut est de 96 heures. iOS peut fermer Pockterm en arrière-plan sans prévenir le serveur, et cela évite que ces sessions tournent indéfiniment sur l’hôte."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Quitter après inactivité de** définit combien de temps mosh-server attend un signe de votre Mac avant de mettre fin à la session. La valeur par défaut est de 96 heures. iOS peut fermer Pockterm en arrière-plan sans prévenir le serveur, et cela évite que ces sessions tournent indéfiniment sur l’hôte."
+                }
               }
             }
           }
@@ -1972,6 +2092,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "**יציאה לאחר חוסר פעילות של** קובע כמה זמן mosh-server ממתין לשמוע מהטלפון שלך לפני שהוא מסיים את ההפעלה. ברירת המחדל היא 96 שעות. iOS יכול לסגור את Pockterm ברקע בלי להודיע לשרת, וההגדרה הזו מונעת מהפעלות כאלה לרוץ במארח לנצח."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**יציאה לאחר חוסר פעילות של** קובע כמה זמן mosh-server ממתין לשמוע מה-Mac שלך לפני שהוא מסיים את ההפעלה. ברירת המחדל היא 96 שעות. iOS יכול לסגור את Pockterm ברקע בלי להודיע לשרת, וההגדרה הזו מונעת מהפעלות כאלה לרוץ במארח לנצח."
                 }
               }
             }
@@ -1991,6 +2117,12 @@
                   "state": "translated",
                   "value": "**निष्क्रिय रहने पर बंद करें** यह बताता है कि mosh-server सत्र समाप्त करने से पहले आपके फ़ोन से सुनने के लिए कितनी देर इंतज़ार करता है। डिफ़ॉल्ट 96 घंटे है। iOS सर्वर को बताए बिना Pockterm को बैकग्राउंड में बंद कर सकता है, और यह ऐसे सत्रों को होस्ट पर हमेशा चलते रहने से रोकता है।"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**निष्क्रिय रहने पर बंद करें** यह बताता है कि mosh-server सत्र समाप्त करने से पहले आपके Mac से सुनने के लिए कितनी देर इंतज़ार करता है। डिफ़ॉल्ट 96 घंटे है। iOS सर्वर को बताए बिना Pockterm को बैकग्राउंड में बंद कर सकता है, और यह ऐसे सत्रों को होस्ट पर हमेशा चलते रहने से रोकता है।"
+                }
               }
             }
           }
@@ -2008,6 +2140,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "**Esci dopo inattività di** indica quanto mosh-server aspetta di avere notizie dal telefono prima di terminare la sessione. Il valore predefinito è 96 ore. iOS può chiudere Pockterm in background senza avvisare il server, e questo impedisce a quelle sessioni di restare attive sull’host per sempre."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Esci dopo inattività di** indica quanto mosh-server aspetta di avere notizie dal Mac prima di terminare la sessione. Il valore predefinito è 96 ore. iOS può chiudere Pockterm in background senza avvisare il server, e questo impedisce a quelle sessioni di restare attive sull’host per sempre."
                 }
               }
             }
@@ -2027,6 +2165,12 @@
                   "state": "translated",
                   "value": "**放置後に終了**は、mosh-serverがiPhoneからの通信を待ってからセッションを終了するまでの時間です。デフォルトは96時間です。iOSはサーバに知らせずにバックグラウンドのPocktermを閉じることがあり、この設定によってそうしたセッションがホストで動き続けるのを防ぎます。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**放置後に終了**は、mosh-serverがMacからの通信を待ってからセッションを終了するまでの時間です。デフォルトは96時間です。iOSはサーバに知らせずにバックグラウンドのPocktermを閉じることがあり、この設定によってそうしたセッションがホストで動き続けるのを防ぎます。"
+                }
               }
             }
           }
@@ -2044,6 +2188,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "**유휴 후 종료**는 mosh-server가 iPhone의 응답을 기다린 뒤 세션을 종료하기까지의 시간입니다. 기본값은 96시간입니다. iOS는 서버에 알리지 않고 백그라운드의 Pockterm을 닫을 수 있으며, 이 설정은 그런 세션이 호스트에서 영원히 실행되는 것을 막아 줍니다."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**유휴 후 종료**는 mosh-server가 Mac의 응답을 기다린 뒤 세션을 종료하기까지의 시간입니다. 기본값은 96시간입니다. iOS는 서버에 알리지 않고 백그라운드의 Pockterm을 닫을 수 있으며, 이 설정은 그런 세션이 호스트에서 영원히 실행되는 것을 막아 줍니다."
                 }
               }
             }
@@ -2063,6 +2213,12 @@
                   "state": "translated",
                   "value": "**Завершать после простоя** — это время, которое mosh-server ждёт вестей от телефона, прежде чем завершить сеанс. По умолчанию 96 часов. iOS может закрыть Pockterm в фоне, не сообщив серверу, и эта настройка не даёт таким сеансам работать на хосте вечно."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Завершать после простоя** — это время, которое mosh-server ждёт вестей от Mac, прежде чем завершить сеанс. По умолчанию 96 часов. iOS может закрыть Pockterm в фоне, не сообщив серверу, и эта настройка не даёт таким сеансам работать на хосте вечно."
+                }
               }
             }
           }
@@ -2080,6 +2236,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "**నిష్క్రియంగా ఉంటే నిష్క్రమించు** అంటే సెషన్‌ను ముగించే ముందు mosh-server మీ ఫోన్ నుండి సమాచారం కోసం ఎంతసేపు వేచి ఉంటుందో తెలిపేది. డిఫాల్ట్ 96 గంటలు. iOS సర్వర్‌కు చెప్పకుండానే బ్యాక్‌గ్రౌండ్‌లో Pocktermను మూసివేయవచ్చు, అలాంటి సెషన్‌లు హోస్ట్‌లో ఎప్పటికీ నడవకుండా ఇది ఆపుతుంది."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**నిష్క్రియంగా ఉంటే నిష్క్రమించు** అంటే సెషన్‌ను ముగించే ముందు mosh-server మీ Mac నుండి సమాచారం కోసం ఎంతసేపు వేచి ఉంటుందో తెలిపేది. డిఫాల్ట్ 96 గంటలు. iOS సర్వర్‌కు చెప్పకుండానే బ్యాక్‌గ్రౌండ్‌లో Pocktermను మూసివేయవచ్చు, అలాంటి సెషన్‌లు హోస్ట్‌లో ఎప్పటికీ నడవకుండా ఇది ఆపుతుంది."
                 }
               }
             }
@@ -2099,6 +2261,12 @@
                   "state": "translated",
                   "value": "**Завершувати після простою** — це час, протягом якого mosh-server чекає звістки від телефона, перш ніж завершити сеанс. Типово це 96 годин. iOS може закрити Pockterm у фоні, не повідомивши сервер, і ця настройка не дає таким сеансам працювати на хості вічно."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Завершувати після простою** — це час, протягом якого mosh-server чекає звістки від Mac, перш ніж завершити сеанс. Типово це 96 годин. iOS може закрити Pockterm у фоні, не повідомивши сервер, і ця настройка не дає таким сеансам працювати на хості вічно."
+                }
               }
             }
           }
@@ -2117,6 +2285,12 @@
                   "state": "translated",
                   "value": "**空闲后退出** 是 mosh-server 在结束会话之前等待手机消息的时长。默认是 96 小时。iOS 可能会在后台关闭 Pockterm 而不通知服务器，这个设置可以防止这类会话在主机上一直运行。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**空闲后退出** 是 mosh-server 在结束会话之前等待 Mac 消息的时长。默认是 96 小时。iOS 可能会在后台关闭 Pockterm 而不通知服务器，这个设置可以防止这类会话在主机上一直运行。"
+                }
               }
             }
           }
@@ -2134,6 +2308,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "**閒置後結束** 是 mosh-server 在結束工作階段之前等待手機訊息的時間長度。預設為 96 小時。iOS 可能會在背景關閉 Pockterm 而不通知伺服器，這個設定可以防止這類工作階段在主機上一直執行。"
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**閒置後結束** 是 mosh-server 在結束工作階段之前等待 Mac 訊息的時間長度。預設為 96 小時。iOS 可能會在背景關閉 Pockterm 而不通知伺服器，這個設定可以防止這類工作階段在主機上一直執行。"
                 }
               }
             }
@@ -18304,6 +18484,12 @@
                   "state": "translated",
                   "value": "إذا لم يسمع الخادم أي شيء من هذا الهاتف طوال هذه المدة، فإنه ينهي الجلسة، حتى لا تبقى إلى الأبد جلسة تُركت عندما أغلق iOS تطبيق Pockterm."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إذا لم يسمع الخادم أي شيء من هذا الـ Mac طوال هذه المدة، فإنه ينهي الجلسة، حتى لا تبقى إلى الأبد جلسة تُركت عندما أغلق iOS تطبيق Pockterm."
+                }
               }
             }
           }
@@ -18321,6 +18507,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Αν ο διακομιστής δεν ακούσει τίποτα από αυτό το τηλέφωνο για τόσο χρόνο, τερματίζει τη συνεδρία, ώστε μια συνεδρία που έμεινε πίσω όταν το iOS έκλεισε το Pockterm να μην τρέχει για πάντα."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Αν ο διακομιστής δεν ακούσει τίποτα από αυτό το Mac για τόσο χρόνο, τερματίζει τη συνεδρία, ώστε μια συνεδρία που έμεινε πίσω όταν το iOS έκλεισε το Pockterm να μην τρέχει για πάντα."
                 }
               }
             }
@@ -18340,6 +18532,12 @@
                   "state": "translated",
                   "value": "If the server hears nothing from this phone for that long, it ends the session, so one left behind when iOS closes Pockterm doesn't run forever."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "If the server hears nothing from this Mac for that long, it ends the session, so one left behind when iOS closes Pockterm doesn't run forever."
+                }
               }
             }
           }
@@ -18357,6 +18555,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Si el servidor no recibe nada de este teléfono durante ese tiempo, termina la sesión, para que una que quedó abierta cuando iOS cerró Pockterm no siga activa para siempre."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Si el servidor no recibe nada de este Mac durante ese tiempo, termina la sesión, para que una que quedó abierta cuando iOS cerró Pockterm no siga activa para siempre."
                 }
               }
             }
@@ -18376,6 +18580,12 @@
                   "state": "translated",
                   "value": "Si le serveur n’entend rien de ce téléphone pendant ce délai, il met fin à la session, afin qu’une session laissée derrière quand iOS ferme Pockterm ne tourne pas indéfiniment."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Si le serveur n’entend rien de ce Mac pendant ce délai, il met fin à la session, afin qu’une session laissée derrière quand iOS ferme Pockterm ne tourne pas indéfiniment."
+                }
               }
             }
           }
@@ -18393,6 +18603,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "אם השרת לא שומע דבר מהטלפון הזה במשך פרק הזמן הזה, הוא מסיים את ההפעלה, כך שהפעלה שנשארה אחרי ש-iOS סגר את Pockterm לא תרוץ לנצח."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "אם השרת לא שומע דבר מה-Mac הזה במשך פרק הזמן הזה, הוא מסיים את ההפעלה, כך שהפעלה שנשארה אחרי ש-iOS סגר את Pockterm לא תרוץ לנצח."
                 }
               }
             }
@@ -18412,6 +18628,12 @@
                   "state": "translated",
                   "value": "अगर सर्वर को इतने समय तक इस फ़ोन से कुछ नहीं मिलता, तो वह सत्र समाप्त कर देता है, ताकि iOS के Pockterm बंद करने पर पीछे छूटा सत्र हमेशा चलता न रहे।"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "अगर सर्वर को इतने समय तक इस Mac से कुछ नहीं मिलता, तो वह सत्र समाप्त कर देता है, ताकि iOS के Pockterm बंद करने पर पीछे छूटा सत्र हमेशा चलता न रहे।"
+                }
               }
             }
           }
@@ -18429,6 +18651,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Se il server non riceve nulla da questo telefono per tutto quel tempo, termina la sessione, così una sessione rimasta aperta quando iOS chiude Pockterm non resta attiva per sempre."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Se il server non riceve nulla da questo Mac per tutto quel tempo, termina la sessione, così una sessione rimasta aperta quando iOS chiude Pockterm non resta attiva per sempre."
                 }
               }
             }
@@ -18448,6 +18676,12 @@
                   "state": "translated",
                   "value": "サーバがこの期間iPhoneから何も受信しない場合、セッションを終了します。iOSがPocktermを閉じたときに残ったセッションが、いつまでも動き続けることはありません。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "サーバがこの期間Macから何も受信しない場合、セッションを終了します。iOSがPocktermを閉じたときに残ったセッションが、いつまでも動き続けることはありません。"
+                }
               }
             }
           }
@@ -18465,6 +18699,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "서버가 이 시간 동안 iPhone에서 아무 신호도 받지 못하면 세션을 종료합니다. iOS가 Pockterm을 닫을 때 남겨진 세션이 영원히 실행되는 일을 막아 줍니다."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "서버가 이 시간 동안 Mac에서 아무 신호도 받지 못하면 세션을 종료합니다. iOS가 Pockterm을 닫을 때 남겨진 세션이 영원히 실행되는 일을 막아 줍니다."
                 }
               }
             }
@@ -18484,6 +18724,12 @@
                   "state": "translated",
                   "value": "Если сервер так долго ничего не получает от этого телефона, он завершает сеанс. Так сеанс, оставшийся после того, как iOS закрыла Pockterm, не будет работать вечно."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Если сервер так долго ничего не получает от этого Mac, он завершает сеанс. Так сеанс, оставшийся после того, как iOS закрыла Pockterm, не будет работать вечно."
+                }
               }
             }
           }
@@ -18501,6 +18747,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "సర్వర్‌కు ఇంత సమయం పాటు ఈ ఫోన్ నుండి ఏమీ అందకపోతే, అది సెషన్‌ను ముగిస్తుంది. దీనివల్ల iOS Pocktermను మూసివేసినప్పుడు మిగిలిపోయిన సెషన్ ఎప్పటికీ నడుస్తూ ఉండదు."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "సర్వర్‌కు ఇంత సమయం పాటు ఈ Mac నుండి ఏమీ అందకపోతే, అది సెషన్‌ను ముగిస్తుంది. దీనివల్ల iOS Pocktermను మూసివేసినప్పుడు మిగిలిపోయిన సెషన్ ఎప్పటికీ నడుస్తూ ఉండదు."
                 }
               }
             }
@@ -18520,6 +18772,12 @@
                   "state": "translated",
                   "value": "Якщо сервер так довго нічого не отримує від цього телефона, він завершує сеанс. Так сеанс, що залишився після того, як iOS закрила Pockterm, не працюватиме вічно."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Якщо сервер так довго нічого не отримує від цього Mac, він завершує сеанс. Так сеанс, що залишився після того, як iOS закрила Pockterm, не працюватиме вічно."
+                }
               }
             }
           }
@@ -18538,6 +18796,12 @@
                   "state": "translated",
                   "value": "如果服务器在这段时间内没有收到这部手机的任何信息，就会结束会话，这样 iOS 关闭 Pockterm 后遗留的会话就不会一直运行下去。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "如果服务器在这段时间内没有收到这台 Mac 的任何信息，就会结束会话，这样 iOS 关闭 Pockterm 后遗留的会话就不会一直运行下去。"
+                }
               }
             }
           }
@@ -18555,6 +18819,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "如果伺服器在這段時間內沒有收到這支手機的任何資訊，就會結束工作階段，這樣 iOS 關閉 Pockterm 後遺留的工作階段就不會一直執行下去。"
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "如果伺服器在這段時間內沒有收到這部 Mac 的任何資訊，就會結束工作階段，這樣 iOS 關閉 Pockterm 後遺留的工作階段就不會一直執行下去。"
                 }
               }
             }
@@ -20436,6 +20706,12 @@
                   "state": "translated",
                   "value": "يُبقي الطرفية تعمل عندما يغيّر هاتفك الشبكة أو يدخل في وضع السكون. يسجّل Pockterm الدخول عبر SSH ثم ينتقل إلى mosh. يجب أن يكون mosh مثبتًا على المضيف وأن تكون منافذ UDP من 60000 إلى 61000 مفتوحة."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يُبقي الطرفية تعمل عندما يغيّر Mac الخاص بك الشبكة أو يدخل في وضع السكون. يسجّل Pockterm الدخول عبر SSH ثم ينتقل إلى mosh. يجب أن يكون mosh مثبتًا على المضيف وأن تكون منافذ UDP من 60000 إلى 61000 مفتوحة."
+                }
               }
             }
           }
@@ -20453,6 +20729,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Κρατά το τερματικό ενεργό όταν το τηλέφωνο αλλάζει δίκτυο ή μπαίνει σε αναστολή. Το Pockterm συνδέεται μέσω SSH και μετά περνά στο mosh. Ο κεντρικός υπολογιστής χρειάζεται εγκατεστημένο το mosh και ανοιχτές τις θύρες UDP 60000–61000."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Κρατά το τερματικό ενεργό όταν το Mac αλλάζει δίκτυο ή μπαίνει σε αναστολή. Το Pockterm συνδέεται μέσω SSH και μετά περνά στο mosh. Ο κεντρικός υπολογιστής χρειάζεται εγκατεστημένο το mosh και ανοιχτές τις θύρες UDP 60000–61000."
                 }
               }
             }
@@ -20472,6 +20754,12 @@
                   "state": "translated",
                   "value": "Keeps the terminal alive when your phone changes networks or sleeps. Pockterm signs in over SSH, then switches to mosh. The host needs mosh installed and UDP ports 60000–61000 open."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Keeps the terminal alive when your Mac changes networks or sleeps. Pockterm signs in over SSH, then switches to mosh. The host needs mosh installed and UDP ports 60000–61000 open."
+                }
               }
             }
           }
@@ -20489,6 +20777,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Mantiene viva la terminal cuando el teléfono cambia de red o entra en reposo. Pockterm inicia sesión por SSH y luego pasa a mosh. El host necesita tener mosh instalado y los puertos UDP 60000–61000 abiertos."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mantiene viva la terminal cuando el Mac cambia de red o entra en reposo. Pockterm inicia sesión por SSH y luego pasa a mosh. El host necesita tener mosh instalado y los puertos UDP 60000–61000 abiertos."
                 }
               }
             }
@@ -20508,6 +20802,12 @@
                   "state": "translated",
                   "value": "Garde le terminal actif quand le téléphone change de réseau ou se met en veille. Pockterm se connecte en SSH, puis passe à mosh. L’hôte doit avoir mosh installé et les ports UDP 60000–61000 ouverts."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Garde le terminal actif quand le Mac change de réseau ou se met en veille. Pockterm se connecte en SSH, puis passe à mosh. L’hôte doit avoir mosh installé et les ports UDP 60000–61000 ouverts."
+                }
               }
             }
           }
@@ -20525,6 +20825,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "שומר על המסוף פעיל כשהטלפון מחליף רשת או נכנס למצב שינה. Pockterm מתחבר דרך SSH ואז עובר ל-mosh. במארח צריך להיות mosh מותקן ופתחי UDP‏ 60000–61000 פתוחים."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "שומר על המסוף פעיל כשה-Mac מחליף רשת או נכנס למצב שינה. Pockterm מתחבר דרך SSH ואז עובר ל-mosh. במארח צריך להיות mosh מותקן ופתחי UDP‏ 60000–61000 פתוחים."
                 }
               }
             }
@@ -20544,6 +20850,12 @@
                   "state": "translated",
                   "value": "फ़ोन का नेटवर्क बदलने या उसके स्लीप में जाने पर भी टर्मिनल चालू रखता है। Pockterm पहले SSH से साइन इन करता है, फिर mosh पर चला जाता है। होस्ट पर mosh इंस्टॉल होना चाहिए और UDP पोर्ट 60000–61000 खुले होने चाहिए।"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mac का नेटवर्क बदलने या उसके स्लीप में जाने पर भी टर्मिनल चालू रखता है। Pockterm पहले SSH से साइन इन करता है, फिर mosh पर चला जाता है। होस्ट पर mosh इंस्टॉल होना चाहिए और UDP पोर्ट 60000–61000 खुले होने चाहिए।"
+                }
               }
             }
           }
@@ -20561,6 +20873,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Mantiene attivo il terminale quando il telefono cambia rete o va in standby. Pockterm accede tramite SSH, poi passa a mosh. Sull’host deve essere installato mosh e le porte UDP 60000–61000 devono essere aperte."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mantiene attivo il terminale quando il Mac cambia rete o va in standby. Pockterm accede tramite SSH, poi passa a mosh. Sull’host deve essere installato mosh e le porte UDP 60000–61000 devono essere aperte."
                 }
               }
             }
@@ -20580,6 +20898,12 @@
                   "state": "translated",
                   "value": "電話のネットワークが切り替わったりスリープしたりしてもターミナルを維持します。Pockterm は SSH でサインインしてから mosh に切り替えます。ホストに mosh がインストールされ、UDP ポート 60000–61000 が開いている必要があります。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mac のネットワークが切り替わったりスリープしたりしてもターミナルを維持します。Pockterm は SSH でサインインしてから mosh に切り替えます。ホストに mosh がインストールされ、UDP ポート 60000–61000 が開いている必要があります。"
+                }
               }
             }
           }
@@ -20597,6 +20921,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "휴대폰의 네트워크가 바뀌거나 잠자기 상태가 되어도 터미널을 유지합니다. Pockterm은 SSH로 로그인한 뒤 mosh로 전환합니다. 호스트에 mosh가 설치되어 있고 UDP 포트 60000–61000이 열려 있어야 합니다."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mac의 네트워크가 바뀌거나 잠자기 상태가 되어도 터미널을 유지합니다. Pockterm은 SSH로 로그인한 뒤 mosh로 전환합니다. 호스트에 mosh가 설치되어 있고 UDP 포트 60000–61000이 열려 있어야 합니다."
                 }
               }
             }
@@ -20616,6 +20946,12 @@
                   "state": "translated",
                   "value": "Сохраняет терминал, когда телефон меняет сеть или засыпает. Pockterm входит по SSH, затем переключается на mosh. На хосте должен быть установлен mosh и открыты UDP-порты 60000–61000."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Сохраняет терминал, когда Mac меняет сеть или засыпает. Pockterm входит по SSH, затем переключается на mosh. На хосте должен быть установлен mosh и открыты UDP-порты 60000–61000."
+                }
               }
             }
           }
@@ -20633,6 +20969,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "మీ ఫోన్ నెట్‌వర్క్ మారినా లేదా స్లీప్‌లోకి వెళ్ళినా టెర్మినల్‌ను సజీవంగా ఉంచుతుంది. Pockterm ముందుగా SSH ద్వారా సైన్ ఇన్ చేసి, తర్వాత mosh‌కు మారుతుంది. హోస్ట్‌లో mosh ఇన్‌స్టాల్ అయి ఉండాలి, UDP పోర్ట్‌లు 60000–61000 తెరిచి ఉండాలి."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "మీ Mac నెట్‌వర్క్ మారినా లేదా స్లీప్‌లోకి వెళ్ళినా టెర్మినల్‌ను సజీవంగా ఉంచుతుంది. Pockterm ముందుగా SSH ద్వారా సైన్ ఇన్ చేసి, తర్వాత mosh‌కు మారుతుంది. హోస్ట్‌లో mosh ఇన్‌స్టాల్ అయి ఉండాలి, UDP పోర్ట్‌లు 60000–61000 తెరిచి ఉండాలి."
                 }
               }
             }
@@ -20652,6 +20994,12 @@
                   "state": "translated",
                   "value": "Зберігає термінал, коли телефон змінює мережу або засинає. Pockterm входить через SSH, а потім переходить на mosh. На хості має бути встановлено mosh і відкрито UDP-порти 60000–61000."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Зберігає термінал, коли Mac змінює мережу або засинає. Pockterm входить через SSH, а потім переходить на mosh. На хості має бути встановлено mosh і відкрито UDP-порти 60000–61000."
+                }
               }
             }
           }
@@ -20670,6 +21018,12 @@
                   "state": "translated",
                   "value": "手机切换网络或进入睡眠时保持终端连接。Pockterm 先通过 SSH 登录，再切换到 mosh。主机需要安装 mosh，并开放 UDP 端口 60000–61000。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mac 切换网络或进入睡眠时保持终端连接。Pockterm 先通过 SSH 登录，再切换到 mosh。主机需要安装 mosh，并开放 UDP 端口 60000–61000。"
+                }
               }
             }
           }
@@ -20687,6 +21041,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "手機切換網路或進入睡眠時保持終端機連線。Pockterm 先透過 SSH 登入，再切換到 mosh。主機需要安裝 mosh，並開放 UDP 連接埠 60000–61000。"
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mac 切換網路或進入睡眠時保持終端機連線。Pockterm 先透過 SSH 登入，再切換到 mosh。主機需要安裝 mosh，並開放 UDP 連接埠 60000–61000。"
                 }
               }
             }
@@ -21678,6 +22038,12 @@
                   "state": "translated",
                   "value": "أُنشئ داخل Secure Enclave في هذا الـ iPhone. لا يمكن نسخ المفتاح الخاص أو تصديره، حتى بواسطة Pockterm، ويطلب كل اتصال Face ID."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئ داخل Secure Enclave في هذا الـ Mac. لا يمكن نسخ المفتاح الخاص أو تصديره، حتى بواسطة Pockterm، ويطلب كل اتصال Touch ID."
+                }
               }
             }
           }
@@ -21695,6 +22061,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Δημιουργήθηκε στο Secure Enclave αυτού του iPhone. Το ιδιωτικό κλειδί δεν μπορεί να αντιγραφεί ή να εξαχθεί, ούτε από το Pockterm, και κάθε σύνδεση ζητά Face ID."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Δημιουργήθηκε στο Secure Enclave αυτού του Mac. Το ιδιωτικό κλειδί δεν μπορεί να αντιγραφεί ή να εξαχθεί, ούτε από το Pockterm, και κάθε σύνδεση ζητά Touch ID."
                 }
               }
             }
@@ -21714,6 +22086,12 @@
                   "state": "translated",
                   "value": "Made in this iPhone's Secure Enclave. The private key can't be copied or exported, even by Pockterm, and every connection asks for Face ID."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Made in this Mac's Secure Enclave. The private key can't be copied or exported, even by Pockterm, and every connection asks for Touch ID."
+                }
               }
             }
           }
@@ -21731,6 +22109,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Creada en el Secure Enclave de este iPhone. La clave privada no se puede copiar ni exportar, ni siquiera con Pockterm, y cada conexión pide Face ID."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Creada en el Secure Enclave de este Mac. La clave privada no se puede copiar ni exportar, ni siquiera con Pockterm, y cada conexión pide Touch ID."
                 }
               }
             }
@@ -21750,6 +22134,12 @@
                   "state": "translated",
                   "value": "Créée dans le Secure Enclave de cet iPhone. La clé privée ne peut être ni copiée ni exportée, même par Pockterm, et chaque connexion demande Face ID."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Créée dans le Secure Enclave de ce Mac. La clé privée ne peut être ni copiée ni exportée, même par Pockterm, et chaque connexion demande Touch ID."
+                }
               }
             }
           }
@@ -21767,6 +22157,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "נוצר ב-Secure Enclave של ה-iPhone הזה. אי אפשר להעתיק או לייצא את המפתח הפרטי, גם לא באמצעות Pockterm, וכל חיבור מבקש Face ID."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "נוצר ב-Secure Enclave של ה-Mac הזה. אי אפשר להעתיק או לייצא את המפתח הפרטי, גם לא באמצעות Pockterm, וכל חיבור מבקש Touch ID."
                 }
               }
             }
@@ -21786,6 +22182,12 @@
                   "state": "translated",
                   "value": "इस iPhone के Secure Enclave में बनाई गई। निजी कुंजी को कॉपी या एक्सपोर्ट नहीं किया जा सकता, Pockterm द्वारा भी नहीं, और हर कनेक्शन Face ID माँगता है।"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "इस Mac के Secure Enclave में बनाई गई। निजी कुंजी को कॉपी या एक्सपोर्ट नहीं किया जा सकता, Pockterm द्वारा भी नहीं, और हर कनेक्शन Touch ID माँगता है।"
+                }
               }
             }
           }
@@ -21803,6 +22205,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Creata nel Secure Enclave di questo iPhone. La chiave privata non può essere copiata né esportata, nemmeno da Pockterm, e ogni connessione richiede Face ID."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Creata nel Secure Enclave di questo Mac. La chiave privata non può essere copiata né esportata, nemmeno da Pockterm, e ogni connessione richiede Touch ID."
                 }
               }
             }
@@ -21822,6 +22230,12 @@
                   "state": "translated",
                   "value": "この iPhone の Secure Enclave 内で作成されました。秘密鍵は Pockterm でもコピーや書き出しができず、接続のたびに Face ID が求められます。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "この Mac の Secure Enclave 内で作成されました。秘密鍵は Pockterm でもコピーや書き出しができず、接続のたびに Touch ID が求められます。"
+                }
               }
             }
           }
@@ -21839,6 +22253,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "이 iPhone의 Secure Enclave에서 만들어졌습니다. 개인 키는 Pockterm에서도 복사하거나 내보낼 수 없으며, 연결할 때마다 Face ID가 필요합니다."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "이 Mac의 Secure Enclave에서 만들어졌습니다. 개인 키는 Pockterm에서도 복사하거나 내보낼 수 없으며, 연결할 때마다 Touch ID가 필요합니다."
                 }
               }
             }
@@ -21858,6 +22278,12 @@
                   "state": "translated",
                   "value": "Создан в Secure Enclave этого iPhone. Закрытый ключ нельзя скопировать или экспортировать, даже в Pockterm, а каждое подключение запрашивает Face ID."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Создан в Secure Enclave этого Mac. Закрытый ключ нельзя скопировать или экспортировать, даже в Pockterm, а каждое подключение запрашивает Touch ID."
+                }
               }
             }
           }
@@ -21875,6 +22301,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "ఈ iPhone లోని Secure Enclave లో తయారైంది. ప్రైవేట్ కీని కాపీ చేయలేరు, ఎక్స్‌పోర్ట్ చేయలేరు — Pockterm కూడా చేయలేదు — మరియు ప్రతి కనెక్షన్ Face ID అడుగుతుంది."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ఈ Mac లోని Secure Enclave లో తయారైంది. ప్రైవేట్ కీని కాపీ చేయలేరు, ఎక్స్‌పోర్ట్ చేయలేరు — Pockterm కూడా చేయలేదు — మరియు ప్రతి కనెక్షన్ Touch ID అడుగుతుంది."
                 }
               }
             }
@@ -21894,6 +22326,12 @@
                   "state": "translated",
                   "value": "Створено в Secure Enclave цього iPhone. Закритий ключ не можна скопіювати або експортувати, навіть у Pockterm, а кожне підключення запитує Face ID."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Створено в Secure Enclave цього Mac. Закритий ключ не можна скопіювати або експортувати, навіть у Pockterm, а кожне підключення запитує Touch ID."
+                }
               }
             }
           }
@@ -21912,6 +22350,12 @@
                   "state": "translated",
                   "value": "在这台 iPhone 的 Secure Enclave 中生成。私钥无法复制或导出，Pockterm 也不例外，且每次连接都会要求使用 Face ID。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "在这台 Mac 的 Secure Enclave 中生成。私钥无法复制或导出，Pockterm 也不例外，且每次连接都会要求使用 Touch ID。"
+                }
               }
             }
           }
@@ -21929,6 +22373,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "在這部 iPhone 的 Secure Enclave 中產生。私密金鑰無法拷貝或匯出，Pockterm 也不例外，且每次連線都會要求使用 Face ID。"
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "在這部 Mac 的 Secure Enclave 中產生。私密金鑰無法拷貝或匯出，Pockterm 也不例外，且每次連線都會要求使用 Touch ID。"
                 }
               }
             }
@@ -22656,6 +23106,12 @@
                   "state": "translated",
                   "value": "يُبقي Mosh جلسة الطرفية قائمة عندما ينتقل هاتفك بين Wi-Fi والشبكة الخلوية، أو يفقد الإشارة، أو ينام. يسجّل Pockterm الدخول عبر SSH كالمعتاد، ويشغّل **mosh-server** على المضيف، ثم يشغّل الطرفية عبر mosh."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يُبقي Mosh جلسة الطرفية قائمة عندما ينتقل Mac الخاص بك بين Wi-Fi والشبكة الخلوية، أو يفقد الإشارة، أو ينام. يسجّل Pockterm الدخول عبر SSH كالمعتاد، ويشغّل **mosh-server** على المضيف، ثم يشغّل الطرفية عبر mosh."
+                }
               }
             }
           }
@@ -22673,6 +23129,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Το Mosh διατηρεί μια συνεδρία τερματικού ενεργή όταν το τηλέφωνό σας αλλάζει μεταξύ Wi-Fi και κινητής, χάνει σήμα ή κοιμάται. Το Pockterm συνδέεται μέσω SSH όπως συνήθως, ξεκινά το **mosh-server** στον υπολογιστή και μετά εκτελεί το τερματικό μέσω mosh."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Το Mosh διατηρεί μια συνεδρία τερματικού ενεργή όταν το Mac σας αλλάζει μεταξύ Wi-Fi και κινητής, χάνει σήμα ή κοιμάται. Το Pockterm συνδέεται μέσω SSH όπως συνήθως, ξεκινά το **mosh-server** στον υπολογιστή και μετά εκτελεί το τερματικό μέσω mosh."
                 }
               }
             }
@@ -22692,6 +23154,12 @@
                   "state": "translated",
                   "value": "Mosh keeps a terminal session going when your phone switches between Wi-Fi and cellular, loses signal, or sleeps. Pockterm signs in over SSH as usual, starts **mosh-server** on the host, and then runs the terminal over mosh."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mosh keeps a terminal session going when your Mac switches between Wi-Fi and cellular, loses signal, or sleeps. Pockterm signs in over SSH as usual, starts **mosh-server** on the host, and then runs the terminal over mosh."
+                }
               }
             }
           }
@@ -22709,6 +23177,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Mosh mantiene activa una sesión de terminal cuando tu teléfono cambia entre Wi-Fi y datos móviles, pierde la señal o entra en reposo. Pockterm inicia sesión por SSH como siempre, arranca **mosh-server** en el host y luego ejecuta el terminal sobre mosh."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mosh mantiene activa una sesión de terminal cuando tu Mac cambia entre Wi-Fi y datos móviles, pierde la señal o entra en reposo. Pockterm inicia sesión por SSH como siempre, arranca **mosh-server** en el host y luego ejecuta el terminal sobre mosh."
                 }
               }
             }
@@ -22728,6 +23202,12 @@
                   "state": "translated",
                   "value": "Mosh maintient une session de terminal active quand votre téléphone passe du Wi-Fi au cellulaire, perd le signal ou se met en veille. Pockterm se connecte en SSH comme d’habitude, lance **mosh-server** sur l’hôte, puis exécute le terminal via mosh."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mosh maintient une session de terminal active quand votre Mac passe du Wi-Fi au cellulaire, perd le signal ou se met en veille. Pockterm se connecte en SSH comme d’habitude, lance **mosh-server** sur l’hôte, puis exécute le terminal via mosh."
+                }
               }
             }
           }
@@ -22745,6 +23225,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Mosh שומר על הפעלת מסוף פעילה כשהטלפון עובר בין Wi-Fi לרשת סלולרית, מאבד קליטה או נכנס למצב שינה. Pockterm מתחבר דרך SSH כרגיל, מפעיל את **mosh-server** במארח, ואז מריץ את המסוף דרך mosh."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mosh שומר על הפעלת מסוף פעילה כשה-Mac עובר בין Wi-Fi לרשת סלולרית, מאבד קליטה או נכנס למצב שינה. Pockterm מתחבר דרך SSH כרגיל, מפעיל את **mosh-server** במארח, ואז מריץ את המסוף דרך mosh."
                 }
               }
             }
@@ -22764,6 +23250,12 @@
                   "state": "translated",
                   "value": "Mosh आपके फ़ोन के Wi-Fi और सेल्युलर के बीच बदलने, सिग्नल खोने या स्लीप में जाने पर भी टर्मिनल सत्र चालू रखता है। Pockterm हमेशा की तरह SSH से साइन इन करता है, होस्ट पर **mosh-server** शुरू करता है, और फिर टर्मिनल को mosh पर चलाता है।"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mosh आपके Mac के Wi-Fi और सेल्युलर के बीच बदलने, सिग्नल खोने या स्लीप में जाने पर भी टर्मिनल सत्र चालू रखता है। Pockterm हमेशा की तरह SSH से साइन इन करता है, होस्ट पर **mosh-server** शुरू करता है, और फिर टर्मिनल को mosh पर चलाता है।"
+                }
               }
             }
           }
@@ -22781,6 +23273,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Mosh mantiene attiva una sessione del terminale quando il telefono passa dal Wi-Fi alla rete cellulare, perde il segnale o va in stop. Pockterm accede via SSH come al solito, avvia **mosh-server** sull’host e poi esegue il terminale tramite mosh."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mosh mantiene attiva una sessione del terminale quando il Mac passa dal Wi-Fi alla rete cellulare, perde il segnale o va in stop. Pockterm accede via SSH come al solito, avvia **mosh-server** sull’host e poi esegue il terminale tramite mosh."
                 }
               }
             }
@@ -22800,6 +23298,12 @@
                   "state": "translated",
                   "value": "Moshは、iPhoneがWi-Fiとモバイル通信を切り替えたり、圏外になったり、スリープしたりしても、ターミナルセッションを維持します。PocktermはいつもどおりSSHでサインインし、ホストで**mosh-server**を起動してから、moshでターミナルを実行します。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Moshは、MacがWi-Fiとモバイル通信を切り替えたり、圏外になったり、スリープしたりしても、ターミナルセッションを維持します。PocktermはいつもどおりSSHでサインインし、ホストで**mosh-server**を起動してから、moshでターミナルを実行します。"
+                }
               }
             }
           }
@@ -22817,6 +23321,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Mosh는 iPhone이 Wi-Fi와 셀룰러 사이를 전환하거나 신호를 잃거나 잠자기 상태가 되어도 터미널 세션을 유지합니다. Pockterm은 평소처럼 SSH로 로그인하고, 호스트에서 **mosh-server**를 시작한 다음 mosh로 터미널을 실행합니다."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mosh는 Mac가 Wi-Fi와 셀룰러 사이를 전환하거나 신호를 잃거나 잠자기 상태가 되어도 터미널 세션을 유지합니다. Pockterm은 평소처럼 SSH로 로그인하고, 호스트에서 **mosh-server**를 시작한 다음 mosh로 터미널을 실행합니다."
                 }
               }
             }
@@ -22836,6 +23346,12 @@
                   "state": "translated",
                   "value": "Mosh сохраняет сеанс терминала, когда телефон переключается между Wi-Fi и сотовой сетью, теряет сигнал или засыпает. Pockterm, как обычно, входит по SSH, запускает на хосте **mosh-server**, а затем запускает терминал через mosh."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mosh сохраняет сеанс терминала, когда Mac переключается между Wi-Fi и сотовой сетью, теряет сигнал или засыпает. Pockterm, как обычно, входит по SSH, запускает на хосте **mosh-server**, а затем запускает терминал через mosh."
+                }
               }
             }
           }
@@ -22853,6 +23369,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "ఫోన్ Wi-Fi, సెల్యులార్ మధ్య మారినప్పుడు, సిగ్నల్ కోల్పోయినప్పుడు లేదా స్లీప్‌లోకి వెళ్లినప్పుడు కూడా Mosh టెర్మినల్ సెషన్‌ను కొనసాగిస్తుంది. Pockterm యథావిధిగా SSH ద్వారా సైన్ ఇన్ చేసి, హోస్ట్‌లో **mosh-server**ను ప్రారంభించి, ఆపై టెర్మినల్‌ను mosh ద్వారా నడుపుతుంది."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mac Wi-Fi, సెల్యులార్ మధ్య మారినప్పుడు, సిగ్నల్ కోల్పోయినప్పుడు లేదా స్లీప్‌లోకి వెళ్లినప్పుడు కూడా Mosh టెర్మినల్ సెషన్‌ను కొనసాగిస్తుంది. Pockterm యథావిధిగా SSH ద్వారా సైన్ ఇన్ చేసి, హోస్ట్‌లో **mosh-server**ను ప్రారంభించి, ఆపై టెర్మినల్‌ను mosh ద్వారా నడుపుతుంది."
                 }
               }
             }
@@ -22872,6 +23394,12 @@
                   "state": "translated",
                   "value": "Mosh зберігає сеанс термінала, коли телефон перемикається між Wi-Fi і стільниковою мережею, втрачає сигнал або засинає. Pockterm, як зазвичай, входить через SSH, запускає на хості **mosh-server**, а потім запускає термінал через mosh."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mosh зберігає сеанс термінала, коли Mac перемикається між Wi-Fi і стільниковою мережею, втрачає сигнал або засинає. Pockterm, як зазвичай, входить через SSH, запускає на хості **mosh-server**, а потім запускає термінал через mosh."
+                }
               }
             }
           }
@@ -22890,6 +23418,12 @@
                   "state": "translated",
                   "value": "当手机在 Wi-Fi 和蜂窝网络之间切换、信号中断或进入休眠时，Mosh 可以保持终端会话不中断。Pockterm 照常通过 SSH 登录，在主机上启动 **mosh-server**，然后通过 mosh 运行终端。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "当 Mac 在 Wi-Fi 和蜂窝网络之间切换、信号中断或进入休眠时，Mosh 可以保持终端会话不中断。Pockterm 照常通过 SSH 登录，在主机上启动 **mosh-server**，然后通过 mosh 运行终端。"
+                }
               }
             }
           }
@@ -22907,6 +23441,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "當手機在 Wi-Fi 和行動網路之間切換、訊號中斷或進入睡眠時，Mosh 可以保持終端機工作階段不中斷。Pockterm 照常透過 SSH 登入，在主機上啟動 **mosh-server**，然後透過 mosh 執行終端機。"
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "當 Mac 在 Wi-Fi 和行動網路之間切換、訊號中斷或進入睡眠時，Mosh 可以保持終端機工作階段不中斷。Pockterm 照常透過 SSH 登入，在主機上啟動 **mosh-server**，然後透過 mosh 執行終端機。"
                 }
               }
             }
@@ -28595,6 +29135,12 @@
                   "state": "translated",
                   "value": "‏Pockterm عميل SSH متكامل للآيفون. يمكنك الاتصال بالخوادم وتشغيل طرفية تفاعلية ونقل الملفات عبر SFTP وإعداد أنفاق لتوجيه المنافذ."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "‏Pockterm عميل SSH متكامل للآيفون والـ Mac. يمكنك الاتصال بالخوادم وتشغيل طرفية تفاعلية ونقل الملفات عبر SFTP وإعداد أنفاق لتوجيه المنافذ."
+                }
               }
             }
           }
@@ -28612,6 +29158,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Το Pockterm είναι ένας πλήρης πελάτης SSH για iPhone. Μπορείτε να συνδέεστε σε διακομιστές, να χρησιμοποιείτε διαδραστικό τερματικό, να μεταφέρετε αρχεία μέσω SFTP και να στήνετε σήραγγες προώθησης θυρών."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Το Pockterm είναι ένας πλήρης πελάτης SSH για iPhone και Mac. Μπορείτε να συνδέεστε σε διακομιστές, να χρησιμοποιείτε διαδραστικό τερματικό, να μεταφέρετε αρχεία μέσω SFTP και να στήνετε σήραγγες προώθησης θυρών."
                 }
               }
             }
@@ -28631,6 +29183,12 @@
                   "state": "translated",
                   "value": "Pockterm is a full-featured SSH client for iPhone. You can connect to servers, run an interactive terminal, transfer files over SFTP, and set up port-forwarding tunnels."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pockterm is a full-featured SSH client for iPhone and Mac. You can connect to servers, run an interactive terminal, transfer files over SFTP, and set up port-forwarding tunnels."
+                }
               }
             }
           }
@@ -28648,6 +29206,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Pockterm es un cliente SSH completo para iPhone. Puedes conectarte a servidores, usar un terminal interactivo, transferir archivos por SFTP y crear túneles de redirección de puertos."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pockterm es un cliente SSH completo para iPhone y Mac. Puedes conectarte a servidores, usar un terminal interactivo, transferir archivos por SFTP y crear túneles de redirección de puertos."
                 }
               }
             }
@@ -28667,6 +29231,12 @@
                   "state": "translated",
                   "value": "Pockterm est un client SSH complet pour iPhone. Vous pouvez vous connecter à des serveurs, utiliser un terminal interactif, transférer des fichiers via SFTP et créer des tunnels de redirection de ports."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pockterm est un client SSH complet pour iPhone et Mac. Vous pouvez vous connecter à des serveurs, utiliser un terminal interactif, transférer des fichiers via SFTP et créer des tunnels de redirection de ports."
+                }
               }
             }
           }
@@ -28684,6 +29254,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "‏Pockterm הוא לקוח SSH מלא לאייפון. אפשר להתחבר לשרתים, להריץ מסוף אינטראקטיבי, להעביר קבצים דרך SFTP ולהקים מנהרות לניתוב יציאות."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "‏Pockterm הוא לקוח SSH מלא לאייפון ול-Mac. אפשר להתחבר לשרתים, להריץ מסוף אינטראקטיבי, להעביר קבצים דרך SFTP ולהקים מנהרות לניתוב יציאות."
                 }
               }
             }
@@ -28703,6 +29279,12 @@
                   "state": "translated",
                   "value": "Pockterm iPhone के लिए एक पूर्ण SSH क्लाइंट है। आप सर्वर से कनेक्ट कर सकते हैं, इंटरैक्टिव टर्मिनल चला सकते हैं, SFTP से फ़ाइलें भेज सकते हैं, और पोर्ट-फ़ॉरवर्डिंग टनल बना सकते हैं।"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pockterm iPhone और Mac के लिए एक पूर्ण SSH क्लाइंट है। आप सर्वर से कनेक्ट कर सकते हैं, इंटरैक्टिव टर्मिनल चला सकते हैं, SFTP से फ़ाइलें भेज सकते हैं, और पोर्ट-फ़ॉरवर्डिंग टनल बना सकते हैं।"
+                }
               }
             }
           }
@@ -28720,6 +29302,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Pockterm è un client SSH completo per iPhone. Puoi connetterti a server, usare un terminale interattivo, trasferire file via SFTP e creare tunnel di inoltro porte."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pockterm è un client SSH completo per iPhone e Mac. Puoi connetterti a server, usare un terminale interattivo, trasferire file via SFTP e creare tunnel di inoltro porte."
                 }
               }
             }
@@ -28739,6 +29327,12 @@
                   "state": "translated",
                   "value": "Pockterm は iPhone 向けの本格的な SSH クライアントです。サーバに接続し、対話型ターミナルを使い、SFTP でファイルを転送し、ポート転送のトンネルを設定できます。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pockterm は iPhone と Mac 向けの本格的な SSH クライアントです。サーバに接続し、対話型ターミナルを使い、SFTP でファイルを転送し、ポート転送のトンネルを設定できます。"
+                }
               }
             }
           }
@@ -28756,6 +29350,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Pockterm은 iPhone용 본격 SSH 클라이언트입니다. 서버에 연결하고, 대화형 터미널을 사용하고, SFTP로 파일을 전송하고, 포트 포워딩 터널을 설정할 수 있습니다."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pockterm은 iPhone 및 Mac용 본격 SSH 클라이언트입니다. 서버에 연결하고, 대화형 터미널을 사용하고, SFTP로 파일을 전송하고, 포트 포워딩 터널을 설정할 수 있습니다."
                 }
               }
             }
@@ -28775,6 +29375,12 @@
                   "state": "translated",
                   "value": "Pockterm — полноценный клиент SSH для iPhone. Вы можете подключаться к серверам, работать в интерактивном терминале, передавать файлы по SFTP и настраивать туннели перенаправления портов."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pockterm — полноценный клиент SSH для iPhone и Mac. Вы можете подключаться к серверам, работать в интерактивном терминале, передавать файлы по SFTP и настраивать туннели перенаправления портов."
+                }
               }
             }
           }
@@ -28792,6 +29398,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Pockterm అనేది iPhone కోసం పూర్తి స్థాయి SSH క్లయింట్. మీరు సర్వర్‌లకు కనెక్ట్ అవ్వవచ్చు, ఇంటరాక్టివ్ టెర్మినల్‌ను ఉపయోగించవచ్చు, SFTP ద్వారా ఫైల్‌లను బదిలీ చేయవచ్చు, మరియు పోర్ట్-ఫార్వర్డింగ్ టన్నెల్‌లను ఏర్పాటు చేయవచ్చు."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pockterm అనేది iPhone మరియు Mac కోసం పూర్తి స్థాయి SSH క్లయింట్. మీరు సర్వర్‌లకు కనెక్ట్ అవ్వవచ్చు, ఇంటరాక్టివ్ టెర్మినల్‌ను ఉపయోగించవచ్చు, SFTP ద్వారా ఫైల్‌లను బదిలీ చేయవచ్చు, మరియు పోర్ట్-ఫార్వర్డింగ్ టన్నెల్‌లను ఏర్పాటు చేయవచ్చు."
                 }
               }
             }
@@ -28811,6 +29423,12 @@
                   "state": "translated",
                   "value": "Pockterm — повноцінний клієнт SSH для iPhone. Ви можете підключатися до серверів, працювати в інтерактивному терміналі, передавати файли через SFTP і налаштовувати тунелі переспрямування портів."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pockterm — повноцінний клієнт SSH для iPhone та Mac. Ви можете підключатися до серверів, працювати в інтерактивному терміналі, передавати файли через SFTP і налаштовувати тунелі переспрямування портів."
+                }
               }
             }
           }
@@ -28829,6 +29447,12 @@
                   "state": "translated",
                   "value": "Pockterm 是一款功能完整的 iPhone SSH 客户端。你可以连接服务器、运行交互式终端、通过 SFTP 传输文件，并设置端口转发隧道。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pockterm 是一款功能完整的 iPhone 和 Mac SSH 客户端。你可以连接服务器、运行交互式终端、通过 SFTP 传输文件，并设置端口转发隧道。"
+                }
               }
             }
           }
@@ -28846,6 +29470,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Pockterm 是一款功能完整的 iPhone SSH 用戶端。你可以連線伺服器、執行互動式終端機、透過 SFTP 傳輸檔案，並設定埠轉送通道。"
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pockterm 是一款功能完整的 iPhone 和 Mac SSH 用戶端。你可以連線伺服器、執行互動式終端機、透過 SFTP 傳輸檔案，並設定埠轉送通道。"
                 }
               }
             }
@@ -40068,6 +40698,12 @@
                   "state": "translated",
                   "value": "يُنشأ المفتاح الخاص داخل Secure Enclave في هذا الـ iPhone ولا يمكن أن يغادره أبدًا. يطلب كل اتصال Face ID."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يُنشأ المفتاح الخاص داخل Secure Enclave في هذا الـ Mac ولا يمكن أن يغادره أبدًا. يطلب كل اتصال Touch ID."
+                }
               }
             }
           }
@@ -40085,6 +40721,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Το ιδιωτικό κλειδί δημιουργείται μέσα στο Secure Enclave αυτού του iPhone και δεν μπορεί ποτέ να το εγκαταλείψει. Κάθε σύνδεση ζητά Face ID."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Το ιδιωτικό κλειδί δημιουργείται μέσα στο Secure Enclave αυτού του Mac και δεν μπορεί ποτέ να το εγκαταλείψει. Κάθε σύνδεση ζητά Touch ID."
                 }
               }
             }
@@ -40104,6 +40746,12 @@
                   "state": "translated",
                   "value": "The private key is made inside this iPhone's Secure Enclave and can never leave it. Every connection asks for Face ID."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "The private key is made inside this Mac's Secure Enclave and can never leave it. Every connection asks for Touch ID."
+                }
               }
             }
           }
@@ -40121,6 +40769,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "La clave privada se crea dentro del Secure Enclave de este iPhone y nunca puede salir de él. Cada conexión pide Face ID."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La clave privada se crea dentro del Secure Enclave de este Mac y nunca puede salir de él. Cada conexión pide Touch ID."
                 }
               }
             }
@@ -40140,6 +40794,12 @@
                   "state": "translated",
                   "value": "La clé privée est créée dans le Secure Enclave de cet iPhone et ne peut jamais en sortir. Chaque connexion demande Face ID."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La clé privée est créée dans le Secure Enclave de ce Mac et ne peut jamais en sortir. Chaque connexion demande Touch ID."
+                }
               }
             }
           }
@@ -40157,6 +40817,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "המפתח הפרטי נוצר בתוך ה-Secure Enclave של ה-iPhone הזה ולעולם אינו יכול לצאת ממנו. כל חיבור מבקש Face ID."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "המפתח הפרטי נוצר בתוך ה-Secure Enclave של ה-Mac הזה ולעולם אינו יכול לצאת ממנו. כל חיבור מבקש Touch ID."
                 }
               }
             }
@@ -40176,6 +40842,12 @@
                   "state": "translated",
                   "value": "निजी कुंजी इस iPhone के Secure Enclave के अंदर बनती है और कभी उससे बाहर नहीं जा सकती। हर कनेक्शन Face ID माँगता है।"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "निजी कुंजी इस Mac के Secure Enclave के अंदर बनती है और कभी उससे बाहर नहीं जा सकती। हर कनेक्शन Touch ID माँगता है।"
+                }
               }
             }
           }
@@ -40193,6 +40865,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "La chiave privata viene creata nel Secure Enclave di questo iPhone e non può mai uscirne. Ogni connessione richiede Face ID."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La chiave privata viene creata nel Secure Enclave di questo Mac e non può mai uscirne. Ogni connessione richiede Touch ID."
                 }
               }
             }
@@ -40212,6 +40890,12 @@
                   "state": "translated",
                   "value": "秘密鍵はこの iPhone の Secure Enclave 内で作成され、外に出ることはありません。接続のたびに Face ID が求められます。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "秘密鍵はこの Mac の Secure Enclave 内で作成され、外に出ることはありません。接続のたびに Touch ID が求められます。"
+                }
               }
             }
           }
@@ -40229,6 +40913,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "개인 키는 이 iPhone의 Secure Enclave 안에서 만들어지며 밖으로 나갈 수 없습니다. 연결할 때마다 Face ID가 필요합니다."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "개인 키는 이 Mac의 Secure Enclave 안에서 만들어지며 밖으로 나갈 수 없습니다. 연결할 때마다 Touch ID가 필요합니다."
                 }
               }
             }
@@ -40248,6 +40938,12 @@
                   "state": "translated",
                   "value": "Закрытый ключ создаётся внутри Secure Enclave этого iPhone и никогда не может его покинуть. Каждое подключение запрашивает Face ID."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Закрытый ключ создаётся внутри Secure Enclave этого Mac и никогда не может его покинуть. Каждое подключение запрашивает Touch ID."
+                }
               }
             }
           }
@@ -40265,6 +40961,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "ప్రైవేట్ కీ ఈ iPhone లోని Secure Enclave లోపల తయారవుతుంది, అది ఎప్పటికీ బయటకు వెళ్లదు. ప్రతి కనెక్షన్ Face ID అడుగుతుంది."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ప్రైవేట్ కీ ఈ Mac లోని Secure Enclave లోపల తయారవుతుంది, అది ఎప్పటికీ బయటకు వెళ్లదు. ప్రతి కనెక్షన్ Touch ID అడుగుతుంది."
                 }
               }
             }
@@ -40284,6 +40986,12 @@
                   "state": "translated",
                   "value": "Закритий ключ створюється всередині Secure Enclave цього iPhone і ніколи не може його залишити. Кожне підключення запитує Face ID."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Закритий ключ створюється всередині Secure Enclave цього Mac і ніколи не може його залишити. Кожне підключення запитує Touch ID."
+                }
               }
             }
           }
@@ -40302,6 +41010,12 @@
                   "state": "translated",
                   "value": "私钥在这台 iPhone 的 Secure Enclave 内生成，永远无法离开。每次连接都会要求使用 Face ID。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "私钥在这台 Mac 的 Secure Enclave 内生成，永远无法离开。每次连接都会要求使用 Touch ID。"
+                }
               }
             }
           }
@@ -40319,6 +41033,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "私密金鑰會在這部 iPhone 的 Secure Enclave 內產生，永遠無法離開。每次連線都會要求使用 Face ID。"
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "私密金鑰會在這部 Mac 的 Secure Enclave 內產生，永遠無法離開。每次連線都會要求使用 Touch ID。"
                 }
               }
             }
@@ -41486,6 +42206,12 @@
                   "state": "translated",
                   "value": "لم يعد بالإمكان استخدام مفتاح Secure Enclave هذا. فهو مرتبط بهذا الـ iPhone وبـ Face ID الذي أُعدّ عند إنشائه، وقد تغيّر أحدهما. أنشئ مفتاحًا جديدًا وأضفه إلى الخادم."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لم يعد بالإمكان استخدام مفتاح Secure Enclave هذا. فهو مرتبط بهذا الـ Mac وبـ Touch ID الذي أُعدّ عند إنشائه، وقد تغيّر أحدهما. أنشئ مفتاحًا جديدًا وأضفه إلى الخادم."
+                }
               }
             }
           }
@@ -41503,6 +42229,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Αυτό το κλειδί Secure Enclave δεν μπορεί πλέον να χρησιμοποιηθεί. Είναι συνδεδεμένο με αυτό το iPhone και με το Face ID που ρυθμίστηκε όταν δημιουργήθηκε, και κάποιο από τα δύο έχει αλλάξει. Παράγετε ένα νέο κλειδί και προσθέστε το στον διακομιστή."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Αυτό το κλειδί Secure Enclave δεν μπορεί πλέον να χρησιμοποιηθεί. Είναι συνδεδεμένο με αυτό το Mac και με το Touch ID που ρυθμίστηκε όταν δημιουργήθηκε, και κάποιο από τα δύο έχει αλλάξει. Παράγετε ένα νέο κλειδί και προσθέστε το στον διακομιστή."
                 }
               }
             }
@@ -41522,6 +42254,12 @@
                   "state": "translated",
                   "value": "This Secure Enclave key can't be used any more. It is tied to this iPhone and to the Face ID set up when it was made, and one of them has changed. Generate a new key and add it to the server."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "This Secure Enclave key can't be used any more. It is tied to this Mac and to the Touch ID set up when it was made, and one of them has changed. Generate a new key and add it to the server."
+                }
               }
             }
           }
@@ -41539,6 +42277,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Esta clave del Secure Enclave ya no se puede usar. Está ligada a este iPhone y al Face ID configurado cuando se creó, y uno de los dos ha cambiado. Genera una clave nueva y añádela al servidor."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Esta clave del Secure Enclave ya no se puede usar. Está ligada a este Mac y al Touch ID configurado cuando se creó, y uno de los dos ha cambiado. Genera una clave nueva y añádela al servidor."
                 }
               }
             }
@@ -41558,6 +42302,12 @@
                   "state": "translated",
                   "value": "Cette clé Secure Enclave ne peut plus être utilisée. Elle est liée à cet iPhone et au Face ID configuré lors de sa création, et l’un des deux a changé. Générez une nouvelle clé et ajoutez-la au serveur."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Cette clé Secure Enclave ne peut plus être utilisée. Elle est liée à ce Mac et au Touch ID configuré lors de sa création, et l’un des deux a changé. Générez une nouvelle clé et ajoutez-la au serveur."
+                }
               }
             }
           }
@@ -41575,6 +42325,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "לא ניתן להשתמש יותר במפתח Secure Enclave הזה. הוא קשור ל-iPhone הזה ול-Face ID שהוגדר בעת יצירתו, ואחד מהם השתנה. צור מפתח חדש והוסף אותו לשרת."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "לא ניתן להשתמש יותר במפתח Secure Enclave הזה. הוא קשור ל-Mac הזה ול-Touch ID שהוגדר בעת יצירתו, ואחד מהם השתנה. צור מפתח חדש והוסף אותו לשרת."
                 }
               }
             }
@@ -41594,6 +42350,12 @@
                   "state": "translated",
                   "value": "इस Secure Enclave कुंजी का अब उपयोग नहीं किया जा सकता। यह इस iPhone और इसे बनाते समय सेट किए गए Face ID से जुड़ी है, और इनमें से कोई एक बदल गया है। नई कुंजी जनरेट करें और उसे सर्वर में जोड़ें।"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "इस Secure Enclave कुंजी का अब उपयोग नहीं किया जा सकता। यह इस Mac और इसे बनाते समय सेट किए गए Touch ID से जुड़ी है, और इनमें से कोई एक बदल गया है। नई कुंजी जनरेट करें और उसे सर्वर में जोड़ें।"
+                }
               }
             }
           }
@@ -41611,6 +42373,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Questa chiave Secure Enclave non può più essere usata. È legata a questo iPhone e al Face ID configurato al momento della creazione, e uno dei due è cambiato. Genera una nuova chiave e aggiungila al server."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Questa chiave Secure Enclave non può più essere usata. È legata a questo Mac e al Touch ID configurato al momento della creazione, e uno dei due è cambiato. Genera una nuova chiave e aggiungila al server."
                 }
               }
             }
@@ -41630,6 +42398,12 @@
                   "state": "translated",
                   "value": "この Secure Enclave 鍵は使用できなくなりました。この鍵はこの iPhone と、作成時に設定された Face ID に結び付けられており、そのどちらかが変更されています。新しい鍵を生成して、サーバに追加してください。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "この Secure Enclave 鍵は使用できなくなりました。この鍵はこの Mac と、作成時に設定された Touch ID に結び付けられており、そのどちらかが変更されています。新しい鍵を生成して、サーバに追加してください。"
+                }
               }
             }
           }
@@ -41647,6 +42421,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "이 Secure Enclave 키는 더 이상 사용할 수 없습니다. 이 키는 이 iPhone 및 만들 때 설정된 Face ID에 묶여 있으며, 둘 중 하나가 변경되었습니다. 새 키를 만들어 서버에 추가하세요."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "이 Secure Enclave 키는 더 이상 사용할 수 없습니다. 이 키는 이 Mac 및 만들 때 설정된 Touch ID에 묶여 있으며, 둘 중 하나가 변경되었습니다. 새 키를 만들어 서버에 추가하세요."
                 }
               }
             }
@@ -41666,6 +42446,12 @@
                   "state": "translated",
                   "value": "Этот ключ Secure Enclave больше нельзя использовать. Он привязан к этому iPhone и к Face ID, настроенному при его создании, и одно из них изменилось. Сгенерируйте новый ключ и добавьте его на сервер."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Этот ключ Secure Enclave больше нельзя использовать. Он привязан к этому Mac и к Touch ID, настроенному при его создании, и одно из них изменилось. Сгенерируйте новый ключ и добавьте его на сервер."
+                }
               }
             }
           }
@@ -41683,6 +42469,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "ఈ Secure Enclave కీని ఇకపై ఉపయోగించలేరు. ఇది ఈ iPhone కు, అది తయారైనప్పుడు సెటప్ చేసిన Face ID కు ముడిపడి ఉంది, మరియు వాటిలో ఒకటి మారింది. కొత్త కీని రూపొందించి సర్వర్‌కు జోడించండి."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ఈ Secure Enclave కీని ఇకపై ఉపయోగించలేరు. ఇది ఈ Mac కు, అది తయారైనప్పుడు సెటప్ చేసిన Touch ID కు ముడిపడి ఉంది, మరియు వాటిలో ఒకటి మారింది. కొత్త కీని రూపొందించి సర్వర్‌కు జోడించండి."
                 }
               }
             }
@@ -41702,6 +42494,12 @@
                   "state": "translated",
                   "value": "Цей ключ Secure Enclave більше не можна використовувати. Він прив’язаний до цього iPhone і до Face ID, налаштованого під час його створення, і одне з них змінилося. Згенеруйте новий ключ і додайте його на сервер."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Цей ключ Secure Enclave більше не можна використовувати. Він прив’язаний до цього Mac і до Touch ID, налаштованого під час його створення, і одне з них змінилося. Згенеруйте новий ключ і додайте його на сервер."
+                }
               }
             }
           }
@@ -41720,6 +42518,12 @@
                   "state": "translated",
                   "value": "此 Secure Enclave 密钥已无法使用。它与这台 iPhone 以及生成时设置的 Face ID 绑定，而其中之一已更改。请生成新密钥并将其添加到服务器。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "此 Secure Enclave 密钥已无法使用。它与这台 Mac 以及生成时设置的 Touch ID 绑定，而其中之一已更改。请生成新密钥并将其添加到服务器。"
+                }
               }
             }
           }
@@ -41737,6 +42541,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "此 Secure Enclave 金鑰已無法使用。它與這部 iPhone 以及產生時設定的 Face ID 綁定，而其中之一已變更。請產生新金鑰並將其加入伺服器。"
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "此 Secure Enclave 金鑰已無法使用。它與這部 Mac 以及產生時設定的 Touch ID 綁定，而其中之一已變更。請產生新金鑰並將其加入伺服器。"
                 }
               }
             }
@@ -43168,6 +43978,12 @@
                   "state": "translated",
                   "value": "منافذ UDP **60000–61000** مفتوحة لهاتفك، في جدار حماية المضيف وفي أي مجموعة أمان سحابية. منفذ SSH المفتوح لا يكفي، لأن mosh يستخدم UDP."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "منافذ UDP **60000–61000** مفتوحة لـ Mac الخاص بك، في جدار حماية المضيف وفي أي مجموعة أمان سحابية. منفذ SSH المفتوح لا يكفي، لأن mosh يستخدم UDP."
+                }
               }
             }
           }
@@ -43185,6 +44001,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Θύρες UDP **60000–61000** ανοιχτές για το τηλέφωνό σας, στο τείχος προστασίας του υπολογιστή και σε κάθε ομάδα ασφαλείας cloud. Η ανοιχτή θύρα SSH δεν αρκεί, επειδή το mosh χρησιμοποιεί UDP."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Θύρες UDP **60000–61000** ανοιχτές για το Mac σας, στο τείχος προστασίας του υπολογιστή και σε κάθε ομάδα ασφαλείας cloud. Η ανοιχτή θύρα SSH δεν αρκεί, επειδή το mosh χρησιμοποιεί UDP."
                 }
               }
             }
@@ -43204,6 +44026,12 @@
                   "state": "translated",
                   "value": "UDP ports **60000–61000** open to your phone, in the host's firewall and in any cloud security group. An open SSH port isn't enough, because mosh uses UDP."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "UDP ports **60000–61000** open to your Mac, in the host's firewall and in any cloud security group. An open SSH port isn't enough, because mosh uses UDP."
+                }
               }
             }
           }
@@ -43221,6 +44049,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Puertos UDP **60000–61000** abiertos a tu teléfono, en el firewall del host y en cualquier grupo de seguridad en la nube. Un puerto SSH abierto no basta, porque mosh usa UDP."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Puertos UDP **60000–61000** abiertos a tu Mac, en el firewall del host y en cualquier grupo de seguridad en la nube. Un puerto SSH abierto no basta, porque mosh usa UDP."
                 }
               }
             }
@@ -43240,6 +44074,12 @@
                   "state": "translated",
                   "value": "Ports UDP **60000–61000** ouverts à votre téléphone, dans le pare-feu de l’hôte et dans tout groupe de sécurité cloud. Un port SSH ouvert ne suffit pas, car mosh utilise UDP."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ports UDP **60000–61000** ouverts à votre Mac, dans le pare-feu de l’hôte et dans tout groupe de sécurité cloud. Un port SSH ouvert ne suffit pas, car mosh utilise UDP."
+                }
               }
             }
           }
@@ -43257,6 +44097,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "יציאות UDP **60000–61000** פתוחות לטלפון שלך, בחומת האש של המארח ובכל קבוצת אבטחה בענן. יציאת SSH פתוחה לא מספיקה, כי mosh משתמש ב-UDP."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "יציאות UDP **60000–61000** פתוחות ל-Mac שלך, בחומת האש של המארח ובכל קבוצת אבטחה בענן. יציאת SSH פתוחה לא מספיקה, כי mosh משתמש ב-UDP."
                 }
               }
             }
@@ -43276,6 +44122,12 @@
                   "state": "translated",
                   "value": "UDP पोर्ट **60000–61000** आपके फ़ोन के लिए खुले हों, होस्ट के फ़ायरवॉल में और किसी भी क्लाउड सिक्योरिटी ग्रुप में। खुला SSH पोर्ट काफ़ी नहीं है, क्योंकि mosh UDP का उपयोग करता है।"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "UDP पोर्ट **60000–61000** आपके Mac के लिए खुले हों, होस्ट के फ़ायरवॉल में और किसी भी क्लाउड सिक्योरिटी ग्रुप में। खुला SSH पोर्ट काफ़ी नहीं है, क्योंकि mosh UDP का उपयोग करता है।"
+                }
               }
             }
           }
@@ -43293,6 +44145,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Porte UDP **60000–61000** aperte al tuo telefono, nel firewall dell’host e in qualsiasi security group del cloud. Una porta SSH aperta non basta, perché mosh usa UDP."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Porte UDP **60000–61000** aperte al tuo Mac, nel firewall dell’host e in qualsiasi security group del cloud. Una porta SSH aperta non basta, perché mosh usa UDP."
                 }
               }
             }
@@ -43312,6 +44170,12 @@
                   "state": "translated",
                   "value": "UDPポート**60000–61000**を、ホストのファイアウォールとクラウドのセキュリティグループの両方で、iPhoneに対して開けておくこと。moshはUDPを使うため、SSHポートが開いているだけでは足りません。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "UDPポート**60000–61000**を、ホストのファイアウォールとクラウドのセキュリティグループの両方で、Macに対して開けておくこと。moshはUDPを使うため、SSHポートが開いているだけでは足りません。"
+                }
               }
             }
           }
@@ -43329,6 +44193,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "UDP 포트 **60000–61000**이 호스트의 방화벽과 클라우드 보안 그룹 모두에서 iPhone에 열려 있어야 합니다. mosh는 UDP를 사용하므로 SSH 포트만 열려 있어서는 충분하지 않습니다."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "UDP 포트 **60000–61000**이 호스트의 방화벽과 클라우드 보안 그룹 모두에서 Mac에 열려 있어야 합니다. mosh는 UDP를 사용하므로 SSH 포트만 열려 있어서는 충분하지 않습니다."
                 }
               }
             }
@@ -43348,6 +44218,12 @@
                   "state": "translated",
                   "value": "UDP-порты **60000–61000**, открытые для вашего телефона, в брандмауэре хоста и в любой облачной группе безопасности. Открытого порта SSH недостаточно, потому что mosh использует UDP."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "UDP-порты **60000–61000**, открытые для вашего Mac, в брандмауэре хоста и в любой облачной группе безопасности. Открытого порта SSH недостаточно, потому что mosh использует UDP."
+                }
               }
             }
           }
@@ -43365,6 +44241,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "UDP పోర్ట్‌లు **60000–61000** మీ ఫోన్‌కు తెరిచి ఉండాలి, హోస్ట్ ఫైర్‌వాల్‌లో మరియు ఏదైనా క్లౌడ్ సెక్యూరిటీ గ్రూప్‌లో. mosh UDPని ఉపయోగిస్తుంది కాబట్టి SSH పోర్ట్ తెరిచి ఉంటే సరిపోదు."
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "UDP పోర్ట్‌లు **60000–61000** మీ Mac కు తెరిచి ఉండాలి, హోస్ట్ ఫైర్‌వాల్‌లో మరియు ఏదైనా క్లౌడ్ సెక్యూరిటీ గ్రూప్‌లో. mosh UDPని ఉపయోగిస్తుంది కాబట్టి SSH పోర్ట్ తెరిచి ఉంటే సరిపోదు."
                 }
               }
             }
@@ -43384,6 +44266,12 @@
                   "state": "translated",
                   "value": "UDP-порти **60000–61000**, відкриті для вашого телефона, у брандмауері хоста та в будь-якій хмарній групі безпеки. Відкритого порту SSH недостатньо, бо mosh використовує UDP."
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "UDP-порти **60000–61000**, відкриті для вашого Mac, у брандмауері хоста та в будь-якій хмарній групі безпеки. Відкритого порту SSH недостатньо, бо mosh використовує UDP."
+                }
               }
             }
           }
@@ -43402,6 +44290,12 @@
                   "state": "translated",
                   "value": "UDP 端口 **60000–61000** 需要对你的手机开放，包括主机的防火墙和任何云安全组。只开放 SSH 端口是不够的，因为 mosh 使用 UDP。"
                 }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "UDP 端口 **60000–61000** 需要对你的 Mac 开放，包括主机的防火墙和任何云安全组。只开放 SSH 端口是不够的，因为 mosh 使用 UDP。"
+                }
               }
             }
           }
@@ -43419,6 +44313,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "UDP 連接埠 **60000–61000** 需要對你的手機開放，包括主機的防火牆和任何雲端安全群組。只開放 SSH 連接埠是不夠的，因為 mosh 使用 UDP。"
+                }
+              },
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "UDP 連接埠 **60000–61000** 需要對你的 Mac 開放，包括主機的防火牆和任何雲端安全群組。只開放 SSH 連接埠是不夠的，因為 mosh 使用 UDP。"
                 }
               }
             }

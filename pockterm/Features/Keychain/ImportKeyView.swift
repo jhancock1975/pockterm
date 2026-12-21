@@ -24,8 +24,7 @@ struct ImportKeyView: View {
             Form {
                 Section {
                     TextField("Label", text: $label)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
+                        .technicalField()
                 } footer: {
                     Text("A name for this key in Pockterm. The key itself is unchanged.")
                 }

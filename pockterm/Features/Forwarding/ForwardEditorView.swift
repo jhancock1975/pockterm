@@ -12,6 +12,7 @@ struct ForwardEditorView: View {
             Form {
                 Section("Forward") {
                     TextField("Label", text: $forward.label)
+                        .technicalField()
                     Picker("Type", selection: typeBinding) {
                         Text("Local").tag(ForwardType.local)
                         Text("Remote").tag(ForwardType.remote)

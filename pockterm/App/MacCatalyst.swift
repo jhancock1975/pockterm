@@ -58,12 +58,37 @@ struct MacWindowSizer: UIViewRepresentable {
             super.didMoveToWindow()
             guard !done, let scene = window?.windowScene else { return }
             done = true
-            scene.sizeRestrictions?.minimumSize = CGSize(width: 640, height: 420)
-            let current = window?.bounds.size ?? .zero
-            if current.width < 900 || current.height < 600 {
-                scene.requestGeometryUpdate(.Mac(systemFrame: CGRect(x: 0, y: 0, width: 1000, height: 680)))
+            // The system lays the window out after this runs, so wait for it.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak scene] in
+                guard let scene else { return }
+                scene.sizeRestrictions?.minimumSize = CGSize(width: 640, height: 420)
+                let size = (scene.windows.first?.bounds.size ?? .zero)
+                if size.width < 900 || size.height < 600 {
+                    scene.requestGeometryUpdate(.Mac(systemFrame: CGRect(x: 0, y: 0, width: 1000, height: 680))) { error in
+                        NSLog("MacWindowSizer: geometry update refused: \(error)")
+                    }
+                }
             }
         }
     }
 }
 #endif
+
+extension View {
+    /// Hosts, usernames, ports, key labels: text a computer reads. The Mac's
+    /// autocorrect popover swallows the next click and capitalizes the first
+    /// letter, and neither helps here.
+    func technicalField() -> some View {
+        textInputAutocapitalization(.never).autocorrectionDisabled()
+    }
+
+    /// Catalyst sizes a sheet to its content, which for a form is a narrow
+    /// strip. Give editors room on the Mac; other platforms are untouched.
+    @ViewBuilder func macSheetSize() -> some View {
+        #if targetEnvironment(macCatalyst)
+        frame(minWidth: 520, idealWidth: 560, minHeight: 640, idealHeight: 700)
+        #else
+        self
+        #endif
+    }
+}

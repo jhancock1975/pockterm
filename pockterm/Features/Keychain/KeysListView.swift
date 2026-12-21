@@ -61,7 +61,7 @@ struct KeysListView: View {
                 .accessibilityLabel(Text("Add Key"))
             }
             .sheet(isPresented: $showImport) {
-                ImportKeyView(secretStore: secretStore)
+                ImportKeyView(secretStore: secretStore).macSheetSize()
             }
             .sheet(isPresented: $showGeneratePostQuantum) {
                 GeneratePostQuantumKeyView(label: $newKeyLabel, onGenerate: {
@@ -73,14 +73,14 @@ struct KeysListView: View {
                 })
             }
             .alert("Generate Ed25519 Key", isPresented: $showGenerate) {
-                TextField("Label", text: $newKeyLabel)
+                TextField("Label", text: $newKeyLabel).technicalField()
                 Button("Generate") { generate() }
                 Button("Cancel", role: .cancel) { newKeyLabel = "" }
             } message: {
                 Text("Creates a new key pair stored securely in the Keychain.")
             }
             .alert("Generate Secure Enclave Key", isPresented: $showGenerateEnclave) {
-                TextField("Label", text: $newKeyLabel)
+                TextField("Label", text: $newKeyLabel).technicalField()
                 Button("Generate") { Task { await generateEnclave() } }
                 Button("Cancel", role: .cancel) { newKeyLabel = "" }
             } message: {
@@ -148,6 +148,10 @@ struct KeysListView: View {
         } catch EnclaveKeyError.cancelled {
             // Nothing saved; the user changed their mind.
         } catch {
+            NSLog("Secure Enclave key failed: \(error)")
+            // The Generate alert is still closing; a second alert raised in the
+            // same moment is dropped on the Mac, which left no message at all.
+            try? await Task.sleep(for: .milliseconds(500))
             enclaveError = error.localizedDescription
         }
     }

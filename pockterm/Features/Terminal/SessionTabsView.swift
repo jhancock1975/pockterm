@@ -159,13 +159,15 @@ struct SessionTabsView: View {
         .sheet(item: $assistantSession) { session in
             AssistantView(model: session.assistant, host: session.host,
                           secretStore: manager.secretStore)
+            .macSheetSize()
         }
         .sheet(item: $themingSession) { session in
-            ThemePickerSheet(session: session)
+            ThemePickerSheet(session: session).macSheetSize()
         }
         .sheet(item: $filesSession) { session in
             FilesBrowserView(host: session.host, secretStore: session.secretStore,
                              modelContext: session.modelContext)
+            .macSheetSize()
         }
     }
 
