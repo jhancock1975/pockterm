@@ -263,6 +263,21 @@ than editing the SVGs.
 Built on [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm) for terminal
 emulation and [Citadel](https://github.com/orlandos-nl/Citadel) for SSH.
 
+### Open source that came out of this
+
+You can use these in your own Swift app:
+
+- **[Our swift-nio-ssh fork](https://github.com/jhancock1975/swift-nio-ssh):**
+  Apple's SSH library with post-quantum key exchange and pluggable algorithms.
+  The key exchange is adapted from
+  [@Wellz26's proposal to Apple](https://github.com/apple/swift-nio-ssh/pull/235).
+- **[Our Citadel fork](https://github.com/jhancock1975/Citadel):** Citadel on
+  current crypto libraries, with an SFTP hang fixed and Mac Catalyst support.
+- **In this repo, Apache 2.0:** post-quantum `ssh-mldsa44-ed25519` keys and a
+  mosh client, both in Swift.
+- **[A fix in SwiftTerm](https://github.com/migueldeicaza/SwiftTerm/pull/707)**
+  for screens garbled by Insert and Delete Line, merged upstream.
+
 ## Contributing
 
 Bug reports and pull requests are welcome, through
