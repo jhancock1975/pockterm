@@ -677,6 +677,15 @@ Subsystem sftp internal-sftp -d /tmp/aurora    # make-demo-repo.sh, moved there
 PrintLastLog no
 ```
 
+Secure Enclave keys: `MacEnclaveUITests`, with that same server. Touch ID is
+faked by `-fakeBiometry accept,cancel` (`Biometry.swift`, debug builds only):
+one answer per prompt, the last repeats; also `unavailable` and `changed`. The
+key and signatures are the Mac's real enclave. The test leaves the public key
+on the clipboard, so while it runs, poll `pbpaste` and write the
+`ecdsa-sha2-nistp256 ... touch@pockterm` line to the server's authorized_keys.
+Give sshd absolute paths for `-f` and `-E`, or it resets every connection.
+Never ask anyone to touch the sensor.
+
 Arabic and Hebrew need the right-to-left launch flags as well as
 `-AppleLanguages`, or the text is translated but nothing is mirrored.
 

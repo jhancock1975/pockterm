@@ -55,6 +55,7 @@
 		B02BE611D002FB5AAD535C81 /* CaretBlinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1FD10BEA47E1E6E1B674A73 /* CaretBlinkTests.swift */; };
 		B6ACC803B266DCBCE1216C85 /* RiskClassifierTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86C43BB4921DCF4B8124335C /* RiskClassifierTests.swift */; };
 		BC5771A2F3E69E5C90A64611 /* GroupModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7948693B1996CA7DBA0F67F6 /* GroupModelTests.swift */; };
+		C2DC667E1C1D2E44ECEDBE37 /* ConnectionErrorTextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D8AA624E18E5F794EA620C2 /* ConnectionErrorTextTests.swift */; };
 		C56195CBA2394C858773125E /* TerminalZoomTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81AF5E29ECC5401F860FC7A4 /* TerminalZoomTests.swift */; };
 		CD5F7FFA74943CF74F12447B /* Citadel in Frameworks */ = {isa = PBXBuildFile; productRef = 8931F71DF5C8B8E8AD2108FB /* Citadel */; };
 		D0616C0A02F365F4A3F6306D /* ShellEndIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F4DAD39E3AE0B96C102D0E8 /* ShellEndIntegrationTests.swift */; };
@@ -119,6 +120,7 @@
 		86C43BB4921DCF4B8124335C /* RiskClassifierTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RiskClassifierTests.swift; sourceTree = "<group>"; };
 		8BBD116E7D1E4B4A08C019E1 /* RemoteFileTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RemoteFileTests.swift; sourceTree = "<group>"; };
 		8D488A191CE8B36543FAE6BB /* KeyBarConfigTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeyBarConfigTests.swift; sourceTree = "<group>"; };
+		8D8AA624E18E5F794EA620C2 /* ConnectionErrorTextTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ConnectionErrorTextTests.swift; sourceTree = "<group>"; };
 		9C261179C05D450E8C92DC1C /* TerminalThemeTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TerminalThemeTests.swift; sourceTree = "<group>"; };
 		9CC4E13241993C1EAA02969D /* ExternalDisplayTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExternalDisplayTests.swift; sourceTree = "<group>"; };
 		9D8FC038179DE3F367473341 /* SessionManagerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SessionManagerTests.swift; sourceTree = "<group>"; };
@@ -265,6 +267,7 @@
 				465D671E06A93B7E65213C8B /* PostQuantumTests.swift */,
 				1DAB7A88E8A8E14B9A38B630 /* PostQuantumFixtures.swift */,
 				50931100F22919337D1865FB /* PostQuantumKeyTests.swift */,
+				8D8AA624E18E5F794EA620C2 /* ConnectionErrorTextTests.swift */,
 			);
 			path = pocktermTests;
 			sourceTree = "<group>";
@@ -465,6 +468,7 @@
 				02AE3790519D90272739AAE2 /* PostQuantumTests.swift in Sources */,
 				9915D67C63BF605A40C1775B /* PostQuantumFixtures.swift in Sources */,
 				6B8AB7AA8C84A88BD35F500C /* PostQuantumKeyTests.swift in Sources */,
+				C2DC667E1C1D2E44ECEDBE37 /* ConnectionErrorTextTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -606,8 +610,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Config/pockterm.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_STYLE[sdk=macosx*]" = Manual;
 				CURRENT_PROJECT_VERSION = 26;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_TEAM = 5H22F8M69N;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -625,19 +633,15 @@
 				MARKETING_VERSION = 1.19;
 				PRODUCT_BUNDLE_IDENTIFIER = "John-Hancock.pockterm";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]" = "Pockterm Mac Catalyst Development";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
-				SUPPORTS_MACCATALYST = YES;
-				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Config/pockterm.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
-				"CODE_SIGN_STYLE[sdk=macosx*]" = Manual;
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]" = "Pockterm Mac Catalyst Development";
-				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				TARGETED_DEVICE_FAMILY = "1,2,6";
 			};
 			name = Debug;
@@ -647,8 +651,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Config/pockterm.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_STYLE[sdk=macosx*]" = Manual;
 				CURRENT_PROJECT_VERSION = 26;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_TEAM = 5H22F8M69N;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -666,19 +674,15 @@
 				MARKETING_VERSION = 1.19;
 				PRODUCT_BUNDLE_IDENTIFIER = "John-Hancock.pockterm";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]" = "Pockterm Mac Catalyst Development";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
-				SUPPORTS_MACCATALYST = YES;
-				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Config/pockterm.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
-				"CODE_SIGN_STYLE[sdk=macosx*]" = Manual;
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]" = "Pockterm Mac Catalyst Development";
-				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				TARGETED_DEVICE_FAMILY = "1,2,6";
 			};
 			name = Release;

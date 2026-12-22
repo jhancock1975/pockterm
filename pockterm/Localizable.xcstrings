@@ -14237,87 +14237,273 @@
     "Face ID was cancelled, so the key wasn't used.": {
       "localizations": {
         "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أُلغي Face ID، لذا لم يُستخدم المفتاح."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُلغي Touch ID، لذا لم يُستخدم المفتاح."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُلغي Face ID، لذا لم يُستخدم المفتاح."
+                }
+              }
+            }
           }
         },
         "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Το Face ID ακυρώθηκε, οπότε το κλειδί δεν χρησιμοποιήθηκε."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Το Touch ID ακυρώθηκε, οπότε το κλειδί δεν χρησιμοποιήθηκε."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Το Face ID ακυρώθηκε, οπότε το κλειδί δεν χρησιμοποιήθηκε."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Touch ID was cancelled, so the key wasn't used."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face ID was cancelled, so the key wasn't used."
+                }
+              }
+            }
           }
         },
         "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se canceló Face ID, así que no se usó la clave."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Se canceló Touch ID, así que no se usó la clave."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Se canceló Face ID, así que no se usó la clave."
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face ID a été annulé ; la clé n’a donc pas été utilisée."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Touch ID a été annulé ; la clé n’a donc pas été utilisée."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face ID a été annulé ; la clé n’a donc pas été utilisée."
+                }
+              }
+            }
           }
         },
         "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face ID בוטל, ולכן לא נעשה שימוש במפתח."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Touch ID בוטל, ולכן לא נעשה שימוש במפתח."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face ID בוטל, ולכן לא נעשה שימוש במפתח."
+                }
+              }
+            }
           }
         },
         "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face ID रद्द कर दिया गया, इसलिए कुंजी का उपयोग नहीं हुआ।"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Touch ID रद्द कर दिया गया, इसलिए कुंजी का उपयोग नहीं हुआ।"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face ID रद्द कर दिया गया, इसलिए कुंजी का उपयोग नहीं हुआ।"
+                }
+              }
+            }
           }
         },
         "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face ID è stato annullato, quindi la chiave non è stata usata."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Touch ID è stato annullato, quindi la chiave non è stata usata."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face ID è stato annullato, quindi la chiave non è stata usata."
+                }
+              }
+            }
           }
         },
         "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face ID がキャンセルされたため、鍵は使用されませんでした。"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Touch ID がキャンセルされたため、鍵は使用されませんでした。"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face ID がキャンセルされたため、鍵は使用されませんでした。"
+                }
+              }
+            }
           }
         },
         "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face ID가 취소되어 키가 사용되지 않았습니다."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Touch ID가 취소되어 키가 사용되지 않았습니다."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face ID가 취소되어 키가 사용되지 않았습니다."
+                }
+              }
+            }
           }
         },
         "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face ID отменён, поэтому ключ не использовался."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Touch ID отменён, поэтому ключ не использовался."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face ID отменён, поэтому ключ не использовался."
+                }
+              }
+            }
           }
         },
         "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face ID రద్దు చేయబడింది, కాబట్టి కీని ఉపయోగించలేదు."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Touch ID రద్దు చేయబడింది, కాబట్టి కీని ఉపయోగించలేదు."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face ID రద్దు చేయబడింది, కాబట్టి కీని ఉపయోగించలేదు."
+                }
+              }
+            }
           }
         },
         "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face ID скасовано, тому ключ не використано."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Touch ID скасовано, тому ключ не використано."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face ID скасовано, тому ключ не використано."
+                }
+              }
+            }
           }
         },
         "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face ID 已取消，因此未使用该密钥。"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Touch ID 已取消，因此未使用该密钥。"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face ID 已取消，因此未使用该密钥。"
+                }
+              }
+            }
           }
         },
         "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face ID 已取消，因此未使用該金鑰。"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Touch ID 已取消，因此未使用該金鑰。"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face ID 已取消，因此未使用該金鑰。"
+                }
+              }
+            }
           }
         }
       }

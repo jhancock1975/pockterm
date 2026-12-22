@@ -264,7 +264,7 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
         do {
             try await connectAndOpenShell(isReconnect: false)
         } catch {
-            setStatus(.failed(error.localizedDescription))
+            setStatus(.failed(ConnectionErrorText.describe(error)))
         }
     }
 
@@ -384,7 +384,7 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
             } catch let error as EnclaveKeyError {
                 // Face ID cancelled or the key invalidated: another attempt
                 // would only put the same prompt up again.
-                setStatus(.failed(error.localizedDescription))
+                setStatus(.failed(ConnectionErrorText.describe(error)))
                 return
             } catch HostKeyError.rejected {
                 // The user turned the server's key down; trying again would

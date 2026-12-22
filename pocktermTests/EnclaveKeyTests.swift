@@ -46,3 +46,12 @@ private func fields(of openSSH: String) -> (type: String, blob: [Data], comment:
     // Same length as an Ed25519 seed on purpose: only the markers may decide.
     #expect(EnclaveKey.blob(fromPEM: enclave) != nil)
 }
+
+@Test func fakeBiometryAnswersInTurnAndIsOffByDefault() {
+    #expect(FakeBiometry.answer(nil, at: 0) == nil)
+    #expect(FakeBiometry.answer("nonsense", at: 0) == nil)
+    #expect(FakeBiometry.answer("accept,cancel", at: 0) == .accept)
+    #expect(FakeBiometry.answer("accept,cancel", at: 1) == .cancel)
+    #expect(FakeBiometry.answer("accept,cancel", at: 5) == .cancel)
+    #expect(Biometry.guardsNewKeys)
+}

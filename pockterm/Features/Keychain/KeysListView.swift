@@ -134,10 +134,11 @@ struct KeysListView: View {
         let label = newKeyLabel.isEmpty ? "key-\(Int(Date().timeIntervalSince1970))" : newKeyLabel
         newKeyLabel = ""
         do {
-            guard LAContext().canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil) else {
+            guard Biometry.isAvailable else {
                 throw EnclaveKeyError.biometryUnavailable
             }
-            let gen = try EnclaveKey.generate(comment: "\(label)@pockterm")
+            let gen = try EnclaveKey.generate(comment: "\(label)@pockterm",
+                                              requireBiometry: Biometry.guardsNewKeys)
             guard let blob = EnclaveKey.blob(fromPEM: gen.privateKeyPEM) else { return }
             _ = try await EnclaveKey.unlock(
                 blob: blob, reason: String(localized: "Confirm it's you to finish making the key."))
