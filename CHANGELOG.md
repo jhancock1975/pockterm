@@ -4,6 +4,11 @@ What changed in each App Store release of Pockterm, newest first. The text
 is the release's "What's New" from the App Store. Dates are the month each
 version was prepared for review.
 
+## 1.19 — December 2026 (in review)
+
+- Post-quantum SSH keys. Pockterm can now generate and import ssh-mldsa44-ed25519 keys, which pair ML-DSA-44 with Ed25519, and log in with them to OpenSSH servers that accept this key type. Keychain > + > Generate Post-Quantum Key.
+- The key stays in your Keychain on this device, is available only while the device is unlocked and is never synced to iCloud. Passphrase-protected keys made with ssh-keygen import too.
+
 ## 1.18 — December 2026
 
 - Post-quantum SSH. Pockterm now uses the post-quantum key exchange (ML-KEM-768 + X25519, the default in OpenSSH 10) when the server supports it, protecting your sessions against "harvest now, decrypt later" attacks. Needs iOS 26 or later.

@@ -19,7 +19,14 @@ Pockterm exists because none of the free iPhone terminals did what I wanted.
 Full-screen console apps — `vim`, `htop`, `tmux`, anything drawing a TUI —
 render properly instead of turning into garbled text.
 
-> **New in 1.18: post-quantum SSH.** Pockterm negotiates the hybrid
+> **New in 1.19: post-quantum SSH keys.** Generate or import an
+> `ssh-mldsa44-ed25519` key (ML-DSA-44 paired with Ed25519, the post-quantum
+> user key type in OpenSSH) and log in with it. Keychain > + > Generate
+> Post-Quantum Key, then add the public key to the server's `authorized_keys`.
+> Tested against OpenSSH 10.6, which accepts it by default. See
+> [Post-quantum keys](#post-quantum-keys) below.
+>
+> **1.18: post-quantum key exchange.** Pockterm negotiates the hybrid
 > ML-KEM-768 + X25519 key exchange (`mlkem768x25519-sha256`, the OpenSSH 10
 > default) whenever the server offers it, so recorded traffic can't be
 > decrypted later by a quantum computer. A shield in front of the session name
@@ -31,6 +38,8 @@ render properly instead of turning into garbled text.
 
 **Connect**
 - SSH with passwords or Ed25519/RSA keys
+- Post-quantum user keys (`ssh-mldsa44-ed25519`): generate, import
+  (passphrase-protected too) and log in with them
 - Post-quantum key exchange (ML-KEM-768 + X25519) with servers running
   OpenSSH 9.9 or later, a shield showing how each session was secured, and a
   per-host "Require post-quantum" switch
@@ -82,6 +91,32 @@ you deliberately enable the AI assistant, the provider whose key you supplied
 The code is all here, so you don't have to take my word for any of that.
 
 Full policy: [docs/privacy-policy.md](docs/privacy-policy.md)
+
+## Post-quantum keys
+
+Pockterm makes and uses `ssh-mldsa44-ed25519` keys: a composite of the
+post-quantum ML-DSA-44 signature and classical Ed25519, the same key type
+`ssh-keygen -t mldsa44-ed25519` creates. A login needs both signatures to
+verify, so the key stays safe as long as either algorithm holds.
+
+1. Keychain > + > **Generate Post-Quantum Key**, give it a label.
+2. Open the key and Copy or Share its public key.
+3. Append it to `~/.ssh/authorized_keys` on the server.
+4. Pick the key in the host's credentials and connect.
+
+Keys from `ssh-keygen` import through Keychain > + > Import Existing Key,
+passphrase-protected ones included. The server must accept the key type;
+OpenSSH 10.6 does by default (`ssh -Q key | grep mldsa` shows whether yours
+knows it).
+
+Why not the Secure Enclave: Apple does not currently support ML-DSA-44 or
+Ed25519 there (it offers only ML-DSA-65 and ML-DSA-87). Pockterm keeps these
+keys in the Keychain instead, on this device only, available only while it is
+unlocked and never synced to iCloud.
+
+The implementation calls BoringSSL's ML-DSA, which ships inside the
+swift-crypto package Pockterm already uses: no new dependency. Design notes:
+[docs/superpowers/specs/2026-12-21-mldsa44-keys-design.md](docs/superpowers/specs/2026-12-21-mldsa44-keys-design.md).
 
 ## Requirements
 
