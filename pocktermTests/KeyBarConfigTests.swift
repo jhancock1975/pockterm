@@ -56,7 +56,8 @@ private func laidOutKeyBar(width: CGFloat = barWidth) -> KeyBarView {
 
     #expect(pad.bounds.width >= 44)
     #expect(pad.bounds.height == bar.bounds.height)
-    #expect(abs(pad.frame.maxX - bar.bounds.width) < 0.5)
+    // Within a point: Optimize for Mac snaps the chip to its own pixel grid (393.5 on a 393 bar).
+    #expect(abs(pad.frame.maxX - bar.bounds.width) < 1)
 }
 
 /// The button inside the pad has to be laid out too — a zero-frame button
