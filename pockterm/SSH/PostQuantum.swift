@@ -17,8 +17,9 @@ nonisolated enum KeyExchangeKind: Equatable, Sendable {
 /// Post-quantum key exchange: what was negotiated, what the OS can do, and the
 /// algorithm list that restricts a host to it.
 ///
-/// Only the key exchange is post-quantum. Host keys and signatures are still
-/// classical; there is no standardized post-quantum host key for SSH yet.
+/// This enum covers the key exchange only. Post-quantum signatures are
+/// separate: see MLDSA44Ed25519 for the ssh-mldsa44-ed25519 login keys
+/// added in 1.19.
 nonisolated enum PostQuantum {
     /// The OpenSSH name of the hybrid ML-KEM-768 + X25519 exchange.
     static let mlkemName = "mlkem768x25519-sha256"
