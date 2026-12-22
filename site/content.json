@@ -654,5 +654,67 @@
    "title": "後量子",
    "body": "只要伺服器支援，Pockterm 就會使用 ML-KEM-768 + X25519 混合金鑰交換（mlkem768x25519-sha256，OpenSSH 10 的預設值），這樣被錄下的流量日後也無法被量子電腦解密。工作階段名稱旁的盾牌會顯示狀態：綠色代表後量子，灰色代表傳統方式，點一下可查看詳細資訊。為任一主機開啟「要求後量子」，即可拒絕任何較弱的連線。需要 iOS 26。"
   }
+ },
+ "pqkeys": {
+  "en": {
+   "title": "Post-quantum keys",
+   "body": "Log in with a post-quantum key too. Generate or import an ssh-mldsa44-ed25519 key, which pairs ML-DSA-44 with Ed25519, and use it with any server that accepts this key type (OpenSSH 10.6 does by default). The private key stays in this device's Keychain and is never synced to iCloud. To make one, open Keychain, tap + and choose “Generate Post-Quantum Key”."
+  },
+  "es": {
+   "title": "Claves poscuánticas",
+   "body": "Inicia sesión también con una clave poscuántica. Genera o importa una clave ssh-mldsa44-ed25519, que combina ML-DSA-44 con Ed25519, y úsala con cualquier servidor que acepte este tipo de clave (OpenSSH 10.6 lo hace por defecto). La clave privada se queda en el llavero de este dispositivo y nunca se sincroniza con iCloud. Para crear una, abre Llavero, toca + y elige «Generar clave poscuántica»."
+  },
+  "fr": {
+   "title": "Clés post-quantiques",
+   "body": "Connectez-vous aussi avec une clé post-quantique. Générez ou importez une clé ssh-mldsa44-ed25519, qui associe ML-DSA-44 et Ed25519, et utilisez-la avec tout serveur qui accepte ce type de clé (OpenSSH 10.6 l'accepte par défaut). La clé privée reste dans le trousseau de cet appareil et n'est jamais synchronisée avec iCloud. Pour en créer une, ouvrez Trousseau, touchez + et choisissez « Générer une clé post-quantique »."
+  },
+  "it": {
+   "title": "Chiavi post-quantistiche",
+   "body": "Accedi anche con una chiave post-quantistica. Genera o importa una chiave ssh-mldsa44-ed25519, che abbina ML-DSA-44 a Ed25519, e usala con qualsiasi server che accetti questo tipo di chiave (OpenSSH 10.6 lo fa per impostazione predefinita). La chiave privata resta nel portachiavi di questo dispositivo e non viene mai sincronizzata con iCloud. Per crearne una, apri Portachiavi, tocca + e scegli «Genera chiave post-quantistica»."
+  },
+  "el": {
+   "title": "Μετακβαντικά κλειδιά",
+   "body": "Συνδεθείτε και με μετακβαντικό κλειδί. Δημιουργήστε ή εισαγάγετε ένα κλειδί ssh-mldsa44-ed25519, που συνδυάζει το ML-DSA-44 με το Ed25519, και χρησιμοποιήστε το με κάθε διακομιστή που δέχεται αυτόν τον τύπο κλειδιού (το OpenSSH 10.6 τον δέχεται από προεπιλογή). Το ιδιωτικό κλειδί μένει στο μπρελόκ αυτής της συσκευής και δεν συγχρονίζεται ποτέ με το iCloud. Για να φτιάξετε ένα, ανοίξτε το Μπρελόκ, πατήστε + και επιλέξτε «Παραγωγή μετακβαντικού κλειδιού»."
+  },
+  "ru": {
+   "title": "Постквантовые ключи",
+   "body": "Входить на сервер тоже можно с постквантовым ключом. Сгенерируйте или импортируйте ключ ssh-mldsa44-ed25519, сочетающий ML-DSA-44 и Ed25519, и используйте его с любым сервером, который принимает ключи этого типа (OpenSSH 10.6 принимает их по умолчанию). Закрытый ключ остаётся в связке ключей на этом устройстве и никогда не синхронизируется с iCloud. Чтобы создать ключ, откройте «Ключи», нажмите + и выберите «Сгенерировать постквантовый ключ»."
+  },
+  "uk": {
+   "title": "Постквантові ключі",
+   "body": "Входити на сервер теж можна з постквантовим ключем. Згенеруйте або імпортуйте ключ ssh-mldsa44-ed25519, що поєднує ML-DSA-44 та Ed25519, і використовуйте його з будь-яким сервером, який приймає ключі цього типу (OpenSSH 10.6 приймає їх типово). Закритий ключ залишається у в'язці ключів на цьому пристрої й ніколи не синхронізується з iCloud. Щоб створити ключ, відкрийте «Ключі», торкніться + і виберіть «Згенерувати постквантовий ключ»."
+  },
+  "ar": {
+   "title": "مفاتيح ما بعد الكم",
+   "body": "سجّل الدخول أيضًا بمفتاح مقاوم للحوسبة الكمّية. ولِّد أو استورد مفتاح ssh-mldsa44-ed25519 الذي يجمع بين ML-DSA-44 وEd25519، واستخدمه مع أي خادم يقبل هذا النوع من المفاتيح (يقبله OpenSSH 10.6 افتراضيًا). يبقى المفتاح الخاص في سلسلة مفاتيح هذا الجهاز ولا تتم مزامنته أبدًا مع iCloud. لإنشاء مفتاح، افتح «سلسلة المفاتيح» واضغط على + ثم اختر «توليد مفتاح مقاوم للحوسبة الكمّية»."
+  },
+  "he": {
+   "title": "מפתחות פוסט-קוונטיים",
+   "body": "אפשר גם להתחבר עם מפתח פוסט-קוונטי. צרו או ייבאו מפתח ssh-mldsa44-ed25519, המשלב את ML-DSA-44 עם Ed25519, והשתמשו בו עם כל שרת שמקבל את סוג המפתח הזה (OpenSSH 10.6 מקבל אותו כברירת מחדל). המפתח הפרטי נשאר במחזיק המפתחות של המכשיר הזה ולעולם אינו מסונכרן עם iCloud. כדי ליצור מפתח, פתחו את ״מחזיק מפתחות״, הקישו על + ובחרו ״צור מפתח פוסט-קוונטי״."
+  },
+  "hi": {
+   "title": "पोस्ट-क्वांटम कुंजियाँ",
+   "body": "लॉगिन भी पोस्ट-क्वांटम कुंजी से करें। ssh-mldsa44-ed25519 कुंजी जनरेट या इम्पोर्ट करें, जो ML-DSA-44 को Ed25519 के साथ जोड़ती है, और उसे ऐसे किसी भी सर्वर के साथ इस्तेमाल करें जो इस प्रकार की कुंजी स्वीकार करता है (OpenSSH 10.6 डिफ़ॉल्ट रूप से करता है)। निजी कुंजी इसी डिवाइस की कीचेन में रहती है और कभी iCloud से सिंक नहीं होती। कुंजी बनाने के लिए कीचेन खोलें, + पर टैप करें और \"पोस्ट-क्वांटम कुंजी जनरेट करें\" चुनें।"
+  },
+  "te": {
+   "title": "పోస్ట్-క్వాంటం కీలు",
+   "body": "పోస్ట్-క్వాంటం కీతో కూడా లాగిన్ అవ్వండి. ML-DSA-44 ను Ed25519 తో జతచేసే ssh-mldsa44-ed25519 కీని రూపొందించండి లేదా దిగుమతి చేయండి, ఈ రకం కీని అంగీకరించే ఏ సర్వర్‌తోనైనా వాడండి (OpenSSH 10.6 డిఫాల్ట్‌గా అంగీకరిస్తుంది). ప్రైవేట్ కీ ఈ పరికరం కీచెయిన్‌లోనే ఉంటుంది, iCloud తో ఎప్పుడూ సింక్ కాదు. కీని తయారు చేయడానికి కీచెయిన్ తెరిచి, + తట్టి, \"పోస్ట్-క్వాంటం కీని రూపొందించు\" ఎంచుకోండి."
+  },
+  "ja": {
+   "title": "ポスト量子鍵",
+   "body": "ログインにもポスト量子鍵を使えます。ML-DSA-44 と Ed25519 を組み合わせた ssh-mldsa44-ed25519 鍵を生成または読み込み、この種類の鍵を受け付けるサーバーで使えます（OpenSSH 10.6 は既定で対応）。秘密鍵はこのデバイスのキーチェーンに保存され、iCloud に同期されることはありません。作成するには「キーチェーン」を開き、+ をタップして「ポスト量子鍵を生成」を選びます。"
+  },
+  "ko": {
+   "title": "포스트 퀀텀 키",
+   "body": "로그인에도 포스트 퀀텀 키를 쓸 수 있습니다. ML-DSA-44와 Ed25519를 결합한 ssh-mldsa44-ed25519 키를 만들거나 가져와서, 이 키 유형을 허용하는 서버에 사용하세요(OpenSSH 10.6은 기본으로 허용). 개인 키는 이 기기의 키체인에만 저장되며 iCloud와 동기화되지 않습니다. 키를 만들려면 '키체인'을 열고 +를 탭한 다음 '포스트 퀀텀 키 만들기'를 선택하세요."
+  },
+  "zh-Hans": {
+   "title": "后量子密钥",
+   "body": "登录也可以使用后量子密钥。生成或导入 ssh-mldsa44-ed25519 密钥（将 ML-DSA-44 与 Ed25519 结合），即可用于任何接受此类密钥的服务器（OpenSSH 10.6 默认接受）。私钥只保存在本设备的钥匙串中，绝不会同步到 iCloud。要创建密钥，请打开“钥匙串”，点按 +，然后选择“生成后量子密钥”。"
+  },
+  "zh-Hant": {
+   "title": "後量子金鑰",
+   "body": "登入也可以使用後量子金鑰。產生或匯入 ssh-mldsa44-ed25519 金鑰（結合 ML-DSA-44 與 Ed25519），即可用於任何接受此類金鑰的伺服器（OpenSSH 10.6 預設接受）。私密金鑰只保存在本裝置的鑰匙圈中，絕不會同步到 iCloud。要建立金鑰，請開啟「鑰匙圈」，點一下 +，然後選擇「產生後量子金鑰」。"
+  }
  }
 }
