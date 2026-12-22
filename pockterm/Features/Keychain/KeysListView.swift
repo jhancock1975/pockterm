@@ -40,6 +40,7 @@ struct KeysListView: View {
                                         .lineLimit(1).truncationMode(.middle)
                                         .foregroundStyle(.tertiary)
                                 }
+                                .macRowPadding()
                             }
                         }
                         .onDelete(perform: delete)

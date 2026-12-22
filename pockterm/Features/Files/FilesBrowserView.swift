@@ -61,7 +61,9 @@ struct FilesBrowserView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 pathBar
-                content
+                // On the Mac the loading and error states hug their text,
+                // which leaves the path bar floating mid-sheet.
+                content.frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .navigationTitle(model.host.label)
             .navigationBarTitleDisplayMode(.inline)

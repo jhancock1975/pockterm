@@ -7,6 +7,7 @@ import SwiftUI
 /// host's stored selection.
 struct ThemePickerSheet: View {
     let session: TerminalSession
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         // The session's resolved font, so each swatch matches the real terminal.
@@ -38,6 +39,14 @@ struct ThemePickerSheet: View {
             }
             .navigationTitle("Theme")
             .navigationBarTitleDisplayMode(.inline)
+            #if targetEnvironment(macCatalyst)
+            // No swiping a sheet away with a mouse.
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+            #endif
         }
         .presentationDetents([.medium])
     }
@@ -54,6 +63,7 @@ struct ThemePickerSheet: View {
             }
             preview
         }
+        .macRowPadding()
         .contentShape(Rectangle())
     }
 }

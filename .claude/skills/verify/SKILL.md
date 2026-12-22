@@ -654,6 +654,32 @@ the #66 tmux test went from 261 s to 21 s. Glasses tests: `scripts/test-glasses`
 `/tmp/pockterm-demo` (the "aurora" repo the shots `cd` into) is wiped on
 reboot: run `make-demo-repo.sh` before capturing.
 
+## Mac (Catalyst): UI tests and store screenshots
+
+These take over the Mac's screen, mouse and keyboard while they run. Ask first,
+and stop when asked.
+
+```bash
+DD=<derived data dir>; F=(-project pockterm.xcodeproj -scheme pocktermUI -destination 'platform=macOS,variant=Mac Catalyst' -derivedDataPath $DD)
+xcodebuild build-for-testing "${F[@]}" -skipPackagePluginValidation -skipMacroValidation -allowProvisioningUpdates
+xcodebuild test-without-building "${F[@]}" -only-testing:pocktermUITests/MacFilesUITests/testSFTPOff
+```
+
+Screenshots: `capture-mac-shots.py --dd $DD --server DIR --out OUT`, about 50 s
+a language. The app runs with `-demoData YES` (`DemoData.swift`, debug builds
+only): made-up hosts and keys, in memory, so nothing stored on the Mac shows.
+DIR holds a throwaway sshd on 127.0.0.1:2299 (Homebrew OpenSSH, so the shield is
+green): host key `hk`, client key `k`, and in its config
+
+```
+SetEnv ZDOTDIR=DIR/rc                          # rc/.zshrc: demo prompt and commands
+Subsystem sftp internal-sftp -d /tmp/aurora    # make-demo-repo.sh, moved there
+PrintLastLog no
+```
+
+Arabic and Hebrew need the right-to-left launch flags as well as
+`-AppleLanguages`, or the text is translated but nothing is mirrored.
+
 ## Post-quantum key exchange
 
 `PostQuantumUITests` covers the badge, the badge's pop-up, the Settings audit and

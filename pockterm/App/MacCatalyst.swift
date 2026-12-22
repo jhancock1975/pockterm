@@ -62,12 +62,37 @@ struct MacWindowSizer: UIViewRepresentable {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak scene] in
                 guard let scene else { return }
                 scene.sizeRestrictions?.minimumSize = CGSize(width: 640, height: 420)
+                #if DEBUG
+                if DemoData.isOn { // 16:10, the shape the Mac App Store asks for
+                    scene.requestGeometryUpdate(.Mac(systemFrame: CGRect(x: 120, y: 80, width: 1280, height: 800)))
+                    return
+                }
+                #endif
                 let size = (scene.windows.first?.bounds.size ?? .zero)
                 if size.width < 900 || size.height < 600 {
                     scene.requestGeometryUpdate(.Mac(systemFrame: CGRect(x: 0, y: 0, width: 1000, height: 680))) { error in
                         NSLog("MacWindowSizer: geometry update refused: \(error)")
                     }
                 }
+            }
+        }
+    }
+}
+/// Hides the window's title while this view is on screen. The terminal covers
+/// the whole window, but the title bar would go on naming the screen under it.
+struct MacWindowTitleHider: UIViewRepresentable {
+    func makeUIView(context: Context) -> UIView { Probe() }
+    func updateUIView(_ view: UIView, context: Context) {}
+
+    private final class Probe: UIView {
+        private weak var titlebar: UITitlebar?
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            if let bar = window?.windowScene?.titlebar {
+                titlebar = bar
+                bar.titleVisibility = .hidden
+            } else {
+                titlebar?.titleVisibility = .visible
             }
         }
     }
@@ -80,6 +105,25 @@ extension View {
     /// letter, and neither helps here.
     func technicalField() -> some View {
         textInputAutocapitalization(.never).autocorrectionDisabled()
+    }
+
+    /// The terminal names its host in its own tab, so on the Mac the window
+    /// title goes while it is up.
+    @ViewBuilder func macHidesWindowTitle() -> some View {
+        #if targetEnvironment(macCatalyst)
+        background { MacWindowTitleHider().accessibilityHidden(true) }
+        #else
+        self
+        #endif
+    }
+
+    /// Mac list rows hug their content; tall ones need air above and below.
+    @ViewBuilder func macRowPadding() -> some View {
+        #if targetEnvironment(macCatalyst)
+        padding(.vertical, 6)
+        #else
+        self
+        #endif
     }
 
     /// Catalyst sizes a sheet to its content, which for a form is a narrow
