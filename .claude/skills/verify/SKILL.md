@@ -656,6 +656,11 @@ reboot: run `make-demo-repo.sh` before capturing.
 
 ## Mac (Catalyst): UI tests and store screenshots
 
+**Start with `scripts/test-mac`.** It runs `MacFilesUITests` and
+`MacEnclaveUITests` with no one there: waits until the Mac is unlocked and idle,
+keeps it awake only while testing, starts its own servers, and stops and retries
+if someone comes back. What follows is for running a single test by hand.
+
 These take over the Mac's screen, mouse and keyboard while they run. Ask first,
 and stop when asked.
 

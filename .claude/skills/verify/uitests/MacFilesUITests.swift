@@ -1,9 +1,8 @@
 #if targetEnvironment(macCatalyst)
 import XCTest
 
-/// Files on the Mac, opened from the "pqhost" row that PostQuantumKeyUITests
-/// makes. Run testSFTPOff against the sshd on 2298 as SKILL.md sets it up (no
-/// sftp subsystem), testSFTPOn after adding `Subsystem sftp internal-sftp`.
+/// Files and the terminal on the Mac, on -demoData against the throwaway
+/// servers scripts/test-mac starts: 2299 with SFTP, 2298 without.
 final class MacFilesUITests: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
 
@@ -14,12 +13,26 @@ final class MacFilesUITests: XCTestCase {
         add(shot)
     }
 
-    private func openFiles() -> XCUIApplication {
+    private func launch(port: String = "2299") -> XCUIApplication {
+        let env = ProcessInfo.processInfo.environment
         let app = XCUIApplication()
+        app.launchArguments = ["-demoData", "YES", "-steadyCaret", "YES"]
+        app.launchEnvironment = ["DEMO_KEY": env["DEMO_KEY"] ?? "", "DEMO_USER": env["DEMO_USER"] ?? "",
+                                 "DEMO_PORT": port, "DEMO_HOSTKEY": env["DEMO_HOSTKEY"] ?? ""]
         app.launch()
-        app.openTab("Connections")
-        let host = app.buttons.matching(NSPredicate(format: "label CONTAINS 'pqhost'")).firstMatch
-        XCTAssertTrue(host.waitForExistence(timeout: 5), app.debugDescription)
+        app.activate()
+        return app
+    }
+
+    private func aurora(_ app: XCUIApplication) -> XCUIElement {
+        let host = app.buttons.matching(NSPredicate(format: "label CONTAINS 'aurora'")).firstMatch
+        XCTAssertTrue(host.waitForExistence(timeout: 10), app.debugDescription)
+        return host
+    }
+
+    private func openFiles(port: String) -> XCUIApplication {
+        let app = launch(port: port)
+        let host = aurora(app)
         host.rightClick()
         let browse = app.option("Browse Files")
         XCTAssertTrue(browse.waitForExistence(timeout: 5), app.debugDescription)
@@ -27,19 +40,11 @@ final class MacFilesUITests: XCTestCase {
         return app
     }
 
-    func testListTabs() {
-        let app = XCUIApplication()
-        app.launch()
-        for tab in ["Connections", "Snippets", "Keychain", "Forwarding"] { app.openTab(tab); attach(app, tab) }
-    }
-
     /// The window title goes while a terminal covers the window, and comes
     /// back with the screen under it, along with that screen's toolbar buttons.
     func testToolbarReturnsAfterTerminal() {
-        let app = XCUIApplication()
-        app.launch()
-        app.openTab("Connections")
-        app.buttons.matching(NSPredicate(format: "label CONTAINS 'pqhost'")).firstMatch.click()
+        let app = launch()
+        aurora(app).click()
         let minimize = app.buttons["Minimize"].firstMatch
         XCTAssertTrue(minimize.waitForExistence(timeout: 10), app.debugDescription)
         attach(app, "terminal")
@@ -53,7 +58,7 @@ final class MacFilesUITests: XCTestCase {
     }
 
     func testSFTPOff() {
-        let app = openFiles()
+        let app = openFiles(port: "2298")
         let message = app.staticTexts.matching(NSPredicate(format:
             "label CONTAINS 'offer file transfer (SFTP)' OR value CONTAINS 'offer file transfer (SFTP)'")).firstMatch
         let shown = message.waitForExistence(timeout: 10)
@@ -62,12 +67,11 @@ final class MacFilesUITests: XCTestCase {
     }
 
     func testSFTPOn() {
-        let app = openFiles()
-        // The home directory always has a parent row.
-        let up = app.buttons.matching(NSPredicate(format: "label CONTAINS '..'")).firstMatch
-        let shown = up.waitForExistence(timeout: 15)
-        // A real home folder is listed: assert, but keep no picture of it.
-        XCTAssertTrue(shown, "no listing")
+        let app = openFiles(port: "2299")
+        let file = app.staticTexts.matching(NSPredicate(format:
+            "label CONTAINS 'package.json' OR value CONTAINS 'package.json'")).firstMatch
+        XCTAssertTrue(file.waitForExistence(timeout: 15), app.debugDescription)
+        attach(app, "files-on")
     }
 }
 #endif
