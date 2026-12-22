@@ -9,7 +9,7 @@ final class PostQuantumKeyUITests: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
 
     private func attach(_ app: XCUIApplication, _ name: String) {
-        let shot = XCTAttachment(screenshot: app.screenshot())
+        let shot = XCTAttachment(screenshot: app.windows.firstMatch.screenshot()) // not the whole Mac screen
         shot.name = name
         shot.lifetime = .keepAlways
         add(shot)
@@ -105,9 +105,11 @@ final class PostQuantumKeyUITests: XCTestCase {
         hostRow.hit()
         // An alert on iPhone; on the Mac the same prompt is not reported as one.
         let accept = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Accept' OR title BEGINSWITH 'Accept'")).firstMatch
-        XCTAssertTrue(accept.waitForExistence(timeout: 10), "no Accept on the host-key prompt\n\(app.debugDescription)")
-        accept.hit()
-        XCTAssertTrue(accept.waitForNonExistence(timeout: 5), "host-key prompt still up")
+        // Only on the first login: after that the server is trusted.
+        if accept.waitForExistence(timeout: 6) {
+            accept.hit()
+            XCTAssertTrue(accept.waitForNonExistence(timeout: 5), "host-key prompt still up")
+        }
         let failed = app.staticTexts["Connection Failed"]
         let deadline = Date().addingTimeInterval(20)
         while Date() < deadline, app.activityIndicators.firstMatch.exists, !failed.exists {
@@ -116,5 +118,7 @@ final class PostQuantumKeyUITests: XCTestCase {
         Thread.sleep(forTimeInterval: 3)
         attach(app, "p2-connected")
         XCTAssertFalse(failed.exists, "connection failed: \(app.debugDescription)")
+        // Themes can only be changed on a live session.
+        XCTAssertTrue(app.buttons["Terminal Theme"].firstMatch.isEnabled, "not connected: \(app.debugDescription)")
     }
 }

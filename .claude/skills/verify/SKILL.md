@@ -659,6 +659,10 @@ reboot: run `make-demo-repo.sh` before capturing.
 These take over the Mac's screen, mouse and keyboard while they run. Ask first,
 and stop when asked.
 
+The screen must be unlocked, for the clicks and for the Keychain (a locked Mac
+gives errSecInteractionNotAllowed, -25308). Run them under `caffeinate -di
+<command>`: it keeps the Mac from locking and stops by itself with the command.
+
 ```bash
 DD=<derived data dir>; F=(-project pockterm.xcodeproj -scheme pocktermUI -destination 'platform=macOS,variant=Mac Catalyst' -derivedDataPath $DD)
 xcodebuild build-for-testing "${F[@]}" -skipPackagePluginValidation -skipMacroValidation -allowProvisioningUpdates
