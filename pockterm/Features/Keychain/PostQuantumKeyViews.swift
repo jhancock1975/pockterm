@@ -7,13 +7,13 @@ struct SecureEnclaveNote: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label {
-                Text("Why not the Secure Enclave? Blame Apple.")
+                Text("Why not the Secure Enclave?")
                     .font(.headline)
             } icon: {
                 Image(systemName: "exclamationmark.triangle.fill")
                     .foregroundStyle(.orange)
             }
-            Text("OpenSSH's post-quantum key pairs ML-DSA-44 with Ed25519, and Apple's Secure Enclave supports neither: Apple only offers the larger ML-DSA-65 and ML-DSA-87, and no Ed25519 at all. So Pockterm has to keep this key in your Keychain instead. It stays on this device, is available only while the device is unlocked, and is not synced to iCloud.")
+            Text("OpenSSH's post-quantum key pairs ML-DSA-44 with Ed25519. Apple does not currently support either one in the Secure Enclave, which offers only the larger ML-DSA-65 and ML-DSA-87 and no Ed25519. So Pockterm keeps this key in your Keychain instead. It stays on this device, is available only while the device is unlocked, and is not synced to iCloud.")
                 .font(.subheadline)
             Text("Want it in the Secure Enclave? Tell Apple at [feedbackassistant.apple.com](https://feedbackassistant.apple.com).")
                 .font(.subheadline)

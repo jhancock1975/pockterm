@@ -25,7 +25,7 @@ final class PostQuantumKeyUITests: XCTestCase {
         XCTAssertTrue(item.waitForExistence(timeout: 5), app.debugDescription)
         item.tap()
 
-        let note = app.staticTexts["Why not the Secure Enclave? Blame Apple."]
+        let note = app.staticTexts["Why not the Secure Enclave?"]
         XCTAssertTrue(note.waitForExistence(timeout: 5), app.debugDescription)
         attach(app, "1-sheet")
         let label = app.textFields["Label"]
@@ -37,7 +37,7 @@ final class PostQuantumKeyUITests: XCTestCase {
         XCTAssertTrue(row.waitForExistence(timeout: 10), app.debugDescription)
         attach(app, "2-list")
         row.tap()
-        XCTAssertTrue(app.staticTexts["Why not the Secure Enclave? Blame Apple."].waitForExistence(timeout: 5),
+        XCTAssertTrue(app.staticTexts["Why not the Secure Enclave?"].waitForExistence(timeout: 5),
                       app.debugDescription)
         attach(app, "3-detail")
     }
