@@ -3,6 +3,7 @@
 #
 #   scripts/package-release            # archive + export App Store ipa
 #   scripts/package-release --archive  # archive only
+#   scripts/package-release --mac      # Mac App Store pkg (Mac Catalyst)
 #
 # Two defences against leaking build paths into the shipped binary. Clang bakes
 # __FILE__ strings from C dependencies (swift-crypto's BoringSSL) into the
@@ -26,6 +27,18 @@ DERIVED="$BUILD_ROOT/dd"
 ARCHIVE="$BUILD_ROOT/pockterm.xcarchive"
 EXPORT_DIR="$BUILD_ROOT/export"
 OUT=build/release
+MODE=${1:-}
+DEST='generic/platform=iOS'
+APP_BIN=pockterm.app/pockterm
+PROFILE="Pockterm App Store"
+MAC_FLAGS=()
+if [[ "$MODE" == "--mac" ]]; then
+    DEST='generic/platform=macOS,variant=Mac Catalyst'
+    APP_BIN=pockterm.app/Contents/MacOS/pockterm
+    PROFILE="Pockterm Mac App Store"
+    OUT=build/release-mac
+    MAC_FLAGS=(-skipMacroValidation)
+fi
 
 rm -rf "$BUILD_ROOT"
 mkdir -p "$DERIVED" "$OUT"
@@ -40,14 +53,14 @@ echo "==> archiving (neutral derived-data path: $DERIVED)"
 CHECKOUTS="$DERIVED/SourcePackages/checkouts/"
 PREFIX_MAP="-ffile-prefix-map=$CHECKOUTS= -ffile-prefix-map=/private$CHECKOUTS= -ffile-prefix-map=$PWD/="
 xcodebuild -project pockterm.xcodeproj -scheme pockterm \
-    -configuration Release -destination 'generic/platform=iOS' \
+    -configuration Release -destination "$DEST" \
     -derivedDataPath "$DERIVED" -archivePath "$ARCHIVE" \
-    -skipPackagePluginValidation \
+    -skipPackagePluginValidation ${MAC_FLAGS[@]+"${MAC_FLAGS[@]}"} \
     OTHER_CFLAGS="\$(inherited) $PREFIX_MAP" \
     OTHER_CPLUSPLUSFLAGS="\$(inherited) $PREFIX_MAP" \
     -allowProvisioningUpdates archive
 
-BIN="$ARCHIVE/Products/Applications/pockterm.app/pockterm"
+BIN="$ARCHIVE/Products/Applications/$APP_BIN"
 echo
 echo "==> identity check on the archived binary"
 LEAKS=$(strings -a "$BIN" | grep -oE '/Users/[A-Za-z0-9._-]+' | sort -u || true)
@@ -68,14 +81,19 @@ else
     echo "   ok no absolute build paths at all"
 fi
 
-if [[ "${1:-}" == "--archive" ]]; then
+if [[ "$MODE" == "--archive" ]]; then
     cp -R "$ARCHIVE" "$OUT/" && echo && echo "archive: $OUT/$(basename "$ARCHIVE")"
     exit 0
 fi
 
 echo
 echo "==> exporting for App Store"
-cat > "$BUILD_ROOT/ExportOptions.plist" <<'PLIST'
+INSTALLER=""
+if [[ "$MODE" == "--mac" ]]; then
+    # The App Store takes a Mac app as an installer package, signed separately.
+    INSTALLER="<key>installerSigningCertificate</key><string>3rd Party Mac Developer Installer</string>"
+fi
+cat > "$BUILD_ROOT/ExportOptions.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -86,9 +104,10 @@ cat > "$BUILD_ROOT/ExportOptions.plist" <<'PLIST'
     <key>uploadSymbols</key><true/>
     <key>signingStyle</key><string>manual</string>
     <key>signingCertificate</key><string>Apple Distribution</string>
+    $INSTALLER
     <key>provisioningProfiles</key>
     <dict>
-        <key>John-Hancock.pockterm</key><string>Pockterm App Store</string>
+        <key>John-Hancock.pockterm</key><string>$PROFILE</string>
     </dict>
 </dict>
 </plist>
@@ -100,8 +119,8 @@ PLIST
 # error". The "Pockterm App Store" profile already exists, so signing against it
 # directly needs no Admin key and no Xcode GUI.
 PROFILE_DIR="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
-if ! grep -qla "Pockterm App Store" "$PROFILE_DIR"/*.mobileprovision 2>/dev/null; then
-    echo "!! the 'Pockterm App Store' provisioning profile is not installed."
+if ! grep -qla "<string>$PROFILE</string>" "$PROFILE_DIR"/* 2>/dev/null; then
+    echo "!! the '$PROFILE' provisioning profile is not installed."
     echo "   Fetch and install it with:"
     echo "     scripts/fetch-provisioning-profile"
     exit 1
@@ -126,12 +145,15 @@ MSG
 fi
 
 cp -R "$ARCHIVE" "$OUT/" 2>/dev/null || true
-cp "$EXPORT_DIR"/*.ipa "$OUT/" 2>/dev/null || true
+cp "$EXPORT_DIR"/*.{ipa,pkg} "$OUT/" 2>/dev/null || true
 
 echo
 echo "artifacts in $OUT:"
 ls -la "$OUT" | tail -n +2
 echo
+if [[ "$MODE" == "--mac" ]]; then
+    echo "Next: upload $OUT/pockterm.pkg the same way as below, with -t macos"
+fi
 echo "Next: upload with"
 echo "  xcrun altool --upload-app -f $OUT/pockterm.ipa -t ios \\"
 echo "    --apiKey WVYS8ZU585 --apiIssuer \$(grep -oE '[0-9a-f-]{36}' ~/Documents/Apps/pockterm/key-issuer-id.txt)"

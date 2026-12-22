@@ -1,6 +1,6 @@
 #!/bin/bash
-# Downloads the "Pockterm App Store" distribution profile from App Store Connect
-# and installs it where xcodebuild looks, so package-release can sign manually.
+# Downloads the iPhone and Mac App Store distribution profiles from App Store
+# Connect and installs them where xcodebuild looks, so package-release can sign manually.
 #
 # Manual signing avoids automatic signing's need to MINT a profile, which
 # headless requires an Admin-role API key. Reading an existing profile only
@@ -27,17 +27,17 @@ r = requests.get("https://api.appstoreconnect.apple.com/v1/profiles",
                  headers={"Authorization": f"Bearer {token}"},
                  params={"limit": 50}, timeout=60)
 r.raise_for_status()
-match = next((p for p in r.json()["data"]
-              if p["attributes"]["name"] == "Pockterm App Store"
-              and p["attributes"]["profileState"] == "ACTIVE"), None)
-if not match:
-    raise SystemExit("no ACTIVE 'Pockterm App Store' profile found")
-
-attrs = match["attributes"]
 dest = pathlib.Path.home() / "Library/Developer/Xcode/UserData/Provisioning Profiles"
 dest.mkdir(parents=True, exist_ok=True)
-out = dest / f"{attrs['uuid']}.mobileprovision"
-out.write_bytes(base64.b64decode(attrs["profileContent"]))
-print(f"installed {attrs['name']} ({attrs['profileType']}, expires {attrs['expirationDate'][:10]})")
-print(f"  -> {out}")
+for name, suffix in (("Pockterm App Store", "mobileprovision"), ("Pockterm Mac App Store", "provisionprofile")):
+    match = next((p for p in r.json()["data"]
+                  if p["attributes"]["name"] == name
+                  and p["attributes"]["profileState"] == "ACTIVE"), None)
+    if not match:
+        raise SystemExit(f"no ACTIVE '{name}' profile found")
+    attrs = match["attributes"]
+    out = dest / f"{attrs['uuid']}.{suffix}"
+    out.write_bytes(base64.b64decode(attrs["profileContent"]))
+    print(f"installed {attrs['name']} ({attrs['profileType']}, expires {attrs['expirationDate'][:10]})")
+    print(f"  -> {out}")
 PY
