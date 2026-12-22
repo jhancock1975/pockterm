@@ -110,9 +110,9 @@ def build(code, template, data):
             return ">" + lead + strings[str(idx)] + trail + "<"
         return m.group(0)
     body = NODE.sub(repl, body)
-    # The post-quantum cards are not text nodes, so adding them did not renumber
+    # These cards are not text nodes, so adding them did not renumber
     # the copy above: each lives under its marker's name in content.json.
-    for name in ("pq", "pqkeys"):
+    for name in ("pq", "pqkeys", "mac"):
         card = data[name][code]
         body = sub_once(f"<!--{name}-->", '<div class="card">\n      <h3>%s</h3>\n      <p>%s</p>\n    </div>'
                         % (attr(card["title"]), attr(card["body"])), body)

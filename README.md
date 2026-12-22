@@ -4,7 +4,7 @@
 
 # Pockterm
 
-**A native SSH and SFTP client for iPhone. Free, open source, with no account and no tracking.**
+**A native SSH and SFTP client for iPhone, iPad and Mac. Free, open source, with no account and no tracking.**
 
 English | [简体中文](README.zh-CN.md)
 
@@ -120,8 +120,9 @@ swift-crypto package Pockterm already uses: no new dependency. Design notes:
 
 ## Requirements
 
-iOS 18.0 or later, on iPhone or iPad. The post-quantum key exchange needs
-iOS 26 or later; on older systems Pockterm uses the classical one.
+iOS 18.0 or later on iPhone or iPad, or macOS 15 or later on a Mac. The
+post-quantum key exchange needs iOS 26 or macOS 26; on older systems Pockterm
+uses the classical one.
 
 ## Building from source
 

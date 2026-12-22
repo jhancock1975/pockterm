@@ -6,6 +6,7 @@ version was prepared for review.
 
 ## 1.19 — December 2026
 
+- Pockterm for Mac, free, for macOS 15 or later.
 - Post-quantum SSH keys. Pockterm can now generate and import ssh-mldsa44-ed25519 keys, which pair ML-DSA-44 with Ed25519, and log in with them to OpenSSH servers that accept this key type. Keychain > + > Generate Post-Quantum Key.
 - The key stays in your Keychain on this device, is available only while the device is unlocked and is never synced to iCloud. Passphrase-protected keys made with ssh-keygen import too.
 
