@@ -19,6 +19,31 @@ extension XCUIApplication {
     /// A button, menu button or menu item by its label (or a menu item's
     /// title), so the same step finds an iPhone navigation-bar button and a
     /// Mac toolbar menu. Fails the test if none appears within 5 s.
+    /// Opens a menu button and picks an item, clicking the button again if
+    /// the menu did not open (on the Mac a click can go to activating the window).
+    func pick(_ item: String, from menu: String, or other: String? = nil,
+              file: StaticString = #filePath, line: UInt = #line) {
+        let button = control(menu, or: other, file: file, line: line)
+        let names = [item]
+        let types = [XCUIElement.ElementType.button, .menuItem].map(\.rawValue)
+        let entry = descendants(matching: .any).matching(NSPredicate(format:
+            "(label IN %@ OR title IN %@) AND elementType IN %@", names, names, types)).firstMatch
+        for _ in 0..<3 {
+            button.hit()
+            if entry.waitForExistence(timeout: 2), entry.isHittable { entry.hit(); return }
+        }
+        XCTFail("menu \(menu) has no \(item)\n\(debugDescription)", file: file, line: line)
+    }
+
+    /// An option in an open picker: a button on iPhone, a pop-up menu item on Mac.
+    func option(_ name: String) -> XCUIElement {
+        #if targetEnvironment(macCatalyst)
+        menuItems.matching(NSPredicate(format: "title == %@ OR label == %@", name, name)).firstMatch
+        #else
+        buttons[name].firstMatch
+        #endif
+    }
+
     func control(_ name: String, or other: String? = nil,
                  file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         let names = [name] + (other.map { [$0] } ?? [])

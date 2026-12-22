@@ -20,8 +20,7 @@ final class PostQuantumKeyUITests: XCTestCase {
         app.launch()
         app.openTab("Keychain")
 
-        app.control("Add Key", or: "Add").hit() // the + menu: navigation bar on iPhone, window toolbar on Mac
-        app.control("Generate Post-Quantum Key…").hit()
+        app.pick("Generate Post-Quantum Key…", from: "Add Key", or: "Add")
 
         let note = app.staticTexts["Why not the Secure Enclave?"]
         XCTAssertTrue(note.waitForExistence(timeout: 5), app.debugDescription)
@@ -56,8 +55,7 @@ final class PostQuantumKeyUITests: XCTestCase {
         app.openTab("Connections")
         let hostRow = app.buttons.matching(NSPredicate(format: "label CONTAINS 'pqhost'")).firstMatch
         if !hostRow.waitForExistence(timeout: 2) {
-            app.control("Add").hit() // navigation bar on iPhone, window toolbar on Mac
-            app.control("New Host").hit()
+            app.pick("New Host", from: "Add") // navigation bar on iPhone, window toolbar on Mac
             let label = app.textFields["Label"]
             XCTAssertTrue(label.waitForExistence(timeout: 5), app.debugDescription)
             label.hit(); label.typeText("pqhost")
@@ -69,13 +67,15 @@ final class PostQuantumKeyUITests: XCTestCase {
             attach(app, "p0-host")
             let newCreds = app.buttons["New Credentials"]
             if app.buttons["Dismiss Keyboard"].exists { app.buttons["Dismiss Keyboard"].hit() }
-            #if !targetEnvironment(macCatalyst) // the Mac sheet is tall enough
             for _ in 0..<6 where !(newCreds.exists && newCreds.isHittable) {
                 let anchor = app.staticTexts["Connection"].firstMatch
+                #if targetEnvironment(macCatalyst)
+                anchor.scroll(byDeltaX: 0, deltaY: -300) // scroll wheel; no drag on the Mac
+                #else
                 let from = anchor.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
                 from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: -400)))
+                #endif
             }
-            #endif
             newCreds.hit()
             let idLabel = app.textFields["Label"]
             XCTAssertTrue(idLabel.waitForExistence(timeout: 5), app.debugDescription)
@@ -87,7 +87,7 @@ final class PostQuantumKeyUITests: XCTestCase {
                 NSPredicate(format: "label CONTAINS 'None' OR value CONTAINS 'None'")).firstMatch
             XCTAssertTrue(keyPicker.waitForExistence(timeout: 5), app.debugDescription)
             keyPicker.hit()
-            let pqKey = app.buttons["pq"].firstMatch
+            let pqKey = app.option("pq")
             XCTAssertTrue(pqKey.waitForExistence(timeout: 5), app.debugDescription)
             pqKey.hit()
             attach(app, "p1-creds")
@@ -96,17 +96,18 @@ final class PostQuantumKeyUITests: XCTestCase {
                 "(label CONTAINS 'Credentials' OR label CONTAINS 'None') AND NOT label CONTAINS 'New' AND label != 'Credentials'")).firstMatch
             XCTAssertTrue(idPicker.waitForExistence(timeout: 5), app.debugDescription)
             idPicker.hit()
-            let item = app.buttons["pqcreds"].firstMatch
+            let item = app.option("pqcreds")
             XCTAssertTrue(item.waitForExistence(timeout: 5), app.debugDescription)
             item.hit()
             app.navigationBars.buttons["Save"].hit()
         }
         XCTAssertTrue(hostRow.waitForExistence(timeout: 5), app.debugDescription)
         hostRow.hit()
-        let hostKeyAlert = app.alerts["Verify Host Key"]
-        if hostKeyAlert.waitForExistence(timeout: 8) {
-            hostKeyAlert.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Accept'")).firstMatch.hit()
-        }
+        // An alert on iPhone; on the Mac the same prompt is not reported as one.
+        let accept = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Accept' OR title BEGINSWITH 'Accept'")).firstMatch
+        XCTAssertTrue(accept.waitForExistence(timeout: 10), "no Accept on the host-key prompt\n\(app.debugDescription)")
+        accept.hit()
+        XCTAssertTrue(accept.waitForNonExistence(timeout: 5), "host-key prompt still up")
         let failed = app.staticTexts["Connection Failed"]
         let deadline = Date().addingTimeInterval(20)
         while Date() < deadline, app.activityIndicators.firstMatch.exists, !failed.exists {
