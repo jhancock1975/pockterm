@@ -110,11 +110,12 @@ def build(code, template, data):
             return ">" + lead + strings[str(idx)] + trail + "<"
         return m.group(0)
     body = NODE.sub(repl, body)
-    # The post-quantum card is not a text node, so adding it did not renumber
-    # the copy above: it lives under "pq" in content.json.
-    pq = data["pq"][code]
-    body = sub_once(r"<!--pq-->", '<div class="card">\n      <h3>%s</h3>\n      <p>%s</p>\n    </div>'
-                    % (attr(pq["title"]), attr(pq["body"])), body)
+    # The post-quantum cards are not text nodes, so adding them did not renumber
+    # the copy above: each lives under its marker's name in content.json.
+    for name in ("pq", "pqkeys"):
+        card = data[name][code]
+        body = sub_once(f"<!--{name}-->", '<div class="card">\n      <h3>%s</h3>\n      <p>%s</p>\n    </div>'
+                        % (attr(card["title"]), attr(card["body"])), body)
     if code in data.get("no_ai", []):
         # China mainland has no AI assistant (AIAvailability), and it reads
         # the Simplified Chinese page: drop the Assist card there.
