@@ -134,3 +134,6 @@ GoogleService-Info.plist
 
 # Snapshot taken by the verify skill while its harness target is installed.
 *.pbxproj.verifybak
+
+# Private working notes, never published
+*.local.md
