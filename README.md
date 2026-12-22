@@ -292,6 +292,10 @@ Bug reports and pull requests are welcome, through
 - New UI strings go in `Localizable.xcstrings`. If you can't translate them,
   leave them in English and I'll sort out the other fourteen.
 
+Muse, Meta's AI agent, is a contributor: it added the Meta (Muse) AI
+provider (#33) and the Get an API key links (#35), and it helps with release
+announcements.
+
 ## Status
 
 Free, and staying that way. Actively developed — see
