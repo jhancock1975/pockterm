@@ -48,7 +48,7 @@ fork of it, we keep two forks under our own account:
 - **`jhancock1975/swift-nio-ssh`** — Apple's 0.15.5 plus that API. Tag
   `0.15.5-pockterm.2`.
 - **`jhancock1975/Citadel`** — Citadel 0.12.0 on that fork, with swift-crypto 5
-  and BigInt 6. Tag `0.12.0-pockterm.2`.
+  and BigInt 6. Tag `0.12.0-pockterm.4`.
 
 Both are pinned exactly in the project. bigint, swift-crypto and swift-nio-ssh
 are no longer held back by Citadel.

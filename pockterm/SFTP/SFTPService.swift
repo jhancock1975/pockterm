@@ -29,7 +29,19 @@ actor SFTPService {
         }
         client = connection
         negotiatedKeyExchange = try? await connection.negotiatedKeyExchangeAlgorithm()
-        sftp = try await connection.openSFTP()
+        do {
+            sftp = try await connection.openSFTP()
+        } catch {
+            // The SSH login worked, so don't leave it open behind the error.
+            await disconnect()
+            throw Self.openError(error)
+        }
+    }
+
+    /// Says so plainly when the server has SFTP turned off.
+    static func openError(_ error: Error) -> Error {
+        if case CitadelError.channelFailure = error { return SSHEngineError.sftpUnavailable }
+        return error
     }
 
     func homeDirectory() async throws -> String {

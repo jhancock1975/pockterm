@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jhancock1975/Citadel.git",
       "state" : {
-        "revision" : "f85fa557058821144073c4ae93c574ed4f8cac20",
-        "version" : "0.12.0-pockterm.2"
+        "revision" : "9ae95fc4c19416cdc5fdf9607ef7f4e8f722ce38",
+        "version" : "0.12.0-pockterm.4"
       }
     },
     {

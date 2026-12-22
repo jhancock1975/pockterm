@@ -761,7 +761,7 @@
 			repositoryURL = "https://github.com/jhancock1975/Citadel.git";
 			requirement = {
 				kind = exactVersion;
-				version = "0.12.0-pockterm.2";
+				version = "0.12.0-pockterm.4";
 			};
 		};
 		FAB56937996A0B7C9FECB1FC /* XCRemoteSwiftPackageReference "swift-nio-ssh" */ = {

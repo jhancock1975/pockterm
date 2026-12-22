@@ -7,10 +7,12 @@ import NIOSSH
 enum SSHEngineError: Error, LocalizedError {
     case notConnected
     case invalidKey
+    case sftpUnavailable
     var errorDescription: String? {
         switch self {
         case .notConnected: return String(localized: "Not connected")
         case .invalidKey: return String(localized: "Invalid private key")
+        case .sftpUnavailable: return String(localized: "This server doesn't offer file transfer (SFTP).")
         }
     }
 }
