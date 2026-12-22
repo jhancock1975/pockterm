@@ -34,7 +34,7 @@ end
 add_pkg(project, app, 'https://github.com/migueldeicaza/SwiftTerm.git',
         { kind: 'versionRange', minimumVersion: '1.20.0', maximumVersion: '1.99.0' }, 'SwiftTerm')
 add_pkg(project, app, 'https://github.com/jhancock1975/Citadel.git',
-        { kind: 'exactVersion', version: '0.12.0-pockterm.2' }, 'Citadel')
+        { kind: 'exactVersion', version: '0.12.0-pockterm.4' }, 'Citadel')
 # swift-nio-ssh is a pin only (no product of its own): the fork is declared at
 # the root so Citadel's dependency on it resolves to our tag.
 pin = project.root_object.package_references.find { |r| r.respond_to?(:repositoryURL) && r.repositoryURL == 'https://github.com/jhancock1975/swift-nio-ssh.git' }

@@ -24,3 +24,25 @@ import Citadel
     let error = NSError(domain: "test", code: 1, userInfo: [NSLocalizedDescriptionKey: "The disk is full."])
     #expect(SFTPErrorText.describe(error) == "The disk is full.")
 }
+
+@Test func refusedSFTPReadsAsAServerWithoutFileTransfer() {
+    guard case SSHEngineError.sftpUnavailable = SFTPService.openError(CitadelError.channelFailure) else {
+        Issue.record("a refused subsystem should read as SFTP being unavailable")
+        return
+    }
+    #expect(SFTPService.openError(SSHEngineError.notConnected) is SSHEngineError)
+}
+
+/// Needs an sshd without an sftp subsystem on 2298 that accepts the fixture
+/// key; passes trivially without one.
+@Test(.timeLimit(.minutes(1))) @MainActor func sftpWithoutSubsystemFailsInsteadOfHanging() async throws {
+    guard sshReachable(host: "127.0.0.1", port: 2298),
+          let user = ProcessInfo.processInfo.environment["POCKTERM_PQ_USER"] else { return }
+    let creds = SSHCredentials(host: "127.0.0.1", port: 2298, username: user,
+                               auth: .openSSHKey(pem: PostQuantumFixtures.key, passphrase: nil))
+    var message = "connected"
+    do { try await SFTPService().connect(creds) { _ in true } }
+    catch { message = "\(error)" }
+    print("SFTP_PROBE", message)
+    #expect(message == "sftpUnavailable")
+}

@@ -42096,6 +42096,94 @@
         }
       }
     },
+    "This server doesn't offer file transfer (SFTP).": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا الخادم لا يوفّر نقل الملفات (SFTP)."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτός ο διακομιστής δεν προσφέρει μεταφορά αρχείων (SFTP)."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este servidor no ofrece transferencia de archivos (SFTP)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce serveur ne propose pas le transfert de fichiers (SFTP)."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השרת הזה אינו מציע העברת קבצים (SFTP)."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह सर्वर फ़ाइल ट्रांसफ़र (SFTP) की सुविधा नहीं देता।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo server non offre il trasferimento di file (SFTP)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このサーバはファイル転送（SFTP）に対応していません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 서버는 파일 전송(SFTP)을 제공하지 않습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот сервер не поддерживает передачу файлов (SFTP)."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ సర్వర్ ఫైల్ బదిలీని (SFTP) అందించదు."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цей сервер не підтримує передавання файлів (SFTP)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此服务器不提供文件传输（SFTP）。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此伺服器不提供檔案傳輸（SFTP）。"
+          }
+        }
+      }
+    },
     "This session was closed after being idle. You can change how long sessions stay connected.": {
       "localizations": {
         "ar": {
