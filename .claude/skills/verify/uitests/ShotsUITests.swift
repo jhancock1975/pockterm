@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // iPhone/iPad gestures and simulator hooks
 import XCTest
 
 /// Captures the four App Store screenshots in whatever language the runner is
@@ -151,3 +152,4 @@ final class ShotsUITests: XCTestCase {
         add(a)
     }
 }
+#endif

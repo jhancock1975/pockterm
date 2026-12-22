@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // iPhone/iPad gestures and simulator hooks
 import XCTest
 
 /// Post-quantum key exchange, end to end in the simulator.
@@ -208,3 +209,4 @@ final class PostQuantumUITests: XCTestCase {
         attach(app, "pq-7-require-ok")
     }
 }
+#endif

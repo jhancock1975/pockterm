@@ -3,8 +3,43 @@ import XCTest
 /// Tab navigation that works on both idioms. iPhone has a bottom UITabBar;
 /// iPad (iOS 26, sidebar-adaptable) has a floating top bar whose overflow
 /// hides later tabs, plus a sidebar button that lists every tab.
+extension XCUIElement {
+    /// A tap on iPhone and iPad, a real mouse click on Mac: Catalyst's
+    /// synthesized taps do not reach sidebar rows or toolbar menus.
+    func hit() {
+        #if targetEnvironment(macCatalyst)
+        click()
+        #else
+        tap()
+        #endif
+    }
+}
+
 extension XCUIApplication {
+    /// A button, menu button or menu item by its label (or a menu item's
+    /// title), so the same step finds an iPhone navigation-bar button and a
+    /// Mac toolbar menu. Fails the test if none appears within 5 s.
+    func control(_ name: String, or other: String? = nil,
+                 file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        let names = [name] + (other.map { [$0] } ?? [])
+        let types = [XCUIElement.ElementType.button, .menuButton, .menuItem].map(\.rawValue)
+        let found = descendants(matching: .any).matching(NSPredicate(format:
+            "(label IN %@ OR title IN %@) AND elementType IN %@", names, names, types)).firstMatch
+        XCTAssertTrue(found.waitForExistence(timeout: 5), "no control \(names)\n\(debugDescription)",
+                      file: file, line: line)
+        return found
+    }
+
     func openTab(_ name: String) {
+        #if targetEnvironment(macCatalyst)
+        // Mac: the sidebar is always showing, one row per tab.
+        let row = cells.matching(NSPredicate(format: "label == %@", name)).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "sidebar has no \(name)\n\(debugDescription)")
+        activate()
+        row.click()
+        sleep(1)
+        return
+        #else
         let bar = tabBars.firstMatch
         if bar.exists, bar.buttons[name].exists {
             bar.buttons[name].tap(); return
@@ -44,6 +79,7 @@ extension XCUIApplication {
         // Collapse it again if it stayed open, so it does not cover what the
         // test does next.
         if item.exists, item.isHittable, toggle.exists, toggle.isHittable { toggle.tap() }
+        #endif
     }
 }
 

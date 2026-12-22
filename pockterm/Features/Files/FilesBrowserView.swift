@@ -480,7 +480,7 @@ private struct FilesBrowserAlerts: ViewModifier {
     func body(content: Content) -> some View {
         content
             .alert("New Folder", isPresented: $showingNewFolder) {
-                TextField("Name", text: $newFolderName)
+                TextField("Name", text: $newFolderName).technicalField()
                 Button("Create") {
                     let name = newFolderName; newFolderName = ""
                     if !name.isEmpty { Task { await model.makeDirectory(named: name) } }
@@ -488,7 +488,7 @@ private struct FilesBrowserAlerts: ViewModifier {
                 Button("Cancel", role: .cancel) { newFolderName = "" }
             }
             .alert("Rename", isPresented: renamePresented) {
-                TextField("Name", text: $renameText)
+                TextField("Name", text: $renameText).technicalField()
                 Button("Rename") {
                     if let file = renameTarget, !renameText.isEmpty {
                         let newName = renameText

@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // iPhone/iPad gestures and simulator hooks
 import XCTest
 
 /// Switches the iPad simulator's multitasking mode in the Settings app, for
@@ -31,3 +32,4 @@ final class IPadMultitaskingUITests: XCTestCase {
         add(a)
     }
 }
+#endif

@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // iPhone/iPad gestures and simulator hooks
 import XCTest
 
 /// Drives the app through a watchable demo while `simctl io recordVideo` runs
@@ -339,3 +340,4 @@ final class PreviewUITests: XCTestCase {
         beat("end")
     }
 }
+#endif

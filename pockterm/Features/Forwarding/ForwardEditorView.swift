@@ -31,7 +31,7 @@ struct ForwardEditorView: View {
 
                 if forward.type != .dynamic {
                     Section(forward.type == .local ? "Forward To (remote)" : "Forward To (local)") {
-                        TextField("Host", text: $forward.remoteHost)
+                        TextField("Host", text: $forward.remoteHost).technicalField()
                             .textInputAutocapitalization(.never).autocorrectionDisabled()
                         TextField("Port", value: $forward.remotePort, format: .technicalPort)
                             .keyboardType(.numberPad)

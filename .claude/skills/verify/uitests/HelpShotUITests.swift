@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // iPhone/iPad gestures and simulator hooks
 import XCTest
 
 /// Screenshots the Credentials & SSH Keys help topic.
@@ -73,3 +74,4 @@ final class HelpShotUITests: XCTestCase {
         add(a)
     }
 }
+#endif

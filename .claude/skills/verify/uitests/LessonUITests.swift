@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // iPhone/iPad gestures and simulator hooks
 import XCTest
 
 /// Footage for the "how to SSH from your iPhone" lesson video, filmed by
@@ -214,3 +215,4 @@ final class LessonUITests: XCTestCase {
         beat("end")
     }
 }
+#endif

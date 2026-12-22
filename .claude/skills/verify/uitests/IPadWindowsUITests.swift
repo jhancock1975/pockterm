@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // iPhone/iPad gestures and simulator hooks
 import XCTest
 
 /// iPad only: a second window of the app must not fight the first for the
@@ -139,3 +140,4 @@ final class IPadWindowsUITests: XCTestCase {
         add(a)
     }
 }
+#endif

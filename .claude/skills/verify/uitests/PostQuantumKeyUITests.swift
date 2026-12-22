@@ -20,26 +20,30 @@ final class PostQuantumKeyUITests: XCTestCase {
         app.launch()
         app.openTab("Keychain")
 
-        app.navigationBars.buttons.firstMatch.tap() // the + button
-        let item = app.buttons["Generate Post-Quantum Key…"]
-        XCTAssertTrue(item.waitForExistence(timeout: 5), app.debugDescription)
-        item.tap()
+        app.control("Add Key", or: "Add").hit() // the + menu: navigation bar on iPhone, window toolbar on Mac
+        app.control("Generate Post-Quantum Key…").hit()
 
         let note = app.staticTexts["Why not the Secure Enclave?"]
         XCTAssertTrue(note.waitForExistence(timeout: 5), app.debugDescription)
         attach(app, "1-sheet")
         let label = app.textFields["Label"]
-        label.tap()
+        label.hit()
         label.typeText("pq")
-        app.buttons["generatePostQuantumKey"].tap()
+        let gen = app.buttons["generatePostQuantumKey"]
+        gen.hit()
+        // One click must do it: on the Mac, inline prediction used to eat it.
+        XCTAssertTrue(gen.waitForNonExistence(timeout: 5), "Generate needed a second click")
 
-        let row = app.staticTexts["pq"]
+        let row = app.staticTexts["pq"].firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 10), app.debugDescription)
         attach(app, "2-list")
-        row.tap()
+        row.hit()
         XCTAssertTrue(app.staticTexts["Why not the Secure Enclave?"].waitForExistence(timeout: 5),
                       app.debugDescription)
         attach(app, "3-detail")
+        // Leaves the public line on the clipboard (pbpaste on the Mac) for
+        // the authorized_keys of the test sshd that testPQ2 logs in to.
+        app.buttons["Copy Public Key"].hit()
     }
 
     /// Logs in through the app's own screens with the "pq" key from
@@ -52,54 +56,56 @@ final class PostQuantumKeyUITests: XCTestCase {
         app.openTab("Connections")
         let hostRow = app.buttons.matching(NSPredicate(format: "label CONTAINS 'pqhost'")).firstMatch
         if !hostRow.waitForExistence(timeout: 2) {
-            app.navigationBars.buttons["Add"].tap()
-            app.buttons["New Host"].tap()
+            app.control("Add").hit() // navigation bar on iPhone, window toolbar on Mac
+            app.control("New Host").hit()
             let label = app.textFields["Label"]
             XCTAssertTrue(label.waitForExistence(timeout: 5), app.debugDescription)
-            label.tap(); label.typeText("pqhost")
+            label.hit(); label.typeText("pqhost")
             let addr = app.textFields["Address"]
-            addr.tap(); addr.typeText("127.0.0.1")
+            addr.hit(); addr.typeText("127.0.0.1")
             let port = app.textFields["Port"]
-            port.tap()
+            port.hit()
             port.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 6) + "2298")
             attach(app, "p0-host")
             let newCreds = app.buttons["New Credentials"]
-            if app.buttons["Dismiss Keyboard"].exists { app.buttons["Dismiss Keyboard"].tap() }
+            if app.buttons["Dismiss Keyboard"].exists { app.buttons["Dismiss Keyboard"].hit() }
+            #if !targetEnvironment(macCatalyst) // the Mac sheet is tall enough
             for _ in 0..<6 where !(newCreds.exists && newCreds.isHittable) {
                 let anchor = app.staticTexts["Connection"].firstMatch
                 let from = anchor.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
                 from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: -400)))
             }
-            newCreds.tap()
+            #endif
+            newCreds.hit()
             let idLabel = app.textFields["Label"]
             XCTAssertTrue(idLabel.waitForExistence(timeout: 5), app.debugDescription)
-            idLabel.tap(); idLabel.typeText("pqcreds")
+            idLabel.hit(); idLabel.typeText("pqcreds")
             let user = app.textFields["Username"]
-            user.tap(); user.typeText(ProcessInfo.processInfo.environment["PQ_USER"] ?? "john")
-            app.segmentedControls.buttons["Key"].tap()
+            user.hit(); user.typeText(ProcessInfo.processInfo.environment["PQ_USER"] ?? "john")
+            app.segmentedControls.buttons["Key"].hit()
             let keyPicker = app.buttons.matching(
                 NSPredicate(format: "label CONTAINS 'None' OR value CONTAINS 'None'")).firstMatch
             XCTAssertTrue(keyPicker.waitForExistence(timeout: 5), app.debugDescription)
-            keyPicker.tap()
+            keyPicker.hit()
             let pqKey = app.buttons["pq"].firstMatch
             XCTAssertTrue(pqKey.waitForExistence(timeout: 5), app.debugDescription)
-            pqKey.tap()
+            pqKey.hit()
             attach(app, "p1-creds")
-            app.navigationBars.buttons["Save"].tap()
+            app.navigationBars.buttons["Save"].hit()
             let idPicker = app.buttons.matching(NSPredicate(format:
                 "(label CONTAINS 'Credentials' OR label CONTAINS 'None') AND NOT label CONTAINS 'New' AND label != 'Credentials'")).firstMatch
             XCTAssertTrue(idPicker.waitForExistence(timeout: 5), app.debugDescription)
-            idPicker.tap()
+            idPicker.hit()
             let item = app.buttons["pqcreds"].firstMatch
             XCTAssertTrue(item.waitForExistence(timeout: 5), app.debugDescription)
-            item.tap()
-            app.navigationBars.buttons["Save"].tap()
+            item.hit()
+            app.navigationBars.buttons["Save"].hit()
         }
         XCTAssertTrue(hostRow.waitForExistence(timeout: 5), app.debugDescription)
-        hostRow.tap()
+        hostRow.hit()
         let hostKeyAlert = app.alerts["Verify Host Key"]
         if hostKeyAlert.waitForExistence(timeout: 8) {
-            hostKeyAlert.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Accept'")).firstMatch.tap()
+            hostKeyAlert.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Accept'")).firstMatch.hit()
         }
         let failed = app.staticTexts["Connection Failed"]
         let deadline = Date().addingTimeInterval(20)

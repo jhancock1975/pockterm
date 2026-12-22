@@ -33,7 +33,7 @@ struct GeneratePostQuantumKeyView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Label", text: $label)
+                    TextField("Label", text: $label).technicalField()
                 } footer: {
                     Text("Creates a post-quantum key pair (ML-DSA-44 + Ed25519) stored in the Keychain. The server needs OpenSSH 10.6 or later.")
                 }

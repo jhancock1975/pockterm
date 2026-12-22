@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // iPhone/iPad gestures and simulator hooks
 import XCTest
 
 /// Glasses mode and the key bar. Run on a glasses simulator
@@ -470,3 +471,4 @@ final class GlassesKeyBarUITests: XCTestCase {
         return XCTWaiter().wait(for: [p], timeout: 5) == .completed
     }
 }
+#endif
