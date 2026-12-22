@@ -40,6 +40,7 @@ struct KeysListView: View {
                                         .lineLimit(1).truncationMode(.middle)
                                         .foregroundStyle(.tertiary)
                                 }
+                                .macRowPadding()
                             }
                         }
                         .onDelete(perform: delete)
@@ -61,7 +62,7 @@ struct KeysListView: View {
                 .accessibilityLabel(Text("Add Key"))
             }
             .sheet(isPresented: $showImport) {
-                ImportKeyView(secretStore: secretStore)
+                ImportKeyView(secretStore: secretStore).macSheetSize()
             }
             .sheet(isPresented: $showGeneratePostQuantum) {
                 GeneratePostQuantumKeyView(label: $newKeyLabel, onGenerate: {
@@ -73,14 +74,14 @@ struct KeysListView: View {
                 })
             }
             .alert("Generate Ed25519 Key", isPresented: $showGenerate) {
-                TextField("Label", text: $newKeyLabel)
+                TextField("Label", text: $newKeyLabel).technicalField()
                 Button("Generate") { generate() }
                 Button("Cancel", role: .cancel) { newKeyLabel = "" }
             } message: {
                 Text("Creates a new key pair stored securely in the Keychain.")
             }
             .alert("Generate Secure Enclave Key", isPresented: $showGenerateEnclave) {
-                TextField("Label", text: $newKeyLabel)
+                TextField("Label", text: $newKeyLabel).technicalField()
                 Button("Generate") { Task { await generateEnclave() } }
                 Button("Cancel", role: .cancel) { newKeyLabel = "" }
             } message: {
@@ -99,10 +100,17 @@ struct KeysListView: View {
         let label = newKeyLabel.isEmpty ? "key-\(Int(Date().timeIntervalSince1970))" : newKeyLabel
         let gen = KeyManager.generateEd25519(comment: "\(label)@pockterm")
         let rec = SSHKeyRecord(label: label, keyType: gen.keyType, publicKeyOpenSSH: gen.publicKeyOpenSSH)
-        try? secretStore.setString(gen.privateKeyPEM, for: rec.id.uuidString)
+        newKeyLabel = ""
+        do {
+            try secretStore.setString(gen.privateKeyPEM, for: rec.id.uuidString)
+        } catch {
+            // A key whose private half never reached the Keychain would list
+            // fine and then fail every connection, so don't keep it.
+            enclaveError = error.localizedDescription
+            return
+        }
         ctx.insert(rec)
         try? ctx.save()
-        newKeyLabel = ""
     }
 
     private func generatePostQuantum() {
@@ -126,10 +134,11 @@ struct KeysListView: View {
         let label = newKeyLabel.isEmpty ? "key-\(Int(Date().timeIntervalSince1970))" : newKeyLabel
         newKeyLabel = ""
         do {
-            guard LAContext().canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil) else {
+            guard Biometry.isAvailable else {
                 throw EnclaveKeyError.biometryUnavailable
             }
-            let gen = try EnclaveKey.generate(comment: "\(label)@pockterm")
+            let gen = try EnclaveKey.generate(comment: "\(label)@pockterm",
+                                              requireBiometry: Biometry.guardsNewKeys)
             guard let blob = EnclaveKey.blob(fromPEM: gen.privateKeyPEM) else { return }
             _ = try await EnclaveKey.unlock(
                 blob: blob, reason: String(localized: "Confirm it's you to finish making the key."))
@@ -141,6 +150,10 @@ struct KeysListView: View {
         } catch EnclaveKeyError.cancelled {
             // Nothing saved; the user changed their mind.
         } catch {
+            NSLog("Secure Enclave key failed: \(error)")
+            // The Generate alert is still closing; a second alert raised in the
+            // same moment is dropped on the Mac, which left no message at all.
+            try? await Task.sleep(for: .milliseconds(500))
             enclaveError = error.localizedDescription
         }
     }

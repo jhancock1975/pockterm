@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // iPhone/iPad gestures and simulator hooks
 import XCTest
 
 /// iPad with a hardware keyboard: typed keys, Ctrl-C and arrow-key history
@@ -49,3 +50,4 @@ final class IPadHardwareKeyboardUITests: XCTestCase {
         add(a)
     }
 }
+#endif

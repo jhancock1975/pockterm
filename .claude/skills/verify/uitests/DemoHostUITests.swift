@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // iPhone/iPad gestures and simulator hooks
 import XCTest
 
 /// Pre-submission check: log in to the App Review demo host the way a reviewer
@@ -237,3 +238,4 @@ final class DemoHostUITests: XCTestCase {
         add(shot)
     }
 }
+#endif

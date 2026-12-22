@@ -4,7 +4,7 @@
 
 # Pockterm
 
-**原生的 iPhone / iPad SSH 与 SFTP 客户端。免费、开源，无需账号，没有任何追踪。**
+**原生的 iPhone / iPad / Mac SSH 与 SFTP 客户端。免费、开源，无需账号，没有任何追踪。**
 
 [English](README.md) | 简体中文
 
@@ -64,7 +64,7 @@
 
 ## 系统要求
 
-iOS 18.0 或更高版本，iPhone 或 iPad。后量子密钥交换需要 iOS 26 或更高版本；更早的系统使用经典密钥交换。
+iPhone 或 iPad 需要 iOS 18.0 或更高版本，Mac 需要 macOS 15 或更高版本。后量子密钥交换需要 iOS 26 / macOS 26 或更高版本；更早的系统使用经典密钥交换。
 
 ## 从源码构建
 

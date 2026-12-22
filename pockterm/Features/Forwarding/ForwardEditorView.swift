@@ -12,6 +12,7 @@ struct ForwardEditorView: View {
             Form {
                 Section("Forward") {
                     TextField("Label", text: $forward.label)
+                        .technicalField()
                     Picker("Type", selection: typeBinding) {
                         Text("Local").tag(ForwardType.local)
                         Text("Remote").tag(ForwardType.remote)
@@ -30,7 +31,7 @@ struct ForwardEditorView: View {
 
                 if forward.type != .dynamic {
                     Section(forward.type == .local ? "Forward To (remote)" : "Forward To (local)") {
-                        TextField("Host", text: $forward.remoteHost)
+                        TextField("Host", text: $forward.remoteHost).technicalField()
                             .textInputAutocapitalization(.never).autocorrectionDisabled()
                         TextField("Port", value: $forward.remotePort, format: .technicalPort)
                             .keyboardType(.numberPad)

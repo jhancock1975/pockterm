@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // iPhone/iPad gestures and simulator hooks
 import XCTest
 
 /// The AI assistant is switched off for the China mainland App Store region.
@@ -69,3 +70,4 @@ final class ChinaAIUITests: XCTestCase {
         add(a)
     }
 }
+#endif

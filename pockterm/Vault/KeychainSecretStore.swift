@@ -3,6 +3,9 @@ import Security
 
 /// Production `SecretStore` backed by the iOS Keychain (generic passwords).
 /// Items are scoped to this device and only accessible while unlocked.
+/// Every query names the data-protection keychain: iOS only has that one, and
+/// on the Mac it is the one a sandboxed app can use. Without it, macOS sends the
+/// items to the legacy file keychain, where this app cannot store them.
 final class KeychainSecretStore: SecretStore {
     private let service = "John-Hancock.pockterm.secrets"
 
@@ -13,6 +16,7 @@ final class KeychainSecretStore: SecretStore {
             kSecAttrService as String: service,
             kSecAttrAccount as String: key,
             kSecValueData as String: data,
+            kSecUseDataProtectionKeychain as String: true,
             kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
         ]
         let status = SecItemAdd(query as CFDictionary, nil)
@@ -25,6 +29,7 @@ final class KeychainSecretStore: SecretStore {
             kSecAttrService as String: service,
             kSecAttrAccount as String: key,
             kSecReturnData as String: true,
+            kSecUseDataProtectionKeychain as String: true,
             kSecMatchLimit as String: kSecMatchLimitOne,
         ]
         var item: CFTypeRef?
@@ -39,6 +44,7 @@ final class KeychainSecretStore: SecretStore {
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
             kSecAttrAccount as String: key,
+            kSecUseDataProtectionKeychain as String: true,
         ]
         let status = SecItemDelete(query as CFDictionary)
         guard status == errSecSuccess || status == errSecItemNotFound else {

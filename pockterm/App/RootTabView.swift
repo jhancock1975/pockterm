@@ -48,8 +48,8 @@ struct RootTabView: View {
         // bottom safe-area inset on iOS < 26, where the accessory API and its
         // glass background don't exist.
         .minimizedSessionAccessory(sessions: sessions, window: windowID)
-        .fullScreenCover(isPresented: presentingSessions) {
-            SessionTabsView(manager: sessions)
+        .fullScreenCover(isPresented: presentingSessions, onDismiss: rebuildMacToolbar) {
+            SessionTabsView(manager: sessions).macHidesWindowTitle()
         }
         .background {
             WindowKeyProbe { sessions.windowBecameKey(windowID) }
@@ -63,6 +63,17 @@ struct RootTabView: View {
             settingsPath.append(SettingsRoute.connection)
             sessions.requestOpenConnectionSettings = false
         }
+    }
+
+    /// A full-screen cover takes the window's toolbar buttons (Add, Search,
+    /// Help) with it on the Mac and does not give them back until the tab
+    /// changes, so change it for a moment.
+    private func rebuildMacToolbar() {
+        #if targetEnvironment(macCatalyst)
+        let tab = selectedTab
+        selectedTab = tab == 0 ? 1 : 0
+        DispatchQueue.main.async { selectedTab = tab }
+        #endif
     }
 
     /// Dismissing the cover minimizes rather than disconnecting; sessions stay

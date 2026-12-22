@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // iPhone/iPad gestures and simulator hooks
 import XCTest
 
 /// Checks, in one language, the terminal theme and font names in the host
@@ -154,3 +155,4 @@ final class LocalizedMessagesUITests: XCTestCase {
         add(shot)
     }
 }
+#endif

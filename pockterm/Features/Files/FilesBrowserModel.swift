@@ -88,7 +88,7 @@ final class FilesBrowserModel: HostKeyDeciding {
             let home = try await sftp.homeDirectory()
             await navigate(to: home)
         } catch {
-            status = .error(error.localizedDescription)
+            status = .error(ConnectionErrorText.describe(error))
         }
     }
 
@@ -100,7 +100,7 @@ final class FilesBrowserModel: HostKeyDeciding {
             files = sort.applied(to: listed)
             status = .loaded
         } catch {
-            status = .error(error.localizedDescription)
+            status = .error(ConnectionErrorText.describe(error))
         }
     }
 

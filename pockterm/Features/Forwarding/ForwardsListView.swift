@@ -34,7 +34,7 @@ struct ForwardsListView: View {
                 } label: { Image(systemName: "plus") }
             }
             .sheet(item: $editing) { forward in
-                ForwardEditorView(forward: forward)
+                ForwardEditorView(forward: forward).macSheetSize()
             }
             .alert("Verify Host Key", isPresented: hostKeyPresented,
                    presenting: runner.pendingHostKey) { pending in

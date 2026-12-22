@@ -77,10 +77,9 @@ nonisolated enum EnclaveKey {
     /// invalidated: the enrolled biometrics changed, or the blob came from
     /// another device. That is reported as `.unusable`, not as a failed login.
     static func unlock(blob: Data, reason: String) async throws -> SecureEnclave.P256.Signing.PrivateKey {
-        let context = LAContext()
+        let context: LAContext
         do {
-            _ = try await context.evaluateAccessControl(
-                accessControl(), operation: .useKeySign, localizedReason: reason)
+            context = try await Biometry.check(accessControl(), reason: reason)
         } catch let error as LAError {
             switch error.code {
             case .userCancel, .appCancel, .systemCancel, .userFallback:

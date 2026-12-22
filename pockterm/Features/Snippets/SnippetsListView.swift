@@ -34,7 +34,7 @@ struct SnippetsListView: View {
                 Button { editing = Snippet(label: "", command: "") } label: { Image(systemName: "plus") }
             }
             .sheet(item: $editing) { snippet in
-                SnippetEditorView(snippet: snippet)
+                SnippetEditorView(snippet: snippet).macSheetSize()
             }
         }
     }

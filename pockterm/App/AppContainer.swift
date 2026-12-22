@@ -18,11 +18,22 @@ final class AppContainer {
     private let network = NetworkChangeMonitor()
 
     private init() {
+        var configuration = ModelConfiguration()
+        var store: SecretStore = KeychainSecretStore()
+        #if DEBUG
+        if DemoData.isOn {
+            configuration = ModelConfiguration(isStoredInMemoryOnly: true)
+            store = InMemorySecretStore()
+        }
+        #endif
         let container = try! ModelContainer(
             for: Host.self, Identity.self, SSHKeyRecord.self, KnownHostRecord.self,
             HostGroup.self, Snippet.self, PortForward.self, CommandHistory.self,
-            AISettings.self, ConnectionSettings.self, AssistantMessageRecord.self)
-        let store = KeychainSecretStore()
+            AISettings.self, ConnectionSettings.self, AssistantMessageRecord.self,
+            configurations: configuration)
+        #if DEBUG
+        if DemoData.isOn { DemoData.fill(container.mainContext, store) }
+        #endif
         modelContainer = container
         secretStore = store
         sessions = SessionManager(secretStore: store, modelContext: container.mainContext)

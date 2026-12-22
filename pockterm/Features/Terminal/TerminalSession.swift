@@ -264,7 +264,7 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
         do {
             try await connectAndOpenShell(isReconnect: false)
         } catch {
-            setStatus(.failed(error.localizedDescription))
+            setStatus(.failed(ConnectionErrorText.describe(error)))
         }
     }
 
@@ -384,7 +384,7 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
             } catch let error as EnclaveKeyError {
                 // Face ID cancelled or the key invalidated: another attempt
                 // would only put the same prompt up again.
-                setStatus(.failed(error.localizedDescription))
+                setStatus(.failed(ConnectionErrorText.describe(error)))
                 return
             } catch HostKeyError.rejected {
                 // The user turned the server's key down; trying again would
@@ -654,6 +654,15 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
     /// True when the live session size differs from the un-zoomed baseline.
     /// Drives the reset control's visibility.
     var isZoomed: Bool { currentFontSize != baselineFontSize }
+
+    /// Session-only: step the text size up or down by `points`, clamped to the
+    /// legible band. The Mac's Zoom In / Zoom Out menu items use this.
+    func zoom(by points: Int) {
+        let size = min(TerminalZoom.maxSize, max(TerminalZoom.minSize, currentFontSize + points))
+        guard size != currentFontSize else { return }
+        currentFontSize = size
+        applyAppearance()
+    }
 
     /// Session-only: return the terminal to its baseline size and reflow.
     /// No-op when already at baseline. Never writes back to `Host`.

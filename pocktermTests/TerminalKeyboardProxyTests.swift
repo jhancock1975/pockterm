@@ -28,10 +28,12 @@ private final class DelegateSpy: NSObject, UITextInputDelegate {
     func selectionDidChange(_ textInput: UITextInput?) { senders.append(textInput as AnyObject?) }
     func textWillChange(_ textInput: UITextInput?) { senders.append(textInput as AnyObject?) }
     func textDidChange(_ textInput: UITextInput?) { senders.append(textInput as AnyObject?) }
+    #if !targetEnvironment(macCatalyst)
     @available(iOS 18.4, *)
     func conversationContext(_ context: UIConversationContext?, didChange textInput: UITextInput?) {
         senders.append(textInput as AnyObject?)
     }
+    #endif
 }
 
 @MainActor

@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // iPhone/iPad gestures and simulator hooks
 import XCTest
 import UIKit
 
@@ -2368,3 +2369,4 @@ final class VerifyDriverUITests: XCTestCase {
         add(shot)
     }
 }
+#endif

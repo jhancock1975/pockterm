@@ -128,19 +128,19 @@ struct HostsListView: View {
                 HelpView()
             }
             .sheet(item: $editing) { host in
-                HostEditorView(secretStore: secretStore, host: host)
+                HostEditorView(secretStore: secretStore, host: host).macSheetSize()
             }
             .sheet(isPresented: $newCredentials) {
-                NavigationStack { IdentityEditorView(secretStore: secretStore, showsCancel: true) }
+                NavigationStack { IdentityEditorView(secretStore: secretStore, showsCancel: true) }.macSheetSize()
             }
             .sheet(isPresented: $importing) {
-                ImportConfigView(secretStore: secretStore)
+                ImportConfigView(secretStore: secretStore).macSheetSize()
             }
             .sheet(isPresented: $managingGroups) {
-                GroupsListView()
+                GroupsListView().macSheetSize()
             }
             .sheet(item: $filesHost) { host in
-                FilesBrowserView(host: host, secretStore: secretStore, modelContext: ctx)
+                FilesBrowserView(host: host, secretStore: secretStore, modelContext: ctx).macSheetSize()
             }
         }
     }

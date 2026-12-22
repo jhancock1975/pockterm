@@ -1,0 +1,133 @@
+#!/bin/bash
+# Mac UI tests on the Mac someone is using, without needing them.
+#
+#   scripts/test-mac                 # all of them
+#   scripts/test-mac MacFilesUITests # one class, or Class/test
+#   scripts/test-mac --now           # don't wait for the Mac to be idle
+#
+# The clicks need the real screen, so this waits until the Mac is unlocked and
+# no one has touched it for a minute, keeps it awake only while tests run, and
+# stops a test at the first real key press or mouse move, to try it again when
+# the Mac is free. It cannot unlock a locked Mac: it waits for that too.
+# Everything runs on made-up data (-demoData) with Touch ID faked.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+IDLE=60; WAIT_MAX=${TEST_MAC_WAIT:-14400}   # give up after 4 hours
+[[ "${1:-}" == "--now" ]] && { IDLE=0; shift; }
+FILTER=${1:-}
+SKILL=.claude/skills/verify
+OUT=$PWD/build/mac-ui; DD=$OUT/dd; T=$OUT/run
+rm -rf "$T"; mkdir -p "$T/rc"
+RUN=""; POLL=""; OLDCLIP=""; TOUCHED_CLIP=""
+
+finish() {
+    [[ -n "$RUN" ]] && kill "$RUN" 2>/dev/null
+    [[ -n "$POLL" ]] && kill "$POLL" 2>/dev/null
+    for p in "$T"/*.pid; do [[ -f "$p" ]] && kill "$(cat "$p")" 2>/dev/null; done
+    pkill -f "$DD/Build/Products/.*/pockterm.app" 2>/dev/null
+    [[ -n "$TOUCHED_CLIP" ]] && printf %s "$OLDCLIP" | pbcopy
+    "$SKILL/cleanup.sh" >/dev/null || echo "!! $SKILL/cleanup.sh failed; run it by hand"
+    rm -rf "$T"
+}
+trap finish EXIT; trap 'exit 130' INT TERM
+
+swiftc -O scripts/mac-presence.swift -o "$T/presence" || exit 1
+PRESENCE=${TEST_MAC_PRESENCE:-$T/presence}   # a stand-in, to test the waiting itself
+
+echo "==> building"
+ruby "$SKILL/add_uitest_target.rb" >/dev/null && ruby "$SKILL/add_scheme.rb" >/dev/null || exit 1
+xcodebuild build-for-testing -project pockterm.xcodeproj -scheme pocktermUI \
+    -destination 'platform=macOS,variant=Mac Catalyst' -derivedDataPath "$DD" \
+    -skipPackagePluginValidation -skipMacroValidation >"$OUT/build.log" 2>&1 \
+    || { grep -E "error:" "$OUT/build.log" | sort -u | head; exit 1; }
+
+echo "==> starting throwaway servers"
+"$SKILL/make-demo-repo.sh" >/dev/null
+rm -rf /tmp/aurora; mv /tmp/pockterm-demo /tmp/aurora
+ssh-keygen -q -t ed25519 -N '' -f "$T/hk"; ssh-keygen -q -t ed25519 -N '' -C demo -f "$T/k"
+printf "unset HISTFILE\ncd /tmp/aurora\nPROMPT='deploy@aurora:~/aurora\$ '\n" >"$T/rc/.zshrc"
+SSHD=/usr/sbin/sshd
+for s in /opt/homebrew/sbin/sshd /opt/homebrew/opt/openssh/sbin/sshd; do [[ -x $s ]] && SSHD=$s; done
+for port in 2298 2299; do
+    cat >"$T/$port.conf" <<CONF
+Port $port
+ListenAddress 127.0.0.1
+HostKey $T/hk
+PidFile $T/$port.pid
+AuthorizedKeysFile $T/authorized_keys
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+UsePAM no
+StrictModes no
+PrintLastLog no
+SetEnv ZDOTDIR=$T/rc
+CONF
+done
+echo "Subsystem sftp internal-sftp -d /tmp/aurora" >>"$T/2299.conf"
+cp "$T/k.pub" "$T/authorized_keys"
+for port in 2298 2299; do "$SSHD" -f "$T/$port.conf" -E "$T/$port.log" || exit 1; done
+
+export TEST_RUNNER_DEMO_USER=$USER TEST_RUNNER_DEMO_KEY="$(cat "$T/k")"
+export TEST_RUNNER_DEMO_HOSTKEY="$(awk '{print $2}' "$T/hk.pub")"
+XCTESTRUN=$(ls -t "$DD"/Build/Products/*.xctestrun | head -1)
+
+wait_for_free_mac() {
+    local start=$SECONDS told="" locked idle
+    while :; do
+        read -r locked idle < <("$PRESENCE")
+        [[ $locked == 0 && $idle -ge $IDLE ]] && return 0
+        [[ $((SECONDS - start)) -gt $WAIT_MAX ]] && { echo "!! the Mac was never free"; return 1; }
+        [[ -z "$told" ]] && { [[ $locked == 1 ]] && echo "    waiting: the Mac is locked" || echo "    waiting: someone is using the Mac"; told=1; }
+        sleep 5
+    done
+}
+
+# 0 passed, 1 failed, 2 interrupted by a person
+run_one() {
+    local name=$1 log="$OUT/${1//\//-}.log" start locked idle
+    if [[ $name == MacEnclaveUITests/* ]]; then
+        # The test copies the new public key; let the server accept it.
+        OLDCLIP=$(pbpaste); TOUCHED_CLIP=1; printf "" | pbcopy
+        ( while sleep 0.5; do pbpaste | grep -aE '^ecdsa-sha2-nistp256 .*touch@pockterm' >"$T/new" \
+            && { cat "$T/k.pub" "$T/new" >"$T/authorized_keys"; break; }; done ) & POLL=$!
+    fi
+    : >"$log"; start=$SECONDS
+    caffeinate -di xcodebuild test-without-building -xctestrun "$XCTESTRUN" \
+        -destination 'platform=macOS,variant=Mac Catalyst' "-only-testing:pocktermUITests/$name" >"$log" 2>&1 & RUN=$!
+    local result=1
+    while :; do
+        grep -aqE "^Test Case .* passed \(" "$log" && { result=0; break; }
+        grep -aqE "^Test Case .* failed \(" "$log" && { result=1; break; }
+        kill -0 "$RUN" 2>/dev/null || { grep -aqE "^Test Case .* passed \(" "$log" && result=0; break; }
+        [[ $((SECONDS - start)) -gt 240 ]] && { echo "timed out" >>"$log"; break; }
+        read -r locked idle < <("$PRESENCE")
+        if [[ $IDLE -gt 0 ]] && { [[ $locked == 1 ]] || [[ $idle -lt $((SECONDS - start)) && $idle -lt 2 ]]; }; then result=2; break; fi
+        sleep 0.5
+    done
+    pkill -P "$RUN" 2>/dev/null; kill "$RUN" 2>/dev/null; wait "$RUN" 2>/dev/null; RUN=""
+    pkill -f "$DD/Build/Products/.*/pockterm.app" 2>/dev/null
+    [[ -n "$POLL" ]] && { kill "$POLL" 2>/dev/null; wait "$POLL" 2>/dev/null; POLL=""; }
+    [[ -n "$TOUCHED_CLIP" ]] && { printf %s "$OLDCLIP" | pbcopy; TOUCHED_CLIP=""; cp "$T/k.pub" "$T/authorized_keys"; }
+    return $result
+}
+
+FAILED=0; COUNT=0
+for file in MacFilesUITests MacEnclaveUITests; do
+    for t in $(grep -oE 'func test[A-Za-z0-9]+' "$SKILL/uitests/$file.swift" | awk '{print $2}'); do
+        name=$file/$t
+        [[ -n "$FILTER" && $name != "$FILTER" && $file != "$FILTER" ]] && continue
+        COUNT=$((COUNT + 1))
+        while :; do
+            wait_for_free_mac || exit 1
+            run_one "$name"; r=$?
+            [[ $r == 2 ]] || break
+            echo "  .. $name stopped: someone is back"
+        done
+        if [[ $r == 0 ]]; then echo "  ok $name"; else
+            echo "  !! $name (build/mac-ui/${name//\//-}.log)"; grep -aE "error:" "$OUT/${name//\//-}.log" | head -2 | cut -c1-300
+            FAILED=$((FAILED + 1)); fi
+    done
+done
+[[ $COUNT == 0 ]] && { echo "no test matches $FILTER"; exit 1; }
+echo "$((COUNT - FAILED)) of $COUNT passed"
+exit $((FAILED > 0))

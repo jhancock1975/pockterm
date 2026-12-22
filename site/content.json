@@ -42,7 +42,7 @@
    "4": "Download on the App&nbsp;Store",
    "5": "User Guide",
    "6": "Source code",
-   "7": "Requires iOS 18 / iPadOS 18 or later",
+   "7": "Requires iOS 18 / iPadOS 18 / macOS 15 or later",
    "26": "Full-screen console apps render properly — not as garbled text.",
    "27": "What it does",
    "28": "Connect",
@@ -63,7 +63,7 @@
    "48": "Source code",
    "49": "Privacy",
    "51": "Contact",
-   "52": "© 2026 John Hancock. Pockterm — SSH &amp; SFTP for iPhone and iPad."
+   "52": "© 2026 John Hancock. Pockterm — SSH &amp; SFTP for iPhone, iPad and Mac."
   },
   "es": {
    "1": "Cliente SSH y SFTP inteligente",
@@ -72,7 +72,7 @@
    "4": "Descargar en el App&nbsp;Store",
    "5": "Guía del usuario",
    "6": "Código fuente",
-   "7": "Requiere iOS 18 / iPadOS 18 o posterior",
+   "7": "Requiere iOS 18 / iPadOS 18 / macOS 15 o posterior",
    "26": "Las aplicaciones de consola a pantalla completa se ven como deben, no como texto ilegible.",
    "27": "Qué hace",
    "28": "Conectar",
@@ -95,7 +95,7 @@
    "48": "Código fuente",
    "49": "Privacidad",
    "51": "Contacto",
-   "52": "© 2026 John Hancock. Pockterm — SSH y SFTP para iPhone y iPad."
+   "52": "© 2026 John Hancock. Pockterm — SSH y SFTP para iPhone, iPad y Mac."
   },
   "ar": {
    "1": "عميل ذكي لـ SSH وSFTP",
@@ -104,7 +104,7 @@
    "4": "التنزيل من App&nbsp;Store",
    "5": "دليل المستخدم",
    "6": "الشيفرة المصدرية",
-   "7": "يتطلب iOS 18 / iPadOS 18 أو أحدث",
+   "7": "يتطلب iOS 18 / iPadOS 18 / macOS 15 أو أحدث",
    "26": "تطبيقات الطرفية بملء الشاشة تُعرض كما ينبغي، لا كنص مشوّه.",
    "27": "ماذا يفعل",
    "28": "الاتصال",
@@ -127,7 +127,7 @@
    "48": "الشيفرة المصدرية",
    "49": "الخصوصية",
    "51": "اتصل بنا",
-   "52": "© 2026 John Hancock. Pockterm — SSH و SFTP لـ iPhone وiPad."
+   "52": "© 2026 John Hancock. Pockterm — SSH و SFTP لـ iPhone وiPad وMac."
   },
   "he": {
    "1": "לקוח חכם ל-SSH ול-SFTP",
@@ -136,7 +136,7 @@
    "4": "הורדה מ-App&nbsp;Store",
    "5": "מדריך למשתמש",
    "6": "קוד מקור",
-   "7": "דורש iOS 18 / iPadOS 18 ומעלה",
+   "7": "דורש iOS 18 / iPadOS 18 / macOS 15 ומעלה",
    "26": "יישומי מסוף במסך מלא נראים כמו שצריך, לא כטקסט משובש.",
    "27": "מה הוא עושה",
    "28": "חיבור",
@@ -159,7 +159,7 @@
    "48": "קוד מקור",
    "49": "פרטיות",
    "51": "צור קשר",
-   "52": "© 2026 John Hancock. Pockterm — SSH ו-SFTP ל-iPhone ו-iPad."
+   "52": "© 2026 John Hancock. Pockterm — SSH ו-SFTP ל-iPhone, ל-iPad ול-Mac."
   },
   "zh-Hans": {
    "1": "智能 SSH 与 SFTP 客户端",
@@ -168,7 +168,7 @@
    "4": "在 App&nbsp;Store 下载",
    "5": "用户指南",
    "6": "源代码",
-   "7": "需要 iOS 18 / iPadOS 18 或更高版本",
+   "7": "需要 iOS 18 / iPadOS 18 / macOS 15 或更高版本",
    "26": "全屏终端程序显示正常，不会变成乱码。",
    "27": "它能做什么",
    "28": "连接",
@@ -191,7 +191,7 @@
    "48": "源代码",
    "49": "隐私",
    "51": "联系",
-   "52": "© 2026 John Hancock. Pockterm — 适用于 iPhone 和 iPad 的 SSH 与 SFTP。"
+   "52": "© 2026 John Hancock. Pockterm — 适用于 iPhone、iPad 和 Mac 的 SSH 与 SFTP。"
   },
   "zh-Hant": {
    "1": "智慧型 SSH 與 SFTP 用戶端",
@@ -200,7 +200,7 @@
    "4": "在 App&nbsp;Store 下載",
    "5": "使用手冊",
    "6": "原始碼",
-   "7": "需要 iOS 18 / iPadOS 18 或更新版本",
+   "7": "需要 iOS 18 / iPadOS 18 / macOS 15 或更新版本",
    "26": "全螢幕終端程式顯示正常，不會變成亂碼。",
    "27": "它能做什麼",
    "28": "連線",
@@ -223,7 +223,7 @@
    "48": "原始碼",
    "49": "隱私",
    "51": "聯絡",
-   "52": "© 2026 John Hancock. Pockterm — 適用於 iPhone 和 iPad 的 SSH 與 SFTP。"
+   "52": "© 2026 John Hancock. Pockterm — 適用於 iPhone、iPad 和 Mac 的 SSH 與 SFTP。"
   },
   "it": {
    "1": "Client SSH e SFTP intelligente",
@@ -232,7 +232,7 @@
    "4": "Scarica sull'App&nbsp;Store",
    "5": "Guida utente",
    "6": "Codice sorgente",
-   "7": "Richiede iOS 18 / iPadOS 18 o successivo",
+   "7": "Richiede iOS 18 / iPadOS 18 / macOS 15 o successivo",
    "26": "Le applicazioni da console a schermo intero si vedono come si deve, non come testo confuso.",
    "27": "Che cosa fa",
    "28": "Connetti",
@@ -255,7 +255,7 @@
    "48": "Codice sorgente",
    "49": "Privacy",
    "51": "Contatti",
-   "52": "© 2026 John Hancock. Pockterm — SSH e SFTP per iPhone e iPad."
+   "52": "© 2026 John Hancock. Pockterm — SSH e SFTP per iPhone, iPad e Mac."
   },
   "fr": {
    "1": "Client SSH et SFTP intelligent",
@@ -264,7 +264,7 @@
    "4": "Télécharger dans l'App&nbsp;Store",
    "5": "Guide de l'utilisateur",
    "6": "Code source",
-   "7": "Nécessite iOS 18 / iPadOS 18 ou version ultérieure",
+   "7": "Nécessite iOS 18 / iPadOS 18 / macOS 15 ou version ultérieure",
    "26": "Les applications console en plein écran s'affichent correctement, et non comme du texte brouillé.",
    "27": "Ce qu'il fait",
    "28": "Se connecter",
@@ -287,7 +287,7 @@
    "48": "Code source",
    "49": "Confidentialité",
    "51": "Contact",
-   "52": "© 2026 John Hancock. Pockterm — SSH et SFTP pour iPhone et iPad."
+   "52": "© 2026 John Hancock. Pockterm — SSH et SFTP pour iPhone, iPad et Mac."
   },
   "el": {
    "1": "Έξυπνος πελάτης SSH/SFTP",
@@ -296,7 +296,7 @@
    "4": "Λήψη από το App&nbsp;Store",
    "5": "Οδηγός χρήσης",
    "6": "Πηγαίος κώδικας",
-   "7": "Απαιτεί iOS 18 / iPadOS 18 ή νεότερο",
+   "7": "Απαιτεί iOS 18 / iPadOS 18 / macOS 15 ή νεότερο",
    "26": "Οι εφαρμογές κονσόλας πλήρους οθόνης εμφανίζονται σωστά, όχι σαν αλλοιωμένο κείμενο.",
    "27": "Τι κάνει",
    "28": "Σύνδεση",
@@ -319,7 +319,7 @@
    "48": "Πηγαίος κώδικας",
    "49": "Απόρρητο",
    "51": "Επικοινωνία",
-   "52": "© 2026 John Hancock. Pockterm — SSH και SFTP για iPhone και iPad."
+   "52": "© 2026 John Hancock. Pockterm — SSH και SFTP για iPhone, iPad και Mac."
   },
   "ru": {
    "1": "Умный SSH- и SFTP-клиент",
@@ -328,7 +328,7 @@
    "4": "Загрузить в App&nbsp;Store",
    "5": "Руководство пользователя",
    "6": "Исходный код",
-   "7": "Требуется iOS 18 / iPadOS 18 или новее",
+   "7": "Требуется iOS 18 / iPadOS 18 / macOS 15 или новее",
    "26": "Полноэкранные консольные программы отображаются как надо, а не искажённым текстом.",
    "27": "Что он умеет",
    "28": "Подключение",
@@ -351,7 +351,7 @@
    "48": "Исходный код",
    "49": "Конфиденциальность",
    "51": "Связаться",
-   "52": "© 2026 John Hancock. Pockterm — SSH и SFTP для iPhone и iPad."
+   "52": "© 2026 John Hancock. Pockterm — SSH и SFTP для iPhone, iPad и Mac."
   },
   "uk": {
    "1": "Розумний SSH- і SFTP-клієнт",
@@ -360,7 +360,7 @@
    "4": "Завантажити в App&nbsp;Store",
    "5": "Посібник користувача",
    "6": "Вихідний код",
-   "7": "Потрібна iOS 18 / iPadOS 18 або новіша",
+   "7": "Потрібна iOS 18 / iPadOS 18 / macOS 15 або новіша",
    "26": "Повноекранні консольні програми відображаються як слід, а не спотвореним текстом.",
    "27": "Що він уміє",
    "28": "Підключення",
@@ -383,7 +383,7 @@
    "48": "Вихідний код",
    "49": "Приватність",
    "51": "Зв'язатися",
-   "52": "© 2026 John Hancock. Pockterm — SSH і SFTP для iPhone і iPad."
+   "52": "© 2026 John Hancock. Pockterm — SSH і SFTP для iPhone, iPad і Mac."
   },
   "ja": {
    "1": "スマートな SSH・SFTP クライアント",
@@ -392,7 +392,7 @@
    "4": "App&nbsp;Store でダウンロード",
    "5": "ユーザガイド",
    "6": "ソースコード",
-   "7": "iOS 18 / iPadOS 18 以降が必要",
+   "7": "iOS 18 / iPadOS 18 / macOS 15 以降が必要",
    "26": "全画面のコンソールアプリが、文字化けせずきちんと表示されます。",
    "27": "できること",
    "28": "接続",
@@ -415,7 +415,7 @@
    "48": "ソースコード",
    "49": "プライバシー",
    "51": "お問い合わせ",
-   "52": "© 2026 John Hancock. Pockterm — iPhone・iPad のための SSH・SFTP。"
+   "52": "© 2026 John Hancock. Pockterm — iPhone・iPad・Mac のための SSH・SFTP。"
   },
   "ko": {
    "1": "스마트한 SSH·SFTP 클라이언트",
@@ -424,7 +424,7 @@
    "4": "App&nbsp;Store에서 다운로드",
    "5": "사용 설명서",
    "6": "소스 코드",
-   "7": "iOS 18 / iPadOS 18 이상 필요",
+   "7": "iOS 18 / iPadOS 18 / macOS 15 이상 필요",
    "26": "전체 화면 콘솔 앱이 깨진 글자가 아니라 제대로 표시됩니다.",
    "27": "할 수 있는 일",
    "28": "연결",
@@ -447,7 +447,7 @@
    "48": "소스 코드",
    "49": "개인정보 보호",
    "51": "문의",
-   "52": "© 2026 John Hancock. Pockterm — iPhone·iPad를 위한 SSH·SFTP."
+   "52": "© 2026 John Hancock. Pockterm — iPhone·iPad·Mac을 위한 SSH·SFTP."
   },
   "hi": {
    "1": "स्मार्ट SSH और SFTP क्लाइंट",
@@ -456,7 +456,7 @@
    "4": "App&nbsp;Store से डाउनलोड करें",
    "5": "उपयोगकर्ता गाइड",
    "6": "सोर्स कोड",
-   "7": "iOS 18 / iPadOS 18 या बाद का संस्करण आवश्यक",
+   "7": "iOS 18 / iPadOS 18 / macOS 15 या बाद का संस्करण आवश्यक",
    "26": "पूरी स्क्रीन वाले कंसोल ऐप ठीक से दिखते हैं, बिगड़े हुए टेक्स्ट की तरह नहीं।",
    "27": "यह क्या करता है",
    "28": "कनेक्ट करें",
@@ -479,7 +479,7 @@
    "48": "सोर्स कोड",
    "49": "निजता",
    "51": "संपर्क",
-   "52": "© 2026 John Hancock. Pockterm — iPhone और iPad के लिए SSH और SFTP।"
+   "52": "© 2026 John Hancock. Pockterm — iPhone, iPad और Mac के लिए SSH और SFTP।"
   },
   "te": {
    "1": "స్మార్ట్ SSH మరియు SFTP క్లయింట్",
@@ -488,7 +488,7 @@
    "4": "App&nbsp;Store నుండి డౌన్‌లోడ్ చేయండి",
    "5": "వినియోగదారు గైడ్",
    "6": "సోర్స్ కోడ్",
-   "7": "iOS 18 / iPadOS 18 లేదా తర్వాతి వెర్షన్ అవసరం",
+   "7": "iOS 18 / iPadOS 18 / macOS 15 లేదా తర్వాతి వెర్షన్ అవసరం",
    "26": "పూర్తి స్క్రీన్ కన్సోల్ యాప్‌లు చెడిపోయిన టెక్స్ట్‌లా కాకుండా సరిగ్గా కనిపిస్తాయి.",
    "27": "ఇది ఏమి చేస్తుంది",
    "28": "కనెక్ట్",
@@ -511,69 +511,69 @@
    "48": "సోర్స్ కోడ్",
    "49": "గోప్యత",
    "51": "సంప్రదించండి",
-   "52": "© 2026 John Hancock. Pockterm — iPhone మరియు iPad కోసం SSH మరియు SFTP."
+   "52": "© 2026 John Hancock. Pockterm — iPhone, iPad మరియు Mac కోసం SSH మరియు SFTP."
   }
  },
  "head": {
   "en": {
-   "title": "Pockterm — SSH & SFTP for iPhone and iPad",
-   "description": "A native SSH and SFTP client for iPhone and iPad. Free, with no account, no subscription and no tracking."
+   "title": "Pockterm — SSH & SFTP for iPhone, iPad and Mac",
+   "description": "A native SSH and SFTP client for iPhone, iPad and Mac. Free, with no account, no subscription and no tracking."
   },
   "es": {
-   "title": "Pockterm — SSH y SFTP para iPhone y iPad",
-   "description": "Un cliente SSH y SFTP nativo para iPhone y iPad. Gratis, sin cuenta, sin suscripción y sin rastreo."
+   "title": "Pockterm — SSH y SFTP para iPhone, iPad y Mac",
+   "description": "Un cliente SSH y SFTP nativo para iPhone, iPad y Mac. Gratis, sin cuenta, sin suscripción y sin rastreo."
   },
   "fr": {
-   "title": "Pockterm — SSH et SFTP pour iPhone et iPad",
-   "description": "Un client SSH et SFTP natif pour iPhone et iPad. Gratuit, sans compte, sans abonnement et sans suivi."
+   "title": "Pockterm — SSH et SFTP pour iPhone, iPad et Mac",
+   "description": "Un client SSH et SFTP natif pour iPhone, iPad et Mac. Gratuit, sans compte, sans abonnement et sans suivi."
   },
   "it": {
-   "title": "Pockterm — SSH e SFTP per iPhone e iPad",
-   "description": "Un client SSH e SFTP nativo per iPhone e iPad. Gratis, senza account, senza abbonamento e senza tracciamento."
+   "title": "Pockterm — SSH e SFTP per iPhone, iPad e Mac",
+   "description": "Un client SSH e SFTP nativo per iPhone, iPad e Mac. Gratis, senza account, senza abbonamento e senza tracciamento."
   },
   "el": {
-   "title": "Pockterm — SSH και SFTP για iPhone και iPad",
-   "description": "Ένας εγγενής πελάτης SSH και SFTP για iPhone και iPad. Δωρεάν, χωρίς λογαριασμό, χωρίς συνδρομή και χωρίς παρακολούθηση."
+   "title": "Pockterm — SSH και SFTP για iPhone, iPad και Mac",
+   "description": "Ένας εγγενής πελάτης SSH και SFTP για iPhone, iPad και Mac. Δωρεάν, χωρίς λογαριασμό, χωρίς συνδρομή και χωρίς παρακολούθηση."
   },
   "ru": {
-   "title": "Pockterm — SSH и SFTP для iPhone и iPad",
-   "description": "Нативный SSH- и SFTP-клиент для iPhone и iPad. Бесплатно, без учётной записи, без подписки и без отслеживания."
+   "title": "Pockterm — SSH и SFTP для iPhone, iPad и Mac",
+   "description": "Нативный SSH- и SFTP-клиент для iPhone, iPad и Mac. Бесплатно, без учётной записи, без подписки и без отслеживания."
   },
   "uk": {
-   "title": "Pockterm — SSH і SFTP для iPhone і iPad",
-   "description": "Нативний SSH- і SFTP-клієнт для iPhone і iPad. Безкоштовно, без облікового запису, без підписки й без стеження."
+   "title": "Pockterm — SSH і SFTP для iPhone, iPad і Mac",
+   "description": "Нативний SSH- і SFTP-клієнт для iPhone, iPad і Mac. Безкоштовно, без облікового запису, без підписки й без стеження."
   },
   "ar": {
-   "title": "Pockterm — SSH و SFTP لـ iPhone وiPad",
-   "description": "عميل SSH وSFTP أصلي لـ iPhone وiPad. مجاني، بلا حساب ولا اشتراك ولا تتبّع."
+   "title": "Pockterm — SSH و SFTP لـ iPhone وiPad وMac",
+   "description": "عميل SSH وSFTP أصلي لـ iPhone وiPad وMac. مجاني، بلا حساب ولا اشتراك ولا تتبّع."
   },
   "he": {
-   "title": "Pockterm — SSH ו-SFTP ל-iPhone ו-iPad",
-   "description": "לקוח SSH ו-SFTP נייטיב ל-iPhone ו-iPad. חינם, בלי חשבון, בלי מנוי ובלי מעקב."
+   "title": "Pockterm — SSH ו-SFTP ל-iPhone, ל-iPad ול-Mac",
+   "description": "לקוח SSH ו-SFTP נייטיב ל-iPhone, ל-iPad ול-Mac. חינם, בלי חשבון, בלי מנוי ובלי מעקב."
   },
   "hi": {
-   "title": "Pockterm — iPhone और iPad के लिए SSH और SFTP",
-   "description": "iPhone और iPad के लिए एक नेटिव SSH और SFTP क्लाइंट। मुफ़्त — कोई खाता नहीं, कोई सदस्यता नहीं और कोई ट्रैकिंग नहीं।"
+   "title": "Pockterm — iPhone, iPad और Mac के लिए SSH और SFTP",
+   "description": "iPhone, iPad और Mac के लिए एक नेटिव SSH और SFTP क्लाइंट। मुफ़्त — कोई खाता नहीं, कोई सदस्यता नहीं और कोई ट्रैकिंग नहीं।"
   },
   "te": {
-   "title": "Pockterm — iPhone మరియు iPad కోసం SSH మరియు SFTP",
-   "description": "iPhone మరియు iPad కోసం నేటివ్ SSH మరియు SFTP క్లయింట్. ఉచితం — ఖాతా లేదు, సబ్‌స్క్రిప్షన్ లేదు, ట్రాకింగ్ లేదు."
+   "title": "Pockterm — iPhone, iPad మరియు Mac కోసం SSH మరియు SFTP",
+   "description": "iPhone, iPad మరియు Mac కోసం నేటివ్ SSH మరియు SFTP క్లయింట్. ఉచితం — ఖాతా లేదు, సబ్‌స్క్రిప్షన్ లేదు, ట్రాకింగ్ లేదు."
   },
   "ja": {
-   "title": "Pockterm — iPhone・iPad のための SSH・SFTP",
-   "description": "iPhone・iPad 向けのネイティブな SSH・SFTP クライアント。無料で、アカウント不要、サブスクなし、トラッキングなし。"
+   "title": "Pockterm — iPhone・iPad・Mac のための SSH・SFTP",
+   "description": "iPhone・iPad・Mac 向けのネイティブな SSH・SFTP クライアント。無料で、アカウント不要、サブスクなし、トラッキングなし。"
   },
   "ko": {
-   "title": "Pockterm — iPhone·iPad를 위한 SSH·SFTP",
-   "description": "iPhone·iPad를 위한 네이티브 SSH·SFTP 클라이언트. 무료이며 계정, 구독, 추적이 없습니다."
+   "title": "Pockterm — iPhone·iPad·Mac을 위한 SSH·SFTP",
+   "description": "iPhone·iPad·Mac을 위한 네이티브 SSH·SFTP 클라이언트. 무료이며 계정, 구독, 추적이 없습니다."
   },
   "zh-Hans": {
-   "title": "Pockterm — 适用于 iPhone 和 iPad 的 SSH 与 SFTP",
-   "description": "适用于 iPhone 和 iPad 的原生 SSH 与 SFTP 客户端。免费，无需账户，没有订阅，没有追踪。"
+   "title": "Pockterm — 适用于 iPhone、iPad 和 Mac 的 SSH 与 SFTP",
+   "description": "适用于 iPhone、iPad 和 Mac 的原生 SSH 与 SFTP 客户端。免费，无需账户，没有订阅，没有追踪。"
   },
   "zh-Hant": {
-   "title": "Pockterm — 適用於 iPhone 和 iPad 的 SSH 與 SFTP",
-   "description": "適用於 iPhone 和 iPad 的原生 SSH 與 SFTP 用戶端。免費，免帳號，沒有訂閱，沒有追蹤。"
+   "title": "Pockterm — 適用於 iPhone、iPad 和 Mac 的 SSH 與 SFTP",
+   "description": "適用於 iPhone、iPad 和 Mac 的原生 SSH 與 SFTP 用戶端。免費，免帳號，沒有訂閱，沒有追蹤。"
   }
  },
  "switch_label": {
@@ -715,6 +715,68 @@
   "zh-Hant": {
    "title": "後量子金鑰",
    "body": "登入也可以使用後量子金鑰。產生或匯入 ssh-mldsa44-ed25519 金鑰（結合 ML-DSA-44 與 Ed25519），即可用於任何接受此類金鑰的伺服器（OpenSSH 10.6 預設接受）。私密金鑰只保存在本裝置的鑰匙圈中，絕不會同步到 iCloud。要建立金鑰，請開啟「鑰匙圈」，點一下 +，然後選擇「產生後量子金鑰」。"
+  }
+ },
+ "mac": {
+  "en": {
+   "title": "On the Mac",
+   "body": "Pockterm runs on the Mac as well, and it's free there too. You get the terminal, the SFTP browser, snippets and port forwarding in a window you can size as you like, with your Mac's own keyboard. Keys kept in the Secure Enclave unlock with Touch ID. Requires macOS 15 or later."
+  },
+  "es": {
+   "title": "En el Mac",
+   "body": "Pockterm también funciona en el Mac, y allí también es gratis. Tienes el terminal, el explorador SFTP, los fragmentos y el reenvío de puertos en una ventana del tamaño que quieras, con el teclado de tu Mac. Las claves guardadas en el Secure Enclave se desbloquean con Touch ID. Requiere macOS 15 o posterior."
+  },
+  "fr": {
+   "title": "Sur le Mac",
+   "body": "Pockterm fonctionne aussi sur le Mac, et il y est gratuit également. Vous avez le terminal, le navigateur SFTP, les extraits et la redirection de ports dans une fenêtre à la taille de votre choix, avec le clavier de votre Mac. Les clés conservées dans la Secure Enclave se déverrouillent avec Touch ID. Nécessite macOS 15 ou version ultérieure."
+  },
+  "it": {
+   "title": "Sul Mac",
+   "body": "Pockterm funziona anche sul Mac, e anche lì è gratis. Hai il terminale, il browser SFTP, gli snippet e l'inoltro delle porte in una finestra delle dimensioni che preferisci, con la tastiera del tuo Mac. Le chiavi conservate nel Secure Enclave si sbloccano con Touch ID. Richiede macOS 15 o successivo."
+  },
+  "el": {
+   "title": "Στο Mac",
+   "body": "Το Pockterm τρέχει και στο Mac, και είναι δωρεάν κι εκεί. Έχετε το τερματικό, την περιήγηση SFTP, τα αποσπάσματα και την προώθηση θυρών σε παράθυρο με το μέγεθος που θέλετε, με το πληκτρολόγιο του Mac σας. Τα κλειδιά που φυλάσσονται στο Secure Enclave ξεκλειδώνουν με Touch ID. Απαιτεί macOS 15 ή νεότερο."
+  },
+  "ru": {
+   "title": "На Mac",
+   "body": "Pockterm работает и на Mac, и там он тоже бесплатный. Терминал, просмотр файлов по SFTP, сниппеты и проброс портов — в окне любого размера и с клавиатурой вашего Mac. Ключи, хранящиеся в Secure Enclave, разблокируются с помощью Touch ID. Требуется macOS 15 или новее."
+  },
+  "uk": {
+   "title": "На Mac",
+   "body": "Pockterm працює і на Mac, і там він теж безкоштовний. Термінал, перегляд файлів через SFTP, сніпети й переспрямування портів — у вікні будь-якого розміру та з клавіатурою вашого Mac. Ключі, що зберігаються в Secure Enclave, розблоковуються за допомогою Touch ID. Потрібна macOS 15 або новіша."
+  },
+  "ar": {
+   "title": "على Mac",
+   "body": "يعمل Pockterm على Mac أيضًا، وهو مجاني هناك كذلك. تحصل على الطرفية ومتصفح SFTP والمقتطفات وإعادة توجيه المنافذ في نافذة بالحجم الذي تريده، مع لوحة مفاتيح جهاز Mac. تُفتح المفاتيح المحفوظة في Secure Enclave باستخدام Touch ID. يتطلب macOS 15 أو أحدث."
+  },
+  "he": {
+   "title": "ב-Mac",
+   "body": "Pockterm פועל גם ב-Mac, וגם שם הוא בחינם. המסוף, דפדפן ה-SFTP, קטעי הפקודות והעברת הפורטים נמצאים בחלון בכל גודל שתרצו, עם המקלדת של ה-Mac. מפתחות שנשמרים ב-Secure Enclave נפתחים באמצעות Touch ID. דורש macOS 15 ומעלה."
+  },
+  "hi": {
+   "title": "Mac पर",
+   "body": "Pockterm Mac पर भी चलता है, और वहाँ भी मुफ़्त है। टर्मिनल, SFTP ब्राउज़र, स्निपेट और पोर्ट फ़ॉरवर्डिंग मनचाहे आकार की विंडो में, आपके Mac के अपने कीबोर्ड के साथ। Secure Enclave में रखी कुंजियाँ Touch ID से अनलॉक होती हैं। macOS 15 या बाद का संस्करण आवश्यक।"
+  },
+  "te": {
+   "title": "Mac లో",
+   "body": "Pockterm Mac లో కూడా పనిచేస్తుంది, అక్కడ కూడా ఉచితమే. టెర్మినల్, SFTP బ్రౌజర్, స్నిప్పెట్లు, పోర్ట్ ఫార్వార్డింగ్ అన్నీ మీకు నచ్చిన పరిమాణంలోని విండోలో, మీ Mac కీబోర్డ్‌తో వాడవచ్చు. Secure Enclave లో ఉంచిన కీలు Touch ID తో అన్‌లాక్ అవుతాయి. macOS 15 లేదా తర్వాతి వెర్షన్ అవసరం."
+  },
+  "ja": {
+   "title": "Mac でも",
+   "body": "Pockterm は Mac でも動作し、Mac 版も無料です。ターミナル、SFTP ブラウザ、スニペット、ポート転送を、好きな大きさのウインドウと Mac のキーボードで使えます。Secure Enclave に保存した鍵は Touch ID でロックを解除します。macOS 15 以降が必要です。"
+  },
+  "ko": {
+   "title": "Mac에서도",
+   "body": "Pockterm은 Mac에서도 실행되며, Mac에서도 무료입니다. 터미널, SFTP 브라우저, 스니펫, 포트 포워딩을 원하는 크기의 창에서 Mac 키보드로 사용할 수 있습니다. Secure Enclave에 보관된 키는 Touch ID로 잠금 해제합니다. macOS 15 이상이 필요합니다."
+  },
+  "zh-Hans": {
+   "title": "在 Mac 上",
+   "body": "Pockterm 也能在 Mac 上运行，同样免费。终端、SFTP 浏览器、代码片段和端口转发都在一个可随意调整大小的窗口里，直接使用 Mac 的键盘。保存在安全隔区中的密钥可用触控 ID 解锁。需要 macOS 15 或更高版本。"
+  },
+  "zh-Hant": {
+   "title": "在 Mac 上",
+   "body": "Pockterm 也能在 Mac 上執行，同樣免費。終端機、SFTP 瀏覽器、程式碼片段和連接埠轉送都在一個可隨意調整大小的視窗裡，直接使用 Mac 的鍵盤。保存在安全隔離區中的金鑰可用 Touch ID 解鎖。需要 macOS 15 或更新版本。"
   }
  }
 }

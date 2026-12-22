@@ -20,9 +20,9 @@ struct IdentityEditorView: View {
         Form {
             Section("Credentials") {
                 TextField("Label", text: $label)
+                    .technicalField()
                 TextField("Username", text: $username)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
+                    .technicalField()
             }
             Section("Authentication") {
                 Picker("Method", selection: $method) {

@@ -43,6 +43,9 @@ final class TerminalHostContainer: UIView {
     var avoidsKeyboard = true
     /// The terminal this container is meant to show.
     private(set) weak var terminal: TerminalView?
+    #if targetEnvironment(macCatalyst)
+    private var background: NSKeyValueObservation?
+    #endif
 
     /// Every live container, so a terminal losing its window can find another.
     private static let all = NSHashTable<TerminalHostContainer>.weakObjects()
@@ -63,17 +66,26 @@ final class TerminalHostContainer: UIView {
         terminalView.removeFromSuperview()
         terminalView.translatesAutoresizingMaskIntoConstraints = false
         addSubview(terminalView)
+        #if targetEnvironment(macCatalyst)
+        // Off the window's edge, on the theme's own background.
+        let margin: CGFloat = 8
+        background = terminalView.observe(\.backgroundColor, options: .initial) { [weak self] view, _ in
+            MainActor.assumeIsolated { self?.backgroundColor = view.backgroundColor }
+        }
+        #else
+        let margin: CGFloat = 0
+        #endif
         let bottom = avoidsKeyboard ? keyboardLayoutGuide.topAnchor : bottomAnchor
         NSLayoutConstraint.activate([
             terminalView.topAnchor.constraint(equalTo: topAnchor),
-            terminalView.leadingAnchor.constraint(equalTo: leadingAnchor),
-            terminalView.trailingAnchor.constraint(equalTo: trailingAnchor),
+            terminalView.leftAnchor.constraint(equalTo: leftAnchor, constant: margin),
+            terminalView.rightAnchor.constraint(equalTo: rightAnchor),
             terminalView.bottomAnchor.constraint(equalTo: bottom),
         ])
         // In Hebrew and Arabic the rest of the app mirrors, but the terminal
         // must not: the server addresses columns from the left. See
-        // Localization/LeftToRight.swift. This also keeps the leading/trailing
-        // constraints above resolving to left/right.
+        // Localization/LeftToRight.swift. The constraints above are left/right
+        // for the same reason.
         pinLeftToRightForTerminalContent()
     }
 
@@ -159,13 +171,15 @@ struct SessionTabsView: View {
         .sheet(item: $assistantSession) { session in
             AssistantView(model: session.assistant, host: session.host,
                           secretStore: manager.secretStore)
+            .macSheetSize()
         }
         .sheet(item: $themingSession) { session in
-            ThemePickerSheet(session: session)
+            ThemePickerSheet(session: session).macSheetSize()
         }
         .sheet(item: $filesSession) { session in
             FilesBrowserView(host: session.host, secretStore: session.secretStore,
                              modelContext: session.modelContext)
+            .macSheetSize()
         }
     }
 

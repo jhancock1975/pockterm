@@ -47,7 +47,7 @@ struct CredentialsListView: View {
             }
         }
         .sheet(item: $editing) { identity in
-            NavigationStack { IdentityEditorView(secretStore: secretStore, identity: identity, showsCancel: true) }
+            NavigationStack { IdentityEditorView(secretStore: secretStore, identity: identity, showsCancel: true) }.macSheetSize()
         }
         .confirmationDialog(deleteTitle, isPresented: isDeleting, titleVisibility: .visible,
                             presenting: deleting) { identity in

@@ -35,10 +35,10 @@ struct HostEditorView: View {
                 }
                 Section("Connection") {
                     TextField("Label", text: $host.label)
+                        .technicalField()
                         .focused($focusedField, equals: .label)
                     TextField("Address", text: $host.address)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
+                        .technicalField()
                         .keyboardType(.URL)
                         .focused($focusedField, equals: .address)
                     TextField("Port", value: $host.port, format: .technicalPort)
@@ -163,6 +163,16 @@ struct HostEditorView: View {
                                     fontID: host.fontID ?? "system")
                 }
             }
+            #if targetEnvironment(macCatalyst)
+            .onKeyPress(.tab, phases: .down) { press in
+                // Catalyst doesn't walk SwiftUI text fields with Tab.
+                let order: [Field] = [.label, .address, .port]
+                guard let current = focusedField, let at = order.firstIndex(of: current) else { return .ignored }
+                let step = press.modifiers.contains(.shift) ? -1 : 1
+                focusedField = order[(at + step + order.count) % order.count]
+                return .handled
+            }
+            #endif
             .navigationTitle(host.label.isEmpty ? String(localized: "New Host") : host.label)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
