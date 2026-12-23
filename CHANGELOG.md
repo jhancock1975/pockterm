@@ -6,7 +6,7 @@ version was prepared for review.
 
 ## 1.19.1 — December 2026 (in review)
 
-- Port forwarding works again. Local and Dynamic tunnels stopped passing data, and a Remote tunnel closed the app when something connected to it. All three carry traffic now.
+- Fixed port forwarding. Local and Dynamic tunnels stopped passing data, and a Remote tunnel closed the app when something connected to it. All three carry traffic now.
 - A Remote tunnel tells you when the server refuses the port.
 - Files says so when a server has no file transfer (SFTP), instead of waiting forever.
 
