@@ -1,6 +1,6 @@
 import Foundation
 
-struct SOCKSTarget: Equatable {
+nonisolated struct SOCKSTarget: Equatable {
     let host: String
     let port: Int
 }
@@ -49,6 +49,16 @@ nonisolated enum SOCKS5 {
             return SOCKSTarget(host: groups.joined(separator: ":"), port: port)
         default:
             return nil
+        }
+    }
+
+    /// How many bytes the request `parseConnect` read takes up. A client may
+    /// send its first data right behind it.
+    static func connectLength(_ bytes: [UInt8]) -> Int {
+        switch bytes[3] {
+        case 0x01: 10
+        case 0x03: 7 + Int(bytes[4])
+        default: 22
         }
     }
 

@@ -51,6 +51,7 @@
 		903125D661DEEAF3EC524C03 /* ModelCatalogRefresherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8D18F88B5CFD7D085A51D4 /* ModelCatalogRefresherTests.swift */; };
 		917E7A56C50D498AB9D10446 /* MarginModeFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A0377838C7EA731D65D9BF8 /* MarginModeFilterTests.swift */; };
 		9915D67C63BF605A40C1775B /* PostQuantumFixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DAB7A88E8A8E14B9A38B630 /* PostQuantumFixtures.swift */; };
+		A50F417904DF1AF1DAA12F41 /* PortForwardIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5A8EFB60FDB147B24F19B17 /* PortForwardIntegrationTests.swift */; };
 		A610943DE139E0BA04064670 /* AIProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15B3DDBB7CBB60A227FBBE9 /* AIProviderTests.swift */; };
 		B02BE611D002FB5AAD535C81 /* CaretBlinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1FD10BEA47E1E6E1B674A73 /* CaretBlinkTests.swift */; };
 		B6ACC803B266DCBCE1216C85 /* RiskClassifierTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86C43BB4921DCF4B8124335C /* RiskClassifierTests.swift */; };
@@ -140,6 +141,7 @@
 		E162F790C5AB3945D81D844D /* HostKeyIntegrationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HostKeyIntegrationTests.swift; sourceTree = "<group>"; };
 		E1CC17F2AF1DC22FBB595ADF /* KeyManagerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeyManagerTests.swift; sourceTree = "<group>"; };
 		E1FD10BEA47E1E6E1B674A73 /* CaretBlinkTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaretBlinkTests.swift; sourceTree = "<group>"; };
+		E5A8EFB60FDB147B24F19B17 /* PortForwardIntegrationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PortForwardIntegrationTests.swift; sourceTree = "<group>"; };
 		E5ED310AE280278C98D8F50F /* ContextBuilderTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContextBuilderTests.swift; sourceTree = "<group>"; };
 		E6F506163220C8FBDCD103A3 /* PlaceholderTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlaceholderTests.swift; sourceTree = "<group>"; };
 		ECA036038EE00E63BE543278 /* RequestEncoderTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RequestEncoderTests.swift; sourceTree = "<group>"; };
@@ -268,6 +270,7 @@
 				1DAB7A88E8A8E14B9A38B630 /* PostQuantumFixtures.swift */,
 				50931100F22919337D1865FB /* PostQuantumKeyTests.swift */,
 				8D8AA624E18E5F794EA620C2 /* ConnectionErrorTextTests.swift */,
+				E5A8EFB60FDB147B24F19B17 /* PortForwardIntegrationTests.swift */,
 			);
 			path = pocktermTests;
 			sourceTree = "<group>";
@@ -469,6 +472,7 @@
 				9915D67C63BF605A40C1775B /* PostQuantumFixtures.swift in Sources */,
 				6B8AB7AA8C84A88BD35F500C /* PostQuantumKeyTests.swift in Sources */,
 				C2DC667E1C1D2E44ECEDBE37 /* ConnectionErrorTextTests.swift in Sources */,
+				A50F417904DF1AF1DAA12F41 /* PortForwardIntegrationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -614,7 +618,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				"CODE_SIGN_STYLE[sdk=macosx*]" = Manual;
-				CURRENT_PROJECT_VERSION = 27;
+				CURRENT_PROJECT_VERSION = 28;
 				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_TEAM = 5H22F8M69N;
 				ENABLE_PREVIEWS = YES;
@@ -656,7 +660,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				"CODE_SIGN_STYLE[sdk=macosx*]" = Manual;
-				CURRENT_PROJECT_VERSION = 27;
+				CURRENT_PROJECT_VERSION = 28;
 				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_TEAM = 5H22F8M69N;
 				ENABLE_PREVIEWS = YES;
