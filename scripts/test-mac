@@ -112,7 +112,7 @@ run_one() {
 }
 
 FAILED=0; COUNT=0
-for file in MacFilesUITests MacEnclaveUITests; do
+for file in MacFilesUITests MacForwardUITests MacEnclaveUITests; do
     for t in $(grep -oE 'func test[A-Za-z0-9]+' "$SKILL/uitests/$file.swift" | awk '{print $2}'); do
         name=$file/$t
         [[ -n "$FILTER" && $name != "$FILTER" && $file != "$FILTER" ]] && continue
