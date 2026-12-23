@@ -11,6 +11,7 @@
 		019B659E5251BAFF877E9DBA /* SSHConfigParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 803CF0CE7C87106C0FEA65D2 /* SSHConfigParserTests.swift */; };
 		02AE3790519D90272739AAE2 /* PostQuantumTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 465D671E06A93B7E65213C8B /* PostQuantumTests.swift */; };
 		118E2C2E087A6E88DE6B9084 /* RequestEncoderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECA036038EE00E63BE543278 /* RequestEncoderTests.swift */; };
+		13C7A6B998FD4DA14FAB194D /* PortForwardIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 652ED42C3ACA5CE32E13FA1B /* PortForwardIntegrationTests.swift */; };
 		1A2B3C4D5E6F7A8B9C0D1E2F /* KeepAliveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F3E4D5C6B7A8C9D0E1F2A3B /* KeepAliveTests.swift */; };
 		1D93E161EBD8F64385DEA2DD /* KnownHostsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D244E6BCA6F44A2D3141774E /* KnownHostsStoreTests.swift */; };
 		1E7FFD61DAEFAFC69A4BCB89 /* HostKeyIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E162F790C5AB3945D81D844D /* HostKeyIntegrationTests.swift */; };
@@ -109,6 +110,7 @@
 		5A8DD1A3BF8BDC2B4F9B48BA /* CommandHistoryModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CommandHistoryModelTests.swift; sourceTree = "<group>"; };
 		5C69775EE885E87C11ED7DB2 /* SSHClientErrorTextTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SSHClientErrorTextTests.swift; sourceTree = "<group>"; };
 		633EFF636DEFEBD3B08916AC /* AgentLoopTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AgentLoopTests.swift; sourceTree = "<group>"; };
+		652ED42C3ACA5CE32E13FA1B /* PortForwardIntegrationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PortForwardIntegrationTests.swift; sourceTree = "<group>"; };
 		6BE9F3471BEE210F04A86F11 /* AIAvailabilityTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AIAvailabilityTests.swift; sourceTree = "<group>"; };
 		7948693B1996CA7DBA0F67F6 /* GroupModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GroupModelTests.swift; sourceTree = "<group>"; };
 		7BEB4B1DE82ECD54CE732E21 /* CaretLivenessTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaretLivenessTests.swift; sourceTree = "<group>"; };
@@ -265,6 +267,7 @@
 				465D671E06A93B7E65213C8B /* PostQuantumTests.swift */,
 				1DAB7A88E8A8E14B9A38B630 /* PostQuantumFixtures.swift */,
 				50931100F22919337D1865FB /* PostQuantumKeyTests.swift */,
+				652ED42C3ACA5CE32E13FA1B /* PortForwardIntegrationTests.swift */,
 			);
 			path = pocktermTests;
 			sourceTree = "<group>";
@@ -465,6 +468,7 @@
 				02AE3790519D90272739AAE2 /* PostQuantumTests.swift in Sources */,
 				9915D67C63BF605A40C1775B /* PostQuantumFixtures.swift in Sources */,
 				6B8AB7AA8C84A88BD35F500C /* PostQuantumKeyTests.swift in Sources */,
+				13C7A6B998FD4DA14FAB194D /* PortForwardIntegrationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
