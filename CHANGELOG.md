@@ -4,7 +4,7 @@ What changed in each App Store release of Pockterm, newest first. The text
 is the release's "What's New" from the App Store. Dates are the month each
 version was prepared for review.
 
-## 1.19.1 — December 2026 (in review)
+## 1.19.1 — December 2026
 
 - Fixed port forwarding. Local and Dynamic tunnels stopped passing data, and a Remote tunnel closed the app when something connected to it. All three carry traffic now.
 - A Remote tunnel tells you when the server refuses the port.
