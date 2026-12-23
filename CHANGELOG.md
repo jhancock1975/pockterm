@@ -4,6 +4,12 @@ What changed in each App Store release of Pockterm, newest first. The text
 is the release's "What's New" from the App Store. Dates are the month each
 version was prepared for review.
 
+## 1.19.1 — December 2026 (in review)
+
+- Port forwarding works again. Local and Dynamic tunnels stopped passing data, and a Remote tunnel closed the app when something connected to it. All three carry traffic now.
+- A Remote tunnel tells you when the server refuses the port.
+- Files says so when a server has no file transfer (SFTP), instead of waiting forever.
+
 ## 1.19 — December 2026
 
 - Post-quantum SSH keys. Pockterm can now generate and import ssh-mldsa44-ed25519 keys, which pair ML-DSA-44 with Ed25519, and log in with them to OpenSSH servers that accept this key type. Keychain > + > Generate Post-Quantum Key.
