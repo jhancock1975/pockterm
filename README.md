@@ -4,11 +4,12 @@
 
 # Pockterm
 
-**A native SSH and SFTP client for iPhone. Free, open source, with no account and no tracking.**
+**Post-quantum SSH and SFTP for iPhone and iPad. Native, free and open source, with no account and no tracking.**
 
 English | [简体中文](README.zh-CN.md)
 
 [![Download on the App Store](https://img.shields.io/badge/Download-App%20Store-0D96F6?logo=apple&logoColor=white)](https://apps.apple.com/app/id6789968094)
+[![Post-quantum: ML-KEM + ML-DSA](https://img.shields.io/badge/Post--quantum-ML--KEM%20%2B%20ML--DSA-1DB866)](#your-ssh-ready-for-quantum-computers)
 [![Licence: Apache 2.0](https://img.shields.io/badge/Licence-Apache%202.0-blue)](LICENSE)
 
 </div>
@@ -19,20 +20,36 @@ Pockterm exists because none of the free iPhone terminals did what I wanted.
 Full-screen console apps — `vim`, `htop`, `tmux`, anything drawing a TUI —
 render properly instead of turning into garbled text.
 
-> **New in 1.19: post-quantum SSH keys.** Generate or import an
-> `ssh-mldsa44-ed25519` key (ML-DSA-44 paired with Ed25519, the post-quantum
-> user key type in OpenSSH) and log in with it. Keychain > + > Generate
-> Post-Quantum Key, then add the public key to the server's `authorized_keys`.
-> Tested against OpenSSH 10.6, which accepts it by default. See
-> [Post-quantum keys](#post-quantum-keys) below.
->
-> **1.18: post-quantum key exchange.** Pockterm negotiates the hybrid
-> ML-KEM-768 + X25519 key exchange (`mlkem768x25519-sha256`, the OpenSSH 10
-> default) whenever the server offers it, so recorded traffic can't be
-> decrypted later by a quantum computer. A shield in front of the session name
-> shows green for post-quantum and grey for classical; tap it for details. Each
-> host can require post-quantum and refuse classical servers. Needs iOS 26.
-> Every release is in [CHANGELOG.md](CHANGELOG.md).
+![Quantum-ready SSH, in your pocket. ML-KEM-768 + X25519 key exchange, ML-DSA-44 + Ed25519 login keys.](docs/images/quantum-ready.png)
+
+## Your SSH, ready for quantum computers
+
+Somebody can record your encrypted traffic today, keep it, and open it once a
+big enough quantum computer exists. It's called *harvest now, decrypt later*,
+and classical key exchange has no answer to it. **Pockterm does, on the phone in
+your pocket, for free.**
+
+| | What you get | Since |
+|---|---|---|
+| 🔐 **Sessions** | Hybrid **ML-KEM-768 + X25519** key exchange (`mlkem768x25519-sha256`), the OpenSSH 10 default. An attacker has to break both. | 1.18 |
+| 🗝️ **Logins** | **ML-DSA-44 + Ed25519** keys (`ssh-mldsa44-ed25519`), generated on your phone or imported from `ssh-keygen`. | 1.19 |
+| 🛡️ **Proof** | A shield on every session: green for post-quantum, grey for classical. Tap it to see the exact algorithm. | 1.18 |
+| ⛔ **No excuses** | Turn on **Require Post-quantum** for a host and Pockterm refuses to connect any other way. | 1.18 |
+
+There's nothing to set up. If your server runs OpenSSH 10, connect and look for
+the green shield. If it's too old, Pockterm falls back to classical key exchange
+and the grey shield tells you so.
+
+It's all Swift, and it's all here to read:
+[the key exchange policy](pockterm/SSH/PostQuantum.swift),
+[the login keys](pockterm/SSH/MLDSA44Ed25519.swift), and
+[the SSH library underneath](https://github.com/jhancock1975/swift-nio-ssh),
+which you can use in your own app.
+
+<sub>The fine print: post-quantum key exchange needs iOS 26 and OpenSSH 9.9 or
+later on the server. Post-quantum login keys need OpenSSH 10.6.
+[Setting up a post-quantum key](#post-quantum-keys) takes a minute. Every
+release is in [CHANGELOG.md](CHANGELOG.md).</sub>
 
 ## What it does
 
@@ -42,7 +59,7 @@ render properly instead of turning into garbled text.
   (passphrase-protected too) and log in with them
 - Post-quantum key exchange (ML-KEM-768 + X25519) with servers running
   OpenSSH 9.9 or later, a shield showing how each session was secured, and a
-  per-host "Require post-quantum" switch
+  per-host "Require Post-quantum" switch
 - Host-key verification that warns you if a server's key ever changes
 - Multiple live sessions; minimise one and pick it back up from the tab bar
 - Configurable keep-alive so idle sessions stay open
