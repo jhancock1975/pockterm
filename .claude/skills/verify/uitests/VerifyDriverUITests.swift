@@ -1675,7 +1675,7 @@ final class VerifyDriverUITests: XCTestCase {
         let field = app.secureTextFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 8), app.debugDescription)
         field.tap()
-        field.typeText("AIzaSyInvalidKeyForPockterm000000000000")
+        field.typeText("not-a-real-google-key")
         let dismiss = app.buttons["Dismiss Keyboard"].firstMatch
         if dismiss.exists { dismiss.tap() } else { app.keyboards.buttons["return"].tap() }
         Thread.sleep(forTimeInterval: 1)
