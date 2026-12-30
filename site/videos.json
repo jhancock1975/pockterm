@@ -1,0 +1,152 @@
+[
+ {
+  "slug": "pirates",
+  "lang": "en",
+  "created": "2026-12-30",
+  "title": "Pirates vs. Post-Quantum Encryption",
+  "text": "Two pirates try to hack a tourist on a cruise ship. The scallywag be usin' Pockterm.",
+  "youtube": "_-p17B60iFM",
+  "source": "promo-pirates/out/pirates.mp4",
+  "web": "promo-pirates/out/pirates-web.mp4"
+ },
+ {
+  "slug": "coaches",
+  "lang": "en",
+  "created": "2026-12-29",
+  "title": "Your mama's so fat, SFTP needs jumbo frames",
+  "text": "Two football coaches settle an SSH argument the only way they know how.",
+  "youtube": "DZRXKTHXka4",
+  "source": "promo-coaches/out/coaches.mp4",
+  "web": "promo-coaches/out/coaches-web.mp4"
+ },
+ {
+  "slug": "romans",
+  "lang": "en",
+  "created": "2026-12-29",
+  "title": "2,000 years of secret codes. It's always about grapes.",
+  "text": "Two Romans, one Greek with an abacus, and 2,000 years of codes he keeps breaking.",
+  "youtube": "3PMgmdII7Pg",
+  "source": "promo-romans/out/romans.mp4",
+  "web": "promo-romans/out/romans-web.mp4"
+ },
+ {
+  "slug": "cubita",
+  "lang": "en",
+  "created": "2026-12-26",
+  "title": "I paid $6 million for a quantum computer. It lost to a phone app.",
+  "text": "A hacker buys a six-million-dollar quantum computer to crack one sysadmin's SSH.",
+  "youtube": "5SQ_uQorsck",
+  "source": "promo-cubita/out/cubita.mp4",
+  "web": "promo-cubita/out/cubita-web.mp4"
+ },
+ {
+  "slug": "space-penguin",
+  "lang": "en",
+  "created": "2026-12-25",
+  "title": "Space penguin vs. quantum computer",
+  "text": "A space penguin, his robot copilot, and a quantum computer that can see all their data.",
+  "youtube": "cRui7gmHDFM",
+  "source": "promo-space-penguin/out/space-penguin.mp4",
+  "web": "promo-space-penguin/out/space-penguin-web.mp4"
+ },
+ {
+  "slug": "history-of-ssh",
+  "lang": "en",
+  "created": "2026-12-23",
+  "title": "The Entire History of SSH, Told by Two Computers Who Should Just Kiss Already",
+  "text": "Two old computers try to host a serious documentary about SSH. They have feelings for each other.",
+  "youtube": "ADyQMxX5XQg",
+  "source": "promo-video-history/out/history-of-ssh.mp4",
+  "web": "promo-video-history/out/history-of-ssh-phone.mp4"
+ },
+ {
+  "slug": "every-ssh-user",
+  "lang": "en",
+  "created": "2026-12-23",
+  "title": "Every SSH user, every single time",
+  "text": "A clip from The Entire History of SSH.",
+  "youtube": "1PbxMo-qMPU",
+  "source": "promo-video-history/out/shorts/1-every-ssh-user.mp4",
+  "web": null
+ },
+ {
+  "slug": "kevin-stuck-in-vim",
+  "lang": "en",
+  "created": "2026-12-23",
+  "title": "Kevin has been stuck in vim since 1992",
+  "text": "A clip from The Entire History of SSH.",
+  "youtube": "4Pzi8wgNbcA",
+  "source": "promo-video-history/out/shorts/2-kevin-stuck-in-vim.mp4",
+  "web": null
+ },
+ {
+  "slug": "love-over-ssh",
+  "lang": "en",
+  "created": "2026-12-23",
+  "title": "Two computers fall in love over SSH",
+  "text": "A clip from The Entire History of SSH.",
+  "youtube": "a1PMzt9HYjc",
+  "source": "promo-video-history/out/shorts/3-love-over-ssh.mp4",
+  "web": null
+ },
+ {
+  "slug": "coaches-es",
+  "lang": "es",
+  "created": "2026-12-30",
+  "title": "Tu mamá es tan gorda que para viajar por SFTP necesita jumbo frames",
+  "text": "Dos entrenadores de fútbol americano se pelean en la banda por un cliente SSH.",
+  "youtube": "4zIdBgT4U30",
+  "source": "promo-coaches-es/out/coaches-es.mp4",
+  "web": "promo-coaches-es/out/coaches-es-web.mp4"
+ },
+ {
+  "slug": "romans-es",
+  "lang": "es",
+  "created": "2026-12-30",
+  "title": "2000 años de códigos secretos y siempre se trata de uvas",
+  "text": "Dos romanos, un griego con un ábaco y 2000 años de códigos que él siempre descifra.",
+  "youtube": "jGT4l8AjB4c",
+  "source": "promo-romans-es/out/romans-es.mp4",
+  "web": "promo-romans-es/out/romans-es-web.mp4"
+ },
+ {
+  "slug": "romans-ja",
+  "lang": "ja",
+  "created": "2026-12-30",
+  "title": "暗号の歴史2000年、中身はいつもブドウ",
+  "text": "ローマ人二人と、そろばんを持ったギリシャ人一人。2000年間、何を使っても解かれてしまう。",
+  "youtube": "xtQuoYpZuho",
+  "source": "promo-romans-ja/out/romans-ja.mp4",
+  "web": "promo-romans-ja/out/romans-ja-web.mp4"
+ },
+ {
+  "slug": "romans-hi",
+  "lang": "hi",
+  "created": "2026-12-30",
+  "title": "2000 साल के गुप्त कोड, और बात हमेशा अंगूर की",
+  "text": "दो रोमन, अबेकस वाला एक यूनानी, और 2000 साल के कोड जो वह हर बार तोड़ देता है।",
+  "youtube": "bqzwtdoScYc",
+  "source": "promo-romans-hi/out/romans-hi.mp4",
+  "web": "promo-romans-hi/out/romans-hi-web.mp4"
+ },
+ {
+  "slug": "space-penguin-es",
+  "lang": "es",
+  "created": "2026-12-26",
+  "title": "Pingüino espacial contra computadora cuántica",
+  "text": "Un pingüino espacial, su copiloto robot y una computadora cuántica que puede ver todos sus datos.",
+  "youtube": "9Qjgn6hrvDQ",
+  "source": "promo-space-penguin-es/out/space-penguin-es.mp4",
+  "web": "promo-space-penguin-es/out/space-penguin-es-web.mp4"
+ },
+ {
+  "slug": "space-penguin-hi",
+  "lang": "hi",
+  "created": "2026-12-26",
+  "title": "अंतरिक्ष पेंगुइन बनाम क्वांटम कंप्यूटर",
+  "text": "एक अंतरिक्ष पेंगुइन, उसका रोबोट को-पायलट और एक क्वांटम कंप्यूटर जो उनका सारा डेटा देख सकता है।",
+  "youtube": "70I-Lkfi1nc",
+  "source": "promo-space-penguin-hi/out/space-penguin-hi.mp4",
+  "web": "promo-space-penguin-hi/out/space-penguin-hi-web.mp4"
+ }
+]

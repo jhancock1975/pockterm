@@ -116,6 +116,9 @@ def build(code, template, data):
         card = data[name][code]
         body = sub_once(f"<!--{name}-->", '<div class="card">\n      <h3>%s</h3>\n      <p>%s</p>\n    </div>'
                         % (attr(card["title"]), attr(card["body"])), body)
+    # The list of promotional videos (scripts/build-videos) is one English page,
+    # linked from the English home page only. Not a text node, for the same reason.
+    body = sub_once(r"\s*<!--videos-->", '\n    <a href="/videos.html">Videos</a>' if code == "en" else "", body)
     if code in data.get("no_ai", []):
         # China mainland has no AI assistant (AIAvailability), and it reads
         # the Simplified Chinese page: drop the Assist card there.

@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Build pockterm.com/videos.html, the list of promotional videos.
+
+  scripts/build-videos [--out DIR] [--media DIR]
+
+site/videos.json is the list. To add a video, add an entry; the order there
+doesn't matter. The page puts English first, then every other language, each
+newest first by "created". "source" is the full-quality file and "web" the
+smaller copy the player uses (leave it null to use one file for both). Both
+are relative to --media, which is outside the repo: the films are too big for
+git. "youtube" may be null.
+
+Writes videos.html, a poster per video and upload.sh, which copies the page,
+the posters and any film not yet in the bucket, then invalidates CloudFront.
+"""
+import argparse
+import html
+import json
+import pathlib
+import shlex
+import subprocess
+import sys
+
+from site_langs import APP_STORE, LANGS, RTL, SITE, SOURCE
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+BUCKET = "s3://pockterm-site-071350569379"
+NAMES = {c: n for c, n, _ in LANGS} | {"vi": "Tiếng Việt", "zh": "中文"}
+
+
+def ordered(videos):
+    newest = sorted(videos, key=lambda v: v["created"], reverse=True)
+    return sorted(newest, key=lambda v: v["lang"] != "en")
+
+
+def probe(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v",
+                          "-show_entries", "stream=width,height:format=duration",
+                          "-of", "json", path], capture_output=True, text=True, check=True)
+    d = json.loads(out.stdout)
+    s = d["streams"][0]
+    return s["width"], s["height"], round(float(d["format"]["duration"]))
+
+
+def card(v, size):
+    w, h, secs = size
+    e = html.escape
+    lang = v["lang"]
+    attrs = f'lang="{lang}"' + (' dir="rtl"' if lang in RTL else "")
+    full = f'/videos/{v["slug"]}.mp4'
+    play = f'/videos/{v["slug"]}-web.mp4' if v.get("web") else full
+    yt = f'<a href="https://youtu.be/{v["youtube"]}">YouTube</a>' if v.get("youtube") else ""
+    return f'''  <article id="{v["slug"]}">
+    <video controls preload="none" playsinline width="{w}" height="{h}" poster="/videos/{v["slug"]}.jpg" src="{play}"></video>
+    <div>
+      <h2 {attrs}>{e(v["title"])}</h2>
+      <p {attrs}>{e(v["text"])}</p>
+      <p class="meta">{e(NAMES[lang])} · <time datetime="{v["created"]}">{v["created"]}</time> · {secs // 60}:{secs % 60:02d}</p>
+      <p class="links"><a href="{full}" download>Download MP4 ({w}×{h})</a>{yt}</p>
+    </div>
+  </article>'''
+
+
+PAGE = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pockterm videos</title>
+<meta name="description" content="Every Pockterm promotional video, to watch or download.">
+<link rel="canonical" href="{site}/videos.html">
+<meta property="og:title" content="Pockterm videos">
+<meta property="og:description" content="Every Pockterm promotional video, to watch or download.">
+<meta property="og:url" content="{site}/videos.html">
+<style>
+  :root {{ color-scheme: light dark; --bg:#fff; --fg:#14161a; --muted:#5c626d; --line:#e4e7ec; --accent:#0a66c2; }}
+  @media (prefers-color-scheme: dark) {{ :root {{ --bg:#121417; --fg:#e8eaee; --muted:#9aa1ac; --line:#262a30; --accent:#5aa9ff; }} }}
+  body {{ margin:0; background:var(--bg); color:var(--fg); font:17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }}
+  main {{ max-width:860px; margin:0 auto; padding:2.5rem 1.25rem 4rem; }}
+  a {{ color:var(--accent); }}
+  h1 {{ font-size:2rem; margin:1rem 0 .3rem; }}
+  .lead, .meta {{ color:var(--muted); }}
+  article {{ display:grid; grid-template-columns:240px 1fr; gap:1.5rem; align-items:center; border-top:1px solid var(--line); padding:1.8rem 0; }}
+  article:first-of-type {{ margin-top:1.8rem; }}
+  video {{ width:100%; height:auto; border-radius:12px; background:#000; }}
+  h2 {{ font-size:1.2rem; line-height:1.35; margin:0 0 .5rem; }}
+  article p {{ margin:0 0 .5rem; }}
+  .meta {{ font-size:.92rem; }}
+  .links a {{ margin-inline-end:1.2rem; }}
+  @media (max-width:600px) {{ article {{ grid-template-columns:1fr; }} video {{ max-width:320px; }} }}
+</style>
+</head>
+<body>
+<main>
+  <a href="/">Pockterm</a>
+  <h1>Videos</h1>
+  <p class="lead">Pockterm is a free, open source SSH client for iPhone and iPad. <a href="{store}">App&nbsp;Store</a> · <a href="{source}">Source code</a></p>
+{cards}
+</main>
+</body>
+</html>
+'''
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="build/site")
+    ap.add_argument("--media", default=str(pathlib.Path.home() / "Documents/Apps/pockterm"))
+    args = ap.parse_args()
+    media, out = pathlib.Path(args.media), pathlib.Path(args.out)
+    videos = ordered(json.loads((ROOT / "site/videos.json").read_text()))
+    slugs = [v["slug"] for v in videos]
+    if len(set(slugs)) != len(slugs):
+        sys.exit("duplicate slug in site/videos.json")
+    (out / "videos").mkdir(parents=True, exist_ok=True)
+    cards, up = [], ["#!/bin/sh", "set -e", 'cd "$(dirname "$0")"']
+    for v in videos:
+        src = media / v["source"]
+        size = probe(src)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(min(3, size[2] / 3)), "-i", src,
+                        "-frames:v", "1", "-vf", "scale='min(720,iw)':-2", "-q:v", "4",
+                        out / f"videos/{v['slug']}.jpg"], check=True)
+        cards.append(card(v, size))
+        for path, name in ((src, v["slug"]), (v.get("web") and media / v["web"], v["slug"] + "-web")):
+            if path:
+                key = f"{BUCKET}/videos/{name}.mp4"
+                n = path.stat().st_size
+                up.append(f"[ \"$(aws s3 ls {key} | awk '{{print $3}}')\" = {n} ] || aws s3 cp --only-show-errors {shlex.quote(str(path))} {key} "
+                          '--content-type video/mp4 --cache-control "public, max-age=3600"')
+    (out / "videos.html").write_text(PAGE.format(site=SITE, store=APP_STORE, source=SOURCE, cards="\n".join(cards)))
+    up += [f'aws s3 cp --only-show-errors --recursive --exclude "*" --include "*.jpg" videos {BUCKET}/videos/ --content-type image/jpeg --cache-control "public, max-age=3600"',
+           f'aws s3 cp --only-show-errors videos.html {BUCKET}/ --content-type "text/html; charset=utf-8" --cache-control "public, max-age=300"',
+           'aws cloudfront create-invalidation --distribution-id EZUC486Q5M7TE --paths "/*" --query Invalidation.Status --output text']
+    (out / "upload.sh").write_text("\n".join(up) + "\n")
+    print(f"{len(videos)} videos -> {out}/videos.html; upload with: sh {out}/upload.sh")
+
+
+if __name__ == "__main__":
+    main()
