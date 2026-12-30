@@ -2017,6 +2017,80 @@ final class VerifyDriverUITests: XCTestCase {
         Thread.sleep(forTimeInterval: 2)
     }
 
+    // MARK: fish as the login shell (see "fish login shell" in SKILL.md).
+    // `/tmp/pockterm-fish-probe` is written by the host; its lines read the
+    // same in every shell, unlike `$$` and `$PPID`.
+
+    private func fishProbe(_ app: XCUIApplication, _ name: String) -> [String: String] {
+        let path = "/tmp/pockterm-fish-\(name)"
+        try? FileManager.default.removeItem(atPath: path)
+        typeIntoTerminal(app, "/tmp/pockterm-fish-probe \(name)\n")
+        let deadline = Date().addingTimeInterval(20)
+        while Date() < deadline, !FileManager.default.fileExists(atPath: path) { Thread.sleep(forTimeInterval: 0.3) }
+        Thread.sleep(forTimeInterval: 0.5)
+        let text = (try? String(contentsOfFile: path, encoding: .utf8)) ?? ""
+        print("FISH>>> \(name): \(text.replacingOccurrences(of: "\n", with: " | "))")
+        return Dictionary(text.split(separator: "\n").map { line in
+            let kv = line.split(separator: "=", maxSplits: 1).map(String.init)
+            return (kv[0], kv.count > 1 ? kv[1] : "")
+        }, uniquingKeysWith: { a, _ in a })
+    }
+
+    /// The host drops the connection once `<prefix>1` appears.
+    private func dropAndReturn(_ app: XCUIApplication, prefix: String) {
+        let before = fishProbe(app, "\(prefix)1")
+        attach(app, name: "fish-\(prefix)-1-before-drop")
+        let reconnecting = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Reconnecting…")).firstMatch
+        XCTAssertTrue(reconnecting.waitForExistence(timeout: 60), "never saw the drop")
+        let deadline = Date().addingTimeInterval(90)
+        while Date() < deadline, reconnecting.exists { Thread.sleep(forTimeInterval: 0.5) }
+        Thread.sleep(forTimeInterval: 5)
+        let after = fishProbe(app, "\(prefix)2")
+        attach(app, name: "fish-\(prefix)-2-after-reconnect")
+        XCTAssertTrue(before["shell"]?.contains("fish") == true, "\(before)")
+        XCTAssertFalse((before["tmux"] ?? "").isEmpty, "not in tmux: \(before)")
+        XCTAssertEqual(before["pid"], after["pid"], "came back to a different shell")
+        XCTAssertEqual(before["session"], after["session"])
+        app.buttons["Close Session"].firstMatch.tap()
+    }
+
+    func testFishReopenInTmux() throws {
+        let app = XCUIApplication()
+        app.launch()
+        try connectToMac(app)
+        Thread.sleep(forTimeInterval: 4)
+        dropAndReturn(app, prefix: "auto")
+    }
+
+    func testFishFollowsTmuxStartedByHand() throws {
+        let app = XCUIApplication()
+        app.launch()
+        try connectToMac(app)
+        typeIntoTerminal(app, "tmux new -A -s \"it's mine\"\n")
+        Thread.sleep(forTimeInterval: 2)
+        dropAndReturn(app, prefix: "hand")
+    }
+
+    func testFishMosh() throws {
+        let app = XCUIApplication()
+        app.launch()
+        try connectToMac(app)
+        let first = fishProbe(app, "mosh1")
+        XCTAssertTrue(first["parent"]?.contains("mosh-server") == true, "\(first)")
+        XCTAssertTrue(first["shell"]?.contains("fish") == true, "\(first)")
+        typeIntoTerminal(app, "clear; echo SCREEN-(math 7 x 8) $version\n")
+        Thread.sleep(forTimeInterval: 2)
+        attach(app, name: "fish-mosh-1-echo")
+        typeIntoTerminal(app, "exit\n")
+        XCTAssertTrue(app.staticTexts["Session Closed"].waitForExistence(timeout: 15), app.debugDescription)
+        app.buttons["Close Session"].firstMatch.tap()
+        try connectToMac(app)
+        let second = fishProbe(app, "mosh2")
+        XCTAssertTrue(second["parent"]?.contains("mosh-server") == true, "\(second)")
+        app.buttons["Close Session"].firstMatch.tap()
+        Thread.sleep(forTimeInterval: 5)
+    }
+
     /// Types into the phone's terminal, tapping it first if the keyboard is down.
     /// A host with Use Mosh on (set `ZUSEMOSH=1` on the `mac` host first):
     /// signs in over SSH, starts mosh-server on the Mac, and runs the shell

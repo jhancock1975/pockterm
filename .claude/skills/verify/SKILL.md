@@ -148,6 +148,32 @@ These commands run inside John's tmux, where `$TMUX` beats `TMUX_TMPDIR`, so
 the kill lands on his server. That happened on 2026-11-24. Always pass `-S`
 or `-L`.
 
+## fish login shell
+
+`testFishReopenInTmux`, `testFishFollowsTmuxStartedByHand` (a session named
+`it's mine`) and `testFishMosh` run the app against fish. Start the throwaway
+sshd with `LOGIN_SHELL=/opt/homebrew/bin/fish scripts/reconnect-test-sshd start`,
+authorize the app's key, set the host's `ZPORT=2223` and `ZSTARTUPSNIPPET=NULL`,
+and `ZTMUXATTACH` / `ZUSEMOSH` to match the test. Every `test-without-building`
+run reinstalls the app and moves its container: ask `get_app_container` again
+before each `UPDATE`. Drop the connection 3 s after `/tmp/pockterm-fish-auto1`
+appears, 18 s after `/tmp/pockterm-fish-hand1`. The tests type
+`/tmp/pockterm-fish-probe <name>`, which reads the same in every shell:
+
+```bash
+cat > /tmp/pockterm-fish-probe <<'EOF'
+#!/bin/sh
+P=$(ps -o ppid= -p $PPID | tr -d ' ')
+{ echo "shell=$(ps -o comm= -p $PPID)"; echo "pid=$PPID"; echo "parent=$(ps -o comm= -p $P)"
+  echo "tmux=$TMUX"; echo "session=$([ -n "$TMUX" ] && tmux display-message -p '#S')"
+} > /tmp/.pf.$1 && mv /tmp/.pf.$1 /tmp/pockterm-fish-$1
+EOF
+chmod +x /tmp/pockterm-fish-probe
+```
+
+All passed 2026-12-30 (fish 4.10, about a minute each), as did
+`testSelfHostedAssistant` against the same server.
+
 ## Driving the AI assistant end to end
 
 The agent's `run_command` path (model → tool call → `SessionToolExecutor` →
