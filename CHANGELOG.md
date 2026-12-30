@@ -4,6 +4,12 @@ What changed in each App Store release of Pockterm, newest first. The text
 is the release's "What's New" from the App Store. Dates are the month each
 version was prepared for review.
 
+## 1.19.2 — December 2026 (in review)
+
+- Pockterm now works with servers where fish is your login shell. Before, it said tmux wasn't installed, mosh didn't start, and reconnecting didn't bring you back to your tmux session.
+
+Reported and first fixed by Dmitry Mottl (#141, #142).
+
 ## 1.19.1 — December 2026
 
 - Fixed port forwarding. Local and Dynamic tunnels stopped passing data, and a Remote tunnel closed the app when something connected to it. All three carry traffic now.
