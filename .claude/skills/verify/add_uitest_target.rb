@@ -14,7 +14,9 @@ src_dir = File.expand_path('uitests', __dir__)
 # existing snapshot: a second run would capture an already-modified project.
 pbx = File.join(project_path, 'project.pbxproj')
 backup = "#{pbx}.verifybak"
-FileUtils.cp(pbx, backup) unless File.exist?(backup)
+# A leftover snapshot from an old run is replaced, or cleanup would bring back
+# that old project.
+FileUtils.cp(pbx, backup) unless File.exist?(backup) && File.read(pbx).include?('pocktermUITests')
 
 project = Xcodeproj::Project.open(project_path)
 app = project.targets.find { |t| t.name == 'pockterm' }
