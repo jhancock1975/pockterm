@@ -88,6 +88,7 @@ Pockterm is an SSH/SFTP client. To review the core functionality you need a serv
 
 Steps: open the Connections tab (called Hosts before 1.12), tap +, choose New Host, enter the address, then tap New Credentials, enter the username, choose Password, enter the password and Save. Back on the host, set Credentials to the ones you just made and Save. Tap the host and accept its host key. You will get a live shell. There is no time limit on the host-key prompt; take as long as you like to read it.
 
+New in 1.19.3: two fixes. A mosh session keeps drawing while a program prints nonstop, and copying after the terminal gets narrower takes only what is on screen. Nothing new to set up.
 New in 1.19.2: tmux, mosh and reconnecting to a tmux session work on servers whose login shell is fish. Nothing new to set up.
 New in 1.19.1: fixes for port forwarding (Local, Dynamic and Remote tunnels carry data again) and a clear message in Files when a server has no SFTP. Nothing new to set up.
 New in 1.19: post-quantum SSH user keys (ssh-mldsa44-ed25519, ML-DSA-44 paired with Ed25519). Keychain tab, +, Generate Post-Quantum Key: the sheet explains that the key is kept in the Keychain on the device (Apple's Secure Enclave does not currently support these key types) and the key appears in the list; its detail screen shows the public key with Copy and Share. Logging in with it needs a server that accepts this key type; the demo host is set up for password login, so this step can be skipped.
