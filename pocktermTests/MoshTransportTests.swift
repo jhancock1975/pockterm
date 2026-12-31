@@ -109,9 +109,35 @@ private struct FakeServer {
     #expect(try t.datagramsDue(now: 5 + 50).isEmpty == false)  // first send ever goes at once
     _ = try deliver(server.datagram(old: 3, new: 4, ack: 0, events: [.hostBytes(Data("!".utf8))]),
                     now: 200)
-    #expect(try t.datagramsDue(now: 250).isEmpty)
-    let (inst, _, _) = server.read(try t.datagramsDue(now: 300))
+    #expect(try t.datagramsDue(now: 200 + MoshTransport.ackDelay - 1).isEmpty)
+    let (inst, _, _) = server.read(try t.datagramsDue(now: 200 + MoshTransport.ackDelay))
     #expect(inst.ackNum == 4)
+}
+
+/// While output streams in there is always a newer datagram. The ack must
+/// still go out, or the server keeps diffing from an old state and every
+/// diff is dropped (#65).
+@Test func steadyOutputDoesNotPutOffTheAck() throws {
+    var t = try MoshTransport(key: key)
+    var server = FakeServer()
+    _ = try t.datagramsDue(now: 0)                         // first send ever goes at once
+    var oldestUnanswered: UInt64?
+    var acks = 0
+    for i in UInt64(1)...100 {                             // a frame every 10 ms for 1 s
+        let now = i * 10
+        for g in server.datagram(old: i - 1, new: i, ack: 0, events: [.hostBytes(Data("x".utf8))]) {
+            _ = try t.receive(g, now: now)
+        }
+        oldestUnanswered = oldestUnanswered ?? now
+        #expect(t.nextWakeup(now: now) <= oldestUnanswered! + MoshTransport.ackDelay)
+        let sent = try t.datagramsDue(now: now)
+        if !sent.isEmpty {
+            #expect(server.read(sent).0.ackNum == i)
+            acks += 1
+            oldestUnanswered = nil
+        }
+    }
+    #expect(acks >= Int(1000 / (MoshTransport.ackDelay + 10)) - 1)
 }
 
 @Test func garbageAndReflectedPacketsAreRefused() throws {

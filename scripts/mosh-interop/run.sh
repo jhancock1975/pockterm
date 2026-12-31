@@ -12,12 +12,15 @@
 # 32 <-> 54 rows), ANIMATE=1 through the in-between sizes; STATUS=1 keeps
 # tmux's status line; SCROLLBACK=n gives the terminal scrollback;
 # LONGLINES=1 prints lines several screens wide at the phone's size;
+# STREAM=1 measures screen updates during steady output;
 # LOSSES="0 0.3" picks the loss rates.
+#
+# SOCK=name lets several runs go side by side.
 #
 # The tmux server has its own socket name, so it never touches yours.
 set -uo pipefail
 cd "$(dirname "$0")"
-SOCK=pockterm-mosh-interop
+SOCK=${SOCK:-pockterm-mosh-interop}
 swift build -c release -q || exit 1
 status=0
 n=0
@@ -27,7 +30,7 @@ for loss in ${LOSSES:-0 0.3 0.5}; do
         "$(command -v tmux)" -L $SOCK -f /dev/null new -s interop 'zsh -f' 2>/dev/null | grep "MOSH CONNECT")
     [ -n "${3:-}" ] || { echo "mosh-server didn't start"; exit 1; }
     [ "${STATUS:-0}" = 1 ] || (sleep 1.5; env -u TMUX tmux -L $SOCK set -g status off) &
-    .build/release/mosh-interop "$3" "$4" "$loss" "$SOCK" $mode | grep -E "round|loss|row|roamed|exit|shutdown|resized|keyboard|longlines|flip" || status=1
+    .build/release/mosh-interop "$3" "$4" "$loss" "$SOCK" $mode | grep -E "round|loss|row|roamed|exit|shutdown|resized|keyboard|longlines|flip|stream" || status=1
     sleep 1
     if pgrep -f "^mosh-server new -i 127.0.0.1 -c 256 -- .*-L $SOCK" >/dev/null; then
         echo "mosh-server still running after $mode"; status=1

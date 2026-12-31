@@ -13,7 +13,10 @@ import Foundation
 ///   Others are dropped; the server falls back to diffing from our ack.
 nonisolated struct MoshTransport {
     // Tunables, after mosh's own.
-    static let ackDelay: UInt64 = 100
+    /// Shorter than mosh's 100 ms: we hold one screen, so until an ack
+    /// arrives the server may send diffs we can't use. Measured with steady
+    /// output: 126 screen updates in 5 s at 20 ms, 47 at 100 ms.
+    static let ackDelay: UInt64 = 20
     static let heartbeat: UInt64 = 3000
     static let coalesce: UInt64 = 8
     static let maxFragmentContents = 1000
@@ -29,8 +32,10 @@ nonisolated struct MoshTransport {
 
     // Their stream.
     private(set) var hostNum: UInt64 = 0
-    private var needAck = false
-    private var hostReceivedAt: UInt64 = 0
+    /// When the oldest datagram we haven't answered yet came in; nil when all
+    /// are. Later datagrams leave it alone: moving it would put the ack off
+    /// for as long as output keeps streaming in.
+    private var ackOwedSince: UInt64?
     private var assembly = MoshFragmentAssembly()
 
     // Packets.
@@ -138,15 +143,13 @@ nonisolated struct MoshTransport {
         }
         if inst.newNum == Self.shutdownNum {
             peerClosed = true
-            needAck = true
-            hostReceivedAt = now
+            ackOwedSince = ackOwedSince ?? now
             return []
         }
 
         // Anything from the server deserves an ack soon, so it stops
         // resending and moves its diff base forward.
-        needAck = true
-        hostReceivedAt = now
+        ackOwedSince = ackOwedSince ?? now
         guard inst.newNum > hostNum, inst.oldNum == hostNum else { return [] }
         let events = try MoshHostEvent.decode(inst.diff)
         hostNum = inst.newNum
@@ -179,8 +182,8 @@ nonisolated struct MoshTransport {
             } else {
                 send = sinceSend.map { $0 >= rto } ?? true      // retransmit
             }
-        } else if needAck {
-            send = now.elapsed(since: hostReceivedAt) >= Self.ackDelay || sinceSend == nil
+        } else if let ackOwedSince {
+            send = now.elapsed(since: ackOwedSince) >= Self.ackDelay || sinceSend == nil
         } else {
             send = sinceSend.map { $0 >= Self.heartbeat } ?? true
         }
@@ -198,8 +201,8 @@ nonisolated struct MoshTransport {
             t = currentNum != lastSentNew
                 ? max((firstPendingAt ?? now) + Self.coalesce, lastSend + sendInterval)
                 : lastSend + rto
-        } else if needAck {
-            t = min(t, hostReceivedAt + Self.ackDelay)
+        } else if let ackOwedSince {
+            t = min(t, ackOwedSince + Self.ackDelay)
         }
         return max(t, now)
     }
@@ -235,7 +238,7 @@ nonisolated struct MoshTransport {
         lastSend = now
         lastSentNew = newNum
         firstPendingAt = nil
-        needAck = false
+        ackOwedSince = nil
         return out
     }
 }

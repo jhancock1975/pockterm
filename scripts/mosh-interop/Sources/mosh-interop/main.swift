@@ -143,6 +143,38 @@ if ProcessInfo.processInfo.environment["FLIP"] == "1" {
     }
 }
 
+// STREAM=1: six seconds of steady redraws, as a full-screen program makes
+// them. Reports how often our screen changed and its longest standstill,
+// which a missing ack shows up in (#65).
+if ProcessInfo.processInfo.environment["STREAM"] == "1" {
+    let script = FileManager.default.temporaryDirectory.appendingPathComponent("\(socket)-stream.py")
+    try! """
+        import sys, time
+        end = time.time() + 6
+        n = 0
+        while time.time() < end:
+            n += 1
+            sys.stdout.write("\\033[H" + "".join(str(n * k).ljust(70, ".") + "\\r\\n" for k in range(1, 20)))
+            sys.stdout.flush()
+            time.sleep(0.01)
+        """.write(to: script, atomically: true, encoding: .utf8)
+    var stamps: [Date] = []
+    client.onHostBytes = { b in
+        lock.lock(); term.feed(byteArray: [UInt8](b)); stamps.append(Date()); lock.unlock()
+    }
+    client.send(Data("clear; python3 \(script.path); echo ST-$((7*11))\r".utf8))
+    Thread.sleep(forTimeInterval: 0.5)
+    let from = Date()
+    Thread.sleep(forTimeInterval: 5)
+    let to = Date()
+    lock.lock(); let seen = stamps.filter { $0 >= from && $0 <= to }; lock.unlock()
+    let marks = [from] + seen + [to]
+    let gap = zip(marks.dropFirst(), marks).map { $0.timeIntervalSince($1) }.max()!
+    print("stream: \(seen.count) screen updates in 5 s, longest standstill", String(format: "%.0f ms", gap * 1000))
+    print("stream end:", converge("ST-77", 15).0 ? "match" : "MISMATCH")
+    try? FileManager.default.removeItem(at: script)
+}
+
 // Ending the session: by the shell exiting (the server tells us), or by us
 // (the server must acknowledge and go away).
 let mode = args.count > 5 ? args[5] : "exit"
