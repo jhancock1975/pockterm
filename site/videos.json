@@ -258,5 +258,15 @@
   "youtube": null,
   "source": "promo-monks-zh/out/monks-zh.mp4",
   "web": "promo-monks-zh/out/monks-zh-web.mp4"
+ },
+ {
+  "slug": "monks-ja",
+  "lang": "ja",
+  "created": "2026-12-30",
+  "title": "森で木が倒れたら",
+  "text": "老師が昔からある問いを投げかける。若い僧の答え：その木はPocktermを使っています。",
+  "youtube": null,
+  "source": "promo-monks-ja/out/monks-ja.mp4",
+  "web": "promo-monks-ja/out/monks-ja-web.mp4"
  }
 ]
