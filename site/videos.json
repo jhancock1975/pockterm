@@ -208,5 +208,55 @@
   "youtube": null,
   "source": "promo-pirates-zh/out/pirates-zh.mp4",
   "web": "promo-pirates-zh/out/pirates-zh-web.mp4"
+ },
+ {
+  "slug": "monks-es",
+  "lang": "es",
+  "created": "2026-12-30",
+  "title": "Si un árbol cae en el bosque",
+  "text": "Un maestro zen hace la pregunta más antigua de todas. La respuesta del monje novato: el árbol usa Pockterm.",
+  "youtube": null,
+  "source": "promo-monks-es/out/monks-es.mp4",
+  "web": "promo-monks-es/out/monks-es-web.mp4"
+ },
+ {
+  "slug": "monks-hi",
+  "lang": "hi",
+  "created": "2026-12-30",
+  "title": "अगर जंगल में एक पेड़ गिरे",
+  "text": "ज़ेन गुरु सबसे पुराना सवाल पूछते हैं। छोटे भिक्षु का जवाब: पेड़ Pockterm चला रहा है।",
+  "youtube": null,
+  "source": "promo-monks-hi/out/monks-hi.mp4",
+  "web": "promo-monks-hi/out/monks-hi-web.mp4"
+ },
+ {
+  "slug": "monks-he",
+  "lang": "he",
+  "created": "2026-12-30",
+  "title": "אם עץ נופל ביער",
+  "text": "מורה זן שואל את השאלה העתיקה מכולן. התשובה של הנזיר הצעיר: העץ משתמש ב-Pockterm.",
+  "youtube": null,
+  "source": "promo-monks-he/out/monks-he.mp4",
+  "web": "promo-monks-he/out/monks-he-web.mp4"
+ },
+ {
+  "slug": "monks-vi",
+  "lang": "vi",
+  "created": "2026-12-30",
+  "title": "Nếu một cái cây đổ trong rừng",
+  "text": "Thiền sư hỏi câu hỏi xưa nhất trên đời. Chú tiểu đáp: cái cây đó dùng Pockterm.",
+  "youtube": null,
+  "source": "promo-monks-vi/out/monks-vi.mp4",
+  "web": "promo-monks-vi/out/monks-vi-web.mp4"
+ },
+ {
+  "slug": "monks-zh",
+  "lang": "zh-Hans",
+  "created": "2026-12-30",
+  "title": "如果一棵树在林中倒下",
+  "text": "禅师问了一个最古老的问题。小和尚回答：这棵树用的是Pockterm。",
+  "youtube": null,
+  "source": "promo-monks-zh/out/monks-zh.mp4",
+  "web": "promo-monks-zh/out/monks-zh-web.mp4"
  }
 ]
