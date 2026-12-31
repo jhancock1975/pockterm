@@ -2145,6 +2145,75 @@ final class VerifyDriverUITests: XCTestCase {
         print("MOSH>>> closed by the user")
     }
 
+    /// Opens the host whose label is `label`, in portrait (the list is lazy, so
+    /// a row can be missing in landscape), then turns to landscape.
+    private func connectThenLandscape(_ app: XCUIApplication, label: String) {
+        XCUIDevice.shared.orientation = .portrait
+        app.launch()
+        app.openTab("Connections")
+        let host = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", " \(label), ")).firstMatch
+        XCTAssertTrue(host.waitForExistence(timeout: 5), app.debugDescription)
+        host.tap()
+        Thread.sleep(forTimeInterval: 6)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        Thread.sleep(forTimeInterval: 2)
+    }
+
+    /// Needs the `mac` host with Use Mosh on. The screen must keep changing
+    /// while output streams in; it stood still when acks were put off (#65).
+    func testMoshStreamKeepsDrawing() throws {
+        defer { XCUIDevice.shared.orientation = .portrait }
+        let app = XCUIApplication()
+        connectThenLandscape(app, label: "mac")
+        try? FileManager.default.removeItem(atPath: "/tmp/pockterm-mosh-parent")
+        typeIntoTerminal(app, "clear; ps -o comm= -p $PPID > /tmp/pockterm-mosh-parent\n")
+        Thread.sleep(forTimeInterval: 2)
+        let parent = (try? String(contentsOfFile: "/tmp/pockterm-mosh-parent", encoding: .utf8)) ?? ""
+        XCTAssertTrue(parent.contains("mosh-server"), "shell isn't under mosh-server: \(parent)")
+        typeIntoTerminal(app, "end=$((SECONDS+12)); i=0; while ((SECONDS<end)); do ((i++)); printf '\\e[H'; for r in 1 2 3 4 5 6; do echo \"frame $((i*r)) $RANDOM$RANDOM\"; done; sleep 0.01; done\n")
+        Thread.sleep(forTimeInterval: 3)
+        var frames = Set<Data>()
+        for _ in 0..<8 {
+            frames.insert(app.screenshot().pngRepresentation)
+            Thread.sleep(forTimeInterval: 0.4)
+        }
+        print("STREAM>>> distinct=\(frames.count) of 8")
+        attach(app, name: "stream")
+        app.buttons["Close Session"].firstMatch.tap()
+        Thread.sleep(forTimeInterval: 4)
+        XCTAssertGreaterThanOrEqual(frames.count, 6, "the screen stood still while output streamed in")
+    }
+
+    /// Plain SSH, a full-screen program inside tmux, landscape to portrait,
+    /// then Select All and Copy. Text past the new right edge must not come
+    /// along. The host checks the clipboard (`simctl pbpaste`): nothing
+    /// may follow the `>` that ends each SHOWN line. The host kills the `-L rot` tmux server after.
+    func testCopyAfterRotationInTmux() throws {
+        defer { XCUIDevice.shared.orientation = .portrait }
+        let app = XCUIApplication()
+        connectThenLandscape(app, label: "pqmac")
+        typeIntoTerminal(app, "tmux -L rot -f /dev/null new -A -s rot\n")
+        Thread.sleep(forTimeInterval: 2)
+        typeIntoTerminal(app, "for i in 1 2 3 4; do printf 'SHOWN%*sHIDDEN\\n' $((COLUMNS-12)) ''; done > /tmp/pockterm-rot; less -S /tmp/pockterm-rot\n")
+        Thread.sleep(forTimeInterval: 2)
+        attach(app, name: "landscape")
+        XCUIDevice.shared.orientation = .portrait
+        Thread.sleep(forTimeInterval: 3)
+        attach(app, name: "portrait")
+        let spot = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.3))
+        spot.press(forDuration: 1.2)
+        let all = app.menuItems["Select All"].firstMatch
+        XCTAssertTrue(all.waitForExistence(timeout: 5), app.debugDescription)
+        all.tap()
+        let copy = app.menuItems["Copy"].firstMatch
+        if !copy.waitForExistence(timeout: 3) { spot.press(forDuration: 1.2) }
+        XCTAssertTrue(copy.waitForExistence(timeout: 5), app.debugDescription)
+        copy.tap()
+        Thread.sleep(forTimeInterval: 1)
+        app.buttons["Close Session"].firstMatch.tap()
+        Thread.sleep(forTimeInterval: 2)
+    }
+
     /// The Mosh settings in the host editor, and the Mosh help page, in
     /// whatever language the app is launched in (-AppleLanguages via L_LANG).
     func testMoshSettingsAndHelp() throws {

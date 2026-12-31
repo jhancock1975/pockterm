@@ -68,7 +68,7 @@ for i in 1...10 {
     if resizing && i > 5 {
         Thread.sleep(forTimeInterval: 0.03)
         let (c, r) = sizes[i - 6]
-        lock.lock(); term.resize(cols: c, rows: r); rows = r; lock.unlock()
+        lock.lock(); term.resize(cols: c, rows: r); term.trimRowsToWidth(); rows = r; lock.unlock()
         client.resize(columns: c, rows: r)
         print("resized to \(c)x\(r)")
     }
@@ -85,7 +85,7 @@ print("loss \(loss): \(ok)/10 matched, diffs applied \(diffs)")
 if ProcessInfo.processInfo.environment["KEYBOARD"] == "1" {
     // The app's own sizes on an iPhone Pro Max: 52 columns, 32 rows with
     // the keyboard up, 54 with it hidden.
-    lock.lock(); term.resize(cols: 52, rows: 32); rows = 32; lock.unlock()
+    lock.lock(); term.resize(cols: 52, rows: 32); term.trimRowsToWidth(); rows = 32; lock.unlock()
     client.resize(columns: 52, rows: 32)
     Thread.sleep(forTimeInterval: 1)
     client.send(Data("clear; echo STAGE-1 pty=$(stty size); seq 1 80\r".utf8))
@@ -97,7 +97,7 @@ if ProcessInfo.processInfo.environment["KEYBOARD"] == "1" {
     for (n, r) in [(1, 54), (2, 32)] {
         let steps = animate ? Array(stride(from: current, through: r, by: r > current ? 3 : -3)).dropFirst() + [r] : [r]
         for step in steps {
-            lock.lock(); term.resize(cols: 52, rows: step); rows = step; lock.unlock()
+            lock.lock(); term.resize(cols: 52, rows: step); term.trimRowsToWidth(); rows = step; lock.unlock()
             client.resize(columns: 52, rows: step)
             if animate { Thread.sleep(forTimeInterval: 0.016) }
         }
@@ -113,7 +113,7 @@ if ProcessInfo.processInfo.environment["KEYBOARD"] == "1" {
 // LONGLINES=1: at the phone's size, lines up to several screens wide, as
 // `pgrep -fl` prints for browser processes.
 if ProcessInfo.processInfo.environment["LONGLINES"] == "1" {
-    lock.lock(); term.resize(cols: 61, rows: 31); rows = 31; lock.unlock()
+    lock.lock(); term.resize(cols: 61, rows: 31); term.trimRowsToWidth(); rows = 31; lock.unlock()
     client.resize(columns: 61, rows: 31)
     Thread.sleep(forTimeInterval: 1)
     for i in 1...8 {
@@ -126,7 +126,7 @@ if ProcessInfo.processInfo.environment["LONGLINES"] == "1" {
 // FLIP=1: the keyboard going down and up again in quick succession while
 // long lines are still printing, at the phone's size.
 if ProcessInfo.processInfo.environment["FLIP"] == "1" {
-    func size(_ r: Int) { lock.lock(); term.resize(cols: 60, rows: r); rows = r; lock.unlock(); client.resize(columns: 60, rows: r) }
+    func size(_ r: Int) { lock.lock(); term.resize(cols: 60, rows: r); term.trimRowsToWidth(); rows = r; lock.unlock(); client.resize(columns: 60, rows: r) }
     size(31)
     Thread.sleep(forTimeInterval: 1)
     var gen = SystemRandomNumberGenerator()

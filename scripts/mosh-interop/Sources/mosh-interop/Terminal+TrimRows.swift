@@ -1,0 +1,1 @@
+../../../../pockterm/Features/Terminal/Terminal+TrimRows.swift

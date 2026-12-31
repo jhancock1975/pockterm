@@ -154,6 +154,7 @@ final class TerminalSession: Identifiable, HostKeyDeciding {
         proxy.onSize = { [weak self] cols, rows in
             guard let self else { return }
             self.lastCols = cols; self.lastRows = rows
+            self.terminalView.getTerminal().trimRowsToWidth()
             if let mosh = self.mosh {
                 mosh.resize(columns: cols, rows: rows)
             } else {

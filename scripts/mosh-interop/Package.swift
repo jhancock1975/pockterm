@@ -6,6 +6,6 @@
 import PackageDescription
 let package = Package(
     name: "mosh-interop", platforms: [.macOS(.v14)],
-    dependencies: [.package(url: "https://github.com/migueldeicaza/SwiftTerm.git", exact: "1.20.0")],
+    dependencies: [.package(url: "https://github.com/migueldeicaza/SwiftTerm.git", exact: "1.21.0")],
     targets: [.executableTarget(name: "mosh-interop",
                                 dependencies: [.product(name: "SwiftTerm", package: "SwiftTerm")])])

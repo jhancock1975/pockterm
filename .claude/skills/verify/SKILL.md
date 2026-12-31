@@ -500,6 +500,18 @@ Needs `brew install mosh` on the Mac. Two checks:
   `TEST_RUNNER_L_EDIT` and `TEST_RUNNER_L_HELP` to that language's "Edit" and
   "Help" from the catalogue. It prints the picker label and the help links.
 
+## Steady output, and copying after the terminal narrows
+
+`testMoshStreamKeepsDrawing` (~1 min, `mac` host with Use Mosh on) runs a
+nonstop redraw and counts distinct screenshots: 8 of 8, against 1 of 8 before
+#152. `STREAM=1 scripts/mosh-interop/run.sh` measures the same without a simulator.
+
+`testCopyAfterRotationInTmux` (~1 min, `pqmac` host, plain SSH) opens `less -S`
+in `tmux -L rot`, turns to portrait and copies everything. Check the clipboard
+with `xcrun simctl pbpaste <udid>`: nothing may follow the `>` that ends each
+SHOWN line. Before the fix the first line carried the end of tmux's old status
+line. Afterwards: `tmux -L rot kill-server`.
+
 ## Before submitting: log in to the App Review demo host
 
 `DemoHostUITests.testReviewerLogin` does what a reviewer does after
